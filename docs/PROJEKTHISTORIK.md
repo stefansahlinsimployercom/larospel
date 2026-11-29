@@ -140,6 +140,11 @@ Det som avgör om det blir banbrytande är inte idén utan **evidens**: testa me
 
 - **Webbutveckling – förstå innan du kodar (att göra):** "vad händer när du skriver en adress?" som kedja; bygg en arkitektur (CDN, server, databas, cache, inloggning) och starta maskinen; felsök "sidan laddar inte" med ledtrådar (404, 500, DNS, certifikat); "vad händer om…?" (ta bort cachen, 10 000 nya användare); sätt kodrader i rätt ordning; avvägningar om kostnad, skala och säkerhet – med Lärospel självt som exempel.
 
+- **Partikelverb (att göra):** känna igen, tycka om, hålla med, ge upp – svåra för den som lär sig svenska eftersom betydelsen inte är summan av orden och andra ord kan hamna emellan ("Känner du inte igen henne?"). Operationskort (gör till fråga/nekande och se partikeln stanna kvar), para ihop verb och betydelse, sortera bokstavligt och bildligt.
+- **Vad visste man då? (att göra):** avgör vilken kunskap som fanns när något hände – bakterieteorin och digerdöden, longitud till sjöss, elektricitet – för att förstå varför människor gjorde som de gjorde.
+- **Adminläge för att dölja quiz och avsnitt på den publicerade sidan (att göra):** valen sparas i en liten inställningsfil som publiceras, så att de gäller för alla. Dagens upplåsning blir ett *fuskläge* som alla kan använda.
+- **Svenska och engelska (att göra):** gränssnittets texter i en ordlista per språk; matte och kartor fungerar direkt, övrigt innehåll översätts med AI och granskning.
+
 **För att gå från prototyp till verktyg för utbildningar och arbetsplatser**
 - **Utmaningslänkar och resultatkort (att göra):** "slå mitt resultat" som länk direkt till samma övning, och en bild av resultatet att dela – för att sprida spelet via video och sociala medier.
 - **Ladda innehåll per ämne vid behov (att göra när innehållet växer):** idag laddas allt innehåll när sidan öppnas; dela upp så att bara det ämne man spelar hämtas.
