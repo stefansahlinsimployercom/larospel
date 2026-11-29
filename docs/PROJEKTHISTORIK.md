@@ -128,6 +128,8 @@ Det som avgör om det blir banbrytande är inte idén utan **evidens**: testa me
 - **Fulknep – känn igen argumentationsknep (att göra):** som Bluffkollen: hitta var i en dialog knepet sitter, vad det heter och hur ett ärligt argument hade sett ut. I påhittade världar och frågor så att bara knepet syns: whataboutism, halmgubbe, skäggets paradox, ord som byter betydelse mitt i argumentet, motte-and-bailey, flyttade målstolpar, falskt dilemma, Gish-galopp, ingen sann skotte, laddad fråga, körsbärsplockning, sluttande plan med flera. Senare nivå: balanserade verkliga exempel från alla håll, med källor.
 - **Mät antal besökare utan kakor (att göra):** gratis och integritetsvänlig statistik – ingen persondata.
 
+- **Rita med former (att göra):** lär dig rita genom regler i stället för inre bilder – bra även för den som har afantasi. Bygg föremålet av grundformer på ett rutnät, rita över en blek mall, rita med bara hjälppunkter och rita fritt och lägg sedan mallen ovanpå för att jämföra. Proportionsövningar (huvudet är ungefär en sjundedel av kroppen, ögonen sitter mitt på huvudet) och serieteckning: ansiktsuttryck av några få ögon- och munformer, streckgubbar i olika poser. Mallarna är små datafiler med former och koordinater.
+
 **För att gå från prototyp till verktyg för utbildningar och arbetsplatser**
 - **Utmaningslänkar och resultatkort (att göra):** "slå mitt resultat" som länk direkt till samma övning, och en bild av resultatet att dela – för att sprida spelet via video och sociala medier.
 - **Ladda innehåll per ämne vid behov (att göra när innehållet växer):** idag laddas allt innehåll när sidan öppnas; dela upp så att bara det ämne man spelar hämtas.
