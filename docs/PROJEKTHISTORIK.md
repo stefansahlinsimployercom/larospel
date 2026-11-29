@@ -130,6 +130,8 @@ Det som avgör om det blir banbrytande är inte idén utan **evidens**: testa me
 
 - **Rita med former (att göra):** lär dig rita genom regler i stället för inre bilder – bra även för den som har afantasi. Bygg föremålet av grundformer på ett rutnät, rita över en blek mall, rita med bara hjälppunkter och rita fritt och lägg sedan mallen ovanpå för att jämföra. Proportionsövningar (huvudet är ungefär en sjundedel av kroppen, ögonen sitter mitt på huvudet) och serieteckning: ansiktsuttryck av några få ögon- och munformer, streckgubbar i olika poser. Mallarna är små datafiler med former och koordinater.
 
+- **Bildspel med länkade bilder (att göra):** känn igen fåglar, växter, svampar, konstverk, byggnader … i sorterings- och kategorispelen, med fria bilder som visas direkt från Wikimedia Commons (lagras inte här). Upphovsperson, licens och länk visas automatiskt; helst public domain/CC0/CC BY; inga bilder på igenkännbara personer; valideringen kontrollerar att länkarna fungerar.
+
 **För att gå från prototyp till verktyg för utbildningar och arbetsplatser**
 - **Utmaningslänkar och resultatkort (att göra):** "slå mitt resultat" som länk direkt till samma övning, och en bild av resultatet att dela – för att sprida spelet via video och sociala medier.
 - **Ladda innehåll per ämne vid behov (att göra när innehållet växer):** idag laddas allt innehåll när sidan öppnas; dela upp så att bara det ämne man spelar hämtas.
