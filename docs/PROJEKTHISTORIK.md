@@ -138,6 +138,8 @@ Det som avgör om det blir banbrytande är inte idén utan **evidens**: testa me
 - **Algoritmerna som formar världen (att göra, toppen av matte- och fysikträden):** intuition först – Fourier (bygg en signal med sinusreglage; JPEG, MP3, Shazam), Laplace, Bernoulli (vinge och rör), Bayes (medicinskt test med en befolkning av prickar), gradientnedstigning (maskininlärning), Newtons metod, Dijkstra (GPS – spela algoritmen), PageRank, RSA, Monte Carlo, Kalmanfilter, minsta kvadrat, Markovkedjor, exponentiell och logistisk tillväxt, Huffmankodning, felrättande koder (QR-koder). Spelformer: reglage-sandlådor, "spela algoritmen" steg för steg, "var används det?" och "vilket verktyg löser problemet?".
 - **Snabb laddning när det växer (att göra):** ladda per ämne, små filer, cache och offline-stöd, inga bilder.
 
+- **Webbutveckling – förstå innan du kodar (att göra):** "vad händer när du skriver en adress?" som kedja; bygg en arkitektur (CDN, server, databas, cache, inloggning) och starta maskinen; felsök "sidan laddar inte" med ledtrådar (404, 500, DNS, certifikat); "vad händer om…?" (ta bort cachen, 10 000 nya användare); sätt kodrader i rätt ordning; avvägningar om kostnad, skala och säkerhet – med Lärospel självt som exempel.
+
 **För att gå från prototyp till verktyg för utbildningar och arbetsplatser**
 - **Utmaningslänkar och resultatkort (att göra):** "slå mitt resultat" som länk direkt till samma övning, och en bild av resultatet att dela – för att sprida spelet via video och sociala medier.
 - **Ladda innehåll per ämne vid behov (att göra när innehållet växer):** idag laddas allt innehåll när sidan öppnas; dela upp så att bara det ämne man spelar hämtas.
