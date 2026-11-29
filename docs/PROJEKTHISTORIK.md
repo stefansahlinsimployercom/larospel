@@ -132,6 +132,8 @@ Det som avgör om det blir banbrytande är inte idén utan **evidens**: testa me
 
 - **Bildspel med länkade bilder (att göra):** känn igen fåglar, växter, svampar, konstverk, byggnader … i sorterings- och kategorispelen, med fria bilder som visas direkt från Wikimedia Commons (lagras inte här). Upphovsperson, licens och länk visas automatiskt; helst public domain/CC0/CC BY; inga bilder på igenkännbara personer; valideringen kontrollerar att länkarna fungerar.
 
+- **Starkare kunskapsgraf (att göra):** stabila id:n för allt i stället för namn, gärna Wikidatas id:n – då är samma sak (en plats, en person, en händelse) samma nod i alla ämnen och språk, och Wikidata kan dessutom ge fri data (koordinater, årtal, befolkning, översättningar). Kopplingarna ligger i egna datafiler per ämne och kan delvis skapas automatiskt.
+
 **För att gå från prototyp till verktyg för utbildningar och arbetsplatser**
 - **Utmaningslänkar och resultatkort (att göra):** "slå mitt resultat" som länk direkt till samma övning, och en bild av resultatet att dela – för att sprida spelet via video och sociala medier.
 - **Ladda innehåll per ämne vid behov (att göra när innehållet växer):** idag laddas allt innehåll när sidan öppnas; dela upp så att bara det ämne man spelar hämtas.
