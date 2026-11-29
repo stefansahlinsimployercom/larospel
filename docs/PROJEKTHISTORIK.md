@@ -134,6 +134,10 @@ Det som avgör om det blir banbrytande är inte idén utan **evidens**: testa me
 
 - **Starkare kunskapsgraf (att göra):** stabila id:n för allt i stället för namn, gärna Wikidatas id:n – då är samma sak (en plats, en person, en händelse) samma nod i alla ämnen och språk, och Wikidata kan dessutom ge fri data (koordinater, årtal, befolkning, översättningar). Kopplingarna ligger i egna datafiler per ämne och kan delvis skapas automatiskt.
 
+- **Matte hela vägen till universitetet (att göra):** från förberedande algebra till envariabelanalys och linjär algebra. Svar som uttryck kontrolleras genom att räkna ut dem i slumpade punkter; radoperationer i matriser som operationskort (samma mekanik som algebran); derivata- och integralregler som kort; grafer i SVG.
+- **Algoritmerna som formar världen (att göra, toppen av matte- och fysikträden):** intuition först – Fourier (bygg en signal med sinusreglage; JPEG, MP3, Shazam), Laplace, Bernoulli (vinge och rör), Bayes (medicinskt test med en befolkning av prickar), gradientnedstigning (maskininlärning), Newtons metod, Dijkstra (GPS – spela algoritmen), PageRank, RSA, Monte Carlo, Kalmanfilter, minsta kvadrat, Markovkedjor, exponentiell och logistisk tillväxt, Huffmankodning, felrättande koder (QR-koder). Spelformer: reglage-sandlådor, "spela algoritmen" steg för steg, "var används det?" och "vilket verktyg löser problemet?".
+- **Snabb laddning när det växer (att göra):** ladda per ämne, små filer, cache och offline-stöd, inga bilder.
+
 **För att gå från prototyp till verktyg för utbildningar och arbetsplatser**
 - **Utmaningslänkar och resultatkort (att göra):** "slå mitt resultat" som länk direkt till samma övning, och en bild av resultatet att dela – för att sprida spelet via video och sociala medier.
 - **Ladda innehåll per ämne vid behov (att göra när innehållet växer):** idag laddas allt innehåll när sidan öppnas; dela upp så att bara det ämne man spelar hämtas.
