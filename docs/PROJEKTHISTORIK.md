@@ -145,6 +145,11 @@ Det som avgör om det blir banbrytande är inte idén utan **evidens**: testa me
 - **Adminläge för att dölja quiz och avsnitt på den publicerade sidan (att göra):** valen sparas i en liten inställningsfil som publiceras, så att de gäller för alla. Dagens upplåsning blir ett *fuskläge* som alla kan använda.
 - **Svenska och engelska (att göra):** gränssnittets texter i en ordlista per språk; matte och kartor fungerar direkt, övrigt innehåll översätts med AI och granskning.
 
+- **Politisk labyrint (att göra):** navigera genom värdeval (avvägningar, aldrig laddade frågor) fram till en hållning eller ideologi – vägen syns, man kan backa och se vad ett annat val ändrar, och närliggande ideologier delar korridorer. Omvänt läge: börja i en ideologi och hitta värdena som leder dit.
+- **Trigonometri – SOH CAH TOA (att göra):** märk sidorna utifrån vinkeln (motstående, närliggande, hypotenusa), välj sin, cos eller tan, räkna – både som eget spel och som del av större problem (stege, ramp, tak).
+- **Neurala nätverk som toppnivå i matten (att göra):** en neuron med reglage för vikter som flyttar en linje mellan prickar, "var bakåtpropageringen själv", och ett litet nätverk i webbläsaren som känner igen siffror du ritar – med koppling till förkunskaperna (viktad summa = skalärprodukt, bakåtpropagering = kedjeregeln).
+- **Påskägg (att göra):** dolda belöningar för okända bedrifter – ett hemligt tema, en dold fråga; en samlingssida med "?" för det man inte hittat än. Aldrig nödvändigt för att komma vidare.
+
 **För att gå från prototyp till verktyg för utbildningar och arbetsplatser**
 - **Utmaningslänkar och resultatkort (att göra):** "slå mitt resultat" som länk direkt till samma övning, och en bild av resultatet att dela – för att sprida spelet via video och sociala medier.
 - **Ladda innehåll per ämne vid behov (att göra när innehållet växer):** idag laddas allt innehåll när sidan öppnas; dela upp så att bara det ämne man spelar hämtas.
