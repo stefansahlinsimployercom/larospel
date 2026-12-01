@@ -152,7 +152,7 @@ function applyContrib() {
     if (!t._base) t._base = t[arr];
     const extra = s.mode === 'none' ? [] : list.filter(c => c.track === t.id && !s.hide.includes(byKey(c.by)))
       .map(c => ({ ...c.data, id: c.id, name: c.name, icon: c.icon, _by: c.by }));
-    t[arr] = [...t._base, ...extra];
+    t[arr] = typeof privFilter === 'function' ? privFilter(t, [...t._base, ...extra]) : [...t._base, ...extra];
   });
 }
 // Används av motorerna när de ritar korten

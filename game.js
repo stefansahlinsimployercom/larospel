@@ -208,7 +208,7 @@ function card(html, onClick) {
 function showHome() {
   stopTimer();
   if (!Profiles.active()) return showProfiles();
-  if (typeof applyContrib === 'function') applyContrib();
+  if (typeof applyPrivate === 'function') applyPrivate(); else if (typeof applyContrib === 'function') applyContrib();
   app.innerHTML = `<div id="gameslot"></div><div id="review"></div><div id="kmslot"></div><div id="contribslot"></div><h2>Välj ämne</h2><div class="tracks"></div>`;
   // Kunskapskartan (knowledgemap.js): överblick över allt
   if (typeof kmEntryHtml === 'function') {

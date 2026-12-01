@@ -71,6 +71,7 @@ Observera att spelet körs helt i webbläsaren – PIN:en är en enkel spärr, i
 - `index.html`, `style.css` – sidan och utseendet
 - `game.js` – gemensam motor (lagring, startsida, resultat, ordquiz, inforutor)
 - `history.js`, `math.js`, `phys.js`, `sort.js`, `geo.js`, `recipe.js`, `diag.js`, `chain.js`, `build.js`, `lang.js`, `admin.js`, `bluff.js`, `estimate.js`, `placement.js`, `knowledgemap.js`, `crosslinks.js`, `competence.js`, `profiles.js` – en fil per speltyp
+- `privat.js` – visa vissa ämnen/delar bara för en viss spelare (ingen säkerhetsspärr)
 - `gamify.js` – nivåer, XP, svit, utveckling per period och topplista
 - `contrib.js` – bidrag från spelare (formulär, märkning, filter, dela som fil)
 - `generators.js` – skapar nya frågor ur spelets kunskap
