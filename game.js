@@ -208,6 +208,7 @@ function card(html, onClick) {
 function showHome() {
   stopTimer();
   if (!Profiles.active()) return showProfiles();
+  if (typeof setScene === 'function') setScene('hem');
   if (typeof applyPrivate === 'function') applyPrivate(); else if (typeof applyContrib === 'function') applyContrib();
   app.innerHTML = `<div id="gameslot"></div><div id="review"></div><div id="kmslot"></div><div id="contribslot"></div><h2>Välj ämne</h2><div class="tracks"></div>`;
   // Kunskapskartan (knowledgemap.js): överblick över allt
@@ -251,6 +252,7 @@ function showHome() {
 
 function showTrack(track) {
   stopTimer();
+  if (typeof setScene === 'function') setScene(track.id);
   if (track.type === 'events') return showEventsTrack(track);
   if (track.type === 'tree') return showMathTree(track);
   if (track.type === 'sort') return showSortTrack(track);
