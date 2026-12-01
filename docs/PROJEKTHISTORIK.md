@@ -155,6 +155,8 @@ Det som avgör om det blir banbrytande är inte idén utan **evidens**: testa me
 
 - **Hur vet vi det? (att göra):** vetenskapliga detektivfall – jordens omkrets, vikt och ålder, avståndet till månen och solen, ljusets hastighet, en fossils ålder, att atomer finns, vad som finns i jordens inre. Ledtrådarna som fanns då → välj metod → följ kedjan (Cavendish → gravitationskonstanten → jordens massa) → räkna själv (Eratosthenes skuggor) → jämför med hur svaret förbättrats genom historien. Kopplat till matten och fysiken som behövs.
 
+- **Världsrekord (att göra):** som ankare i uppskattningar (100 m på 9,58 s ≈ 37,6 km/h), som påståenden i Bluffkollen, i ett nytt enkelt spel "Högre eller lägre?" och som rekordutveckling på tidslinjen. Helst stabila rekord ur naturen och geografin; idrottsrekord ändras och behöver datum och källa.
+
 **För att gå från prototyp till verktyg för utbildningar och arbetsplatser**
 - **Utmaningslänkar och resultatkort (att göra):** "slå mitt resultat" som länk direkt till samma övning, och en bild av resultatet att dela – för att sprida spelet via video och sociala medier.
 - **Ladda innehåll per ämne vid behov (att göra när innehållet växer):** idag laddas allt innehåll när sidan öppnas; dela upp så att bara det ämne man spelar hämtas.
