@@ -662,3 +662,11 @@ body.has-scene main h2, body.has-scene main .legend, body.has-scene main > p { t
 @keyframes sc-float { to { transform: translateY(-14px); } }
 @keyframes sc-dash { to { stroke-dashoffset: -140; } }
 @media (prefers-reduced-motion: reduce) { .sc-spin, .sc-twinkle, .sc-float, .sc-dash { animation: none; } }
+
+/* Tydliga tillbakalänkar */
+.back { display: inline-flex; align-items: center; gap: 4px; background: #fff; border: 1px solid #c9d1de; border-radius: 8px; padding: 6px 12px; font-weight: 600; box-shadow: 0 1px 2px #0000000f; }
+.back:hover { background: #eef2f8; }
+/* Något skaver? */
+#notebtn { position: fixed; left: 16px; bottom: 16px; z-index: 900; width: 46px; height: 46px; border-radius: 50%; border: 1px solid #c9d1de; background: #fff; font-size: 1.3rem; cursor: pointer; box-shadow: 0 3px 10px #0002; }
+#notebtn:hover { transform: scale(1.08); }
+.backupbox { border-color: #7aa7e0; background: #eef5ff; }

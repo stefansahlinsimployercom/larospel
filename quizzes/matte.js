@@ -31,6 +31,9 @@
     pythMinusC: { label: 'c² = a² − b²', tpl: '√({0}² − {1}²)', fn: (a, b) => Math.sqrt(sq(a) - sq(b)), what: 'ingenting – för hypotenusan ska kvadraterna adderas' },
     pythB: { label: 'b² = c² − a²', tpl: '√({0}² − {1}²)', fn: (c, a) => Math.sqrt(sq(c) - sq(a)), what: 'en katet' },
     pythPlusB: { label: 'b² = c² + a²', tpl: '√({0}² + {1}²)', fn: (c, a) => Math.sqrt(sq(c) + sq(a)), what: 'något längre än hypotenusan – men kateten är kortare!' },
+    trigSin: { label: 'a = c · sin v', tpl: '{0} · sin {1}°', fn: (c, v) => c * Math.sin(v * Math.PI / 180), what: 'den motstående kateten (sin = motstående / hypotenusa)' },
+    trigCos: { label: 'b = c · cos v', tpl: '{0} · cos {1}°', fn: (c, v) => c * Math.cos(v * Math.PI / 180), what: 'den närliggande kateten (cos = närliggande / hypotenusa)' },
+    trigTan: { label: 'a = b · tan v', tpl: '{0} · tan {1}°', fn: (b, v) => b * Math.tan(v * Math.PI / 180), what: 'den motstående kateten från den närliggande (tan = motstående / närliggande)' },
     pythDiff: { label: 'b = c − a', tpl: '{0} − {1}', fn: (c, a) => c - a, what: 'ingenting – Pythagoras gäller kvadraterna' },
   };
   Object.entries(GF).forEach(([id, f]) => { f.id = id; f.n = (f.tpl.match(/\{\d\}/g) || []).length; });
@@ -243,6 +246,28 @@
                 sol: { f: 'pythB', slots: [c, a] },
                 chips: [c, a, c - a],
                 ansLabel: 'b', unit: 'cm',
+              });
+            },
+          },
+          {
+            id: 'ge6', name: 'Trigonometri: SOH CAH TOA', req: ['ge4'],
+            desc: 'Vinkel + en sida → en annan sida. Utgå från vinkeln v: motstående katet (a), närliggande katet (b), hypotenusa (c). SOH: sin = motstående/hypotenusa · CAH: cos = närliggande/hypotenusa · TOA: tan = motstående/närliggande.',
+            gen: () => {
+              const v = [20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70][r(0, 10)], k = r(0, 2), rad = v * Math.PI / 180;
+              const c = r(5, 20), a = c * Math.sin(rad), b = c * Math.cos(rad);
+              const T = [
+                { f: 'trigSin', given: 'c', unk: 'a', val: c, q: `hypotenusan c = ${c} cm – hur lång är den motstående kateten a?` },
+                { f: 'trigCos', given: 'c', unk: 'b', val: c, q: `hypotenusan c = ${c} cm – hur lång är den närliggande kateten b?` },
+                { f: 'trigTan', given: 'b', unk: 'a', val: Math.round(b), q: `den närliggande kateten b = ${Math.round(b)} cm – hur lång är den motstående kateten a?` },
+              ][k];
+              return geoTask({
+                fig: { type: 'right', a, b, c, unknown: T.unk, show: [T.given], angle: v, given: { [T.given]: T.val } },
+                question: `Vinkeln v = ${v}° och ${T.q} (avrunda till heltal)`,
+                text: `Rätvinklig triangel, v = ${v}°, ${T.given} = ${T.val} cm – ${T.unk}?`,
+                formulas: [GF.trigSin, GF.trigCos, GF.trigTan],
+                sol: { f: T.f, slots: [T.val, v] },
+                chips: [T.val, v, 90 - v],
+                ansLabel: T.unk, unit: 'cm', tol: 0.5,
               });
             },
           },
@@ -543,6 +568,8 @@
       example: 'Sträckan s(t) = 5t² meter: hastigheten vid t = 2 s är s′(2) = 10 · 2 = 20 m/s.' },
     an2: { title: 'Optimering – bästa möjliga', problems: ['Vilket pris ger störst intäkt?', 'Största yta med ett visst staket', 'Lägsta kostnad'],
       example: '40 m staket runt en rektangel: arean A(x) = x(20 − x) är störst när A′(x) = 20 − 2x = 0 → x = 10 m, alltså en kvadrat.' },
+    ge6: { title: 'Vinklar och lutningar', problems: ['Hur högt når stegen om den lutar 70°?', 'Hur lång blir en ramp med en viss lutning?', 'Hur högt är trädet? (mät skuggan och vinkeln)'],
+      example: 'En 5 m lång stege lutar 70° mot marken. Hur högt når den? (5 · sin 70° ≈ 4,7 m)' },
     ge5: { title: 'Pythagoras baklänges', problems: ['Hur högt når en stege av en viss längd?', 'Hur bred är en skärm med en viss diagonal och höjd?'],
       example: 'En 5 m lång stege står 3 m från väggen. Hur högt upp når den? (√(5² − 3²) = 4 m)' },
   };

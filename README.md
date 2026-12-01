@@ -62,10 +62,9 @@ node tools/validera.js
 
 Knappen med din emoji i sidhuvudet byter spelare. Varje spelare har sin egen progress i webbläsaren. Under 📊 Resultat kan du **spara ner** din progress som en fil och **ladda upp** den på en annan dator – som ny spelare eller sammanslagen med en befintlig.
 
-## Admin-läge
+## Fuskläge
 
-🔒-knappen i sidhuvudet låser upp alla steg i färdighetsträden. PIN-koden sätts i `admin.js` (`ADMIN_PIN`).
-Observera att spelet körs helt i webbläsaren – PIN:en är en enkel spärr, inget riktigt säkerhetsskydd.
+🔒-knappen i sidhuvudet slår på *fuskläge*: alla steg i matte och fysik låses upp, t.ex. om man har tappat sin sparade fil. Öppet för alla.
 
 ## Struktur
 
@@ -73,6 +72,8 @@ Observera att spelet körs helt i webbläsaren – PIN:en är en enkel spärr, i
 - `game.js` – gemensam motor (lagring, startsida, resultat, ordquiz, inforutor)
 - `history.js`, `math.js`, `phys.js`, `sort.js`, `geo.js`, `recipe.js`, `diag.js`, `chain.js`, `build.js`, `lang.js`, `admin.js`, `bluff.js`, `estimate.js`, `placement.js`, `knowledgemap.js`, `crosslinks.js`, `competence.js`, `profiles.js` – en fil per speltyp
 - `scenes.js` – bakgrunder per sida, ritade med SVG (olika varje gång)
+- `nav.js` – webbläsarens bakåtknapp inne i spelet
+- `notes.js` – "Något skaver?"-anteckningar och påminnelse om att spara ner
 - `privat.js` – visa vissa ämnen/delar bara för en viss spelare (ingen säkerhetsspärr)
 - `gamify.js` – nivåer, XP, svit, utveckling per period och topplista
 - `contrib.js` – bidrag från spelare (formulär, märkning, filter, dela som fil)

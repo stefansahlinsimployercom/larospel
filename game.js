@@ -217,6 +217,8 @@ function showHome() {
     slot.innerHTML = kmEntryHtml();
     slot.querySelector('#kmentry').onclick = showKnowledgeMap;
   }
+  if (typeof updateNotesBtn === 'function') updateNotesBtn();
+  if (typeof backupReminder === 'function') backupReminder();
   // Nivå, XP och svit (gamify.js)
   if (typeof gameEntryHtml === 'function') {
     const gs = app.querySelector('#gameslot');
@@ -497,7 +499,7 @@ function showResults() {
   const who = Profiles.active();
   app.innerHTML = `<button class="back">← Alla ämnen</button><h2>📊 Resultat ${who ? `<small class="lvl">${who.emoji} ${esc(who.name)}</small>` : ''}</h2>`;
   app.querySelector('.back').onclick = showHome;
-  const knowledge = (typeof flagsHtml === 'function' ? flagsHtml() : '') + learningStatsHtml() + vocabStatsHtml() + eventsStatsHtml() + mathStatsHtml() + sortStatsHtml() + geoStatsHtml() + recipeStatsHtml() + diagStatsHtml() + chainStatsHtml() + buildStatsHtml() + bluffStatsHtml() + estimateStatsHtml();
+  const knowledge = (typeof notesHtml === 'function' ? notesHtml() : '') + (typeof flagsHtml === 'function' ? flagsHtml() : '') + learningStatsHtml() + vocabStatsHtml() + eventsStatsHtml() + mathStatsHtml() + sortStatsHtml() + geoStatsHtml() + recipeStatsHtml() + diagStatsHtml() + chainStatsHtml() + buildStatsHtml() + bluffStatsHtml() + estimateStatsHtml();
   if (!all.length && !knowledge) {
     app.insertAdjacentHTML('beforeend', '<p>Inga spelade quiz ännu.</p><p><button class="btn secondary" id="import">📥 Ladda upp sparad progress</button></p>');
     app.querySelector('#import').onclick = startImport;
@@ -548,6 +550,7 @@ function showResults() {
   app.querySelector('#clear').onclick = () => {
     if (confirm(`Radera all sparad progress för ${Profiles.active().name}? Andra spelare påverkas inte.`)) { Store.clear(); showResults(); }
   };
+  if (typeof wireNotes === 'function') wireNotes(app);
   app.querySelectorAll('[data-unflag]').forEach(b => b.onclick = () => { const f = Store.getSetting('flags') || {}; delete f[b.dataset.unflag]; Store.setSetting('flags', f); showResults(); });
   app.querySelectorAll('[data-reset]').forEach(b => b.onclick = () => {
     const [pk, cat] = b.dataset.reset.split('|');

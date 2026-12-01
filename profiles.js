@@ -92,6 +92,7 @@ function profileForm(existing) {
 
 // ---------- Spara ner (export) ----------
 function exportProfile() {
+  Store.setSetting('lastExport', new Date().toISOString());
   const p = Profiles.active();
   const data = { ...Store.load(), profile: { name: p.name, emoji: p.emoji }, exportedAt: new Date().toISOString() };
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });

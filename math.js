@@ -401,11 +401,16 @@ function figSvg(f) {
   if (f.type === 'right') {
     const s = Math.min((W - 160) / f.b, (H - 50) / f.a);
     const X = x => 90 + x * s, Y = y => H - 30 - y * s;
+    // Trigonometri: bara den givna sidan visar sitt mått, och vinkeln v markeras i det högra hörnet
+    const sd = (l, v) => (f.unknown === l ? `${l} = ?` : f.show && !f.show.includes(l) ? l : side(l, f.given?.[l] ?? v));
     body = `<polygon points="${X(0)},${Y(0)} ${X(f.b)},${Y(0)} ${X(0)},${Y(f.a)}" class="shape"/>`
       + `<rect x="${X(0)}" y="${Y(0) - 12}" width="12" height="12" class="mark"/>`
-      + lab(X(0) - 8, Y(f.a / 2) + 5, side('a', f.a, f.unknown === 'a'), 'end')
-      + lab(X(f.b / 2), Y(0) + 20, side('b', f.b, f.unknown === 'b'))
-      + lab(X(f.b / 2) + 10, Y(f.a / 2) - 6, side('c', f.c, f.unknown === 'c'), 'start');
+      + lab(X(0) - 8, Y(f.a / 2) + 5, sd('a', f.a), 'end')
+      + lab(X(f.b / 2), Y(0) + 20, sd('b', f.b))
+      + lab(X(f.b / 2) + 10, Y(f.a / 2) - 6, sd('c', f.c), 'start')
+      + (f.angle ? (() => { const R = Math.min(30, f.b * s * 0.6), t = f.angle * Math.PI / 180;
+        return `<path d="M${X(f.b) - R} ${Y(0)} A${R} ${R} 0 0 1 ${X(f.b) - R * Math.cos(t)} ${Y(0) - R * Math.sin(t)}" class="mark" fill="none"/>`
+          + lab(X(f.b) + 10, Y(0) - 4, `v = ${f.angle}°`, 'start'); })() : '');
   }
   return `<svg viewBox="0 0 ${W} ${H}" class="figsvg" role="img">${body}</svg>`;
 }
