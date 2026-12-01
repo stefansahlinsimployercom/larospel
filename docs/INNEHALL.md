@@ -69,6 +69,19 @@ Lägg nya kategorier sist i `categories`. Varje ord måste finnas på **alla sex
 - Samma ord får inte förekomma två gånger i en kategori på något språk (ger två likadana frågor). Exempel: ryska *рука* = både hand och arm → ta bara med ett av dem.
 - 10–15 ord per kategori är lagom.
 
+## Genus och artiklar (en/ett, der/die/das …) – `quizzes/grammatik.js`
+
+Varje korg har en kommaseparerad lista med ord **med artikel**. Lägg bara till ord i rätt lista:
+
+```js
+['ett', 'ett', '🟠', 'ett hus, ett bord, ett äpple, ett nytt ord'],
+```
+
+- Spelet visar ordet utan artikel; facit visar hela ("ett hus").
+- Undantag och tips läggs i `NOTES` överst: `'ett barn': 'Personer är nästan alltid en-ord – barn är ett av få undantag.'`
+- Samma ord får inte finnas två gånger i samma sortering.
+- Ett nytt språk = en ny `set(...)` med samma upplägg (se de befintliga).
+
 ## Andra sorters innehåll
 
 Formatet står i kommentaren överst i varje fil:
