@@ -22,6 +22,7 @@ python server.py
 | ➗ **Matte** | Färdighetsträd: aritmetik, algebra (dra räkneoperationer till ekvationen), geometri – plus snabbräkning och frivilliga ordproblem |
 | ⚛️ **Fysik** | Färdighetsträd: huvudlag → formel → storheter → räkna i steg → enhet |
 | 🏛️ **Historia** | Skriv årtal eller ordna händelser på en tidslinje |
+| 🔤 **Grammatik** | Sorteringsspel för genus och artiklar: en/ett, der/die/das, le/la, el/la, o/a … på sju språk |
 | 🦁 **Zoologi** | Sorteringsspel – fallande kort dras till rätt korg (djurgrupper, världsdelar) |
 | 🗺️ **Geografi** | Klicka på världskartan med zoom, tre noggrannhetsnivåer |
 | 🍳 **Matlagning** | Klassiska recept i fyra steg + "Vad gick fel?"-felsökning |

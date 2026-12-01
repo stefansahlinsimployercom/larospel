@@ -107,7 +107,7 @@ function playSort(track, set, onlyUnknown, onBack) {
     if (gone()) return;
     if (idx >= items.length) return finish();
     cur = items[idx++];
-    faller.innerHTML = `<span class="emo">${cur.e || '🐾'}</span> ${esc(cur.n)}`;
+    faller.innerHTML = `<span class="emo">${cur.e || set.icon || '🐾'}</span> ${esc(cur.n)}`;
     faller.hidden = false;
     faller.style.left = (25 + Math.random() * 50) + '%';
     y = -10;

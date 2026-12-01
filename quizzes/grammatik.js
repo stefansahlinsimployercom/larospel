@@ -1,0 +1,78 @@
+// Spår: Grammatik – genus och artiklar som sorteringsspel (samma motor som Zoologi, sort.js).
+// Varje korg listar ord MED artikel ("ett hus"); spelet visar ordet utan artikel och facit visar hela.
+// Undantag och tips skrivs i NOTES – de visas som förklaring efter svaret.
+(() => {
+  const NOTES = {
+    'ett barn': 'Personer är nästan alltid en-ord – barn är ett av få undantag.',
+    'ett leende': 'Ord på -ande/-ende är ett-ord.', 'ett meddelande': 'Ord på -ande/-ende är ett-ord.',
+    'ett museum': 'Ord på -um är ett-ord.', 'ett centrum': 'Ord på -um är ett-ord.',
+    'ett bageri': 'Ord på -eri är ett-ord.',
+    'en lärare': 'Personer är nästan alltid en-ord.', 'en pojke': 'Personer är nästan alltid en-ord.',
+    'das Mädchen': 'Ord på -chen är alltid das – även om det är en flicka.',
+    'die Zeitung': 'Ord på -ung är alltid die.', 'die Freiheit': 'Ord på -heit/-keit är alltid die.',
+    'der Montag': 'Veckodagar, månader och årstider är der.', 'der Winter': 'Veckodagar, månader och årstider är der.',
+    'la nation': 'Ord på -tion/-sion är la.', 'la liberté': 'Ord på -té är oftast la.',
+    'le fromage': 'Ord på -age är oftast le (men la plage, l\'image).', 'le moment': 'Ord på -ment är le.',
+    'el día': 'Undantag: slutar på -a men är el.', 'el mapa': 'Undantag: slutar på -a men är el.',
+    'el problema': 'Ord på -ma från grekiskan är el.', 'la mano': 'Undantag: slutar på -o men är la.',
+    'la ciudad': 'Ord på -dad är la.', 'la canción': 'Ord på -ción är la.',
+    'o dia': 'Undantag: slutar på -a men är o.', 'o mapa': 'Undantag: slutar på -a men är o.',
+    'o problema': 'Ord på -ma från grekiskan är o.', 'a mão': 'Undantag: slutar på -o men är a.',
+    'la mano': 'Undantag: slutar på -o men är la.', 'il problema': 'Ord på -ma från grekiskan är maskulinum.',
+    'lo zucchero': 'Maskulinum – men lo framför z.', 'lo studente': 'Maskulinum – men lo framför s + konsonant.',
+    "l'albero": "Maskulinum – l' framför vokal.", 'la città': 'Ord på -tà är femininum.',
+    'день': 'Undantag: slutar på -ь och är maskulinum.', 'ночь': 'Slutar på -ь och är femininum.', 'дверь': 'Slutar på -ь och är femininum.',
+    'папа': 'Undantag: slutar på -а men är maskulinum – det är en man.',
+  };
+  // "ett hus" → { n: 'hus', why: 'ett hus. …' }. Ryska skrivs utan artikel.
+  const strip = s => s.replace(/^(en|ett|der|die|das|le|la|el|il|lo|o|a)\s+/i, '').replace(/^l'/, '');
+  const set = (id, name, icon, desc, baskets) => ({
+    id, name, icon, desc,
+    baskets: baskets.map(([bid, bname, bicon]) => ({ id: bid, name: bname, icon: bicon })),
+    items: baskets.flatMap(([bid, , , words]) => words.split(',').map(w => w.trim()).filter(Boolean)
+      .map(w => ({ n: strip(w), e: '', b: bid, why: `${w}${NOTES[w] ? ' – ' + NOTES[w] : ''}` }))),
+  });
+
+  (window.TRACKS ||= []).push({
+    id: 'grammatik', name: 'Grammatik', icon: '🔤', type: 'sort',
+    sets: [
+      set('sv-genus', 'Svenska: en eller ett?', '📘',
+        'Sortera orden i en och ett. Tips: ungefär tre av fyra ord är en-ord. Personer är nästan alltid en-ord. Ord på -ande/-ende, -um och -eri är ett-ord.', [
+          ['en', 'en', '🔵', 'en bil, en stol, en katt, en hund, en bok, en dörr, en gata, en stad, en nyckel, en sol, en flicka, en pojke, en lampa, en väska, en säng, en telefon, en dator, en skola, en kopp, en sked, en tröja, en jacka, en blomma, en fågel, en fisk, en häst, en vecka, en dag, en lärare, en tand, en hand, en stjärna, en sjö, en skog'],
+          ['ett', 'ett', '🟠', 'ett hus, ett bord, ett äpple, ett fönster, ett träd, ett barn, ett år, ett land, ett språk, ett ord, ett glas, ett kök, ett rum, ett golv, ett tak, ett bröd, ett ägg, ett öra, ett öga, ett ben, ett hjärta, ett huvud, ett moln, ett berg, ett hav, ett djur, ett lejon, ett papper, ett tåg, ett flygplan, ett leende, ett meddelande, ett museum, ett centrum, ett bageri'],
+        ]),
+      set('de-genus', 'Tyska: der, die eller das?', '📗',
+        'Tips: -ung, -heit, -keit och -schaft är die. -chen och -lein är das. Veckodagar, månader och årstider är der.', [
+          ['der', 'der', '🔵', 'der Hund, der Tisch, der Stuhl, der Baum, der Apfel, der Mond, der Schlüssel, der Vater, der Bruder, der Montag, der Winter, der Kaffee, der Käse, der Berg, der Wald, der Freund'],
+          ['die', 'die', '🔴', 'die Katze, die Tür, die Sonne, die Straße, die Stadt, die Milch, die Mutter, die Schwester, die Blume, die Woche, die Hand, die Familie, die Zeitung, die Schule, die Freiheit'],
+          ['das', 'das', '🟢', 'das Haus, das Buch, das Auto, das Fenster, das Wasser, das Brot, das Kind, das Mädchen, das Ei, das Herz, das Auge, das Bett, das Jahr'],
+        ]),
+      set('fr-genus', 'Franska: le eller la?', '📙',
+        'Tips: -tion, -sion och -té är oftast la. -age och -ment är oftast le.', [
+          ['le', 'le (maskulinum)', '🔵', 'le chien, le chat, le livre, le pain, le soleil, le jour, le frère, le père, le café, le fromage, le lait, le vent, le ciel, le nez, le mois, le moment'],
+          ['la', 'la (femininum)', '🔴', 'la maison, la voiture, la porte, la rue, la ville, la lune, la fenêtre, la chaise, la table, la mère, la sœur, la pomme, la semaine, la main, la mer, la fleur, la nation, la liberté'],
+        ]),
+      set('es-genus', 'Spanska: el eller la?', '📕',
+        'Tips: -o är oftast el och -a oftast la – men se upp för undantagen! -dad och -ción är la.', [
+          ['el', 'el (maskulinum)', '🔵', 'el perro, el gato, el libro, el pan, el sol, el coche, el árbol, el hermano, el padre, el mes, el cielo, el día, el mapa, el problema'],
+          ['la', 'la (femininum)', '🔴', 'la casa, la mesa, la silla, la puerta, la calle, la luna, la madre, la hermana, la manzana, la semana, la flor, la noche, la leche, la mano, la ciudad, la canción'],
+        ]),
+      set('it-genus', 'Italienska: maskulinum eller femininum?', '📒',
+        'Tips: -o är oftast maskulinum (il, lo, l\') och -a femininum (la). -tà är femininum. Ord på -e kan vara båda.', [
+          ['m', 'maskulinum (il, lo, l\')', '🔵', "il cane, il gatto, il libro, il pane, il sole, il giorno, il fratello, il padre, il mese, il cielo, il problema, il mare, lo zucchero, lo studente, l'albero"],
+          ['f', 'femininum (la)', '🔴', 'la casa, la sedia, la porta, la strada, la luna, la madre, la sorella, la mela, la settimana, la notte, la chiave, la finestra, la mano, la città'],
+        ]),
+      set('pt-genus', 'Portugisiska: o eller a?', '📓',
+        'Tips: -o är oftast o och -a oftast a – men se upp för undantagen.', [
+          ['o', 'o (maskulinum)', '🔵', 'o cão, o gato, o livro, o pão, o sol, o carro, o irmão, o pai, o mês, o céu, o dia, o mapa, o problema'],
+          ['a', 'a (femininum)', '🔴', 'a casa, a mesa, a cadeira, a porta, a rua, a cidade, a lua, a mãe, a irmã, a maçã, a semana, a flor, a noite, a mão'],
+        ]),
+      set('ru-genus', 'Ryska: vilket genus?', '📔',
+        'Tips: konsonant på slutet = maskulinum, -а/-я = femininum, -о/-е = neutrum. -ь kan vara båda.', [
+          ['m', 'maskulinum', '🔵', 'дом, стол, стул, кот, брат, город, хлеб, день, папа'],
+          ['f', 'femininum', '🔴', 'книга, мама, машина, улица, вода, рыба, ночь, дверь'],
+          ['n', 'neutrum', '🟢', 'окно, молоко, солнце, яблоко, море, слово, утро'],
+        ]),
+    ],
+  });
+})();
