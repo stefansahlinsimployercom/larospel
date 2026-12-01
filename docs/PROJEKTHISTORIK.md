@@ -150,6 +150,8 @@ Det som avgör om det blir banbrytande är inte idén utan **evidens**: testa me
 - **Neurala nätverk som toppnivå i matten (att göra):** en neuron med reglage för vikter som flyttar en linje mellan prickar, "var bakåtpropageringen själv", och ett litet nätverk i webbläsaren som känner igen siffror du ritar – med koppling till förkunskaperna (viktad summa = skalärprodukt, bakåtpropagering = kedjeregeln).
 - **Påskägg (att göra):** dolda belöningar för okända bedrifter – ett hemligt tema, en dold fråga; en samlingssida med "?" för det man inte hittat än. Aldrig nödvändigt för att komma vidare.
 
+- **Hur vet vi det? (att göra):** vetenskapliga detektivfall – jordens omkrets, vikt och ålder, avståndet till månen och solen, ljusets hastighet, en fossils ålder, att atomer finns, vad som finns i jordens inre. Ledtrådarna som fanns då → välj metod → följ kedjan (Cavendish → gravitationskonstanten → jordens massa) → räkna själv (Eratosthenes skuggor) → jämför med hur svaret förbättrats genom historien. Kopplat till matten och fysiken som behövs.
+
 **För att gå från prototyp till verktyg för utbildningar och arbetsplatser**
 - **Utmaningslänkar och resultatkort (att göra):** "slå mitt resultat" som länk direkt till samma övning, och en bild av resultatet att dela – för att sprida spelet via video och sociala medier.
 - **Ladda innehåll per ämne vid behov (att göra när innehållet växer):** idag laddas allt innehåll när sidan öppnas; dela upp så att bara det ämne man spelar hämtas.
