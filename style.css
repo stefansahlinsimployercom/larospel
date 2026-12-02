@@ -699,3 +699,11 @@ body.has-scene main h2, body.has-scene main .legend, body.has-scene main > p { t
 
 .etym { margin-top: 12px; padding-top: 8px; border-top: 1px solid #e3e7ef; }
 .etym h4 { margin: 0 0 6px; }
+.hidelist details { background: #fff; border: 1px solid #e1e5ee; border-radius: 8px; padding: 6px 10px; margin: 6px 0; }
+.hideitems { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 6px 0 4px 24px; }
+.hidelist .check { margin-left: 0; }
+
+.aihelp { background: #f7f5ff; border: 1px solid #e3d9f3; border-radius: 10px; padding: 8px 12px; margin-bottom: 14px; max-width: 720px; }
+.aihelp summary { cursor: pointer; font-weight: 600; }
+.aihelp textarea { width: 100%; box-sizing: border-box; margin: 8px 0; font: inherit; padding: 8px; border-radius: 8px; border: 1px solid #ccd; }
+.aiq { background: #eef5ff; border-radius: 10px; padding: 8px 12px; margin-bottom: 8px; }

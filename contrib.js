@@ -199,7 +199,7 @@ function showContrib() {
       const t = TRACKS.find(x => x.id === c.track), K = t && CONTRIB_KINDS[c.kind];
       return `<li><span class="cname">${c.icon} <strong>${esc(c.name)}</strong></span>
         <span class="small">${t ? `${t.icon} ${esc(t.name)} · ${K.label} · ${K.count(c.data)}` : 'okänt ämne'} · ✍️ ${c.by.emoji} ${esc(c.by.name)} · ${new Date(c.at).toLocaleDateString('sv-SE')}</span>
-        <span class="cbtns">${t ? `<button class="link" data-cedit="${esc(c.id)}">✏️ Ändra</button>` : ''} <button class="link" data-cdel="${esc(c.id)}">🗑️ Ta bort</button></span></li>`;
+        <span class="cbtns">${t ? `<button class="link" data-cedit="${esc(c.id)}">✏️ Ändra</button> <button class="link" data-ccode="${esc(c.id)}" title="Kopiera som kod att klistra in i quizzes-filerna">📤 Som kod</button>` : ''} <button class="link" data-cdel="${esc(c.id)}">🗑️ Ta bort</button></span></li>`;
     }).join('')}</ul>` : '<p class="small">Inga bidrag än – bli först!</p>'}
     <h3>Dela</h3>
     <div class="cshare">
@@ -221,6 +221,13 @@ function showContrib() {
   app.querySelectorAll('[data-cedit]').forEach(b => b.onclick = () => {
     const c = Contrib.all().find(x => x.id === b.dataset.cedit);
     contribForm(TRACKS.find(t => t.id === c.track), c, showContrib);
+  });
+  app.querySelectorAll('[data-ccode]').forEach(b => b.onclick = () => {
+    const c = Contrib.all().find(x => x.id === b.dataset.ccode);
+    const slug = c.name.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || c.id;
+    const code = JSON.stringify({ id: slug, name: c.name, icon: c.icon, ...c.data }, null, 2).replace(/"([a-zA-Z_]\w*)":/g, '$1:') + ',';
+    const done = () => (typeof gameToast === 'function' ? gameToast('📤 Koden är kopierad') : null);
+    navigator.clipboard ? navigator.clipboard.writeText(code).then(done, () => prompt('Kopiera koden:', code)) : prompt('Kopiera koden:', code);
   });
   app.querySelectorAll('[data-cdel]').forEach(b => b.onclick = () => {
     const c = Contrib.all().find(x => x.id === b.dataset.cdel);
@@ -252,6 +259,11 @@ function contribForm(track, existing, back) {
     <h2>${existing ? '✏️ Ändra' : '➕ Lägg till'} ${K.label} <small class="lvl">${track.icon} ${esc(track.name)}</small></h2>
     <p class="legend">${existing ? `Tillagt av ${existing.by.emoji} ${esc(existing.by.name)}.` : `Syns som ✍️ ${me.emoji} ${esc(me.name)} för alla som spelar i den här webbläsaren.`}
       Grå text i rutorna är exempel – skriv över dem med ditt eget.</p>
+    <details class="aihelp"><summary>🤖 Låt en AI skriva förslaget (gratis-AI som ChatGPT eller Gemini)</summary>
+      <p class="small">1. Kopiera prompten och klistra in den i din AI – byt ut ämnet. 2. Klistra in hela svaret nedan och tryck <em>Fyll i</em>. 3. Kontrollera och tryck <em>Lägg till</em>. Spelet kontrollerar formatet – sakfel måste du själv ha koll på.</p>
+      <button class="btn secondary" type="button" id="aiprompt">📋 Kopiera prompten</button>
+      <textarea id="aipaste" rows="5" placeholder="Klistra in AI:ns svar här (med ### rubrikerna)"></textarea>
+      <button class="btn secondary" type="button" id="aifill">📥 Fyll i formuläret</button></details>
     <form class="cform" id="cform">
       <div class="crow"><div class="cfield cicon"><label for="cf-icon">Ikon</label><input id="cf-icon" name="icon" value="${esc(v.icon || '')}" maxlength="8"></div>
         <div class="cfield cgrow"><label for="cf-name">Namn</label><input id="cf-name" name="name" value="${esc(v.name || '')}" placeholder="T.ex. ${K.label === 'recept' ? 'Pannkakor' : K.label === 'ordlista' ? 'Frukter' : K.label === 'sortering' ? 'Frukter efter färg' : 'Stockholms historia'}" autocomplete="off" required></div></div>
@@ -261,6 +273,23 @@ function contribForm(track, existing, back) {
     </form>`;
   app.querySelector('.back').onclick = back;
   const form = app.querySelector('#cform');
+  // Prompt: be AI:n svara med ### fältnamn och samma radformat som formuläret – då kan svaret fyllas i automatiskt
+  const langs = () => [...form.querySelectorAll('[name=langs]:checked')].map(x => track.languages[x.value]).join(' = ');
+  app.querySelector('#aiprompt').onclick = () => {
+    const parts = [['name', 'Namn', 'ett kort namn'], ['icon', 'Ikon', 'en enda emoji'], ...fields.filter(f => f.type !== 'langs').map(f => [f.k, f.label, f.ph || ''])];
+    const txt = `Skapa en ${K.label} för lärospelet Lärospel om ÄMNE (byt ut). Svara ENDAST med rubrikerna nedan, i exakt den ordningen och det formatet – ingen annan text.\n`
+      + (track.languages ? `Orden skrivs en per rad på språken ${langs() || 'Svenska = Engelska'}, åtskilda med =. Kinesiska skrivs tecken|pinyin. Flera godkända svar med snedstreck.\n` : '')
+      + '\n' + parts.map(([k, label, ex]) => `### ${k}\n(${label})\n${ex}`).join('\n\n');
+    const done = () => (typeof gameToast === 'function' ? gameToast('📋 Prompten är kopierad') : null);
+    navigator.clipboard ? navigator.clipboard.writeText(txt).then(done, () => prompt('Kopiera prompten:', txt)) : prompt('Kopiera prompten:', txt);
+  };
+  app.querySelector('#aifill').onclick = () => {
+    const raw = app.querySelector('#aipaste').value, found = {};
+    raw.split(/^###\s*/m).slice(1).forEach(sec => { const [head, ...rest] = sec.split('\n'); found[head.trim()] = rest.filter(l => !/^\(.*\)$/.test(l.trim())).join('\n').trim(); });
+    let n = 0;
+    Object.entries(found).forEach(([k, val]) => { const el = form.querySelector(`[name="${k}"]`); if (el && val) { el.value = k === 'icon' || k === 'name' || el.tagName === 'INPUT' ? val.split('\n')[0] : val; n++; } });
+    app.querySelector('#cerr').innerHTML = n ? `<div class="rnote ok">📥 ${n} fält ifyllda – kontrollera och tryck <strong>Lägg till</strong>.</div>` : '<div class="rnote bad">Hittade inga ### rubriker i texten. Kopiera hela AI-svaret.</div>';
+  };
   form.onsubmit = e => {
     e.preventDefault();
     const fd = new FormData(form), vals = Object.fromEntries(fd.entries());

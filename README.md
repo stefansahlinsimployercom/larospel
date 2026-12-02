@@ -24,6 +24,7 @@ python server.py
 | 🏛️ **Historia** | Skriv årtal eller ordna händelser på en tidslinje |
 | 🔤 **Grammatik** | Sorteringsspel för genus och artiklar: en/ett, der/die/das, le/la, el/la, o/a … på sju språk |
 | ⬆️ **Högre eller lägre?** | Är nästa sak högre eller lägre? Berg, byggnader, floder, djur, planeter, länder och historiska händelser |
+| 🤝 **Grannspråk** | Danska och norska för svenskar – bara det som skiljer sig: andra ord, stavningsmönster och falska vänner |
 | 🦁 **Zoologi** | Sorteringsspel – fallande kort dras till rätt korg (djurgrupper, världsdelar) |
 | 🗺️ **Geografi** | Klicka på världskartan med zoom, tre noggrannhetsnivåer |
 | 🍳 **Matlagning** | Klassiska recept i fyra steg + "Vad gick fel?"-felsökning |

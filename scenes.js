@@ -105,7 +105,7 @@ const SCENES = (() => {
   }
 
   return { hem, geografi, sprak, historia, matte, fysik, zoologi, matlagning, bygg, bluff,
-    grammatik: sprak, kedjor: bygg, felsokning: bygg, uppskatta: matte, hogrelagre: geografi };
+    grammatik: sprak, grannsprak: sprak, kedjor: bygg, felsokning: bygg, uppskatta: matte, hogrelagre: geografi };
 })();
 
 function setScene(name) {

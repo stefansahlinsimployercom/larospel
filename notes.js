@@ -32,7 +32,8 @@ function notesHtml() {
   return `<h3>📝 Något skaver? (${n.length})</h3>
     ${n.length ? `<ul class="misslist">${n.map(x => `<li><strong>${esc(x.page)}:</strong> ${esc(x.text)} <span class="small">(${new Date(x.at).toLocaleDateString('sv-SE')})</span></li>`).join('')}</ul>
       <p><button class="btn secondary" id="notescopy">📋 Kopiera alla</button> <button class="link" id="notesclear">Rensa listan</button></p>`
-      : '<p class="small">Inga anteckningar än – tryck på 📝 nere till vänster när något skaver.</p>'}`;
+      : '<p class="small">Inga anteckningar än – tryck på 📝 nere till vänster när något skaver.</p>'}
+    <p><button class="btn secondary" id="hidepage">🙈 Dölj innehåll för andra</button></p>`;
 }
 function wireNotes(root) {
   const c = root.querySelector('#notescopy');
@@ -40,6 +41,7 @@ function wireNotes(root) {
     const txt = Notes.all().map(x => `- [${x.page}] ${x.text} (${x.at.slice(0, 10)})`).join('\n');
     navigator.clipboard?.writeText(txt).then(() => { c.textContent = '✅ Kopierat'; }, () => prompt('Kopiera texten:', txt));
   };
+  const h = root.querySelector('#hidepage'); if (h) h.onclick = () => showHidePage();
   const r = root.querySelector('#notesclear');
   if (r) r.onclick = () => { if (confirm('Rensa alla anteckningar? Kopiera dem först om du vill spara dem.')) { Notes.save([]); showResults(); } };
 }

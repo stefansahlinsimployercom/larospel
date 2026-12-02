@@ -40,7 +40,7 @@ function checkRefs(where, refs) {
 }
 
 // ---------- Bluffkollen ----------
-const TYPES = ['fakta', 'tid', 'storlek', 'samband', 'enhet', 'jamforelse'];
+const TYPES = ['fakta', 'tid', 'storlek', 'samband', 'enhet', 'jamforelse', 'kalla'];
 function checkClaim(c, where = `bluff:${c.id}`) {
   if (!Array.isArray(c.parts) || c.parts.length < 2) err(where, 'behöver minst två delar');
   if (c.bad !== null && !(Number.isInteger(c.bad) && c.bad >= 0 && c.bad < c.parts.length)) err(where, `ogiltigt felindex ${c.bad}`);
@@ -71,12 +71,14 @@ T('uppskatta').questions.forEach(q => checkEstimate(q));
 (T('historia').links || []).forEach(l => { if (!events.some(e => e.e === l.a) || !events.some(e => e.e === l.b)) err(`historia-koppling ${l.a}→${l.b}`, 'händelse saknas'); });
 
 // ---------- Ordlistor (språk) ----------
-const sprak = T('sprak'), LANGS = Object.keys(sprak.languages);
-let words = 0;
-const catIds = sprak.categories.map(c => c.id).filter((id, i, a) => a.indexOf(id) !== i);
+let words = 0, vocabCats = 0;
+TRACKS.filter(t => t.languages).forEach(sprak => {
+const LANGS = Object.keys(sprak.languages);
+vocabCats += sprak.categories.length;
+  const catIds = sprak.categories.map(c => c.id).filter((id, i, a) => a.indexOf(id) !== i);
 if (catIds.length) err('språk', `dubbla kategori-id:n: ${catIds.join(', ')}`);
 sprak.categories.forEach(c => {
-  const where = `språk:${c.id}`;
+  const where = `${sprak.id}:${c.id}`;
   if (!c.name || !c.icon || !c.words || !c.words.length) return err(where, 'saknar namn, ikon eller ord');
   c.words.forEach(w => {
     words++;
@@ -89,6 +91,7 @@ sprak.categories.forEach(c => {
     const d = first.filter((x, i) => x && first.indexOf(x) !== i);
     if (d.length) err(where, `samma ord två gånger på ${sprak.languages[l]}: ${[...new Set(d)].join(', ')}`);
   });
+});
 });
 
 // ---------- Historia ----------
@@ -139,6 +142,28 @@ TRACKS.filter(t => t.type === 'recipe').forEach(t => {
   });
 });
 
+// Räknar om ett svar oberoende av generatorn: sätter in x i ekvationen, räknar ut uttryck i texten,
+// medelvärde/median/variationsbredd ur talen. Returnerar null när uppgiften inte går att räkna om så.
+function recheck(x) {
+  if (x.eq) {   // sätt in svaret i båda sidor: m·(ix·x + ik) + x·x + k
+    const side = s => (s.m || 0) * ((s.ix || 0) * x.answer + (s.ik || 0)) + (s.x || 0) * x.answer + (s.k || 0);
+    return Math.abs(side(x.eq.L) - side(x.eq.R)) < 1e-9 ? x.answer : NaN;
+  }
+  if (!x.text || x.geo || x.phys) return null;
+  const t = x.text.replace(/−/g, '-');
+  const nums = (t.split(' – ')[0].match(/-?\d+(?:[.,]\d+)?/g) || []).map(Number);
+  if (/medelvärde\?/.test(t)) return nums.reduce((s, n) => s + n, 0) / nums.length;
+  if (/median\?/.test(t)) { const s = [...nums].sort((a, b) => a - b); return s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2; }
+  if (/variationsbredd\?/.test(t)) return Math.max(...nums) - Math.min(...nums);
+  let m;
+  if ((m = t.match(/^(\d+) % av (\d+)$/))) return +m[1] * +m[2] / 100;
+  if ((m = t.match(/^(\d+)\/(\d+) av (\d+)$/))) return +m[1] / +m[2] * +m[3];
+  const sup = { '²': '**2', '³': '**3', '⁴': '**4', '⁵': '**5', '⁶': '**6' };
+  const expr = t.replace(/·/g, '*').replace(/[²³⁴⁵⁶]/g, c => sup[c]);
+  if (/^[\d\s+\-*/().]+$/.test(expr)) { try { return Function(`return (${expr})`)(); } catch { return null; } }
+  return null;
+}
+
 // ---------- Matte och fysik: steg och uppgiftsgeneratorer ----------
 const allIds = nodes.map(n => n.id), nDup = allIds.filter((x, i) => allIds.indexOf(x) !== i);
 if (nDup.length) err('träd', `samma steg-id två gånger: ${[...new Set(nDup)].join(', ')}`);
@@ -157,6 +182,9 @@ TRACKS.filter(t => t.type === 'tree').forEach(t => t.branches.forEach(b => b.nod
     if (typeof a !== 'number' || !isFinite(a)) return err(where, `ogiltigt svar ${a} (t.ex. ${JSON.stringify(x && x.text)})`);
     if (!x.text && !x.eq && !x.geo && !x.phys) return err(where, 'uppgiften saknar text');
     if (!x.tol && !x.geo && !x.phys && Math.abs(a * 100 - Math.round(a * 100)) > 1e-6) return err(where, `svaret ${a} har fler än två decimaler – ange tol eller välj andra tal (${x.text})`);
+    // Oberoende kontroll: räkna om svaret på ett eget sätt och jämför
+    const re = recheck(x);
+    if (re != null && !(Math.abs(re - a) <= (x.tol || 0) + 1e-6)) return err(where, isNaN(re) ? `x = ${a} går inte ihop när det sätts in i ekvationen` : `svaret ${a} stämmer inte – omräknat blir det ${re} (${x.text})`);
   }
 })));
 
@@ -183,7 +211,7 @@ for (let k = 0; k < 30; k++) safeGen(W.genEstimates, 8).forEach(q => {
 // ---------- Rapport ----------
 const aiC = claims.filter(c => c.ai).length, aiQ = T('uppskatta').questions.filter(q => q.ai).length;
 console.log(`Kontrollerat: ${claims.length} påståenden (${aiC} AI-skapade), ${T('uppskatta').questions.length} uppskattningar (${aiQ} AI-skapade), `
-  + `${sprak.categories.length} ordlistor (${words} ord), ${(W.CROSS_LINKS || []).length} kopplingar, ${(W.PROBLEM_TYPES || []).length} problemtyper, `
+  + `${vocabCats} ordlistor (${words} ord), ${(W.CROSS_LINKS || []).length} kopplingar, ${(W.PROBLEM_TYPES || []).length} problemtyper, `
   + `${events.length} historiska händelser, ${places.length} platser, ${T('matlagning').recipes.length} recept, ${nodes.filter(n => !n.soon).length} matte/fysik-steg (${genTasks} uppgifter), `
   + `${genClaims} genererade påståenden och ${genEst} genererade uppskattningar.`);
 if (errors.length) { console.log(`\n${errors.length} fel:`); [...new Set(errors)].forEach(e => console.log(e)); process.exit(1); }

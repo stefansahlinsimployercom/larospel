@@ -34,6 +34,7 @@ const BLUFF_TYPES = {
   samband: 'Fel samband eller orsak',
   enhet: 'Fel enhet',
   jamforelse: 'Vilseledande jämförelse',
+  kalla: 'Påhittad eller fel källa',
 };
 const SPEAKERS = ['💬 Kollegan vid kaffemaskinen', '💬 Grannen', '🤖 En AI-chatt', '📱 Ett inlägg i sociala medier', '💬 En kompis på middagen', '📺 En reklamfilm'];
 
@@ -86,16 +87,20 @@ function showBluffTrack(track) {
     <small>🔓 ${ready} bygger helt på sådant du redan visat att du kan · ⚙️ + nya genererade varje runda</small>
     <div class="progress"><div style="width:${Math.round(100 * kn / track.claims.length)}%"></div></div>`,
     () => playBluff(track, () => showBluffTrack(track))));
+  app.querySelector('.quizzes').appendChild(card(`<strong>🤖 Granska AI:n</strong>
+    <small>Frågor och AI-svar – hitta fel fakta, fel resonemang och påhittade källor</small>`, () => playBluff(track, () => showBluffTrack(track), 'ai')));
 }
 
 // ---------- Spelet ----------
-function playBluff(track, onBack) {
+// mode 'ai' = Granska AI:n: varje påstående är ett AI-svar på en fråga (c.q om den finns)
+function playBluff(track, onBack, mode) {
   stopTimer();
   const m = Store.known('bluff');
   // Okända först – och bland dem de som bygger mest på sådant spelaren redan kan
   // Skrivna påståenden + nya genererade ur kunskapsgrafen; flaggade visas inte
-  const pool = [...track.claims, ...(window.genBluffClaims ? genBluffClaims(24) : [])].filter(c => !isFlagged(c.id));
-  const order = shuffle(pool).sort((a, b) =>
+  const pool = (mode === 'ai' ? [...track.claims.filter(c => c.q), ...shuffle(track.claims.filter(c => !c.q)).slice(0, 4)]
+    : [...track.claims, ...(window.genBluffClaims ? genBluffClaims(24) : [])]).filter(c => !isFlagged(c.id));
+  const order = shuffle(pool).sort((a, b) => (mode === 'ai' ? !!b.q - !!a.q : 0) ||
     ((m[a.id] || 0) >= KNOWN_AT) - ((m[b.id] || 0) >= KNOWN_AT) || claimReady(b) / b.refs.length - claimReady(a) / a.refs.length);
   const round = order.slice(0, BLUFF_ROUND);
   const results = [];
@@ -103,7 +108,8 @@ function playBluff(track, onBack) {
 
   app.innerHTML = `
     <button class="back">← ${track.name}</button>
-    <h2>🕵️ Avslöja bluffen <small class="lvl" id="pts">0 p</small></h2>
+    <h2>${mode === 'ai' ? '🤖 Granska AI:n' : '🕵️ Avslöja bluffen'} <small class="lvl" id="pts">0 p</small></h2>
+    ${mode === 'ai' ? '<p class="legend">AI-chattar svarar alltid säkert – även när de har fel. Ibland stämmer svaret men resonemanget är fel, eller så är källan påhittad. Granska svaret som en faktagranskare.</p>' : ''}
     <div class="dots" id="dots"></div>
     <div id="stage"></div><div id="msg"></div>`;
   app.querySelector('.back').onclick = onBack;
@@ -119,7 +125,8 @@ function playBluff(track, onBack) {
     msg.innerHTML = '';
     stage.innerHTML = `
       ${originBadge(c)}
-      <div class="bubble"><div class="speaker">${SPEAKERS[Math.floor(Math.random() * SPEAKERS.length)]}:</div>
+      ${mode === 'ai' && c.q ? `<div class="aiq">🙋 Du frågade: <strong>${esc(c.q)}</strong></div>` : ''}
+      <div class="bubble"><div class="speaker">${mode === 'ai' ? '🤖 AI-chatten svarade' : SPEAKERS[Math.floor(Math.random() * SPEAKERS.length)]}:</div>
         <div class="claim" id="claim">”${c.parts.map((p, k) => `<span class="cpart" data-k="${k}">${esc(p)}</span>`).join('')}”</div></div>
       <p class="small bready">${ready ? '🔓 Du har redan visat att du kan allt som behövs för att avslöja det här.' : '🧩 Bygger på: ' + [...new Set(refs.map(r => r.where.split(' · ')[0]))].join(', ')}</p>
       <div id="step"></div>`;
@@ -197,7 +204,7 @@ function playBluff(track, onBack) {
       ${fresh ? `<br>📚 ${fresh === 1 ? '1 nytt påstående' : fresh + ' nya påståenden'} som du nu kan avslöja!` : ''}
       <br><button class="btn" id="again">Kör igen</button></div>`;
     app.querySelector('#msg').innerHTML = '';
-    app.querySelector('#again').onclick = () => playBluff(track, onBack);
+    app.querySelector('#again').onclick = () => playBluff(track, onBack, mode);
   }
   show();
 }
