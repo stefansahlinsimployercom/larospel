@@ -774,3 +774,18 @@ body.no-motion .sc-spin, body.no-motion .sc-twinkle, body.no-motion .sc-float, b
 .evocard.pair { border-color: #2e9d5b; background: #effaf2; }
 .evotree, .evotree ul { list-style: none; padding-left: 18px; border-left: 2px solid #b7d3b0; margin: 4px 0; }
 .evotree li { margin: 4px 0; }
+
+/* Välj alla som stämmer (Mekanik, Skämtets anatomi) */
+.taglegend { display: grid; gap: 4px; margin: 6px 0 14px; }
+.tagitem { text-align: center; margin: 10px 0; font-size: 1.3rem; }
+.tagemo { font-size: 2.6rem; display: block; }
+.tagbtns { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.tagbtn { border: 2px solid #c9d1de; background: #fff; border-radius: 20px; padding: 6px 14px; font: inherit; cursor: pointer; }
+.tagbtn.on { background: #2b3a55; color: #fff; border-color: #2b3a55; }
+.tagbtn.ok { background: #e6f6ec; border-color: #2e9d5b; color: #1e6b3d; }
+.tagbtn.missed { border-style: dashed; border-color: #2e9d5b; color: #1e6b3d; }
+.tagbtn.bad { background: #fdecea; border-color: #c0392b; color: #8e2a1f; }
+.tagbtn.off { opacity: .55; }
+#tparts .cpart.pick { cursor: pointer; text-decoration: underline dotted; }
+#tparts .cpart.hit { background: #ffe58a; border-radius: 4px; }
+#tparts .cpart.miss { background: #f8c9c3; border-radius: 4px; }

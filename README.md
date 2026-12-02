@@ -32,6 +32,9 @@ python server.py
 | 🔬 **Hur vet vi det?** | Vetenskapliga detektivfall: hur vet vi jordens storlek, vikt och ålder, ljusets hastighet? |
 | ✏️ **Rita med former** | Lär dig rita med grundformer och proportioner – över mall, med hjälppunkter eller fritt |
 | 🧬 **Biologi** | Släktträd: vilka djur är närmast släkt? (Livets träd med latinska namn) |
+| ⚙️ **Mekanik** | Vilka enkla maskiner finns i vardagens saker? |
+| 😂 **Skämtets anatomi** | Vilka principer gör skämtet roligt – och var vänder det? |
+| 🫀 **Människokroppen** | Organen till rätt organsystem, på svenska och latin |
 | 🦁 **Zoologi** | Sorteringsspel – fallande kort dras till rätt korg (djurgrupper, världsdelar) |
 | 🗺️ **Geografi** | Klicka på världskartan med zoom, tre noggrannhetsnivåer |
 | 🍳 **Matlagning** | Klassiska recept i fyra steg + "Vad gick fel?"-felsökning |
@@ -86,6 +89,7 @@ Knappen med din emoji i sidhuvudet byter spelare. Varje spelare har sin egen pro
 - `langfilter.js` – välj vilka språk som visas i Språk och Grammatik
 - `kg.js`, `quizzes/kg.js` – kunskapsgrafen: Wikidata-id:n som kopplar ihop samma sak i olika ämnen
 - `i18n.js` – engelskt gränssnitt (knappen EN/SV)
+- `tagger.js` – "välj alla som stämmer" (Mekanik, Skämtets anatomi)
 - `samtida.js` – Samtida? (personer och händelser)
 - `evotree.js` – Biologi: släktträdet
 - `howknow.js` – Hur vet vi det? (detektivfall)

@@ -188,6 +188,17 @@ TRACKS.filter(t => t.type === 'tree').forEach(t => t.branches.forEach(b => b.nod
   }
 })));
 
+// ---------- Välj alla som stämmer (Mekanik, Skämtets anatomi) ----------
+TRACKS.filter(t => t.type === 'tagger').forEach(t => {
+  const ids = t.items.map(i => i.id); if (new Set(ids).size !== ids.length) err(t.id, 'dubbla id:n');
+  t.items.forEach(it => {
+    const where = `${t.id}:${it.id}`;
+    if (!it.tags.length || it.tags.some(g => !t.tags[g])) err(where, `okänd eller saknad princip (${it.tags.join(', ')})`);
+    if (!it.why) err(where, 'saknar förklaring');
+    if (it.parts && !(Number.isInteger(it.punch) && it.punch >= 0 && it.punch < it.parts.length)) err(where, `punch ${it.punch} pekar inte på en del`);
+  });
+});
+
 // ---------- Kunskapsgrafen (Wikidata-id:n) ----------
 Object.entries(W.KG_IDS || {}).forEach(([k, [q]]) => {
   if (!/^Q\d+$/.test(q)) err('kunskapsgraf', `${k}: ogiltigt Q-nummer ${q}`);
