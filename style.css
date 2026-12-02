@@ -736,3 +736,14 @@ body.no-motion .sc-spin, body.no-motion .sc-twinkle, body.no-motion .sc-float, b
 .lookmotion { margin: 10px 0 0; }
 .themeform input[type=color] { width: 60px; height: 38px; padding: 2px; }
 .themeform select { font: inherit; padding: 8px; border-radius: 8px; border: 1px solid #ccd; }
+
+/* Hur vet vi det? */
+.hkclues li, .hkchain li { margin: 6px 0; }
+.hkchain li { background: #fff; border-left: 4px solid #7a5cc4; padding: 6px 10px; border-radius: 6px; list-style-position: inside; }
+.hktime { border-left: 3px solid #a5835a; margin: 10px 0 10px 8px; padding-left: 14px; }
+.hkt { margin: 10px 0; display: flex; flex-direction: column; }
+.hkt strong { color: #a5835a; }
+
+/* Rita med former */
+.drawwrap { max-width: 420px; margin: 10px auto; }
+#dcv { width: 100%; aspect-ratio: 1; border: 2px solid #2b3a55; border-radius: 12px; touch-action: none; cursor: crosshair; background: #fff; }

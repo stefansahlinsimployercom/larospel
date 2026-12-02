@@ -1,0 +1,63 @@
+// Spår: Hur vet vi det? – vetenskapliga detektivfall. Varje fall: frågan → ledtrådarna man hade → välj metod →
+// följ resonemanget steg för steg → räkna själv → se hur svaret förbättrats genom historien. Motor: howknow.js.
+// calc: { q, unit, answer, tol (andel, 0.1 = ±10 %), steps } · timeline: [år, vem, uppskattning]
+(window.TRACKS ||= []).push({
+  id: 'hurvetvi', name: 'Hur vet vi det?', icon: '🔬', type: 'howknow',
+  cases: [
+    { id: 'omkrets', icon: '🌍', name: 'Hur stor är jorden?',
+      clues: ['I staden Syene (Egypten) lyser solen rakt ner i en djup brunn vid middag på midsommardagen.', 'Samtidigt kastar en lodrät pinne i Alexandria, längre norrut, en skugga: solens strålar faller in 7,2° snett.', 'Avståndet mellan städerna är ungefär 800 km.'],
+      methods: [
+        { t: 'Geometri: vinkelskillnaden visar hur stor del av ett helt varv avståndet är', ok: true, why: 'Solens strålar är parallella. 7,2° är 1/50 av 360° – alltså är 800 km 1/50 av jordens omkrets.' },
+        { t: 'Mät hur lång tid det tar att segla runt jorden', why: 'Ingen kunde segla runt jorden på 200-talet f.Kr. – och tiden säger inget säkert om sträckan.' },
+        { t: 'Se hur högt solen står på himlen i Alexandria vid olika årstider', why: 'Det visar årstiderna, inte jordens storlek – man behöver jämföra två platser samtidigt.' },
+      ],
+      chain: ['Solen står rakt ovanför Syene – skuggan i Alexandria är 7,2°', 'Strålarna är parallella → vinkeln vid jordens mittpunkt är också 7,2°', '7,2° är 1/50 av ett helt varv (360°)', 'Alltså är avståndet 800 km en femtiondel av omkretsen'],
+      calc: { q: 'Hur stor är jordens omkrets?', unit: 'km', answer: 40000, tol: 0.1, steps: ['360° / 7,2° = 50', '800 km · 50 = 40 000 km'] },
+      timeline: [['ca 240 f.Kr.', 'Eratosthenes', 'Ca 40 000 km (osäkert – hans måttenhet, stadion, är omdiskuterad)'], ['1600–1700-talet', 'Gradmätningar i Frankrike och Lappland', 'Jorden är något tillplattad vid polerna'], ['I dag', 'Satellitmätningar', '40 075 km runt ekvatorn']],
+      refs: 'Matte: geometri och vinklar · Geografi' },
+    { id: 'massa', icon: '⚖️', name: 'Hur mycket väger jorden?',
+      clues: ['Föremål faller med accelerationen g ≈ 9,82 m/s² vid jordytan.', 'Jordens radie är ca 6 371 km (känd från mätningar som Eratosthenes).', 'Henry Cavendish mätte 1798 hur hårt två blykulor drar i varandra – och fick fram gravitationskonstanten G ≈ 6,67 · 10⁻¹¹.'],
+      methods: [
+        { t: 'Gravitationslagen: g = G · M / R² – lös ut massan M', ok: true, why: 'När g, R och G är kända är jordens massa den enda okända storheten.' },
+        { t: 'Väg jorden bit för bit och lägg ihop', why: 'Omöjligt – och vi vet inte ens exakt vad som finns i jordens inre.' },
+        { t: 'Mät hur snabbt jorden snurrar', why: 'Rotationen avslöjar inte massan – en lätt och en tung boll kan snurra lika fort.' },
+      ],
+      chain: ['Allt dras mot jorden med g = 9,82 m/s²', 'Gravitationslagen: g = G · M / R²', 'Cavendish mätte G med blykulor – "vägde jorden"', 'Lös ut M = g · R² / G'],
+      calc: { q: 'Jordens massa i 10²⁴ kg (svara med t.ex. 5,5)', unit: '· 10²⁴ kg', answer: 9.82 * 6371000 ** 2 / 6.674e-11 / 1e24, tol: 0.05, steps: ['R = 6 371 000 m → R² ≈ 4,06 · 10¹³', 'g · R² ≈ 9,82 · 4,06 · 10¹³ ≈ 3,99 · 10¹⁴', 'Dela med G = 6,67 · 10⁻¹¹ → ≈ 5,97 · 10²⁴ kg'] },
+      timeline: [['1687', 'Newton', 'Gravitationslagen – men G var okänd, så massan gick inte att räkna ut'], ['1798', 'Cavendish', 'Jordens densitet ≈ 5,45 gånger vattnets – massan ≈ 6 · 10²⁴ kg'], ['I dag', 'Satellitbanor', '5,97 · 10²⁴ kg']],
+      refs: 'Fysik: tyngdkraft och Newtons lagar' },
+    { id: 'ljus', icon: '💡', name: 'Hur snabbt går ljuset?',
+      clues: ['Jupiters måne Io försvinner bakom Jupiter med jämna mellanrum – som en himmelsk klocka.', 'När jorden är på väg bort från Jupiter kommer förmörkelserna allt senare, och när den närmar sig allt tidigare.', 'Skillnaden mellan när jorden är närmast och längst bort är ca 16,7 minuter. Jordbanans diameter är ca 300 miljoner km.'],
+      methods: [
+        { t: 'Förseningen är tiden det tar för ljuset att korsa jordbanan', ok: true, why: 'Ljuset från Io måste gå hela jordbanans diameter extra – och det tar 16,7 minuter.' },
+        { t: 'Io rör sig långsammare när jorden är längre bort', why: 'Ios bana påverkas inte av var jorden är – det är ljusets väg som blir längre.' },
+        { t: 'Ljuset är oändligt snabbt, så förseningen måste bero på mätfel', why: 'Så trodde många – men förseningen var regelbunden och gick att förutsäga.' },
+      ],
+      chain: ['Io är en klocka som "tickar" regelbundet', 'Längre avstånd → ljuset tar längre tid → klockan verkar sakta sig', 'Extra sträcka: jordbanans diameter, ca 300 miljoner km', 'Hastighet = sträcka / tid'],
+      calc: { q: 'Ljusets hastighet i km/s', unit: 'km/s', answer: 300e6 / (16.7 * 60), tol: 0.1, steps: ['16,7 min · 60 = 1 002 s', '300 000 000 km / 1 002 s ≈ 300 000 km/s'] },
+      timeline: [['1676', 'Ole Rømer', 'Ljuset har en ändlig hastighet – förseningen ca 22 min gav ca 220 000 km/s'], ['1849', 'Fizeau', 'Kugghjul och spegel på jorden: ca 313 000 km/s'], ['I dag', 'Definierat', '299 792,458 km/s – exakt, metern definieras utifrån den']],
+      refs: 'Fysik: medelhastighet (v = s / t)' },
+    { id: 'fossil', icon: '🦴', name: 'Hur gammalt är benet?',
+      clues: ['Levande varelser tar upp kol, och en liten, fast andel av det är radioaktivt kol-14.', 'När varelsen dör tas inget nytt kol upp, och kol-14 sönderfaller.', 'Halveringstiden är 5 730 år. Benet innehåller 25 % av den ursprungliga mängden kol-14.'],
+      methods: [
+        { t: 'Radioaktiv datering: räkna hur många halveringstider som gått', ok: true, why: 'Kol-14 är en klocka som startar när varelsen dör.' },
+        { t: 'Se hur djupt i marken benet låg', why: 'Jordlagren ger en grov ordning, men inte exakta år – och lager kan störas.' },
+        { t: 'Mät hur hårt benet är', why: 'Hårdheten beror på mycket annat än åldern.' },
+      ],
+      chain: ['Kol-14 halveras var 5 730:e år', '100 % → 50 % efter en halveringstid', '50 % → 25 % efter två halveringstider', 'Ålder = antal halveringstider · 5 730 år'],
+      calc: { q: 'Hur gammalt är benet?', unit: 'år', answer: 2 * 5730, tol: 0.03, steps: ['25 % = 1/4 = (1/2)² → två halveringstider', '2 · 5 730 = 11 460 år'] },
+      timeline: [['1949', 'Willard Libby', 'Kol-14-metoden – Nobelpris 1960'], ['I dag', 'Kalibrering med trädringar', 'Precis datering bakåt ca 50 000 år; äldre saker dateras med andra ämnen (t.ex. uran)']],
+      refs: 'Matte: potenser och halvering' },
+    { id: 'jordalder', icon: '⏳', name: 'Hur gammal är jorden?',
+      clues: ['Uran sönderfaller långsamt till bly – halveringstiden för uran-238 är ca 4,5 miljarder år.', 'Meteoriter bildades samtidigt som jorden och har inte förändrats sedan dess.', 'I de äldsta meteoriterna har ungefär hälften av uran-238 hunnit bli bly.'],
+      methods: [
+        { t: 'Radioaktiv datering av meteoriter (uran–bly)', ok: true, why: 'Meteoriterna är oförändrade sedan solsystemet bildades – en klocka som startade samtidigt som jorden.' },
+        { t: 'Räkna hur länge jorden har behövt för att svalna', why: 'Det gjorde Lord Kelvin – men han kände inte till att radioaktivitet värmer jordens inre, och fick därför alldeles för låg ålder.' },
+        { t: 'Lägg ihop släktleden i gamla krönikor', why: 'Det gav några tusen år – historiska texter når inte alls så långt bakåt.' },
+      ],
+      chain: ['Uran-238 blir bly i långsam, jämn takt', 'Meteoriter har varit orörda sedan början', 'Ungefär hälften av uranet har blivit bly', 'Alltså har ungefär en halveringstid gått'],
+      calc: { q: 'Jordens ålder i miljarder år', unit: 'miljarder år', answer: 4.5, tol: 0.06, steps: ['Hälften kvar = en halveringstid', 'Halveringstiden för uran-238 ≈ 4,5 miljarder år'] },
+      timeline: [['1650', 'Ärkebiskop Ussher', 'Ca 6 000 år (räknat ur Bibeln)'], ['1862', 'Lord Kelvin', '20–400 miljoner år (svalningstid)'], ['1956', 'Clair Patterson', '4,55 miljarder år – uran–bly i meteoriter'], ['I dag', '', 'Ca 4,54 miljarder år']],
+      refs: 'Matte: halvering · Historia' },
+  ],
+});

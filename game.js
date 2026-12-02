@@ -246,8 +246,8 @@ function showHome() {
   const box = app.querySelector('.tracks');
   TRACKS.forEach(t => {
     if (typeof contribHideTrack === 'function' && contribHideTrack(t)) return;
-    const n = (t.categories || t.branches || t.sets || t.recipes || t.cases || t.chains || t.builds || t.claims || t.questions || t.sentences || t.quizzes || []).length;
-    const sub = n ? `${n} ${t.categories ? 'kategorier' : t.branches ? 'grenar' : t.sets ? 'sorteringsspel' : t.recipes ? 'recept' : t.cases ? 'fall' : t.chains ? (n === 1 ? 'kedja' : 'kedjor') : t.builds ? 'konstruktioner' : t.claims ? 'påståenden' : t.questions ? 'frågor' : t.sentences ? 'meningar' : 'quiz'}` : 'Kommer snart';
+    const n = (t.categories || t.branches || t.sets || t.recipes || t.cases || t.chains || t.builds || t.claims || t.questions || t.sentences || t.templates || t.quizzes || []).length;
+    const sub = n ? `${n} ${t.categories ? 'kategorier' : t.branches ? 'grenar' : t.sets ? 'sorteringsspel' : t.recipes ? 'recept' : t.cases ? 'fall' : t.chains ? (n === 1 ? 'kedja' : 'kedjor') : t.builds ? 'konstruktioner' : t.claims ? 'påståenden' : t.questions ? 'frågor' : t.sentences ? 'meningar' : t.templates ? 'figurer' : 'quiz'}` : 'Kommer snart';
     box.appendChild(card(`<strong>${t.icon} ${t.name}</strong><small>${sub}</small>`, n ? () => showTrack(t) : null));
   });
 }
@@ -268,6 +268,8 @@ function showTrack(track) {
   if (track.type === 'higherlower') return showHLTrack(track);
   if (track.type === 'sentence') return showSentenceTrack(track);
   if (track.type === 'pictures') return showPicTrack(track);
+  if (track.type === 'howknow') return showHowTrack(track);
+  if (track.type === 'draw') return showDrawTrack(track);
   if (track.categories) return showVocabTrack(track);
   app.innerHTML = `<button class="back">← Alla ämnen</button><h2>${track.icon} ${track.name}</h2><div class="quizzes"></div>`;
   app.querySelector('.back').onclick = showHome;
@@ -310,6 +312,8 @@ function buildVocabQuiz(track, cat, from, to, onlyUnknown) {
     if (left.length) { if (left.length < words.length) note = ` (${left.length} ord kvar att lära)`; words = left; }
     else note = ' (du kan alla – repetition)';
   }
+  words = shuffle([...words]);   // ny ordning varje gång, så att man inte lär sig positionerna
+
   return {
     id: `${track.id}/${cat.id}/${from}-${to}`,
     title: `${cat.icon} ${cat.name}: ${L[from]} → ${L[to]}${note}`,

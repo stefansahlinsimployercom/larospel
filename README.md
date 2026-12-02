@@ -29,6 +29,8 @@ python server.py
 | 🎭 **Fulknep** | Känn igen argumentationsknep – i en påhittad värld så att bara knepet syns |
 | 🧩 **Meningsbygge** | Grammatik som algebra – dra regelkort (dåtid, fråga, nekande …) till en mening tills den blir målmeningen |
 | 🖼️ **Känn igen bilden** | Fåglar, svampar, konstverk och byggnader – fria bilder från Wikimedia Commons |
+| 🔬 **Hur vet vi det?** | Vetenskapliga detektivfall: hur vet vi jordens storlek, vikt och ålder, ljusets hastighet? |
+| ✏️ **Rita med former** | Lär dig rita med grundformer och proportioner – över mall, med hjälppunkter eller fritt |
 | 🦁 **Zoologi** | Sorteringsspel – fallande kort dras till rätt korg (djurgrupper, världsdelar) |
 | 🗺️ **Geografi** | Klicka på världskartan med zoom, tre noggrannhetsnivåer |
 | 🍳 **Matlagning** | Klassiska recept i fyra steg + "Vad gick fel?"-felsökning |
@@ -80,6 +82,8 @@ Knappen med din emoji i sidhuvudet byter spelare. Varje spelare har sin egen pro
 - `scenes.js` – bakgrunder per sida, ritade med SVG (olika varje gång)
 - `links.js` – direktlänkar (…/#/sprak/farger/sv-es), gästläge och "Dela länk"
 - `higherlower.js` – spelet Högre eller lägre?
+- `howknow.js` – Hur vet vi det? (detektivfall)
+- `draw.js` – Rita med former
 - `sentalg.js` – Meningsbygge (grammatik som algebra)
 - `picquiz.js` – Känn igen bilden (Wikimedia Commons)
 - `themes.js` – Utseende: välj bakgrund, rörelse och egna teman
