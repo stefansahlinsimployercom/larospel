@@ -1,0 +1,50 @@
+// Spår: Vad visste man då? – sortera: var det här känt när händelsen inträffade, eller inte än?
+// Ger förståelse för varför människor gjorde som de gjorde. Sorteringsmotorn (sort.js); why anger när det blev känt.
+(window.TRACKS ||= []).push({
+  id: 'vadvisste', name: 'Vad visste man då?', icon: '🕰️', type: 'sort',
+  sets: [
+    { id: 'digerdoden', speed: 0.6, name: 'Digerdöden, 1350', icon: '💀', desc: 'Pesten härjar i Europa. Vad kunde människorna veta – och vad var ännu okänt?',
+      baskets: [{ id: 'ja', name: 'Känt då', icon: '✅' }, { id: 'nej', name: 'Inte känt än', icon: '❓' }],
+      items: [
+        { n: 'Att man kunde undvika pesten genom att hålla sig borta från sjuka', e: '🚶', b: 'ja', why: 'Man såg att pesten spreds – många flydde från städerna.' },
+        { n: 'Att jorden är rund', e: '🌍', b: 'ja', why: 'Känt sedan antiken – Eratosthenes mätte jorden för ca 2 200 år sedan.' },
+        { n: 'Att pesten orsakas av bakterier', e: '🦠', b: 'nej', why: 'Bakterieteorin slog igenom först på 1860–70-talen (Pasteur, Koch). Pestbakterien hittades 1894.' },
+        { n: 'Att loppor på råttor sprider pesten', e: '🐀', b: 'nej', why: 'Upptäcktes först 1898. Man trodde i stället på "dålig luft" (miasma) eller Guds straff.' },
+        { n: 'Karantän i 40 dagar för fartyg', e: '⚓', b: 'nej', why: 'Infördes några decennier senare – Ragusa (Dubrovnik) 1377 och sedan Venedig. Ordet kommer från italienskans quaranta, fyrtio.' },
+        { n: 'Penicillin', e: '💊', b: 'nej', why: 'Upptäcktes 1928 av Alexander Fleming.' },
+        { n: 'Tryckta böcker', e: '📖', b: 'nej', why: 'Gutenbergs boktryckarkonst kom omkring 1450 – hundra år senare.' },
+      ] },
+    { id: 'columbus', speed: 0.6, name: 'Columbus seglar västerut, 1492', icon: '⛵', desc: 'Columbus vill nå Asien genom att segla västerut. Vad visste sjöfararna?',
+      baskets: [{ id: 'ja', name: 'Känt då', icon: '✅' }, { id: 'nej', name: 'Inte känt än', icon: '❓' }],
+      items: [
+        { n: 'Att jorden är rund', e: '🌍', b: 'ja', why: 'Det visste alla bildade – myten om att man trodde på en platt jord kom långt senare.' },
+        { n: 'Kompassen', e: '🧭', b: 'ja', why: 'Användes i Europa sedan 1200-talet (tidigare i Kina).' },
+        { n: 'Att bestämma latitud med solen eller Polstjärnan', e: '⭐', b: 'ja', why: 'Latitud gick att mäta – det var longitud som var problemet.' },
+        { n: 'Tryckta kartor och böcker', e: '🗺️', b: 'ja', why: 'Boktryckarkonsten fanns sedan ca 1450.' },
+        { n: 'Att det fanns en kontinent mellan Europa och Asien', e: '🌎', b: 'nej', why: 'Columbus dog i tron att han nått Asien. Namnet Amerika användes först 1507.' },
+        { n: 'Att mäta longitud till sjöss', e: '⌚', b: 'nej', why: 'Löstes först på 1760-talet med John Harrisons exakta skeppskronometer.' },
+        { n: 'Att jorden går runt solen', e: '☀️', b: 'nej', why: 'Copernicus publicerade sin teori 1543 – och den accepterades långsamt.' },
+      ] },
+    { id: 'titanic', speed: 0.6, name: 'Titanic sjunker, 1912', icon: '🚢', desc: 'Världens största fartyg kör på ett isberg. Vilken teknik fanns ombord – och vilken fanns inte?',
+      baskets: [{ id: 'ja', name: 'Fanns då', icon: '✅' }, { id: 'nej', name: 'Fanns inte än', icon: '❓' }],
+      items: [
+        { n: 'Trådlös telegraf (radio)', e: '📡', b: 'ja', why: 'Titanic hade Marconis trådlösa telegraf – nödsignalerna räddade många.' },
+        { n: 'Elektriskt ljus', e: '💡', b: 'ja', why: 'Fartyget var helt elektriskt upplyst.' },
+        { n: 'Flygplan', e: '✈️', b: 'ja', why: 'Bröderna Wright flög 1903.' },
+        { n: 'Radar', e: '📶', b: 'nej', why: 'Utvecklades på 1930-talet.' },
+        { n: 'Ekolod som kan upptäcka isberg', e: '🔊', b: 'nej', why: 'Utvecklades just efter Titanic – den första patentansökan kom samma år.' },
+        { n: 'Satellitnavigering (GPS)', e: '🛰️', b: 'nej', why: 'GPS byggdes upp från 1970-talet och blev fritt för alla på 1990–2000-talet.' },
+      ] },
+    { id: 'manen', speed: 0.6, name: 'Månlandningen, 1969', icon: '🌕', desc: 'Människor landar på månen. Vilken teknik fanns – och vad saknades?',
+      baskets: [{ id: 'ja', name: 'Fanns då', icon: '✅' }, { id: 'nej', name: 'Fanns inte än', icon: '❓' }],
+      items: [
+        { n: 'Datorer', e: '🖥️', b: 'ja', why: 'Ja – men styrdatorn i Apollo hade bara ca 4 kB arbetsminne.' },
+        { n: 'Transistorn', e: '🔌', b: 'ja', why: 'Uppfanns 1947.' },
+        { n: 'Satelliter i omloppsbana', e: '🛰️', b: 'ja', why: 'Sputnik sköts upp 1957.' },
+        { n: 'Kunskap om DNA:s struktur', e: '🧬', b: 'ja', why: 'Dubbelspiralen beskrevs 1953.' },
+        { n: 'Internet och webben', e: '🌐', b: 'nej', why: 'Föregångaren ARPANET startade samma år, men webben uppfanns 1989–91.' },
+        { n: 'Mobiltelefoner', e: '📱', b: 'nej', why: 'Det första samtalet från en handhållen mobil gjordes 1973.' },
+        { n: 'Persondatorer i hemmen', e: '💻', b: 'nej', why: 'Kom i slutet av 1970-talet.' },
+      ] },
+  ],
+});

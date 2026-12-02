@@ -707,3 +707,9 @@ body.has-scene main h2, body.has-scene main .legend, body.has-scene main > p { t
 .aihelp summary { cursor: pointer; font-weight: 600; }
 .aihelp textarea { width: 100%; box-sizing: border-box; margin: 8px 0; font: inherit; padding: 8px; border-radius: 8px; border: 1px solid #ccd; }
 .aiq { background: #eef5ff; border-radius: 10px; padding: 8px 12px; margin-bottom: 8px; }
+
+.freqlist { line-height: 2; }
+.frank { font-size: .72rem; color: #667; font-weight: 700; }
+#gtext { width: 100%; box-sizing: border-box; font: inherit; padding: 8px; border-radius: 8px; border: 1px solid #ccd; margin-top: 8px; }
+
+.faller.long { white-space: normal; width: 80%; font-size: 1rem; text-align: center; }

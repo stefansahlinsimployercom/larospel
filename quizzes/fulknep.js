@@ -1,0 +1,45 @@
+// Spår: Fulknep – känn igen argumentationsknep. Allt utspelar sig i påhittade världar (Zorbias fruktråd,
+// Snigelligan …) så att bara själva knepet syns – ingen verklig politik. Sorteringsmotorn (sort.js).
+(window.TRACKS ||= []).push({
+  id: 'fulknep', name: 'Fulknep', icon: '🎭', type: 'sort',
+  sets: [
+    { id: 'klassiska', speed: 0.35, name: 'Klassiska knep', icon: '🎪', desc: 'Läs vad någon säger i debatten och sortera det efter vilket fulknep som används.',
+      baskets: [
+        { id: 'halm', name: 'Halmgubbe', icon: '🌾' }, { id: 'what', name: 'Whataboutism', icon: '👉' }, { id: 'person', name: 'Personangrepp', icon: '🎯' },
+        { id: 'dilemma', name: 'Falskt dilemma', icon: '⚖️' }, { id: 'slope', name: 'Sluttande plan', icon: '⛷️' }, { id: 'massa', name: 'Alla gör det', icon: '🐑' },
+      ],
+      items: [
+        { n: '"Grönpartiet vill sänka banansskatten – de vill alltså att barn ska äta godis till frukost."', e: '🍌', b: 'halm', why: 'Halmgubbe: motståndarens åsikt förvrängs till något orimligt som är lätt att angripa.' },
+        { n: '"Snigelförbundet säger att vi vill förbjuda alla tävlingar. Vi har bara föreslagit en hastighetsgräns."', e: '🐌', b: 'halm', why: 'Här påpekar någon en halmgubbe: den egna åsikten har förvrängts.' },
+        { n: '"Ni klagar på våra långa köer – men hur var det med era trasiga gungor förra året?"', e: '👉', b: 'what', why: 'Whataboutism: i stället för att svara pekar man på något annat motparten gjort.' },
+        { n: '"Är fruktrådet orättvist? Titta på Bärrådet – de är mycket värre!"', e: '🫐', b: 'what', why: 'Whataboutism: att andra är sämre svarar inte på kritiken.' },
+        { n: '"Varför lyssna på Grus? Han kan ju inte ens knyta sina skor."', e: '👟', b: 'person', why: 'Personangrepp: man angriper personen i stället för argumentet.' },
+        { n: '"Hon har aldrig ägt en snigel – så hennes förslag om snigelbanor är dumt."', e: '🐌', b: 'person', why: 'Personangrepp: förslaget kan vara bra oavsett vem som lägger det.' },
+        { n: '"Antingen höjer vi banansskatten, eller så går hela Zorbia under."', e: '🍌', b: 'dilemma', why: 'Falskt dilemma: man låtsas att det bara finns två alternativ.' },
+        { n: '"Är du inte med oss är du emot oss."', e: '⚖️', b: 'dilemma', why: 'Falskt dilemma: man kan vara neutral eller tycka något tredje.' },
+        { n: '"Tillåter vi rött äppelmos i skolan blir det snart godis, sedan läsk – och till sist inga grönsaker alls."', e: '🍎', b: 'slope', why: 'Sluttande plan: ett litet steg påstås leda till en katastrof utan att stegen däremellan visas.' },
+        { n: '"Om vi låter sniglarna tävla på söndagar kommer de snart att tävla varje dag."', e: '🐌', b: 'slope', why: 'Sluttande plan: inget visar att det ena leder till det andra.' },
+        { n: '"Alla i Zorbia äter mango – då måste mango vara nyttigt."', e: '🥭', b: 'massa', why: 'Alla gör det: att många tycker eller gör något bevisar inte att det stämmer.' },
+        { n: '"Miljontals sniglar kan väl inte ha fel?"', e: '🐌', b: 'massa', why: 'Alla gör det: popularitet är inget argument för att något är sant eller bra.' },
+      ] },
+    { id: 'lomska', speed: 0.35, name: 'Lömskare knep', icon: '🦊', desc: 'De här är svårare att upptäcka – de ser ut som riktiga argument.',
+      baskets: [
+        { id: 'ekvi', name: 'Ord som byter betydelse', icon: '🔀' }, { id: 'motte', name: 'Motte-and-bailey', icon: '🏰' }, { id: 'skagg', name: 'Skäggets paradox', icon: '🧔' },
+        { id: 'mal', name: 'Flyttade målstolpar', icon: '🥅' }, { id: 'skotte', name: 'Ingen sann skotte', icon: '🏴' }, { id: 'korsbar', name: 'Körsbärsplockning', icon: '🍒' },
+      ],
+      items: [
+        { n: '"Fruktrådet ska vara fritt. Därför får ingen kritisera fruktrådet." (fritt = oberoende, sedan = utan kritik)', e: '🔀', b: 'ekvi', why: 'Ordet byter betydelse mitt i argumentet – det kallas ekvivokation.' },
+        { n: '"Sniglar är naturliga, och det naturliga är bra – därför är snigelslem nyttigt." (naturlig = finns i naturen, sedan = hälsosamt)', e: '🌿', b: 'ekvi', why: 'Ekvivokation: "naturlig" betyder olika saker i de två leden.' },
+        { n: 'Först: "All frukt borde förbjudas!" Efter kritik: "Jag menade bara att man inte ska äta ruttna bananer."', e: '🏰', b: 'motte', why: 'Motte-and-bailey: ett djärvt påstående försvaras genom att reträtta till ett harmlöst – och sedan återvända.' },
+        { n: 'Först: "Snigellopp är djurplågeri!" Pressad: "Jag sa bara att sniglarna ska ha vatten."', e: '🐌', b: 'motte', why: 'Motte-and-bailey: den försvarbara versionen används som sköld för den djärva.' },
+        { n: '"Ett korn är ingen hög, och ett korn till gör ingen skillnad – alltså finns det inga högar."', e: '🌾', b: 'skagg', why: 'Skäggets paradox: att en gräns är luddig betyder inte att skillnaden inte finns.' },
+        { n: '"Det finns ingen exakt gräns för när en snigel är snabb – så alla sniglar är lika snabba."', e: '🐌', b: 'skagg', why: 'Skäggets paradox: en glidande skala betyder inte att ytterpunkterna är samma.' },
+        { n: '"Visa att bananskatten fungerat i ett år." – Efter ett år: "Visa att den fungerat i tio år."', e: '🥅', b: 'mal', why: 'Flyttade målstolpar: när kravet uppfylls ändras kravet.' },
+        { n: '"Ge mig ett exempel!" – "Det där räknas inte. Ge mig ett annat!"', e: '🥅', b: 'mal', why: 'Flyttade målstolpar: inget bevis duger, eftersom kravet hela tiden flyttas.' },
+        { n: '"Ingen riktig zorbier äter päron." – "Men min granne gör det." – "Då är hen ingen riktig zorbier."', e: '🍐', b: 'skotte', why: 'Ingen sann skotte: motexemplet bortförklaras genom att definitionen ändras.' },
+        { n: '"Ingen sann snigelvän gillar saltgurka." – "Jag gör det!" – "Då är du ingen sann snigelvän."', e: '🥒', b: 'skotte', why: 'Ingen sann skotte: påståendet görs omöjligt att motbevisa.' },
+        { n: '"Tre bönder blev rika av mangoskatten – den är en succé!" (De andra 300 blev fattigare.)', e: '🍒', b: 'korsbar', why: 'Körsbärsplockning: bara de exempel som passar tas med.' },
+        { n: '"Den varmaste dagen i juli bevisar att sommaren var varm." (Resten av sommaren var kall.)', e: '☀️', b: 'korsbar', why: 'Körsbärsplockning: en enstaka utvald mätning säger lite om helheten.' },
+      ] },
+  ],
+});

@@ -25,6 +25,8 @@ python server.py
 | 🔤 **Grammatik** | Sorteringsspel för genus och artiklar: en/ett, der/die/das, le/la, el/la, o/a … på sju språk |
 | ⬆️ **Högre eller lägre?** | Är nästa sak högre eller lägre? Berg, byggnader, floder, djur, planeter, länder och historiska händelser |
 | 🤝 **Grannspråk** | Danska och norska för svenskar – bara det som skiljer sig: andra ord, stavningsmönster och falska vänner |
+| 🕰️ **Vad visste man då?** | Var det känt vid digerdöden, Columbus resa, Titanic och månlandningen – eller inte än? |
+| 🎭 **Fulknep** | Känn igen argumentationsknep – i en påhittad värld så att bara knepet syns |
 | 🦁 **Zoologi** | Sorteringsspel – fallande kort dras till rätt korg (djurgrupper, världsdelar) |
 | 🗺️ **Geografi** | Klicka på världskartan med zoom, tre noggrannhetsnivåer |
 | 🍳 **Matlagning** | Klassiska recept i fyra steg + "Vad gick fel?"-felsökning |
@@ -76,6 +78,7 @@ Knappen med din emoji i sidhuvudet byter spelare. Varje spelare har sin egen pro
 - `scenes.js` – bakgrunder per sida, ritade med SVG (olika varje gång)
 - `links.js` – direktlänkar (…/#/sprak/farger/sv-es), gästläge och "Dela länk"
 - `higherlower.js` – spelet Högre eller lägre?
+- `freq.js` – ordfrekvens, vanligaste orden, uppskattad nivå och ordförråd för ett mål
 - `etym.js` – ordets ursprung från Wiktionary i ⓘ-rutan (hämtas vid klick)
 - `eggs.js` – påskägg (dolda bedrifter) och samlingen
 - `nav.js` – webbläsarens bakåtknapp inne i spelet

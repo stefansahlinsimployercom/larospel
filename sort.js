@@ -74,7 +74,7 @@ function playSort(track, set, onlyUnknown, onBack) {
   const items = shuffle(pool.slice(0, SORT_ROUND));
   const basketById = Object.fromEntries(set.baskets.map(b => [b.id, b]));
   const results = []; // { it, chosen }
-  let idx = 0, cur = null, y = 0, speed = SORT_SPEED, paused = false, last = 0, started = false;
+  let idx = 0, cur = null, y = 0, speed = SORT_SPEED * (set.speed || 1), paused = false, last = 0, started = false;
 
   app.innerHTML = `
     <button class="back">← ${track.name}</button>
@@ -109,7 +109,8 @@ function playSort(track, set, onlyUnknown, onBack) {
     cur = items[idx++];
     faller.innerHTML = `<span class="emo">${cur.e || set.icon || '🐾'}</span> ${esc(cur.n)}`;
     faller.hidden = false;
-    faller.style.left = (25 + Math.random() * 50) + '%';
+    const long = cur.n.length > 40; faller.classList.toggle('long', long);   // långa meningar: bred ruta i mitten
+    faller.style.left = long ? '50%' : (25 + Math.random() * 50) + '%';
     y = -10;
     app.querySelector('#left').textContent = `${items.length - idx + 1} kort kvar`;
   }
@@ -136,7 +137,7 @@ function playSort(track, set, onlyUnknown, onBack) {
       : `${bid ? '✗' : '⏬ För sent!'} ${esc(it.n)} hör till <strong>${esc(basketById[it.b].name)}</strong>.<br><small>${esc(it.why || '')}</small>`;
     toast.className = 'toast ' + (ok ? 'ok' : 'bad');
     app.querySelector('#score').textContent = `${results.filter(r => r.chosen === r.it.b).length}/${items.length}`;
-    speed += SORT_SPEEDUP;
+    speed += SORT_SPEEDUP * (set.speed || 1);
     setTimeout(() => { if (started) spawn(); }, ok ? 500 : 1800);
   }
   function flash(el, cls) { el.classList.add(cls); setTimeout(() => el.classList.remove(cls), 1200); }

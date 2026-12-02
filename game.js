@@ -383,6 +383,7 @@ function showVocabTrack(track) {
         }));
       if (onlySel.checked && p.known === p.total) done.push(c); else box.appendChild(c);
     });
+    if (typeof freqCards === 'function') freqCards(track, box, from, to);
     contribAddCard(track, box, () => showTrack(track));
     doneSection(box, done, 'alla ord');
   }
