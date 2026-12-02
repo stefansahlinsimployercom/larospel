@@ -755,3 +755,22 @@ body.no-motion .sc-spin, body.no-motion .sc-twinkle, body.no-motion .sc-float, b
 .lfchip:disabled { opacity: .85; cursor: default; }
 
 .kgbox { margin-top: 8px; padding: 6px 10px; background: #f4f7ff; border-radius: 8px; font-size: .9rem; }
+
+/* Mobil: sorteringsspel */
+@media (max-width: 600px) {
+  .sortarea { height: 230px; }
+  .baskets { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .basket { padding: 6px 4px; font-size: .85rem; }
+  .faller { font-size: 1.05rem; padding: 8px 12px; }
+}
+
+/* Biologi */
+.evorow { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 10px 0; }
+.evocard { width: 150px; background: #fff; border: 2px solid #dfe4ec; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; font: inherit; }
+.evocard span { font-size: 2.4rem; }
+.evocard em { font-size: .78rem; color: #667; }
+.evocard:hover:not(:disabled) { border-color: #2b3a55; transform: translateY(-2px); }
+.evocard.odd { border-color: #c0392b; background: #fff3f1; }
+.evocard.pair { border-color: #2e9d5b; background: #effaf2; }
+.evotree, .evotree ul { list-style: none; padding-left: 18px; border-left: 2px solid #b7d3b0; margin: 4px 0; }
+.evotree li { margin: 4px 0; }

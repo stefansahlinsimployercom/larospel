@@ -35,6 +35,9 @@ function sortProgress(track, set) {
 }
 
 // ---------- Ämnessida ----------
+// Lugnt läge: förvalt på pekskärmar (mobil), annars av
+const sortCalm = () => { const v = Store.getSetting('sortCalm'); return v == null ? !!(window.matchMedia && matchMedia('(pointer: coarse)').matches) : v; };
+
 function showSortTrack(track) {
   stopTimer();
   app.innerHTML = `
@@ -42,12 +45,14 @@ function showSortTrack(track) {
     <h2>${track.icon} ${track.name}</h2>
     <div class="langbar">
       <label class="check"><input type="checkbox" id="only" ${Store.getSetting('onlyUnknown') !== false ? 'checked' : ''}> Träna mest på det jag inte kan</label>
+      <label class="check"><input type="checkbox" id="calm" ${sortCalm() ? 'checked' : ''}> 🐢 Lugnt läge – korten faller inte (bra på mobil)</label>
     </div>
     <p class="legend">Korten faller allt snabbare. Dra dem till rätt korg – eller klicka på korgen / tryck siffran 1–6.</p>
     <div class="quizzes"></div>`;
   app.querySelector('.back').onclick = showHome;
   const onlySel = app.querySelector('#only');
   onlySel.onchange = () => Store.setSetting('onlyUnknown', onlySel.checked);
+  app.querySelector('#calm').onchange = e => Store.setSetting('sortCalm', e.target.checked);
   const box = app.querySelector('.quizzes');
   const useLf = track.id === 'grammatik' && typeof lfGet === 'function';
   if (useLf) app.querySelector('.legend').after(lfBar([...new Set(track.sets.map(lfSetLang))], () => showSortTrack(track)));
@@ -77,7 +82,8 @@ function playSort(track, set, onlyUnknown, onBack) {
   const items = shuffle(pool.slice(0, SORT_ROUND));
   const basketById = Object.fromEntries(set.baskets.map(b => [b.id, b]));
   const results = []; // { it, chosen }
-  let idx = 0, cur = null, y = 0, speed = SORT_SPEED * (set.speed || 1), paused = false, last = 0, started = false;
+  const calm = sortCalm();
+  let idx = 0, cur = null, y = 0, speed = calm ? 0 : SORT_SPEED * (set.speed || 1), paused = false, last = 0, started = false;
 
   app.innerHTML = `
     <button class="back">← ${track.name}</button>
@@ -113,8 +119,9 @@ function playSort(track, set, onlyUnknown, onBack) {
     faller.innerHTML = `<span class="emo">${cur.e || set.icon || '🐾'}</span> ${esc(cur.n)}`;
     faller.hidden = false;
     const long = cur.n.length > 40; faller.classList.toggle('long', long);   // långa meningar: bred ruta i mitten
-    faller.style.left = long ? '50%' : (25 + Math.random() * 50) + '%';
-    y = -10;
+    faller.style.left = long || calm ? '50%' : (25 + Math.random() * 50) + '%';
+    y = calm ? Math.max(20, area.clientHeight / 2 - faller.offsetHeight / 2) : -10;   // lugnt läge: kortet ligger still i mitten
+    if (calm) faller.style.transform = `translate(-50%, ${y}px)`;
     app.querySelector('#left').textContent = `${items.length - idx + 1} kort kvar`;
   }
   function tick() {
@@ -140,7 +147,7 @@ function playSort(track, set, onlyUnknown, onBack) {
       : `${bid ? '✗' : '⏬ För sent!'} ${esc(it.n)} hör till <strong>${esc(basketById[it.b].name)}</strong>.<br><small>${esc(it.why || '')}</small>`;
     toast.className = 'toast ' + (ok ? 'ok' : 'bad');
     app.querySelector('#score').textContent = `${results.filter(r => r.chosen === r.it.b).length}/${items.length}`;
-    speed += SORT_SPEEDUP * (set.speed || 1);
+    if (!calm) speed += SORT_SPEEDUP * (set.speed || 1);
     setTimeout(() => { if (started) spawn(); }, ok ? 500 : 1800);
   }
   function flash(el, cls) { el.classList.add(cls); setTimeout(() => el.classList.remove(cls), 1200); }

@@ -74,6 +74,7 @@ function showEventsTrack(track) {
         <div class="progress"><div style="width:${Math.round(100 * kn / L.length)}%"></div></div>`, () => playLinks(track, onlySel.checked, back)));
     }
     box.appendChild(card(`<strong>🗺️ Tidslinjekarta</strong><small>Alla händelser på en tidslinje – med kopplingarna mellan dem</small>`, () => showTimelineMap(track, back)));
+    if (typeof contempCard === 'function') box.appendChild(contempCard(track, back));
     if (mode === 'koppling') return;
     const done = [];
     track.categories.forEach(cat => {

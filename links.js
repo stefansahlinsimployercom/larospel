@@ -19,6 +19,7 @@ let curRoute = '';
   wrap('playMap', (t, c) => `${t.id}/${c.id}`);
   wrap('playHL', (t, c) => `${t.id}/${c.id}`);
   wrap('playPic', (t, s) => `${t.id}/${s.id}`);
+  wrap('playContemp', t => `${t.id}/samtida`);
   wrap('showMathTree', t => t.id);
   wrap('playBluff', t => t.id);
   wrap('playEstimate', t => t.id);
@@ -37,6 +38,7 @@ function openRoute(r) {
     if (extra && /^\w+-\w+$/.test(extra)) { const [f, s] = extra.split('-'); if (t.languages[f] && t.languages[s] && f !== s) { from = f; to = s; Store.setSetting(t.id, { from, to }); } }
     return startVocab(buildVocabQuiz(t, c, from, to, only), back);
   }
+  if (t.type === 'events' && item === 'samtida') return playContemp(t, back);
   if (t.type === 'events') { const c = pick(t.categories); return c ? (extra === 'tidslinje' ? playTimeline : playYears)(t, c, only, back) : showTrack(t); }
   if (t.type === 'sort') { const s = pick(t.sets); return s ? playSort(t, s, only, back) : showTrack(t); }
   if (t.type === 'recipe') { const x = pick(t.recipes); return x ? playRecipe(t, x, back) : showTrack(t); }
