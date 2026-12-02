@@ -265,6 +265,7 @@ function showTrack(track) {
   if (track.type === 'build') return showBuildTrack(track);
   if (track.type === 'bluff') return showBluffTrack(track);
   if (track.type === 'estimate') return showEstimateTrack(track);
+  if (track.type === 'higherlower') return showHLTrack(track);
   if (track.categories) return showVocabTrack(track);
   app.innerHTML = `<button class="back">← Alla ämnen</button><h2>${track.icon} ${track.name}</h2><div class="quizzes"></div>`;
   app.querySelector('.back').onclick = showHome;

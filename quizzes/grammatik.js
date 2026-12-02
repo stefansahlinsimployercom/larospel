@@ -30,7 +30,8 @@
     id, name, icon, desc,
     baskets: baskets.map(([bid, bname, bicon]) => ({ id: bid, name: bname, icon: bicon })),
     items: baskets.flatMap(([bid, , , words]) => words.split(',').map(w => w.trim()).filter(Boolean)
-      .map(w => ({ n: strip(w), e: '', b: bid, why: `${w}${NOTES[w] ? ' – ' + NOTES[w] : ''}` }))),
+      .map(w => { const [base, more] = w.split('|').map(x => x.trim());   // "en flicka|två flickor" → visa "flicka", facit "en flicka – två flickor"
+        return { n: strip(base), e: '', b: bid, why: `${base}${more ? ' – ' + more : ''}${NOTES[base] ? '. ' + NOTES[base] : ''}` }; })),
   });
 
   (window.TRACKS ||= []).push({
@@ -72,6 +73,22 @@
           ['m', 'maskulinum', '🔵', 'дом, стол, стул, кот, брат, город, хлеб, день, папа'],
           ['f', 'femininum', '🔴', 'книга, мама, машина, улица, вода, рыба, ночь, дверь'],
           ['n', 'neutrum', '🟢', 'окно, молоко, солнце, яблоко, море, слово, утро'],
+        ]),
+      set('sv-plural', 'Svenska: hur blir det i plural?', '📘',
+        'Sortera efter pluraländelse. Tumregler: en-ord på -a → -or · de flesta andra en-ord → -ar · låneord och ord med betoning sist → -er · ett-ord på vokal → -n · ett-ord på konsonant → oförändrat.', [
+          ['or', '-or', '🟣', 'en flicka|två flickor, en gata|två gator, en klocka|två klockor, en skola|två skolor, en lampa|två lampor, en väska|två väskor, en kyrka|två kyrkor, en blomma|två blommor, en vecka|två veckor, en tröja|två tröjor'],
+          ['ar', '-ar', '🔵', 'en bil|två bilar, en stol|två stolar, en hund|två hundar, en pojke|två pojkar (slut-e:et försvinner), en dag|två dagar, en fågel|två fåglar (e:et försvinner), en sjö|två sjöar, en säng|två sängar, en nyckel|två nycklar (e:et försvinner), en arm|två armar'],
+          ['er', '-er', '🟠', 'en telefon|två telefoner, en park|två parker, en dator|två datorer, en film|två filmer, en restaurang|två restauranger, en stad|två städer (vokalen byts), en bok|två böcker (vokalen byts), en hand|två händer (vokalen byts), en fot|två fötter (vokalen byts), en tand|två tänder (vokalen byts)'],
+          ['n', '-n', '🟢', 'ett äpple|två äpplen, ett hjärta|två hjärtan, ett piano|två pianon, ett frimärke|två frimärken, ett ställe|två ställen, ett leende|två leenden, ett meddelande|två meddelanden'],
+          ['0', 'oförändrat', '⚪', 'ett hus|två hus, ett barn|två barn, ett bord|två bord, ett träd|två träd, ett år|två år, ett ord|två ord, ett djur|två djur, ett lejon|två lejon, ett glas|två glas, ett fönster|två fönster, en lärare|två lärare (en-ord på -are är oförändrade)'],
+        ]),
+      set('sv-verb', 'Svenska: oregelbundna verb efter mönster', '📘',
+        'Starka verb byter vokal i ett fast mönster: infinitiv – preteritum – supinum. Lär dig mönstret, så kan du böja verb du aldrig sett! Sortera verben efter vilket mönster de följer.', [
+          ['iau', 'i – a – u', '🔵', 'springa|sprang – har sprungit, dricka|drack – har druckit, binda|band – har bundit, finna|fann – har funnit, sitta|satt – har suttit, spricka|sprack – har spruckit'],
+          ['iei', 'i – e – i', '🟢', 'bita|bet – har bitit, skriva|skrev – har skrivit, rida|red – har ridit, stiga|steg – har stigit, glida|gled – har glidit, vrida|vred – har vridit'],
+          ['you', 'y/ju – ö – u', '🟣', 'flyga|flög – har flugit, bjuda|bjöd – har bjudit, sjunga|sjöng – har sjungit, frysa|frös – har frusit, ljuga|ljög – har ljugit, krypa|kröp – har krupit'],
+          ['aoa', 'a/å – o – a', '🟠', 'fara|for – har farit, dra|drog – har dragit, ta|tog – har tagit, slå|slog – har slagit'],
+          ['äau', 'ä – a – u', '🔴', 'bära|bar – har burit, skära|skar – har skurit, stjäla|stal – har stulit'],
         ]),
     ],
   });

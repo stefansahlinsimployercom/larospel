@@ -23,6 +23,7 @@ python server.py
 | ⚛️ **Fysik** | Färdighetsträd: huvudlag → formel → storheter → räkna i steg → enhet |
 | 🏛️ **Historia** | Skriv årtal eller ordna händelser på en tidslinje |
 | 🔤 **Grammatik** | Sorteringsspel för genus och artiklar: en/ett, der/die/das, le/la, el/la, o/a … på sju språk |
+| ⬆️ **Högre eller lägre?** | Är nästa sak högre eller lägre? Berg, byggnader, floder, djur, planeter, länder och historiska händelser |
 | 🦁 **Zoologi** | Sorteringsspel – fallande kort dras till rätt korg (djurgrupper, världsdelar) |
 | 🗺️ **Geografi** | Klicka på världskartan med zoom, tre noggrannhetsnivåer |
 | 🍳 **Matlagning** | Klassiska recept i fyra steg + "Vad gick fel?"-felsökning |
@@ -72,6 +73,8 @@ Knappen med din emoji i sidhuvudet byter spelare. Varje spelare har sin egen pro
 - `game.js` – gemensam motor (lagring, startsida, resultat, ordquiz, inforutor)
 - `history.js`, `math.js`, `phys.js`, `sort.js`, `geo.js`, `recipe.js`, `diag.js`, `chain.js`, `build.js`, `lang.js`, `admin.js`, `bluff.js`, `estimate.js`, `placement.js`, `knowledgemap.js`, `crosslinks.js`, `competence.js`, `profiles.js` – en fil per speltyp
 - `scenes.js` – bakgrunder per sida, ritade med SVG (olika varje gång)
+- `links.js` – direktlänkar (…/#/sprak/farger/sv-es), gästläge och "Dela länk"
+- `higherlower.js` – spelet Högre eller lägre?
 - `nav.js` – webbläsarens bakåtknapp inne i spelet
 - `notes.js` – "Något skaver?"-anteckningar och påminnelse om att spara ner
 - `privat.js` – visa vissa ämnen/delar bara för en viss spelare (ingen säkerhetsspärr)

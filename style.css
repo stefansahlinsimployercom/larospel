@@ -670,3 +670,16 @@ body.has-scene main h2, body.has-scene main .legend, body.has-scene main > p { t
 #notebtn { position: fixed; left: 16px; bottom: 16px; z-index: 900; width: 46px; height: 46px; border-radius: 50%; border: 1px solid #c9d1de; background: #fff; font-size: 1.3rem; cursor: pointer; box-shadow: 0 3px 10px #0002; }
 #notebtn:hover { transform: scale(1.08); }
 .backupbox { border-color: #7aa7e0; background: #eef5ff; }
+
+/* Dela länk */
+.sharebtn { margin-left: 8px; background: none; border: 1px dashed #c9d1de; border-radius: 8px; padding: 6px 12px; font: inherit; color: #2b3a55; cursor: pointer; }
+.sharebtn:hover { background: #fff; }
+
+/* Högre eller lägre? */
+.hlrow { display: flex; align-items: stretch; justify-content: center; gap: 12px; margin: 12px 0; }
+.hlcard { flex: 1; max-width: 260px; background: #fff; border: 2px solid #dfe4ec; border-radius: 14px; padding: 16px; text-align: center; }
+.hlemo { font-size: 2.6rem; }
+.hlname { font-weight: 700; margin: 6px 0; }
+.hlval { font-size: 1.3rem; color: #2b3a55; font-weight: 800; }
+.hlvs { align-self: center; font-weight: 800; color: #889; }
+.hlbtns { display: flex; justify-content: center; gap: 12px; margin: 8px 0; }
