@@ -246,8 +246,8 @@ function showHome() {
   const box = app.querySelector('.tracks');
   TRACKS.forEach(t => {
     if (typeof contribHideTrack === 'function' && contribHideTrack(t)) return;
-    const n = (t.categories || t.branches || t.sets || t.recipes || t.cases || t.chains || t.builds || t.claims || t.questions || t.quizzes || []).length;
-    const sub = n ? `${n} ${t.categories ? 'kategorier' : t.branches ? 'grenar' : t.sets ? 'sorteringsspel' : t.recipes ? 'recept' : t.cases ? 'fall' : t.chains ? (n === 1 ? 'kedja' : 'kedjor') : t.builds ? 'konstruktioner' : t.claims ? 'påståenden' : t.questions ? 'frågor' : 'quiz'}` : 'Kommer snart';
+    const n = (t.categories || t.branches || t.sets || t.recipes || t.cases || t.chains || t.builds || t.claims || t.questions || t.sentences || t.quizzes || []).length;
+    const sub = n ? `${n} ${t.categories ? 'kategorier' : t.branches ? 'grenar' : t.sets ? 'sorteringsspel' : t.recipes ? 'recept' : t.cases ? 'fall' : t.chains ? (n === 1 ? 'kedja' : 'kedjor') : t.builds ? 'konstruktioner' : t.claims ? 'påståenden' : t.questions ? 'frågor' : t.sentences ? 'meningar' : 'quiz'}` : 'Kommer snart';
     box.appendChild(card(`<strong>${t.icon} ${t.name}</strong><small>${sub}</small>`, n ? () => showTrack(t) : null));
   });
 }
@@ -266,6 +266,8 @@ function showTrack(track) {
   if (track.type === 'bluff') return showBluffTrack(track);
   if (track.type === 'estimate') return showEstimateTrack(track);
   if (track.type === 'higherlower') return showHLTrack(track);
+  if (track.type === 'sentence') return showSentenceTrack(track);
+  if (track.type === 'pictures') return showPicTrack(track);
   if (track.categories) return showVocabTrack(track);
   app.innerHTML = `<button class="back">← Alla ämnen</button><h2>${track.icon} ${track.name}</h2><div class="quizzes"></div>`;
   app.querySelector('.back').onclick = showHome;

@@ -18,6 +18,7 @@ let curRoute = '';
   wrap('playRecipe', (t, r) => `${t.id}/${r.id}`);
   wrap('playMap', (t, c) => `${t.id}/${c.id}`);
   wrap('playHL', (t, c) => `${t.id}/${c.id}`);
+  wrap('playPic', (t, s) => `${t.id}/${s.id}`);
   wrap('showMathTree', t => t.id);
   wrap('playBluff', t => t.id);
   wrap('playEstimate', t => t.id);
@@ -41,6 +42,7 @@ function openRoute(r) {
   if (t.type === 'recipe') { const x = pick(t.recipes); return x ? playRecipe(t, x, back) : showTrack(t); }
   if (t.type === 'map') { const c = pick(t.categories); return c ? playMap(t, c, Store.getSetting(t.id + '-level') || 'allm', only, back) : showTrack(t); }
   if (t.type === 'higherlower') { const c = pick(t.categories); return c ? playHL(t, c, back) : showTrack(t); }
+  if (t.type === 'pictures') { const s = pick(t.sets); return s ? playPic(t, s, back) : showTrack(t); }
   showTrack(t);
 }
 

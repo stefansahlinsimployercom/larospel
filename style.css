@@ -713,3 +713,26 @@ body.has-scene main h2, body.has-scene main .legend, body.has-scene main > p { t
 #gtext { width: 100%; box-sizing: border-box; font: inherit; padding: 8px; border-radius: 8px; border: 1px solid #ccd; margin-top: 8px; }
 
 .faller.long { white-space: normal; width: 80%; font-size: 1rem; text-align: center; }
+
+/* Meningsbygge */
+.sgoal { background: #fff8de; border: 1px solid #ffcf4a; border-radius: 10px; padding: 8px 12px; margin: 8px 0; }
+.scur { font-size: 1.5rem; font-weight: 700; background: #fff; border: 2px solid #2b3a55; border-radius: 12px; padding: 14px 16px; margin: 10px 0; text-align: center; }
+.scur.ok { border-color: #2e9d5b; background: #effaf2; }
+.sops { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.sused { min-height: 30px; }
+.srules { margin: 6px 0; padding-left: 20px; }
+
+/* Känn igen bilden */
+.picbox { text-align: center; margin: 10px 0; }
+.picbox img { max-width: 100%; max-height: 300px; border-radius: 12px; box-shadow: 0 3px 12px #0002; background: #fff; }
+.picc { margin-top: 4px; color: #667; }
+.picopts { max-width: 420px; margin: 0 auto; }
+
+/* Utseende */
+body.no-motion .sc-spin, body.no-motion .sc-twinkle, body.no-motion .sc-float, body.no-motion .sc-dash { animation: none; }
+.lookgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px; }
+.lookopt { background: #fff; border: 1px solid #dfe4ec; border-radius: 8px; padding: 8px 10px; cursor: pointer; }
+.lookopt.sel { border: 2px solid #2b3a55; background: #f3f6ff; }
+.lookmotion { margin: 10px 0 0; }
+.themeform input[type=color] { width: 60px; height: 38px; padding: 2px; }
+.themeform select { font: inherit; padding: 8px; border-radius: 8px; border: 1px solid #ccd; }
