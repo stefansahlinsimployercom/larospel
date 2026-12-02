@@ -65,7 +65,47 @@ const SCENES = (() => {
        <radialGradient id="edge" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#6b4a22" stop-opacity=".25"/></radialGradient>`);
   }
 
-  return { hem, geografi, sprak, historia };
+  // Matte: rutat papper med svaga formler och en kurva
+  function matte() {
+    const f = ['a² + b² = c²', 'π r²', 'x = (−b ± √D) / 2a', 'f′(x)', '∫ f(x) dx', 'y = kx + m', '3 · 4 = 12', '½ b h', 'Σ', '√2', '∞', 'sin v'];
+    const grid = scatter(26, i => `<line x1="0" y1="${i * 32}" x2="${W}" y2="${i * 32}" stroke="#bcd0e8"/>`) + scatter(38, i => `<line x1="${i * 32}" y1="0" x2="${i * 32}" y2="${H}" stroke="#bcd0e8"/>`);
+    const a = rnd(60, 140), k = rnd(.006, .012), ph = rnd(0, 6);
+    const curve = Array.from({ length: 61 }, (_, i) => { const x = i * 20; return `${i ? 'L' : 'M'}${x} ${H / 2 + a * Math.sin(x * k + ph)}`; }).join(' ');
+    return svg(`<rect width="${W}" height="${H}" fill="#f7fbff"/>${grid}<path d="${curve}" fill="none" stroke="#5b8fd6" stroke-width="3" opacity=".5"/>`
+      + scatter(14, () => `<text x="${rnd(20, W - 200)}" y="${rnd(40, H - 20)}" font-size="${rnd(22, 40)}" fill="#3d5a80" opacity=".22" font-family="serif" font-style="italic">${pick(f)}</text>`));
+  }
+  // Fysik: atomer med elektronbanor och vågor
+  function fysik() {
+    const atom = () => { const x = rnd(80, W - 80), y = rnd(80, H - 80), r = rnd(40, 90);
+      return `<g opacity=".35">${[0, 60, 120].map(a => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r / 3}" fill="none" stroke="#7a5cc4" stroke-width="2" transform="rotate(${a} ${x} ${y})"/>`).join('')}<circle cx="${x}" cy="${y}" r="7" fill="#d0708f"/></g>`; };
+    const wave = y => `<path d="${Array.from({ length: 61 }, (_, i) => `${i ? 'L' : 'M'}${i * 20} ${y + 18 * Math.sin(i * .5)}`).join(' ')}" fill="none" stroke="#4f9fd1" stroke-width="2" opacity=".3"/>`;
+    return svg(`<rect width="${W}" height="${H}" fill="#f4f2fb"/>${scatter(5, atom)}${wave(rnd(100, 300))}${wave(rnd(500, 700))}`);
+  }
+  // Zoologi: blad och tassavtryck
+  function zoologi() {
+    const leaf = () => { const x = rnd(0, W), y = rnd(0, H), r = rnd(0, 360), s2 = rnd(.6, 1.6);
+      return `<path d="M0 0 C 30 -40 90 -40 120 0 C 90 40 30 40 0 0 Z" fill="${pick(['#7fb77e', '#5e9e62', '#a3c98a'])}" opacity=".3" transform="translate(${x} ${y}) rotate(${r}) scale(${s2})"/>`; };
+    return svg(`<rect width="${W}" height="${H}" fill="#f1f8ee"/>${scatter(30, leaf)}${scatter(10, () => `<text x="${rnd(0, W)}" y="${rnd(40, H)}" font-size="34" opacity=".18">${pick(['🐾', '🦉', '🦋', '🐞', '🐢'])}</text>`)}`);
+  }
+  // Matlagning: rutig duk och utspridda råvaror
+  function matlagning() {
+    const tiles = scatter(15, i => scatter(23, j => (i + j) % 2 ? '' : `<rect x="${j * 54}" y="${i * 54}" width="54" height="54" fill="#f2b8b0" opacity=".35"/>`));
+    return svg(`<rect width="${W}" height="${H}" fill="#fff8f4"/>${tiles}${scatter(16, () => `<text x="${rnd(0, W)}" y="${rnd(40, H)}" font-size="${rnd(30, 56)}" opacity=".3">${pick(['🥚', '🧈', '🌾', '🧀', '🍅', '🥛', '🧅', '🫓'])}</text>`)}`);
+  }
+  // Bygg, kedjor, felsökning: ritning (blueprint) med kugghjul och mått
+  function bygg() {
+    const grid = scatter(26, i => `<line x1="0" y1="${i * 32}" x2="${W}" y2="${i * 32}" stroke="#ffffff22"/>`) + scatter(38, i => `<line x1="${i * 32}" y1="0" x2="${i * 32}" y2="${H}" stroke="#ffffff22"/>`);
+    const gear = () => { const x = rnd(80, W - 80), y = rnd(80, H - 80), r = rnd(30, 70);
+      return `<g opacity=".4" class="sc-spin" style="transform-origin:${x}px ${y}px;animation-duration:${rnd(40, 90)}s"><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="${r / 3} ${r / 5}"/><circle cx="${x}" cy="${y}" r="${r / 3}" fill="none" stroke="#fff" stroke-width="2"/></g>`; };
+    return svg(`<rect width="${W}" height="${H}" fill="#2f5d8c"/>${grid}${scatter(6, gear)}<rect x="${rnd(100, 600)}" y="${rnd(100, 400)}" width="${rnd(200, 400)}" height="${rnd(120, 260)}" fill="none" stroke="#fff" stroke-width="2" opacity=".35" stroke-dasharray="10 6"/>`);
+  }
+  // Bluffkollen: förstoringsglas och frågetecken
+  function bluff() {
+    return svg(`<rect width="${W}" height="${H}" fill="#f7f5ef"/>${scatter(30, () => `<text x="${rnd(0, W)}" y="${rnd(40, H)}" font-size="${rnd(30, 90)}" fill="${pick(['#b5893c', '#8a6d3b', '#c44'])}" opacity="${rnd(.08, .2)}" font-family="serif" transform="rotate(${rnd(-20, 20)} ${rnd(0, W)} ${rnd(0, H)})">${pick(['?', '!', '?', '🔍', '❓'])}</text>`)}`);
+  }
+
+  return { hem, geografi, sprak, historia, matte, fysik, zoologi, matlagning, bygg, bluff,
+    grammatik: sprak, kedjor: bygg, felsokning: bygg, uppskatta: matte, hogrelagre: geografi };
 })();
 
 function setScene(name) {

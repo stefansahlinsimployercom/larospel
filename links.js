@@ -19,6 +19,8 @@ let curRoute = '';
   wrap('playMap', (t, c) => `${t.id}/${c.id}`);
   wrap('playHL', (t, c) => `${t.id}/${c.id}`);
   wrap('showMathTree', t => t.id);
+  wrap('playBluff', t => t.id);
+  wrap('playEstimate', t => t.id);
 })();
 
 function openRoute(r) {
@@ -50,11 +52,21 @@ function playAsGuest() {
 
 // Följ en länk: vid start och när någon klistrar in en ny länk i samma flik
 function followLink() {
-  const m = location.hash.match(/^#\/(.+)$/);
+  const m = location.hash.match(/^#\/([^?]+)(?:\?(.*))?$/);
   if (!m) return;
   if (!Profiles.active()) playAsGuest();
   history.replaceState(history.state, '', location.pathname + location.search);   // städa adressen
   openRoute(decodeURIComponent(m[1]));
+  // Utmaning: #/…?mot=8-10-Namn-🦉 → "Namn fick 8 av 10 – kan du slå det?"
+  const mot = new URLSearchParams(m[2] || '').get('mot');
+  if (mot) {
+    const [sc, tot, name, emo] = mot.split('-'), clean = x => String(x || '').replace(/[<>"&]/g, '').slice(0, 20);
+    if (+tot > 0) {
+      const b = Object.assign(document.createElement('div'), { className: 'reviewbox challenge' });
+      b.innerHTML = `<strong>🏆 ${clean(emo)} ${clean(name) || 'En vän'} fick ${+sc} av ${+tot} här – kan du slå det?</strong>`;
+      app.prepend(b);
+    }
+  }
 }
 window.addEventListener('hashchange', followLink);
 followLink();
@@ -87,3 +99,39 @@ new MutationObserver(() => {
 
 // Startsidan har redan ritats av profiles.js – rita om "Vem spelar?" så att gästknappen kommer med
 if (!Profiles.active()) showProfiles();
+
+// Efter en runda: "🏆 Utmana en vän" (länk med ditt resultat) och "🖼️ Resultatbild" att dela
+new MutationObserver(() => {
+  const r = app.querySelector('.result:not([data-chal])');
+  if (!r || !curRoute) return;
+  r.dataset.chal = '1';
+  const at = Store.attempts().slice(-1)[0];
+  if (!at || Date.now() - new Date(at.at).getTime() > 15000 || !at.total) return;
+  const p = Profiles.active() || { name: 'Gäst', emoji: '👋' };
+  const url = `${location.origin}${location.pathname}#/${curRoute}?mot=${encodeURIComponent(`${at.score}-${at.total}-${p.name.replace(/-/g, ' ')}-${p.emoji}`)}`;
+  const wrap = Object.assign(document.createElement('div'), { className: 'chalbtns' });
+  wrap.innerHTML = '<button class="btn secondary" data-c="link">🏆 Utmana en vän</button> <button class="btn secondary" data-c="img">🖼️ Resultatbild</button>';
+  wrap.querySelector('[data-c=link]').onclick = () => {
+    const done = () => (typeof gameToast === 'function' ? gameToast('🏆 Utmaningen är kopierad – skicka den till någon!') : null);
+    navigator.clipboard ? navigator.clipboard.writeText(url).then(done, () => prompt('Kopiera länken:', url)) : prompt('Kopiera länken:', url);
+  };
+  wrap.querySelector('[data-c=img]').onclick = () => resultImage(at, p);
+  r.appendChild(wrap);
+}).observe(app, { childList: true, subtree: true });
+
+// Resultatbild (1080 × 1080) att spara och dela – ritas i webbläsaren, ingen server
+function resultImage(at, p) {
+  const c = Object.assign(document.createElement('canvas'), { width: 1080, height: 1080 }), g = c.getContext('2d');
+  const grad = g.createLinearGradient(0, 0, 1080, 1080); grad.addColorStop(0, '#2b3a55'); grad.addColorStop(1, '#5b4b8a');
+  g.fillStyle = grad; g.fillRect(0, 0, 1080, 1080);
+  for (let i = 0; i < 120; i++) { g.fillStyle = `rgba(255,255,255,${Math.random() * .25})`; g.beginPath(); g.arc(Math.random() * 1080, Math.random() * 1080, Math.random() * 3, 0, 7); g.fill(); }
+  g.textAlign = 'center'; g.fillStyle = '#fff';
+  g.font = '64px system-ui, sans-serif'; g.fillText('🎓 Lärospel', 540, 140);
+  g.font = 'bold 54px system-ui, sans-serif'; g.fillText(String(at.title || '').replace(/\s*\(.*\)$/, '').slice(0, 34), 540, 330);
+  g.fillStyle = '#ffcf4a'; g.font = 'bold 230px system-ui, sans-serif'; g.fillText(`${at.score}/${at.total}`, 540, 600);
+  g.fillStyle = '#fff'; g.font = '56px system-ui, sans-serif'; g.fillText(`${p.emoji} ${p.name}`, 540, 740);
+  g.font = 'bold 60px system-ui, sans-serif'; g.fillText('Kan du slå mig?', 540, 860);
+  g.font = '34px system-ui, sans-serif'; g.fillStyle = '#dfe6f3'; g.fillText(location.host + location.pathname, 540, 980);
+  const a = Object.assign(document.createElement('a'), { href: c.toDataURL('image/png'), download: `larospel-resultat-${new Date().toISOString().slice(0, 10)}.png` });
+  a.click();
+}

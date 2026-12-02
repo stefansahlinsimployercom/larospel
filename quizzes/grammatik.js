@@ -90,6 +90,20 @@
           ['aoa', 'a/å – o – a', '🟠', 'fara|for – har farit, dra|drog – har dragit, ta|tog – har tagit, slå|slog – har slagit'],
           ['äau', 'ä – a – u', '🔴', 'bära|bar – har burit, skära|skar – har skurit, stjäla|stal – har stulit'],
         ]),
+      set('sv-partikel', 'Svenska: vilken partikel? (partikelverb)', '📘',
+        'Partikelverb är verb + ett litet ord som ändrar betydelsen helt: känna igen, tycka om, hålla med. Partikeln är betonad och står kvar efter "inte": "Jag känner inte igen henne." Sortera verben efter vilken partikel som fattas.', [
+          ['igen', 'igen', '🔵', 'känna ___ (se att man mött någon förut)|känna igen: Känner du inte igen henne?, komma ___ (uppmuntran: försök igen!)|komma igen: Kom igen nu!, stänga ___ (stänga helt)|stänga igen: Stäng igen dörren!, ta ___ (få tillbaka det man missat)|ta igen: Jag måste ta igen sömnen.'],
+          ['om', 'om', '🟢', 'tycka ___ (gilla)|tycka om: Jag tycker inte om kaffe., tänka ___ (ändra sig)|tänka om: Vi måste tänka om., göra ___ (göra en gång till)|göra om: Gör om uppgiften!, säga ___ (upprepa)|säga om: Kan du säga om det?'],
+          ['upp', 'upp', '🟣', 'ge ___ (sluta försöka)|ge upp: Ge inte upp!, ta ___ (börja prata om)|ta upp: Hon tog upp frågan på mötet., säga ___ sig (sluta på jobbet)|säga upp sig: Han sa upp sig i går., ringa ___ (ringa till någon)|ringa upp: Jag ringer upp dig sen.'],
+          ['med', 'med', '🟠', 'hålla ___ (tycka likadant)|hålla med: Jag håller inte med dig., följa ___ (gå tillsammans)|följa med: Följer du med på bio?, hänga ___ (förstå och hinna med)|hänga med: Hänger du med?, vara ___ (delta)|vara med: Får jag vara med?'],
+          ['ut', 'ut', '🔴', 'se ___ (ha ett visst utseende)|se ut: Hur ser han ut?, räkna ___ (lösa ett tal)|räkna ut: Räkna ut svaret!, ta ___ pengar (hämta från banken)|ta ut: Jag ska ta ut pengar., hålla ___ (orka länge)|hålla ut: Håll ut – snart klart!'],
+          ['av', 'av', '⚪', 'stänga ___ (slå ifrån)|stänga av: Stäng av telefonen!, ta ___ sig (klä av sig)|ta av sig: Ta av dig skorna., hoppa ___ (sluta med något)|hoppa av: Hon hoppade av kursen., gå ___ (brytas i två delar)|gå av: Pinnen gick av.'],
+        ]),
+      set('sv-bildligt', 'Svenska: bokstavligt eller bildligt?', '📘',
+        'Samma verb + partikel kan betyda något helt konkret – eller något bildligt. Avgör vilket i varje mening.', [
+          ['bok', 'bokstavligt', '🔵', 'ta upp en bok från golvet|lyfta upp den, gå ut med hunden|gå utomhus, lägga ner pennan|lägga den på bordet, hoppa av bussen|kliva av, köra in i garaget|köra in bilen, bära ut soporna|bära ut dem'],
+          ['bild', 'bildligt', '🟣', 'ta upp en fråga på mötet|börja prata om den, gå ut skolan|ta examen, lägga ner ett projekt|sluta med det, hoppa av utbildningen|sluta med den, köra fast med en uppgift|inte komma vidare, stå ut med oljudet|tåla det'],
+        ]),
     ],
   });
 })();

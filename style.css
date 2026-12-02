@@ -683,3 +683,16 @@ body.has-scene main h2, body.has-scene main .legend, body.has-scene main > p { t
 .hlval { font-size: 1.3rem; color: #2b3a55; font-weight: 800; }
 .hlvs { align-self: center; font-weight: 800; color: #889; }
 .hlbtns { display: flex; justify-content: center; gap: 12px; margin: 8px 0; }
+
+.boardwrap { margin-top: 16px; }
+.boardwrap summary { cursor: pointer; padding: 6px 0; }
+
+.chalbtns { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.challenge { border-color: #ffcf4a; background: #fff8de; }
+
+/* Påskägg */
+.egggrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.egg { background: #fff; border: 1px dashed #c9d1de; border-radius: 10px; padding: 10px; text-align: center; display: flex; flex-direction: column; gap: 2px; color: #889; }
+.egg span { font-size: 1.8rem; }
+.egg.found { border: 2px solid #ffcf4a; background: #fffbea; color: #2b3a55; }
+.egg small { font-size: .75rem; }

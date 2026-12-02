@@ -29,10 +29,15 @@ function activeDays(d) {
 }
 function streakOf(d) {
   const days = activeDays(d);
-  let t = Store.now(), n = 0;
+  let t = Store.now(), n = 0, frozen = 0, sinceFreeze = 99;
   if (!days.has(Store.dayKey(t))) t -= DAY;           // idag räknas inte bort förrän dagen är slut
-  while (days.has(Store.dayKey(t))) { n++; t -= DAY; }
-  return { n, today: days.has(Store.dayKey()) };
+  // ❄️ Frysdag: en missad dag per sju räknade dagar bryter inte sviten (om dagen innan var aktiv)
+  for (;;) {
+    if (days.has(Store.dayKey(t))) { n++; sinceFreeze++; t -= DAY; continue; }
+    if (n && sinceFreeze >= 7 && days.has(Store.dayKey(t - DAY))) { frozen++; sinceFreeze = 0; t -= DAY; continue; }
+    break;
+  }
+  return { n, today: days.has(Store.dayKey()), frozen };
 }
 
 // ---------- Vilket ämne hör en sak till, och vad heter den? ----------
@@ -140,8 +145,10 @@ function showProgress(period = Store.getSetting('gperiod') || 'vecka') {
       <div class="gmain"><strong>${me.emoji} ${esc(me.name)} · ${s.L.title}</strong>
         <div class="xpbar"><div style="width:${Math.round(100 * s.L.into / s.L.need)}%"></div></div>
         <span class="small">${s.xp.toLocaleString('sv-SE')} XP totalt · ${s.L.need - s.L.into} XP till nivå ${s.L.lvl + 1}${s.L.lvl % 3 === 0 ? ` – då blir du ${levelOf(s.xp + s.L.need - s.L.into).title}` : ''}</span></div>
-      <div class="gstreak ${st.n ? '' : 'off'}">🔥<strong>${st.n}</strong><small>${st.n === 1 ? 'dag' : 'dagar'} i rad${st.n && !st.today ? '<br>spela idag!' : ''}</small></div>
+      <div class="gstreak ${st.n ? '' : 'off'}">🔥<strong>${st.n}</strong><small>${st.n === 1 ? 'dag' : 'dagar'} i rad${st.n && !st.today ? '<br>spela idag!' : ''}${st.frozen ? `<br>❄️ ${st.frozen} frysdag` : ''}</small></div>
     </div>
+    <p class="small">❄️ Missar du en dag fryser sviten i stället för att brytas – en frysdag per vecka.</p>
+    ${recordsHtml(d)}
     <h3>📍 Var du står just nu</h3>
     ${inv.length ? `<div class="gwhere">${inv.filter(x => x.total).map(x => {
       const k = x.known + x.due, pct = Math.round(100 * k / x.total);
@@ -157,11 +164,26 @@ function showProgress(period = Store.getSetting('gperiod') || 'vecka') {
     ${items.length ? `<h4>Det här har du lärt dig ${period === 'dag' ? 'idag' : period === 'allt' ? 'sedan tidsstämplarna infördes' : `– ${PERIODS[period].toLowerCase()}`}</h4>
       ${groupItems(items)}` : `<p class="small">Inget nytt inlärt ${period === 'dag' ? 'idag' : 'under perioden'} än – en runda räcker för att komma igång!</p>`}
     ${period === 'allt' ? `<p class="small">💡 Datum för när du lärde dig något finns från 26 nov 2026. Det du kunde innan dess räknas in i nivån men syns inte i listan.</p>` : ''}
-    <h3>👥 Jämför med andra</h3>
-    <div id="board"></div>`;
+    <details class="boardwrap" ${Store.getSetting('gboardOpen') ? 'open' : ''}><summary><strong>👥 Jämför med andra</strong> <span class="small">(frivilligt – det viktigaste är att du slår dina egna rekord)</span></summary>
+    <div id="board"></div></details>`;
   app.querySelector('.back').onclick = showHome;
   app.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { Store.setSetting('gperiod', b.dataset.p); showProgress(b.dataset.p); });
   renderBoard(app.querySelector('#board'), period);
+  app.querySelector('.boardwrap').ontoggle = e => Store.setSetting('gboardOpen', e.target.open);
+}
+// Egna rekord – man tävlar i första hand mot sig själv
+function recordsHtml(d) {
+  const log = Object.entries(d.log || {});
+  if (!log.length) return '';
+  const bestX = log.reduce((a, [k, x]) => ((x.x || 0) > a.v ? { v: x.x || 0, k } : a), { v: 0, k: '' });
+  const bestL = log.reduce((a, [k, x]) => (((x.l || 0) + (x.p || 0)) > a.v ? { v: (x.l || 0) + (x.p || 0), k } : a), { v: 0, k: '' });
+  const days = [...activeDays(d)].sort();
+  let run = 0, best = 0, prev = null;
+  days.forEach(k => { const t = new Date(k).getTime(); run = prev != null && Math.round((t - prev) / DAY) === 1 ? run + 1 : 1; best = Math.max(best, run); prev = t; });
+  const hl = Math.max(0, ...Object.values(d.settings?.['hl-best'] || {}));
+  return `<h3>🏅 Dina rekord</h3><div class="gstats">
+    ${gstat('⭐', bestX.v, `mest XP på en dag${bestX.k ? ` (${bestX.k})` : ''}`)}${gstat('📚', bestL.v, 'flest saker lärda på en dag')}
+    ${gstat('🔥', best, 'längsta svit (dagar)')}${gstat('📆', days.length, 'dagar du har spelat')}${hl ? gstat('⬆️', hl, 'längsta svit i Högre eller lägre') : ''}</div>`;
 }
 const gstat = (icon, n, label) => `<div class="gstat"><span>${icon}</span><strong>${Number(n).toLocaleString('sv-SE')}</strong><small>${label}</small></div>`;
 function groupItems(items) {

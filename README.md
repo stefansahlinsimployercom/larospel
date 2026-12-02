@@ -75,6 +75,7 @@ Knappen med din emoji i sidhuvudet byter spelare. Varje spelare har sin egen pro
 - `scenes.js` – bakgrunder per sida, ritade med SVG (olika varje gång)
 - `links.js` – direktlänkar (…/#/sprak/farger/sv-es), gästläge och "Dela länk"
 - `higherlower.js` – spelet Högre eller lägre?
+- `eggs.js` – påskägg (dolda bedrifter) och samlingen
 - `nav.js` – webbläsarens bakåtknapp inne i spelet
 - `notes.js` – "Något skaver?"-anteckningar och påminnelse om att spara ner
 - `privat.js` – visa vissa ämnen/delar bara för en viss spelare (ingen säkerhetsspärr)
