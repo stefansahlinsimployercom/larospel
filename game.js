@@ -333,9 +333,12 @@ function buildVocabQuiz(track, cat, from, to, onlyUnknown) {
 
 function showVocabTrack(track) {
   stopTimer();
-  const L = track.languages;
+  const useLf = track.id === 'sprak' && typeof lfGet === 'function', allowed = useLf ? lfGet() : null;
+  const L = useLf ? Object.fromEntries(Object.entries(track.languages).filter(([c]) => allowed.includes(c))) : track.languages;
   const opts = sel => Object.entries(L).map(([c, n]) => `<option value="${c}" ${c === sel ? 'selected' : ''}>${n}</option>`).join('');
   let { from, to } = getPair(track);
+  if (!L[from]) from = 'sv';
+  if (!L[to] || to === from) to = Object.keys(L).find(c => c !== from);
 
   app.innerHTML = `
     <button class="back">← Alla ämnen</button>
@@ -348,6 +351,7 @@ function showVocabTrack(track) {
     </div>
     <div class="quizzes"></div>`;
   app.querySelector('.back').onclick = showHome;
+  if (useLf) app.querySelector('.langbar').before(lfBar(Object.keys(track.languages), () => showVocabTrack(track)));
 
   const fromSel = app.querySelector('#from'), toSel = app.querySelector('#to');
   function update(changed) {

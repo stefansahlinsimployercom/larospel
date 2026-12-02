@@ -82,6 +82,9 @@ Knappen med din emoji i sidhuvudet byter spelare. Varje spelare har sin egen pro
 - `scenes.js` – bakgrunder per sida, ritade med SVG (olika varje gång)
 - `links.js` – direktlänkar (…/#/sprak/farger/sv-es), gästläge och "Dela länk"
 - `higherlower.js` – spelet Högre eller lägre?
+- `langfilter.js` – välj vilka språk som visas i Språk och Grammatik
+- `kg.js`, `quizzes/kg.js` – kunskapsgrafen: Wikidata-id:n som kopplar ihop samma sak i olika ämnen
+- `i18n.js` – engelskt gränssnitt (knappen EN/SV)
 - `howknow.js` – Hur vet vi det? (detektivfall)
 - `draw.js` – Rita med former
 - `sentalg.js` – Meningsbygge (grammatik som algebra)

@@ -69,7 +69,7 @@ async function playPic(track, set, onBack) {
       stage.querySelectorAll('.vopt').forEach(x => { x.disabled = true; if (x.dataset.o === it.n) x.classList.add('ok'); else if (x === b) x.classList.add('bad'); });
       app.querySelector('#pscore').textContent = `${results.filter(Boolean).length}/${round.length}`;
       stage.querySelector('#pmsg').innerHTML = `<div class="rnote ${ok ? 'ok' : 'bad'}"><strong>${ok ? '✅ Rätt!' : `❌ Det är ${esc(it.n)}.`}</strong>
-        <br><button class="btn" id="pnext">${i + 1 < round.length ? 'Nästa bild →' : 'Se resultatet →'}</button></div>`;
+        ${typeof kgHtml === 'function' ? kgHtml(`bild:${set.id}:${it.n}`) : ''}<br><button class="btn" id="pnext">${i + 1 < round.length ? 'Nästa bild →' : 'Se resultatet →'}</button></div>`;
       const nb = stage.querySelector('#pnext'); nb.focus();
       nb.onclick = () => { i++; i < round.length ? show() : finish(); };
     });

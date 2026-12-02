@@ -747,3 +747,11 @@ body.no-motion .sc-spin, body.no-motion .sc-twinkle, body.no-motion .sc-float, b
 /* Rita med former */
 .drawwrap { max-width: 420px; margin: 10px auto; }
 #dcv { width: 100%; aspect-ratio: 1; border: 2px solid #2b3a55; border-radius: 12px; touch-action: none; cursor: crosshair; background: #fff; }
+
+/* Språkfilter */
+.lfbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0 12px; }
+.lfchip { border: 1px solid #c9d1de; background: #fff; border-radius: 16px; padding: 4px 12px; font: inherit; font-size: .9rem; cursor: pointer; }
+.lfchip.on { background: #2b3a55; color: #fff; border-color: #2b3a55; }
+.lfchip:disabled { opacity: .85; cursor: default; }
+
+.kgbox { margin-top: 8px; padding: 6px 10px; background: #f4f7ff; border-radius: 8px; font-size: .9rem; }

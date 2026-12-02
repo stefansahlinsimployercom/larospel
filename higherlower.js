@@ -65,7 +65,7 @@ function playHL(track, cat, onBack) {
       const diff = Math.max(a.v, b.v) / Math.max(1, Math.min(Math.abs(a.v), Math.abs(b.v)));
       st.querySelector('#hlmsg').innerHTML = `<div class="rnote ${ok ? 'ok' : 'bad'}"><strong>${ok ? '✅ Rätt!' : '❌ Fel!'}</strong>
         ${esc(b.n)}: <strong>${hlNum(b.v, cat.unit)}</strong> mot ${esc(a.n)}: ${hlNum(a.v, cat.unit)}${cat.unit && a.v > 0 && b.v > 0 && diff >= 2 ? ` – skillnaden är ungefär ${Math.round(diff * 10) / 10} gånger` : ''}.
-        ${b.note ? `<br><span class="small">${esc(b.note)}</span>` : ''}${streak >= 3 ? `<br>🔥 ${streak} i rad!` : ''}
+        ${b.note ? `<br><span class="small">${esc(b.note)}</span>` : ''}${typeof kgHtml === 'function' ? kgHtml(`hl:${cat.id}:${b.n}`) : ''}${streak >= 3 ? `<br>🔥 ${streak} i rad!` : ''}
         <br><button class="btn" id="hlnext">${i + 1 < HL_ROUND ? 'Nästa →' : 'Se resultatet →'}</button></div>`;
       const nb = st.querySelector('#hlnext'); nb.focus();
       nb.onclick = () => { i++; i < HL_ROUND ? show() : finish(); };

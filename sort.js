@@ -49,8 +49,11 @@ function showSortTrack(track) {
   const onlySel = app.querySelector('#only');
   onlySel.onchange = () => Store.setSetting('onlyUnknown', onlySel.checked);
   const box = app.querySelector('.quizzes');
+  const useLf = track.id === 'grammatik' && typeof lfGet === 'function';
+  if (useLf) app.querySelector('.legend').after(lfBar([...new Set(track.sets.map(lfSetLang))], () => showSortTrack(track)));
   track.sets.forEach(set => {
     if (contribSkip(set)) return;
+    if (useLf && !lfGet().includes(lfSetLang(set))) return;
     const p = sortProgress(track, set);
     const status = p.known === p.total ? '✅ Du kan alla' : `${p.known}/${p.total} kan du`;
     box.appendChild(card(`<strong>${set.icon} ${set.name}</strong><small>${set.baskets.length} korgar · ${status}</small>${byTag(set)}

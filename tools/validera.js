@@ -188,6 +188,17 @@ TRACKS.filter(t => t.type === 'tree').forEach(t => t.branches.forEach(b => b.nod
   }
 })));
 
+// ---------- Kunskapsgrafen (Wikidata-id:n) ----------
+Object.entries(W.KG_IDS || {}).forEach(([k, [q]]) => {
+  if (!/^Q\d+$/.test(q)) err('kunskapsgraf', `${k}: ogiltigt Q-nummer ${q}`);
+  const [p, a] = k.split(':'), n = k.slice(k.lastIndexOf(':') + 1);
+  const ok = p === 'geo' ? places.some(x => x.n === n)
+    : p === 'zoo' ? (T('zoologi').sets.find(s => s.id === a) || { items: [] }).items.some(x => x.n === n)
+    : p === 'hl' ? (T('hogrelagre').categories.find(c => c.id === a) || { items: [] }).items.some(x => x.n === n)
+    : p === 'bild' ? (T('bilder').sets.find(s => s.id === a) || { items: [] }).items.some(x => x.n === n) : false;
+  if (!ok) err('kunskapsgraf', `${k} finns inte i spelet (namnet ändrat?)`);
+});
+
 // ---------- Generatorerna ----------
 const yearOf = n => events.find(e => e.e === n).y;
 let genClaims = 0, genEst = 0;
@@ -213,6 +224,6 @@ const aiC = claims.filter(c => c.ai).length, aiQ = T('uppskatta').questions.filt
 console.log(`Kontrollerat: ${claims.length} påståenden (${aiC} AI-skapade), ${T('uppskatta').questions.length} uppskattningar (${aiQ} AI-skapade), `
   + `${vocabCats} ordlistor (${words} ord), ${(W.CROSS_LINKS || []).length} kopplingar, ${(W.PROBLEM_TYPES || []).length} problemtyper, `
   + `${events.length} historiska händelser, ${places.length} platser, ${T('matlagning').recipes.length} recept, ${nodes.filter(n => !n.soon).length} matte/fysik-steg (${genTasks} uppgifter), `
-  + `${genClaims} genererade påståenden och ${genEst} genererade uppskattningar.`);
+  + `${Object.keys(W.KG_IDS || {}).length} Wikidata-id:n, ${genClaims} genererade påståenden och ${genEst} genererade uppskattningar.`);
 if (errors.length) { console.log(`\n${errors.length} fel:`); [...new Set(errors)].forEach(e => console.log(e)); process.exit(1); }
 console.log('✅ Inga fel hittades.');
