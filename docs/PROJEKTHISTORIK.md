@@ -82,6 +82,7 @@ Det som avgör om det blir banbrytande är inte idén utan **evidens**: testa me
 ## Idébacklogg
 
 **Nära till hands**
+- **Ordets ursprung (att göra):** en ⓘ vid varje ord som öppnar dess etymologi, hämtad från Wiktionary först när man klickar – kostar ingenting i storlek; annars en länk till ordets sida.
 - **"Något skaver?"-anteckningar (att göra):** en liten 📝-knapp på varje sida; anteckningen sparas med sida och tid, och en lista i adminläget kan kopieras eller sparas ner som underlag till att göra-listan.
 - **Fler spel (att göra):** regioner och regionhuvudstäder/delstatshuvudstäder i olika länder; konturer – känn igen ett land eller en region på formen; fler språk.
 - **Ordfrekvens (att göra):** visa varje ords plats bland språkets vanligaste ord, ett läge med "de N vanligaste orden" i stället för kategorier, och hur stor del av vanlig text orden man kan täcker.
