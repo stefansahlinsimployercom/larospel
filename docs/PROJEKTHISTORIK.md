@@ -49,6 +49,7 @@ Se även [DESIGNPRINCIPER.md](../DESIGNPRINCIPER.md).
 35. **Navigering och småsaker (1 dec 2026):** webbläsarens bakåtknapp fungerar inne i spelet (`nav.js`) och tillbaka-knapparna är tydligare; *fuskläge* (lås upp alla steg) är öppet för alla utan PIN; 📝 *Något skaver?* – anteckningar med sida och datum för spelaren i `privat.js`, listade under Resultat med "Kopiera alla" (`notes.js`); påminnelse om att spara ner progressen efter tre spelade dagar; nytt mattesteg *Trigonometri: SOH CAH TOA* med vinkeln utritad.
 36. **Direktlänkar, gästläge, plural, verbmönster och Högre eller lägre? (2 dec 2026):** länkar som …/#/sprak/farger/sv-es öppnar en övning direkt; den som saknar spelare blir *Gäst* automatiskt; "🔗 Dela länk" bredvid tillbaka-knappen och "▶ Spela direkt som gäst" på startsidan (`links.js`). Grammatik: svenska pluraländelser (-or, -ar, -er, -n, oförändrat) och oregelbundna verb sorterade efter mönster (i–a–u, i–e–i, y/ju–ö–u, a/å–o–a, ä–a–u). Nytt spel *Högre eller lägre?* (`higherlower.js`): berg, byggnader, floder, djurens fart och vikt, planeter, länder och "Vad hände senare?" byggt på historiens händelser – med personligt rekord för längsta svit.
 37. **Snabba vinster (2 dec 2026):** sundare spelkänsla – ❄️ frysdag (en missad dag per vecka bryter inte sviten), 🏅 egna rekord på Min utveckling och topplistan hopfälld/frivillig; 🏆 *Utmana en vän* (länk med ditt resultat som visas för mottagaren) och 🖼️ resultatbild att dela efter en runda; partikelverb (vilken partikel? och bokstavligt/bildligt) i Grammatik; bakgrunder för matte, fysik, zoologi, matlagning, bygg/kedjor/felsökning, Bluffkollen m.fl.; världsrekord i Uppskattningar och Bluffkollen (`quizzes/rekord.js`); 🥚 nio påskägg med samlingssida (`eggs.js`).
+38. **Ordets ursprung (2 dec 2026):** ⓘ-rutan för varje ord i språkspelen visar 🌱 *Ordets ursprung* för båda språken, hämtat från engelska Wiktionary först när rutan öppnas (`etym.js`) – inget följer med spelet. Wiktionarys mallar (t.ex. {{inh|sv|non|hús}}) görs om till läsbar text i webbläsaren; saknas etymologi visas en länk.
 32. **Fler ordlistor (27 nov 2026):** tre nya språkkategorier på alla sex språk – fraser & hälsningar (12 ord), frågeord & småord (14) och månader & årstider (16).
 
 ## Viktiga beslut och lärdomar
@@ -82,7 +83,6 @@ Det som avgör om det blir banbrytande är inte idén utan **evidens**: testa me
 ## Idébacklogg
 
 **Nära till hands**
-- **Ordets ursprung (att göra):** en ⓘ vid varje ord som öppnar dess etymologi, hämtad från Wiktionary först när man klickar – kostar ingenting i storlek; annars en länk till ordets sida.
 - **"Något skaver?"-anteckningar (att göra):** en liten 📝-knapp på varje sida; anteckningen sparas med sida och tid, och en lista i adminläget kan kopieras eller sparas ner som underlag till att göra-listan.
 - **Fler spel (att göra):** regioner och regionhuvudstäder/delstatshuvudstäder i olika länder; konturer – känn igen ett land eller en region på formen; fler språk.
 - **Ordfrekvens (att göra):** visa varje ords plats bland språkets vanligaste ord, ett läge med "de N vanligaste orden" i stället för kategorier, och hur stor del av vanlig text orden man kan täcker.

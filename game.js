@@ -319,7 +319,8 @@ function buildVocabQuiz(track, cat, from, to, onlyUnknown) {
     only: !!onlyUnknown, rebuild: o => buildVocabQuiz(track, cat, from, to, o),
     items: words.map(w => ({ q: dispWord(from, alts(w[from])[0]), a: answersFor(to, w[to]), show: dispWord(to, alts(w[to])[0]),
       tile: alts(w[to])[0], key: wordKey(track, cat, w),
-      info: Object.entries(L).map(([c, n]) => `<p><strong>${n}:</strong> ${esc(alts(w[c]).map(x => dispWord(c, x)).join(' / '))}</p>`).join('') })),
+      info: Object.entries(L).map(([c, n]) => `<p><strong>${n}:</strong> ${esc(alts(w[c]).map(x => dispWord(c, x)).join(' / '))}</p>`).join('')
+        + `<div class="etym" data-w="${esc(JSON.stringify([from, to].map(c => [c, alts(w[c])[0].split('|')[0]])))}"></div>` })),
     tiles: to === 'zh', cyr: to === 'ru',
   };
 }
