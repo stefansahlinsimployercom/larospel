@@ -789,3 +789,20 @@ body.no-motion .sc-spin, body.no-motion .sc-twinkle, body.no-motion .sc-float, b
 #tparts .cpart.pick { cursor: pointer; text-decoration: underline dotted; }
 #tparts .cpart.hit { background: #ffe58a; border-radius: 4px; }
 #tparts .cpart.miss { background: #f8c9c3; border-radius: 4px; }
+
+/* Spelglädje */
+.confetti { position: fixed; width: 9px; height: 9px; border-radius: 2px; pointer-events: none; z-index: 2000; animation: conf 1s ease-out forwards; }
+@keyframes conf { to { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); opacity: 0; } }
+.shake { animation: shake .4s; }
+@keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+#soundbtn { min-width: 36px; }
+
+/* Smalltalker */
+.stsit { background: #fff; border: 1px solid #e1e5ee; border-radius: 12px; padding: 12px 14px; margin: 10px 0; }
+.stsaid { margin-top: 6px; font-weight: 600; color: #5b3fa3; }
+.sttopic { text-align: center; font-size: 1.6rem; font-weight: 800; margin: 18px 0 6px; }
+.stlights { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.stlights .right { outline: 3px solid #2e9d5b; }
+.vopt.meh { border-color: #e0b84a; background: #fff8e1; }
+.stammo { background: #fff; border-left: 4px solid #ffcf4a; border-radius: 8px; padding: 10px 14px; margin: 10px 0; }
+.stq { margin-top: 6px; font-weight: 600; color: #2b3a55; }

@@ -59,6 +59,7 @@ function playHL(track, cat, onBack) {
     const answer = g => {
       const ok = Math.sign(b.v - a.v) === g;
       results.push(ok); if (ok) { score++; streak++; bestRun = Math.max(bestRun, streak); } else streak = 0;
+      if (typeof juice === 'function') juice(ok, st.querySelector('.hlrow'), streak);
       app.querySelector('#hlscore').textContent = `${score}/${HL_ROUND}`;
       st.querySelector('.hlrow').innerHTML = `${box(a, true)}<div class="hlvs">vs</div>${box(b, true)}`;
       st.querySelectorAll('[data-g]').forEach(x => x.disabled = true);

@@ -2,7 +2,7 @@
 // Skämten är antingen skrivna för spelet eller traditionella, anonyma folkskämt (fria att använda).
 // parts = skämtet i delar, punch = delen där det vänder. Motor: tagger.js.
 (window.TRACKS ||= []).push({
-  id: 'skamt', name: 'Skämtets anatomi', icon: '😂', type: 'tagger', play: 'Ta isär skämtet',
+  id: 'skamt', name: 'Skämtets anatomi', icon: '😂', type: 'tagger', group: 'ovrigt', play: 'Ta isär skämtet',
   intro: 'Humor följer mönster. De flesta skämt bygger upp en förväntan och bryter den på ett oväntat men ändå logiskt sätt. Hitta vilka principer som används – och var i skämtet det vänder.',
   ask: 'Vilka principer används? (Markera alla som stämmer.)', where: 'Klicka på den del av skämtet där det vänder.',
   tags: {
