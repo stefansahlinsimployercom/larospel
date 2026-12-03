@@ -11,7 +11,7 @@ const vm = require('vm');
 
 const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-const files = [...html.matchAll(/<script src="([^"]+)"/g)].map(m => m[1]).filter(f => f.startsWith('quizzes/') || f === 'generators.js');
+const files = [...html.matchAll(/<script src="([^"]+)"/g)].map(m => m[1]).filter(f => f.startsWith('quizzes/') || f === 'generators.js' || f === 'mathtpl-core.js');
 const ctx = { window: {}, console, Math, Date };
 ctx.window.window = ctx.window;
 vm.createContext(ctx);
@@ -230,11 +230,18 @@ for (let k = 0; k < 30; k++) safeGen(W.genEstimates, 8).forEach(q => {
   if (Math.abs(b - a) !== q.answer) err(`generator:${q.id}`, `fel svar ${q.answer} (rätt: ${Math.abs(b - a)})`);
 });
 
+// ---------- Mattemallar ----------
+const tplIds = new Set();
+(W.MATH_TEMPLATES || []).forEach(t => {
+  W.MathTpl.validate(t).forEach(e => err(`mattemall:${t.id}`, e));
+  if (tplIds.has(t.id)) err(`mattemall:${t.id}`, 'samma id två gånger'); tplIds.add(t.id);
+});
+
 // ---------- Rapport ----------
 const aiC = claims.filter(c => c.ai).length, aiQ = T('uppskatta').questions.filter(q => q.ai).length;
 console.log(`Kontrollerat: ${claims.length} påståenden (${aiC} AI-skapade), ${T('uppskatta').questions.length} uppskattningar (${aiQ} AI-skapade), `
   + `${vocabCats} ordlistor (${words} ord), ${(W.CROSS_LINKS || []).length} kopplingar, ${(W.PROBLEM_TYPES || []).length} problemtyper, `
   + `${events.length} historiska händelser, ${places.length} platser, ${T('matlagning').recipes.length} recept, ${nodes.filter(n => !n.soon).length} matte/fysik-steg (${genTasks} uppgifter), `
-  + `${Object.keys(W.KG_IDS || {}).length} Wikidata-id:n, ${genClaims} genererade påståenden och ${genEst} genererade uppskattningar.`);
+  + `${Object.keys(W.KG_IDS || {}).length} Wikidata-id:n, ${genClaims} genererade påståenden, ${genEst} genererade uppskattningar och ${(W.MATH_TEMPLATES || []).length} mattemallar.`);
 if (errors.length) { console.log(`\n${errors.length} fel:`); [...new Set(errors)].forEach(e => console.log(e)); process.exit(1); }
 console.log('✅ Inga fel hittades.');

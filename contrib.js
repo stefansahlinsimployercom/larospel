@@ -354,13 +354,16 @@ function importContribData(d, title) {
 
 // ---------- Dela via länk (innehållspaket utan server) ----------
 // Bidraget packas (deflate + base64url) i länkens #-del – den skickas aldrig till någon server, inte ens GitHub.
-async function packContrib(items) {
-  const bytes = new TextEncoder().encode(JSON.stringify({ larospelContrib: 1, items }));
+// packData/unpackData används också av move.js (flytta progress)
+const packContrib = items => packData({ larospelContrib: 1, items });
+const unpackContrib = s => unpackData(s);
+async function packData(obj) {
+  const bytes = new TextEncoder().encode(JSON.stringify(obj));
   const z = new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());
   let bin = ''; z.forEach(b => bin += String.fromCharCode(b));
   return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
-async function unpackContrib(s) {
+async function unpackData(s) {
   const bin = atob(s.replace(/-/g, '+').replace(/_/g, '/'));
   const z = Uint8Array.from(bin, ch => ch.charCodeAt(0));
   return JSON.parse(await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text());

@@ -44,6 +44,7 @@ python server.py
 | 🏛️ **Samhälle** | I påhittade Zorbia: fakta/modell/värdering, Stålmannen och Politisk labyrint |
 | 🗺️ **Konturer** | Känn igen landet på formen |
 | 🌱 **Celler och växter** | Cellens delar och vad växtens delar gör |
+| 🧮 **Vardagsmatte** | Rea, moms, restid, recept, ränta – ur mattemallar som en AI kan skriva fler av |
 | 🦁 **Zoologi** | Sorteringsspel – fallande kort dras till rätt korg (djurgrupper, världsdelar) |
 | 🗺️ **Geografi** | Klicka på världskartan med zoom, tre noggrannhetsnivåer |
 | 🍳 **Matlagning** | Klassiska recept i fyra steg + "Vad gick fel?"-felsökning |
@@ -105,6 +106,8 @@ Knappen med din emoji i sidhuvudet byter spelare. Varje spelare har sin egen pro
 - `konturer.js` + `quizzes/konturer.js` – Konturer
 - `quizzes/nobel.js` – Nobelpriset som kategori i Historia
 - `quizzes/celler.js` – Celler och växter
+- `move.js` – flytta progress till annan enhet (länk/QR)
+- `mathtpl-core.js` + `quizzes/mattemallar.js` + `mathtpl.js` – mattemallar som data, Vardagsmatte och AI-sidan
 - `tagger.js` – "välj alla som stämmer" (Mekanik, Skämtets anatomi)
 - `samtida.js` – Samtida? (personer och händelser)
 - `evotree.js` – Biologi: släktträdet

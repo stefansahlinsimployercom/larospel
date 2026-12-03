@@ -823,3 +823,6 @@ body.no-motion .sc-spin, body.no-motion .sc-twinkle, body.no-motion .sc-float, b
 button.chip { border: 0; cursor: pointer; font: inherit; color: #2b3a55; }
 button.chip:hover { background: #dfe4ec; }
 .mzstep button { white-space: nowrap; flex-shrink: 0; }
+.mvurl { width: 100%; max-width: 420px; font: inherit; font-size: .8rem; padding: 6px; border: 1px solid #dfe4ec; border-radius: 6px; }
+.mtpaste { width: 100%; min-height: 140px; font: .85rem monospace; padding: 8px; border: 1px solid #dfe4ec; border-radius: 8px; box-sizing: border-box; }
+.mtform input { font: inherit; font-size: 1.2rem; width: 140px; padding: 6px 10px; border: 2px solid #dfe4ec; border-radius: 8px; }

@@ -278,6 +278,7 @@ function showTrack(track) {
   if (track.type === 'smalltalk') return showSmalltalk(track);
   if (track.type === 'civics') return showCivics(track);
   if (track.type === 'contour') return showContourTrack(track);
+  if (track.type === 'mtpl') return showMtplTrack(track);
   if (track.categories) return showVocabTrack(track);
   app.innerHTML = `<button class="back">← Alla ämnen</button><h2>${track.icon} ${track.name}</h2><div class="quizzes"></div>`;
   app.querySelector('.back').onclick = showHome;
@@ -563,11 +564,13 @@ function showResults() {
     <p class="actions">
       <button class="btn secondary" id="export">💾 Spara ner (exportera)</button>
       <button class="btn secondary" id="import">📥 Ladda upp (importera)</button>
+      <button class="btn secondary" id="move">📲 Flytta till annan enhet</button>
       <button class="btn secondary" id="clear">Rensa min progress</button>
     </p>`);
 
   app.querySelector('#export').onclick = exportProfile;
   app.querySelector('#import').onclick = startImport;
+  app.querySelector('#move').onclick = () => typeof showMove === 'function' && showMove();
   app.querySelector('#clear').onclick = () => {
     if (confirm(`Radera all sparad progress för ${Profiles.active().name}? Andra spelare påverkas inte.`)) { Store.clear(); showResults(); }
   };
