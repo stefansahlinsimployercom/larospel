@@ -83,7 +83,7 @@ function playSort(track, set, onlyUnknown, onBack) {
   const basketById = Object.fromEntries(set.baskets.map(b => [b.id, b]));
   const results = []; // { it, chosen }
   const calm = sortCalm();
-  let idx = 0, cur = null, y = 0, speed = calm ? 0 : SORT_SPEED * (set.speed || 1), paused = false, last = 0, started = false;
+  let idx = 0, cur = null, y = 0, speed = calm ? 0 : SORT_SPEED * (set.speed || 1) * gameSpeed(), paused = false, last = 0, started = false;
 
   app.innerHTML = `
     <button class="back">← ${track.name}</button>
@@ -147,8 +147,8 @@ function playSort(track, set, onlyUnknown, onBack) {
       : `${bid ? '✗' : '⏬ För sent!'} ${esc(it.n)} hör till <strong>${esc(basketById[it.b].name)}</strong>.<br><small>${esc(it.why || '')}</small>`;
     toast.className = 'toast ' + (ok ? 'ok' : 'bad');
     app.querySelector('#score').textContent = `${results.filter(r => r.chosen === r.it.b).length}/${items.length}`;
-    if (!calm) speed += SORT_SPEEDUP * (set.speed || 1);
-    setTimeout(() => { if (started) spawn(); }, ok ? 500 : 1800);
+    if (!calm) speed += SORT_SPEEDUP * (set.speed || 1) * gameSpeed();
+    setTimeout(() => { if (started) spawn(); }, (ok ? 500 : 1800) / Math.max(1, gameSpeed()));
   }
   function flash(el, cls) { el.classList.add(cls); setTimeout(() => el.classList.remove(cls), 1200); }
 

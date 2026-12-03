@@ -837,3 +837,5 @@ button.chip:hover { background: #dfe4ec; }
 .stlog { border-left: 3px solid #e1e5ee; padding-left: 10px; margin-bottom: 8px; font-size: .92em; color: #555; }
 .stlog .stme { color: #2b3a55; margin-bottom: 4px; }
 .stammo.season { border-left-color: #4ecdc4; }
+#speedsel { background: none; border: 1px solid #fff6; color: #fff; border-radius: 6px; padding: 5px 4px; font: inherit; cursor: pointer; }
+#speedsel option { color: #000; }

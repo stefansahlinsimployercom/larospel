@@ -108,6 +108,7 @@ Knappen med din emoji i sidhuvudet byter spelare. Varje spelare har sin egen pro
 - `quizzes/celler.js` – Celler och växter
 - `move.js` – flytta progress till annan enhet (länk/QR)
 - `ptools.js` – progressverktyg per ämne (kör igen, töm med ångra, statistik)
+- `speed.js` – speltempo för hela portalen
 - `quizzes/sprak-mer.js`, `quizzes/historia-mer.js` – fler ordlistor och historiska händelser
 - `quizzes/sprak-nlpl.js` – holländska och polska på alla ord
 - `quizzes/sprak-svenpt.js` – fler ord på svenska, engelska och portugisiska (ordlistor med `langs` finns bara på vissa språk)

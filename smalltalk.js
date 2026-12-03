@@ -14,7 +14,7 @@ function showSmalltalk(track) {
   const q = app.querySelector('.quizzes');
   q.appendChild(card(`<strong>🎯 Välj bästa repliken</strong><small>${track.scenes.length} minglingssituationer</small>`, () => playReplies(track)));
   if (track.threads) q.appendChild(card(`<strong>🧵 Bygg vidare</strong><small>${track.threads.length} samtal i flera led – håll tråden vid liv</small>`, () => playThread(track)));
-  q.appendChild(card(`<strong>⚡ Snabbtänkt</strong><small>8 sekunder per replik – nytt ämne eller fortsättning, fort</small>`, () => playQuick(track)));
+  q.appendChild(card(`<strong>⚡ Snabbtänkt</strong><small>${String(+(8 / gameSpeed()).toFixed(1)).replace('.', ',')} sekunder per replik – nytt ämne eller fortsättning, fort</small>`, () => playQuick(track)));
   q.appendChild(card(`<strong>🚦 Säkert eller riskabelt?</strong><small>${track.topics.length} ämnen – vad passar med någon du precis träffat?</small>`, () => playTopics(track)));
   q.appendChild(card(`<strong>💡 Dagens samtalsämnen</strong><small>Kul fakta från spelets andra ämnen – med en fråga att ställa</small>`, () => showAmmo(track)));
 }
@@ -90,7 +90,7 @@ function playThread(track) {
 function playQuick(track) {
   const pool = [...track.scenes, ...(track.quick || []),
     ...(track.threads || []).flatMap(th => th.turns.map((t, k) => ({ ...t, id: `${th.id}-${k}`, sit: k ? '' : th.start })))];
-  stRound(track, '⚡ Snabbtänkt', shuffle(pool).slice(0, 8), (st, s, next) => stScene(st, s, next, '', 8), 'snabb');
+  stRound(track, '⚡ Snabbtänkt', shuffle(pool).slice(0, 8), (st, s, next) => stScene(st, s, next, '', 8 / gameSpeed()), 'snabb');
 }
 
 function playTopics(track) {

@@ -762,7 +762,7 @@ function playStory(track, node, onBack) {
 // ---------- Snabbräkning ----------
 function playQuick(track, node, onBack) {
   stopTimer();
-  const TIME = 60;
+  const TIME = speedTime(60);   // ⏩ speltempo
   let timeLeft = TIME, right = 0, wrong = 0, task = null, justDone = false;
   const log = [];
   const qText = t => (t.eq ? eqStr({ L: side(t.eq.L), R: side(t.eq.R) }) : t.text);

@@ -427,7 +427,8 @@ function playQuiz(quiz, onBack, onFlip) {
   }));
 
   const found = new Set();
-  let timeLeft = quiz.time;
+  const QT = speedTime(quiz.time);   // ⏩ speltempo
+  let timeLeft = QT;
 
   app.innerHTML = `
     <button class="back">← Tillbaka</button>
@@ -498,7 +499,7 @@ function playQuiz(quiz, onBack, onFlip) {
       if (it.info) c.querySelector('.a').insertAdjacentHTML('beforeend', ' ' + infoBtn(it.q, it.info));
     });
     const prevBest = Store.best(quiz.id);
-    const secs = quiz.time - timeLeft;
+    const secs = QT - timeLeft;
     Store.addAttempt({
       quiz: quiz.id, title: quiz.baseTitle || quiz.title, at: new Date().toISOString(),
       score: found.size, total: quiz.items.length, secs, missed,

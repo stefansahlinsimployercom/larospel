@@ -53,7 +53,8 @@ function wireCyrKeyboard(root, input) {
 function playTiles(quiz, onBack, onFlip) {
   stopTimer();
   const found = new Set(), missedOnce = new Set();
-  let timeLeft = quiz.time, selected = null, started = false;
+  const QT = speedTime(quiz.time);   // ⏩ speltempo
+  let timeLeft = QT, selected = null, started = false;
   const showPin = () => Store.getSetting('zhPinyin') !== false;
   // Brickor: rätt tecken (första alternativet) + några lockande tecken från andra ord
   const right = quiz.items.map(it => it.tile);
@@ -136,11 +137,11 @@ function playTiles(quiz, onBack, onFlip) {
     const fresh = Store.updateWords(quiz.pairKey, quiz.items.map((it, i) => ({ key: it.key, ok: ok(i) })));
     Store.addAttempt({
       quiz: quiz.id, title: quiz.baseTitle || quiz.title, at: new Date().toISOString(),
-      score, total: quiz.items.length, secs: quiz.time - timeLeft,
+      score, total: quiz.items.length, secs: QT - timeLeft,
       missed: quiz.items.filter((_, i) => !ok(i)).map(it => ({ q: it.q, a: zhChar(it.tile) })),
     });
     app.querySelector('#result').innerHTML = `<div class="result"><strong>${all ? '🎉 Alla rätt!' : 'Slut!'}</strong>
-      Du fick ${score} av ${quiz.items.length}${missedOnce.size ? ` (${missedOnce.size} med fel på vägen)` : ''} på ${fmt(quiz.time - timeLeft)}.
+      Du fick ${score} av ${quiz.items.length}${missedOnce.size ? ` (${missedOnce.size} med fel på vägen)` : ''} på ${fmt(QT - timeLeft)}.
       ${fresh ? `<br>📚 ${fresh === 1 ? '1 nytt ord' : fresh + ' nya ord'} som du nu kan!` : ''}</div>`;
     startBtn.textContent = 'Spela igen'; startBtn.className = 'btn';
     startBtn.onclick = () => playTiles(quiz, onBack, onFlip);

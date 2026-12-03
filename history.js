@@ -102,7 +102,7 @@ function playYears(track, cat, onlyUnknown, onBack) {
   const title = `${cat.icon} ${cat.name}: Årtal`;
   const found = new Set();
   const total = items.length;
-  const time = Math.max(30, total * 10);
+  const time = speedTime(Math.max(30, total * 10));   // ⏩ speltempo
   let timeLeft = time;
 
   app.innerHTML = `
