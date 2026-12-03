@@ -19,6 +19,8 @@ function showEvoTrack(track) {
   const q = app.querySelector('.quizzes'), m = Store.known('biologi/udda');
   q.appendChild(card(`<strong>🌳 Vem är udda?</strong><small>Tre djur – två är närmare släkt. Vilket är udda? · ${Object.values(m).filter(v => v >= KNOWN_AT).length} klarade</small>`, () => playEvo(track, () => showEvoTrack(track))));
   q.appendChild(card(`<strong>🧬 Livets träd</strong><small>Hela släktträdet med svenska och latinska namn</small>`, () => showEvoTree(track)));
+  const ce = TRACKS.find(t => t.id === 'celler');
+  if (ce) q.appendChild(card(`<strong>${ce.icon} ${ce.name} →</strong><small>Cellens delar och vad växtens delar gör</small>`, () => showTrack(ce)));
   const kr = TRACKS.find(t => t.id === 'kroppen');
   if (kr) q.appendChild(card(`<strong>${kr.icon} ${kr.name} →</strong><small>Organen och deras system – svenska och latin</small>`, () => showTrack(kr)));
   const z = TRACKS.find(t => t.id === 'zoologi');

@@ -105,7 +105,7 @@ const SCENES = (() => {
   }
 
   return { hem, geografi, sprak, historia, matte, fysik, zoologi, matlagning, bygg, bluff,
-    grammatik: sprak, grannsprak: sprak, vadvisste: historia, fulknep: bluff, meningar: sprak, hurvetvi: fysik, rita: matte, biologi: zoologi, kroppen: zoologi, mekanik: bygg, skamt: bluff, smalltalk: matlagning, spelteori: bluff, algoritmer: matte, webb: bygg, kemi: fysik, ekonomi: matte, samhalle: historia, konturer: geografi, kedjor: bygg, felsokning: bygg, uppskatta: matte, hogrelagre: geografi };
+    grammatik: sprak, grannsprak: sprak, vadvisste: historia, fulknep: bluff, meningar: sprak, hurvetvi: fysik, rita: matte, biologi: zoologi, kroppen: zoologi, mekanik: bygg, skamt: bluff, smalltalk: matlagning, spelteori: bluff, algoritmer: matte, webb: bygg, kemi: fysik, ekonomi: matte, samhalle: historia, konturer: geografi, celler: zoologi, kedjor: bygg, felsokning: bygg, uppskatta: matte, hogrelagre: geografi };
 })();
 
 function setScene(name) {

@@ -43,6 +43,7 @@ python server.py
 | 💰 **Ekonomi** | Vad händer med priset? Inflation, ränta, BNP och skatt |
 | 🏛️ **Samhälle** | I påhittade Zorbia: fakta/modell/värdering, Stålmannen och Politisk labyrint |
 | 🗺️ **Konturer** | Känn igen landet på formen |
+| 🌱 **Celler och växter** | Cellens delar och vad växtens delar gör |
 | 🦁 **Zoologi** | Sorteringsspel – fallande kort dras till rätt korg (djurgrupper, världsdelar) |
 | 🗺️ **Geografi** | Klicka på världskartan med zoom, tre noggrannhetsnivåer |
 | 🍳 **Matlagning** | Klassiska recept i fyra steg + "Vad gick fel?"-felsökning |
@@ -102,6 +103,8 @@ Knappen med din emoji i sidhuvudet byter spelare. Varje spelare har sin egen pro
 - `quizzes/spelteori.js`, `quizzes/algoritmer.js`, `quizzes/webb.js`, `quizzes/kemi.js`, `quizzes/ekonomi.js` – sorteringsspår (prototyper)
 - `civics.js` + `quizzes/samhalle.js` – Samhälle (Zorbia): Stålmannen, Politisk labyrint
 - `konturer.js` + `quizzes/konturer.js` – Konturer
+- `quizzes/nobel.js` – Nobelpriset som kategori i Historia
+- `quizzes/celler.js` – Celler och växter
 - `tagger.js` – "välj alla som stämmer" (Mekanik, Skämtets anatomi)
 - `samtida.js` – Samtida? (personer och händelser)
 - `evotree.js` – Biologi: släktträdet

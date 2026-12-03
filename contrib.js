@@ -188,7 +188,7 @@ function showContrib() {
     <h2>✍️ Bidrag från spelare</h2>
     <p class="legend">Här kan alla fylla på ämnena med egna ordlistor, historiekategorier, sorteringar och recept. De fungerar precis som det
       inbyggda innehållet – med progress, repetition och kunskapskarta – och märks med ✍️ och vem som lagt till dem.
-      Bidragen sparas i den här webbläsaren och syns för alla spelare här. Dela dem med andra genom att spara dem som fil.</p>
+      Bidragen sparas i den här webbläsaren och syns för alla spelare här. Dela dem med andra som fil eller som 🔗 länk – länken innehåller hela bidraget, så ingen server behövs.</p>
     <h3>Visa</h3>
     <div class="modes cmodes">${Object.entries(modes).map(([k, n]) => `<button data-cmode="${k}" class="${s.mode === k ? 'active' : ''}">${n}</button>`).join('')}</div>
     ${people.length ? `<p class="small">Visa bidrag från:</p><div class="cpeople">${people.map(p => `<label class="check"><input type="checkbox" data-person="${esc(byKey(p))}" ${s.hide.includes(byKey(p)) ? '' : 'checked'} ${s.mode === 'none' ? 'disabled' : ''}> ${p.emoji} ${esc(p.name)}</label>`).join('')}</div>` : ''}
@@ -199,7 +199,7 @@ function showContrib() {
       const t = TRACKS.find(x => x.id === c.track), K = t && CONTRIB_KINDS[c.kind];
       return `<li><span class="cname">${c.icon} <strong>${esc(c.name)}</strong></span>
         <span class="small">${t ? `${t.icon} ${esc(t.name)} · ${K.label} · ${K.count(c.data)}` : 'okänt ämne'} · ✍️ ${c.by.emoji} ${esc(c.by.name)} · ${new Date(c.at).toLocaleDateString('sv-SE')}</span>
-        <span class="cbtns">${t ? `<button class="link" data-cedit="${esc(c.id)}">✏️ Ändra</button> <button class="link" data-ccode="${esc(c.id)}" title="Kopiera som kod att klistra in i quizzes-filerna">📤 Som kod</button>` : ''} <button class="link" data-cdel="${esc(c.id)}">🗑️ Ta bort</button></span></li>`;
+        <span class="cbtns">${t ? `<button class="link" data-cedit="${esc(c.id)}">✏️ Ändra</button> <button class="link" data-clink="${esc(c.id)}" title="Kopiera en länk – den som öppnar den får bidraget">🔗 Länk</button> <button class="link" data-ccode="${esc(c.id)}" title="Kopiera som kod att klistra in i quizzes-filerna">📤 Som kod</button>` : ''} <button class="link" data-cdel="${esc(c.id)}">🗑️ Ta bort</button></span></li>`;
     }).join('')}</ul>` : '<p class="small">Inga bidrag än – bli först!</p>'}
     <h3>Dela</h3>
     <div class="cshare">
@@ -229,6 +229,7 @@ function showContrib() {
     const done = () => (typeof gameToast === 'function' ? gameToast('📤 Koden är kopierad') : null);
     navigator.clipboard ? navigator.clipboard.writeText(code).then(done, () => prompt('Kopiera koden:', code)) : prompt('Kopiera koden:', code);
   });
+  app.querySelectorAll('[data-clink]').forEach(b => b.onclick = () => shareContribLink([Contrib.all().find(x => x.id === b.dataset.clink)]));
   app.querySelectorAll('[data-cdel]').forEach(b => b.onclick = () => {
     const c = Contrib.all().find(x => x.id === b.dataset.cdel);
     if (confirm(`Ta bort "${c.name}" av ${c.by.name}? Det går inte att ångra (om det inte finns sparat i en fil).`)) { Contrib.remove(c.id); showContrib(); }
@@ -326,7 +327,15 @@ function importContrib() {
     const r = new FileReader();
     r.onload = () => {
       let d; try { d = JSON.parse(r.result); } catch { d = null; }
-      if (!d || d.larospelContrib !== 1 || !Array.isArray(d.items)) return showInfo('Fel sorts fil', '<p>Det här ser inte ut som sparade Lärospel-bidrag.</p>');
+      importContribData(d, 'Bidrag uppladdade');
+    };
+    r.readAsText(f);
+  };
+  inp.click();
+}
+// Gemensam import för fil och länk: varje bidrag körs genom formulärets kontroll igen
+function importContribData(d, title) {
+      if (!d || d.larospelContrib !== 1 || !Array.isArray(d.items)) return showInfo('Fel sorts innehåll', '<p>Det här ser inte ut som Lärospel-bidrag.</p>');
       const have = Contrib.all();
       let added = 0, updated = 0, skipped = 0;
       d.items.forEach(c => {
@@ -340,9 +349,35 @@ function importContrib() {
       });
       applyContrib();
       showContrib();
-      showInfo('Bidrag uppladdade', `<p>${added} nya${updated ? `, ${updated} uppdaterade` : ''}${skipped ? `, ${skipped} hoppades över (kunde inte läsas)` : ''}.</p>`);
-    };
-    r.readAsText(f);
-  };
-  inp.click();
+      showInfo(title, `<p>${added} nya${updated ? `, ${updated} uppdaterade` : ''}${skipped ? `, ${skipped} hoppades över (kunde inte läsas)` : ''}.</p>`);
 }
+
+// ---------- Dela via länk (innehållspaket utan server) ----------
+// Bidraget packas (deflate + base64url) i länkens #-del – den skickas aldrig till någon server, inte ens GitHub.
+async function packContrib(items) {
+  const bytes = new TextEncoder().encode(JSON.stringify({ larospelContrib: 1, items }));
+  const z = new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());
+  let bin = ''; z.forEach(b => bin += String.fromCharCode(b));
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+async function unpackContrib(s) {
+  const bin = atob(s.replace(/-/g, '+').replace(/_/g, '/'));
+  const z = Uint8Array.from(bin, ch => ch.charCodeAt(0));
+  return JSON.parse(await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text());
+}
+async function shareContribLink(items) {
+  const url = `${location.origin}${location.pathname}#paket=${await packContrib(items)}`;
+  const done = () => (typeof gameToast === 'function' ? gameToast(`🔗 Länken är kopierad (${url.length} tecken)`) : null);
+  navigator.clipboard ? navigator.clipboard.writeText(url).then(done, () => prompt('Kopiera länken:', url)) : prompt('Kopiera länken:', url);
+}
+async function openContribLink() {
+  const m = location.hash.match(/^#paket=([A-Za-z0-9_-]+)$/);
+  if (!m) return;
+  history.replaceState(null, '', location.pathname + location.search);
+  let d; try { d = await unpackContrib(m[1]); } catch { d = null; }
+  if (!d || !Array.isArray(d.items)) return showInfo('Trasig länk', '<p>Länken gick inte att läsa – den kan ha klippts av.</p>');
+  const names = d.items.slice(0, 5).map(c => `${clean(c.icon)} ${clean(c.name)} (av ${clean(c.by && c.by.name)})`).join('\n');
+  if (confirm(`Någon har delat ${d.items.length} bidrag med dig:\n\n${names}\n\nVill du lägga till ${d.items.length === 1 ? 'det' : 'dem'}? De syns med ✍️ och kan tas bort när som helst.`)) importContribData(d, 'Bidrag från länk');
+}
+window.addEventListener('load', () => setTimeout(openContribLink, 300));
+window.addEventListener('hashchange', openContribLink);
