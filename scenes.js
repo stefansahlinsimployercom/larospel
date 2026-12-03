@@ -9,23 +9,93 @@ const SCENES = (() => {
   const svg = (inner, defs = '') => `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs>${defs}</defs>${inner}</svg>`;
   const scatter = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
 
-  // Startsidan: ett valv som håller på att öppna sig – ljus strömmar ut ur springan
+  // Startsidan: skattkammarens valvdörr står på glänt – guld, ädelstenar och gnistor glimmar i springan
   function hem() {
-    const cx = rnd(780, 900), cy = rnd(380, 440), R = 260, open = rnd(18, 30);
-    const bolts = scatter(16, i => { const a = (i / 16) * Math.PI * 2; return `<circle cx="${cx + Math.cos(a) * (R - 22)}" cy="${cy + Math.sin(a) * (R - 22)}" r="7" fill="#9aa6b8"/>`; });
-    const spokes = scatter(6, i => { const a = (i / 6) * 180; return `<rect x="${cx - 4}" y="${cy - 70}" width="8" height="140" rx="4" fill="#8592a6" transform="rotate(${a} ${cx} ${cy})"/>`; });
-    const dust = scatter(40, () => `<circle cx="${rnd(cx - 420, cx - 40)}" cy="${rnd(cy - 260, cy + 260)}" r="${rnd(1, 3)}" fill="#ffe7a3" opacity="${rnd(.2, .7)}" class="sc-twinkle" style="animation-delay:${rnd(0, 6)}s"/>`);
+    const cx = rnd(980, 1040), cy = rnd(360, 420), R = 220, open = rnd(22, 34);
+    const bricks = scatter(14, i => scatter(11, j => `<rect x="${j * 120 - (i % 2) * 60}" y="${i * 60}" width="116" height="56" rx="6" fill="${pick(['#8a5a2b', '#93622f', '#7d5126', '#9a6833'])}" opacity=".55"/>`));
+    const coins = scatter(60, () => { const x = rnd(10, W - 10), y = rnd(H - 150, H - 50);
+      return `<ellipse cx="${x}" cy="${y}" rx="${rnd(14, 22)}" ry="${rnd(6, 9)}" fill="${pick(['#ffd23f', '#f7b801', '#ffe066'])}" stroke="#c98a00" stroke-width="2"/>`; });
+    const gems = scatter(16, () => { const x = rnd(10, W - 10), y = rnd(H - 160, H - 60), r = rnd(10, 18), c = pick(['#e63946', '#2ec4b6', '#7b2cbf', '#3a86ff', '#06d6a0']);
+      return `<polygon points="${x},${y - r} ${x + r},${y} ${x},${y + r} ${x - r},${y}" fill="${c}" stroke="#fff" stroke-width="2" class="sc-twinkle" style="animation-delay:${rnd(0, 5)}s"/>`; });
+    const bolts = scatter(16, i => { const v = (i / 16) * Math.PI * 2; return `<circle cx="${cx + Math.cos(v) * (R - 22)}" cy="${cy + Math.sin(v) * (R - 22)}" r="9" fill="#ffe066" stroke="#a86b00" stroke-width="2"/>`; });
+    const spokes = scatter(3, i => `<rect x="${cx - 7}" y="${cy - 80}" width="14" height="160" rx="7" fill="#a86b00" transform="rotate(${i * 60} ${cx} ${cy})"/>`);
+    const sparks = scatter(50, () => `<path d="M0 -8 L2 -2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2 -2 Z" fill="#fff4b0" transform="translate(${rnd(0, W)} ${rnd(0, H)}) scale(${rnd(.6, 1.8)})" class="sc-twinkle" style="animation-delay:${rnd(0, 6)}s"/>`);
+    const torch = x => `<g transform="translate(${x} ${cy - 200})"><rect x="-8" y="0" width="16" height="70" rx="4" fill="#5b3a1a"/><ellipse cx="0" cy="-12" rx="22" ry="34" fill="url(#flame)" class="sc-float"/></g>`;
     return svg(`
-      <path d="M${cx - 30} ${cy - R} L${cx - 30} ${cy + R} L${cx - 700} ${cy + 520} L${cx - 700} ${cy - 520} Z" fill="url(#glow)" opacity=".55"/>
-      <circle cx="${cx}" cy="${cy}" r="${R + 30}" fill="none" stroke="#c9d1dd" stroke-width="18"/>
+      <rect width="${W}" height="${H}" fill="url(#cave)"/>${bricks}
+      <rect width="${W}" height="${H}" fill="url(#vign)"/>
+      ${torch(rnd(150, 260))}${torch(cx + R + 90)}
+      <path d="M${cx - 20} ${cy - R} L${cx - 20} ${cy + R} L${cx - 760} ${cy + 560} L${cx - 760} ${cy - 560} Z" fill="url(#glow)" opacity=".7"/>
+      <text x="${rnd(20, 90)}" y="${rnd(300, 420)}" font-size="96">🧰</text><text x="${rnd(30, 110)}" y="${rnd(520, 600)}" font-size="70">⚱️</text>
+      ${coins}${gems}
+      <text x="${rnd(30, 120)}" y="${rnd(160, 240)}" font-size="70">👑</text><text x="${cx - 60}" y="${H - 90}" font-size="60">💎</text><text x="${rnd(150, 400)}" y="${H - 90}" font-size="60">🏆</text><text x="${rnd(500, 750)}" y="${H - 80}" font-size="56">🪙</text>
+      <circle cx="${cx}" cy="${cy}" r="${R + 34}" fill="none" stroke="#6b4a1f" stroke-width="26"/>
       <g transform="translate(${open} 0) skewY(${-open / 6})" transform-origin="${cx + R} ${cy}">
-        <circle cx="${cx}" cy="${cy}" r="${R}" fill="#dfe4ec" stroke="#aab4c3" stroke-width="6"/>
-        <circle cx="${cx}" cy="${cy}" r="${R - 55}" fill="none" stroke="#c3cbd8" stroke-width="3"/>
+        <circle cx="${cx}" cy="${cy}" r="${R}" fill="url(#door)" stroke="#8a5a00" stroke-width="8"/>
+        <circle cx="${cx}" cy="${cy}" r="${R - 60}" fill="none" stroke="#c98a00" stroke-width="5"/>
         ${bolts}
-        <g class="sc-spin" style="transform-origin:${cx}px ${cy}px">${spokes}<circle cx="${cx}" cy="${cy}" r="26" fill="#7d8aa0"/></g>
+        <g class="sc-spin" style="transform-origin:${cx}px ${cy}px">${spokes}<circle cx="${cx}" cy="${cy}" r="30" fill="#ffd23f" stroke="#8a5a00" stroke-width="4"/></g>
       </g>
-      ${dust}`,
-      `<linearGradient id="glow" x1="1" x2="0"><stop offset="0" stop-color="#ffd96b"/><stop offset="1" stop-color="#ffd96b" stop-opacity="0"/></linearGradient>`);
+      ${sparks}`,
+      `<linearGradient id="glow" x1="1" x2="0"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></linearGradient>
+       <linearGradient id="cave" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d9a4"/><stop offset="1" stop-color="#e0b56a"/></linearGradient>
+       <radialGradient id="vign" r=".8"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#4a2c0a" stop-opacity=".45"/></radialGradient>
+       <radialGradient id="door" cx=".4" cy=".35"><stop offset="0" stop-color="#ffe9a0"/><stop offset=".6" stop-color="#e9b949"/><stop offset="1" stop-color="#b8860b"/></radialGradient>
+       <radialGradient id="flame" cy=".7"><stop offset="0" stop-color="#fff3b0"/><stop offset=".5" stop-color="#ff9f1c"/><stop offset="1" stop-color="#e63946" stop-opacity="0"/></radialGradient>`);
+  }
+
+  // Skattkarta: pergament, prickad stig mellan öar och ett rött kryss
+  function skattkarta() {
+    const isl = () => { const x = rnd(80, W - 80), y = rnd(80, H - 80), r = rnd(50, 120);
+      const pts = Array.from({ length: 10 }, (_, i) => { const v = i / 10 * Math.PI * 2, rr = r * rnd(.7, 1.2); return `${x + Math.cos(v) * rr},${y + Math.sin(v) * rr * .7}`; }).join(' ');
+      return `<polygon points="${pts}" fill="#c9b27a" stroke="#8a6d3b" stroke-width="3"/>`; };
+    const pts = Array.from({ length: 6 }, () => [rnd(80, W - 80), rnd(80, H - 80)]);
+    const path = 'M' + pts.map(q => q.join(' ')).join(' L');
+    const [ex, ey] = pts[pts.length - 1];
+    return svg(`<rect width="${W}" height="${H}" fill="#e9d3a0"/><rect width="${W}" height="${H}" filter="url(#paper2)" opacity=".5"/>
+      ${scatter(12, () => `<path d="M${rnd(0, W)} ${rnd(0, H)} q20 -10 40 0 t40 0" fill="none" stroke="#3a86ff" stroke-width="3" opacity=".45"/>`)}
+      ${scatter(4, isl)}
+      <path d="${path}" fill="none" stroke="#8a2b1a" stroke-width="5" stroke-dasharray="4 14" stroke-linecap="round" class="sc-dash"/>
+      <g stroke="#d62828" stroke-width="12" stroke-linecap="round"><line x1="${ex - 28}" y1="${ey - 28}" x2="${ex + 28}" y2="${ey + 28}"/><line x1="${ex + 28}" y1="${ey - 28}" x2="${ex - 28}" y2="${ey + 28}"/></g>
+      ${scatter(8, () => `<text x="${rnd(0, W)}" y="${rnd(40, H)}" font-size="${rnd(36, 60)}" opacity=".6">${pick(['🏴‍☠️', '⛵', '🦜', '🌴', '🐙', '🧭', '🗝️'])}</text>`)}`,
+      `<filter id="paper2"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" seed="${Math.floor(rnd(1, 999))}"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .35  0 0 0 0 .15  0 0 0 .6 0"/></filter>`);
+  }
+  // Havsdjupet: blågrönt ljus, bubblor, fiskar och tång
+  function hav() {
+    const weed = () => { const x = rnd(0, W), h = rnd(120, 320);
+      return `<path d="M${x} ${H} q30 ${-h / 3} 0 ${-h / 1.5} t0 ${-h / 3}" fill="none" stroke="${pick(['#2a9d8f', '#40916c', '#52b788'])}" stroke-width="${rnd(8, 16)}" stroke-linecap="round" opacity=".8" class="sc-float"/>`; };
+    return svg(`<rect width="${W}" height="${H}" fill="url(#sea)"/>
+      ${scatter(6, () => `<path d="M${rnd(0, W)} 0 l${rnd(-80, 80)} ${H} l${rnd(60, 140)} 0 Z" fill="#fff" opacity=".07"/>`)}
+      ${scatter(14, weed)}
+      ${scatter(40, () => `<circle cx="${rnd(0, W)}" cy="${rnd(0, H)}" r="${rnd(3, 14)}" fill="none" stroke="#e0fbfc" stroke-width="2" opacity=".7" class="sc-float" style="animation-delay:${rnd(0, 8)}s"/>`)}
+      ${scatter(12, () => `<text x="${rnd(0, W)}" y="${rnd(60, H - 40)}" font-size="${rnd(34, 70)}" opacity=".85" class="sc-float" style="animation-delay:${rnd(0, 8)}s">${pick(['🐠', '🐟', '🐡', '🦑', '🐢', '🦀', '🐚', '🪼', '🐳'])}</text>`)}`,
+      `<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#90e0ef"/><stop offset="1" stop-color="#0096c7"/></linearGradient>`);
+  }
+  // Rymden: ljus pastellrymd (så att texten syns) med stjärnor, planeter och en raket
+  function rymd() {
+    const planet = () => { const x = rnd(60, W - 60), y = rnd(60, H - 60), r = rnd(30, 90), c = pick(['#ff6b6b', '#ffd166', '#06d6a0', '#a06cd5', '#4cc9f0']);
+      return `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>${Math.random() < .5 ? `<ellipse cx="${x}" cy="${y}" rx="${r * 1.7}" ry="${r * .35}" fill="none" stroke="#fff" stroke-width="4" opacity=".7" transform="rotate(-20 ${x} ${y})"/>` : ''}`; };
+    return svg(`<rect width="${W}" height="${H}" fill="url(#space)"/>
+      ${scatter(220, () => `<circle cx="${rnd(0, W)}" cy="${rnd(0, H)}" r="${rnd(1, 3.2)}" fill="${pick(['#7b2cbf', '#3a86ff', '#ffb703'])}" opacity="${rnd(.4, .9)}" class="sc-twinkle" style="animation-delay:${rnd(0, 6)}s"/>`)}
+      ${scatter(3, planet)}
+      ${scatter(5, () => `<text x="${rnd(0, W)}" y="${rnd(60, H)}" font-size="${rnd(40, 70)}" class="sc-float" style="animation-delay:${rnd(0, 8)}s">${pick(['🚀', '🛸', '🛰️', '☄️', '👩‍🚀', '🌙'])}</text>`)}`,
+      `<radialGradient id="space" cx=".3" cy=".3" r="1"><stop offset="0" stop-color="#f1ecff"/><stop offset=".6" stop-color="#cdd3ff"/><stop offset="1" stop-color="#a9b4f5"/></radialGradient>`);
+  }
+  // Djungeln: lager av stora blad i starka gröna toner, lianer och djur
+  function djungel() {
+    const leaf = () => { const x = rnd(-50, W + 50), y = rnd(-50, H + 50), s2 = rnd(1, 2.6);
+      return `<path d="M0 0 C 30 -50 110 -50 150 0 C 110 50 30 50 0 0 Z M0 0 L150 0" fill="${pick(['#2d6a4f', '#40916c', '#52b788', '#74c69d', '#1b4332'])}" stroke="#081c15" stroke-opacity=".3" transform="translate(${x} ${y}) rotate(${rnd(0, 360)}) scale(${s2})"/>`; };
+    return svg(`<rect width="${W}" height="${H}" fill="#d8f3dc"/>${scatter(45, leaf)}
+      ${scatter(6, () => { const x = rnd(0, W); return `<path d="M${x} 0 q40 200 -10 400 t20 400" fill="none" stroke="#6b4423" stroke-width="6" opacity=".7"/>`; })}
+      ${scatter(9, () => `<text x="${rnd(0, W)}" y="${rnd(60, H)}" font-size="${rnd(40, 70)}">${pick(['🦜', '🐒', '🐸', '🦋', '🐍', '🐆', '🌺', '🦥'])}</text>`)}`);
+  }
+  // Konfetti: glada färger och serpentiner
+  function konfetti() {
+    const cs = ['#ff006e', '#fb5607', '#ffbe0b', '#8338ec', '#3a86ff', '#06d6a0'];
+    return svg(`<rect width="${W}" height="${H}" fill="#fff7e6"/>
+      ${scatter(140, () => { const x = rnd(0, W), y = rnd(0, H); return `<rect x="${x}" y="${y}" width="${rnd(8, 18)}" height="${rnd(4, 9)}" fill="${pick(cs)}" transform="rotate(${rnd(0, 180)} ${x} ${y})" class="sc-float" style="animation-delay:${rnd(0, 8)}s"/>`; })}
+      ${scatter(10, () => { const x = rnd(0, W), y = rnd(0, H); return `<path d="M${x} ${y} q30 -30 60 0 t60 0 t60 0" fill="none" stroke="${pick(cs)}" stroke-width="5" stroke-linecap="round"/>`; })}
+      ${scatter(8, () => `<text x="${rnd(0, W)}" y="${rnd(60, H)}" font-size="${rnd(40, 64)}">${pick(['🎈', '🎉', '🎊', '😂', '🥳', '🎭'])}</text>`)}`);
   }
 
   // Geografi: gradnät, kompassros och flyglinjer mellan slumpade punkter
@@ -104,8 +174,8 @@ const SCENES = (() => {
     return svg(`<rect width="${W}" height="${H}" fill="#f7f5ef"/>${scatter(30, () => `<text x="${rnd(0, W)}" y="${rnd(40, H)}" font-size="${rnd(30, 90)}" fill="${pick(['#b5893c', '#8a6d3b', '#c44'])}" opacity="${rnd(.08, .2)}" font-family="serif" transform="rotate(${rnd(-20, 20)} ${rnd(0, W)} ${rnd(0, H)})">${pick(['?', '!', '?', '🔍', '❓'])}</text>`)}`);
   }
 
-  return { hem, geografi, sprak, historia, matte, fysik, zoologi, matlagning, bygg, bluff,
-    grammatik: sprak, grannsprak: sprak, vadvisste: historia, fulknep: bluff, meningar: sprak, hurvetvi: fysik, rita: matte, biologi: zoologi, kroppen: zoologi, mekanik: bygg, skamt: bluff, smalltalk: matlagning, spelteori: bluff, algoritmer: matte, webb: bygg, kemi: fysik, ekonomi: matte, samhalle: historia, konturer: geografi, celler: zoologi, vardagsmatte: matte, kedjor: bygg, felsokning: bygg, uppskatta: matte, hogrelagre: geografi };
+  return { hem, geografi, sprak, historia, matte, fysik, zoologi, matlagning, bygg, bluff, skattkarta, hav, rymd, djungel, konfetti,
+    grammatik: sprak, grannsprak: sprak, vadvisste: skattkarta, fulknep: bluff, meningar: sprak, hurvetvi: skattkarta, rita: matte, biologi: djungel, kroppen: zoologi, mekanik: bygg, skamt: konfetti, smalltalk: konfetti, spelteori: konfetti, algoritmer: matte, webb: bygg, kemi: rymd, ekonomi: matte, samhalle: historia, konturer: skattkarta, celler: hav, vardagsmatte: matte, kedjor: bygg, felsokning: bygg, uppskatta: matte, hogrelagre: rymd };
 })();
 
 function setScene(name) {

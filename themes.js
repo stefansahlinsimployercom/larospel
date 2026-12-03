@@ -4,8 +4,9 @@
 // Ersätter setScene() från scenes.js. Använder SCENES, Store, esc, gameToast.
 
 const THEME_PATTERNS = { stjarnor: '✨ Stjärnhimmel', bubblor: '🫧 Bubblor', rutnat: '📐 Rutnät', vagor: '🌊 Vågor', pergament: '📜 Pergament', inget: '⬜ Bara färg och emoji' };
-const SCENE_NAMES = { hem: '🏦 Valvet', geografi: '🗺️ Sjökort', sprak: '🔤 Bokstäver', historia: '📜 Pergament och tidslinje', matte: '📐 Rutat papper',
-  fysik: '⚛️ Atomer och vågor', zoologi: '🍃 Blad och tassar', matlagning: '🍳 Rutig duk', bygg: '📘 Ritning', bluff: '❓ Frågetecken' };
+const SCENE_NAMES = { hem: '💰 Skattkammaren', geografi: '🗺️ Sjökort', sprak: '🔤 Bokstäver', historia: '📜 Pergament och tidslinje', matte: '📐 Rutat papper',
+  fysik: '⚛️ Atomer och vågor', zoologi: '🍃 Blad och tassar', matlagning: '🍳 Rutig duk', bygg: '📘 Ritning', bluff: '❓ Frågetecken',
+  skattkarta: '🏴‍☠️ Skattkarta', hav: '🐠 Havsdjupet', rymd: '🚀 Rymden', djungel: '🌴 Djungeln', konfetti: '🎉 Konfetti' };
 const Themes = {
   KEY: 'larospel-themes',
   all() { try { const a = JSON.parse(localStorage.getItem(this.KEY)); if (Array.isArray(a)) return a; } catch {} return []; },

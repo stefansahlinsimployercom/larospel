@@ -650,7 +650,7 @@ body.admin header { box-shadow: inset 0 -4px 0 #ffd84d; }
 
 /* Bakgrunder per sida (scenes.js) */
 #scene { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
-#scene svg { width: 100%; height: 100%; display: block; opacity: .55; }
+#scene svg { width: 100%; height: 100%; display: block; opacity: .72; filter: saturate(1.35); }
 body.has-scene { background: #f4f5f7; }
 body.has-scene main h2, body.has-scene main .legend, body.has-scene main > p { text-shadow: 0 0 6px #fff, 0 0 12px #fff; }
 .sc-spin { animation: sc-spin 60s linear infinite; }
