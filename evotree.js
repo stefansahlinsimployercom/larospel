@@ -33,6 +33,21 @@ function showEvoTree(track) {
   app.querySelector('.back').onclick = () => showEvoTrack(track);
 }
 
+// Fria bilder från Wikimedia Commons på korten (picFor/picCredit i picquiz.js). Emojin står kvar om bild saknas.
+function evoPics(st, animals) {
+  if (typeof picFor !== 'function') return;
+  animals.filter(a => a.w).forEach(a => picFor(a).then(pic => {
+    const c = pic && st.querySelector(`.evocard[data-n="${CSS.escape(a.n)}"]`);
+    if (c) c.querySelector('span').outerHTML = `<img src="${esc(pic.src)}" alt="${esc(a.n)}" loading="lazy">`;
+  }));
+}
+// Fotograf och licens visas efter svaret (attribution enligt bildernas licenser)
+function evoCredits(st, animals) {
+  if (typeof picFor !== 'function') return;
+  Promise.all(animals.map(a => a.w ? picFor(a) : null)).then(pics => Promise.all(pics.map((p, k) => p ? picCredit(p).then(c => `<a href="${p.page}" target="_blank" rel="noopener">${esc(animals[k].n)}</a>: ${c}`) : null)))
+    .then(cs => { const el = st.querySelector('.evocred'); if (el) el.innerHTML = cs.filter(Boolean).join(' · '); });
+}
+
 function playEvo(track, onBack) {
   stopTimer();
   const leaves = evoLeaves(track.tree), L = n => leaves.find(x => x.n === n);
@@ -53,6 +68,7 @@ function playEvo(track, onBack) {
     const q = qs[i], three = shuffle([...q.pair, q.odd]);
     st.innerHTML = `<p class="center">Två av djuren är närmare släkt med varandra. <strong>Vilket är udda?</strong></p>
       <div class="evorow">${three.map(x => `<button class="evocard" data-n="${esc(x.n)}"><span>${x.e}</span><strong>${esc(x.n)}</strong><em>${esc(x.lat)}</em></button>`).join('')}</div><div id="evmsg"></div>`;
+    evoPics(st, three);
     st.querySelectorAll('.evocard').forEach(b => b.onclick = () => {
       const ok = b.dataset.n === q.odd.n, lca = evoLca(q.pair[0], q.pair[1]).node, all = evoLca(q.pair[0], q.odd).node;
       results.push(ok);
@@ -61,7 +77,8 @@ function playEvo(track, onBack) {
       app.querySelector('#evsc').textContent = `${results.filter(Boolean).length}/${qs.length}`;
       st.querySelector('#evmsg').innerHTML = `<div class="rnote ${ok ? 'ok' : 'bad'}"><strong>${ok ? '✅ Rätt!' : `❌ Udda är ${esc(q.odd.n)}.`}</strong>
         ${esc(q.pair[0].n)} och ${esc(q.pair[1].n)} hör båda till <strong>${esc(lca.n)}</strong> <em>(${esc(lca.lat)})</em> – ${esc(q.odd.n)} delar bara gruppen <strong>${esc(all.n)}</strong> med dem.
-        ${fact ? `<br>💡 ${esc(fact)}` : ''}<br><button class="btn" id="evn">${i + 1 < qs.length ? 'Nästa →' : 'Se resultatet →'}</button></div>`;
+        ${fact ? `<br>💡 ${esc(fact)}` : ''}<div class="small evocred"></div><button class="btn" id="evn">${i + 1 < qs.length ? 'Nästa →' : 'Se resultatet →'}</button></div>`;
+      evoCredits(st, three);
       const nb = st.querySelector('#evn'); nb.focus();
       nb.onclick = () => { i++; i < qs.length ? show() : finish(); };
     });

@@ -24,7 +24,10 @@ async function picCredit(pic) {
     const j = await (await fetch(`https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=imageinfo&iiprop=extmetadata&titles=File:${encodeURIComponent(pic.file)}`)).json();
     const md = Object.values(j.query.pages)[0].imageinfo[0].extmetadata;
     const strip = h => new DOMParser().parseFromString(h || '', 'text/html').body.textContent.trim();
-    return `Bild: ${esc(strip(md.Artist?.value) || 'okänd')} · ${esc(md.LicenseShortName?.value || 'fri licens')}`;
+    const all = strip(md.Artist?.value) || 'okänd', lines = all.split(/\n+/);   // collage: många rader → första + "m.fl."
+    let who = lines[0].trim();
+    if (who.length > 60) who = who.slice(0, 57) + '…'; else if (lines.length > 1) who += ' m.fl.';
+    return `Bild: ${esc(who)} · ${esc(md.LicenseShortName?.value || 'fri licens')}`;
   } catch { return 'Bild: Wikimedia Commons'; }
 }
 
