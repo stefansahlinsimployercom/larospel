@@ -68,6 +68,7 @@ Se även [DESIGNPRINCIPER.md](../DESIGNPRINCIPER.md).
 32. **Fler ordlistor (27 nov 2026):** tre nya språkkategorier på alla sex språk – fraser & hälsningar (12 ord), frågeord & småord (14) och månader & årstider (16).
 54. **Speltempo och fler fulknep (3 dec 2026):** ett reglage i sidhuvudet (🐢 0,5× – 🐇 2×, sparas per spelare) styr tempot i hela portalen: hur fort sorteringskorten faller och hur lång tid man får i ordquiz, årtal, kinesiska tecken, matte och Snabbtänkt (`speed.js`). Fulknep har fått 24 nya kort och en tredje uppsättning, *Retoriska knep* (falsk auktoritet, känsloappell, falsk orsak, cirkelresonemang, laddad fråga, det har alltid varit så) – `quizzes/fulknep-mer.js`.
 55. **Högre eller lägre? växer (3 dec 2026):** sex nya kategorier – *Varmt och kallt*, *Djupt vatten*, *Sveriges sjöar*, *Djurens livslängd*, *Kroppen i siffror* och *Mått i sporten* – plus fler berg, byggnader och floder (`quizzes/hogrelagre-mer.js`).
+56. **Fler sorteringskort (3 dec 2026):** 75 nya kort i spelteori, algoritmer, webb, kemi (bl.a. rubidium, strontium, brom, xenon, rost, stål), ekonomi, celler och kroppen – de minsta sorteringsspelen har ungefär fördubblats (`quizzes/sortera-mer.js`).
 
 ## Viktiga beslut och lärdomar
 
