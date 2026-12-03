@@ -107,6 +107,8 @@ Knappen med din emoji i sidhuvudet byter spelare. Varje spelare har sin egen pro
 - `quizzes/nobel.js` – Nobelpriset som kategori i Historia
 - `quizzes/celler.js` – Celler och växter
 - `move.js` – flytta progress till annan enhet (länk/QR)
+- `ptools.js` – progressverktyg per ämne (kör igen, töm med ångra, statistik)
+- `quizzes/sprak-mer.js`, `quizzes/historia-mer.js` – fler ordlistor och historiska händelser
 - `mathtpl-core.js` + `quizzes/mattemallar.js` + `mathtpl.js` – mattemallar som data, Vardagsmatte och AI-sidan
 - `tagger.js` – "välj alla som stämmer" (Mekanik, Skämtets anatomi)
 - `samtida.js` – Samtida? (personer och händelser)

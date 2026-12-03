@@ -826,3 +826,9 @@ button.chip:hover { background: #dfe4ec; }
 .mvurl { width: 100%; max-width: 420px; font: inherit; font-size: .8rem; padding: 6px; border: 1px solid #dfe4ec; border-radius: 6px; }
 .mtpaste { width: 100%; min-height: 140px; font: .85rem monospace; padding: 8px; border: 1px solid #dfe4ec; border-radius: 8px; box-sizing: border-box; }
 .mtform input { font: inherit; font-size: 1.2rem; width: 140px; padding: 6px 10px; border: 2px solid #dfe4ec; border-radius: 8px; }
+/* Progressverktyg per ämne */
+.ptools { margin: 24px 0 8px; border-top: 1px solid #e6e9ef; padding-top: 8px; }
+.ptools summary { cursor: pointer; color: #667; font-size: .9rem; }
+.pttable { width: 100%; border-collapse: collapse; font-size: .85rem; margin: 6px 0; }
+.pttable th, .pttable td { text-align: left; padding: 4px 6px; border-bottom: 1px solid #eef0f4; }
+.ptbtns { white-space: nowrap; }

@@ -255,7 +255,13 @@ function showHome() {
   });
 }
 
+// Ämnessidan + (tillval) progressverktyg längst ner (ptools.js)
 function showTrack(track) {
+  const r = showTrackPage(track);
+  if (typeof addProgressTools === 'function') addProgressTools(track);
+  return r;
+}
+function showTrackPage(track) {
   stopTimer();
   if (typeof setScene === 'function') setScene(track.id);
   if (track.type === 'events') return showEventsTrack(track);
