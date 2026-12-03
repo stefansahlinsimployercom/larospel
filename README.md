@@ -39,6 +39,10 @@ python server.py
 | ♟️ **Spelteori** | Vilken mekanism slår till? Fångarnas dilemma, allmänningens tragedi, fripassagerare, kycklingrace, samordning, signalering |
 | 🧮 **Algoritmerna som formar världen** | Var används Fourier, kortaste vägen, PageRank, Bayes, gradientnedstigning och RSA? |
 | 🌐 **Webbutveckling** | Vem gör vad när du öppnar en sida – och vad betyder statuskoderna? |
+| ⚗️ **Kemi** | Grundämnenas familjer; grundämne, förening eller blandning? |
+| 💰 **Ekonomi** | Vad händer med priset? Inflation, ränta, BNP och skatt |
+| 🏛️ **Samhälle** | I påhittade Zorbia: fakta/modell/värdering, Stålmannen och Politisk labyrint |
+| 🗺️ **Konturer** | Känn igen landet på formen |
 | 🦁 **Zoologi** | Sorteringsspel – fallande kort dras till rätt korg (djurgrupper, världsdelar) |
 | 🗺️ **Geografi** | Klicka på världskartan med zoom, tre noggrannhetsnivåer |
 | 🍳 **Matlagning** | Klassiska recept i fyra steg + "Vad gick fel?"-felsökning |
@@ -95,7 +99,9 @@ Knappen med din emoji i sidhuvudet byter spelare. Varje spelare har sin egen pro
 - `i18n.js` – engelskt gränssnitt (knappen EN/SV)
 - `juice.js` – spelglädje: konfetti och ljud (🔊 av/på)
 - `smalltalk.js` – Smalltalker
-- `quizzes/spelteori.js`, `quizzes/algoritmer.js`, `quizzes/webb.js` – sorteringsspår (prototyper)
+- `quizzes/spelteori.js`, `quizzes/algoritmer.js`, `quizzes/webb.js`, `quizzes/kemi.js`, `quizzes/ekonomi.js` – sorteringsspår (prototyper)
+- `civics.js` + `quizzes/samhalle.js` – Samhälle (Zorbia): Stålmannen, Politisk labyrint
+- `konturer.js` + `quizzes/konturer.js` – Konturer
 - `tagger.js` – "välj alla som stämmer" (Mekanik, Skämtets anatomi)
 - `samtida.js` – Samtida? (personer och händelser)
 - `evotree.js` – Biologi: släktträdet

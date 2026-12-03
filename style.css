@@ -808,3 +808,18 @@ body.no-motion .sc-spin, body.no-motion .sc-twinkle, body.no-motion .sc-float, b
 .vopt.meh { border-color: #e0b84a; background: #fff8e1; }
 .stammo { background: #fff; border-left: 4px solid #ffcf4a; border-radius: 8px; padding: 10px 14px; margin: 10px 0; }
 .stq { margin-top: 6px; font-weight: 600; color: #2b3a55; }
+
+/* Samhälle: politisk labyrint */
+.mzpath { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin: 6px 0; font-size: .85rem; }
+.mzdim { display: flex; align-items: center; gap: 8px; margin: 6px 0; font-size: .85rem; }
+.mzdim span { width: 90px; } .mzdim span:last-child { text-align: right; }
+.mzbar { flex: 1; height: 8px; background: linear-gradient(90deg, #dfe4ec, #b9c3d3, #dfe4ec); border-radius: 4px; position: relative; }
+.mzbar i { position: absolute; top: -4px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: #2b3a55; }
+.mzstep { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid #e6e9ef; }
+.mzideas { display: flex; flex-wrap: wrap; gap: 6px; }
+/* Konturer */
+.ctshape { display: block; width: 100%; max-width: 420px; height: 280px; margin: 10px auto; }
+.ctshape path { fill: #2b3a55; fill-rule: evenodd; }
+button.chip { border: 0; cursor: pointer; font: inherit; color: #2b3a55; }
+button.chip:hover { background: #dfe4ec; }
+.mzstep button { white-space: nowrap; flex-shrink: 0; }

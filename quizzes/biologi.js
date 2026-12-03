@@ -46,5 +46,3 @@
     'Lax|Lungfisk': 'Benfiskarna (inklusive oss fyrfotadjur!) är en egen gren – hajarna med broskskelett skildes av ännu tidigare.',
   },
 });
-// Platshållare för ämnen som kommer (visas som "Kommer snart")
-['kemi|Kemi|⚗️', 'ekonomi|Ekonomi|💰'].forEach(s => { const [id, name, icon] = s.split('|'); window.TRACKS.push({ id, name, icon, type: 'soon' }); });
