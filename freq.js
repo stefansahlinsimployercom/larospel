@@ -2,7 +2,7 @@
 // Frekvenslistorna hämtas bara när vyn öppnas: FrequencyWords (Hermit Dave), byggda på filmundertexter (OpenSubtitles), CC BY-SA 4.0.
 // Använder TRACKS, Store, KNOWN_AT, getPair, wordKey, pairKey, alts, buildVocabQuiz, startVocab, card, esc, stopTimer.
 
-const FREQ_CODE = { sv: 'sv', en: 'en', es: 'es', pt: 'pt', ru: 'ru', zh: 'zh_cn', de: 'de', fr: 'fr', it: 'it', da: 'da', nb: 'no' };
+const FREQ_CODE = { sv: 'sv', en: 'en', es: 'es', pt: 'pt', ru: 'ru', zh: 'zh_cn', de: 'de', fr: 'fr', it: 'it', da: 'da', nb: 'no', nl: 'nl', pl: 'pl' };
 const freqCache = new Map();
 async function loadFreq(lang) {
   if (freqCache.has(lang)) return freqCache.get(lang);

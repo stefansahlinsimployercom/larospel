@@ -109,6 +109,7 @@ Knappen med din emoji i sidhuvudet byter spelare. Varje spelare har sin egen pro
 - `move.js` – flytta progress till annan enhet (länk/QR)
 - `ptools.js` – progressverktyg per ämne (kör igen, töm med ångra, statistik)
 - `quizzes/sprak-mer.js`, `quizzes/historia-mer.js` – fler ordlistor och historiska händelser
+- `quizzes/sprak-nlpl.js` – holländska och polska på alla ord
 - `mathtpl-core.js` + `quizzes/mattemallar.js` + `mathtpl.js` – mattemallar som data, Vardagsmatte och AI-sidan
 - `tagger.js` – "välj alla som stämmer" (Mekanik, Skämtets anatomi)
 - `samtida.js` – Samtida? (personer och händelser)

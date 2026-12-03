@@ -30,9 +30,21 @@
     "l'albero": "Maskulinum – l' framför vokal.", 'la città': 'Ord på -tà är femininum.',
     'день': 'Undantag: slutar på -ь och är maskulinum.', 'ночь': 'Slutar på -ь och är femininum.', 'дверь': 'Slutar på -ь och är femininum.',
     'папа': 'Undantag: slutar på -а men är maskulinum – det är en man.',
+    'het meisje': 'Diminutiver på -je är alltid het – även om det är en flicka.', 'het huisje': 'Diminutiver på -je är alltid het (het huis → het huisje).',
+    'het eten': 'Verb som substantiv är het: eten (äta) → het eten (maten).', 'het museum': 'Ord på -um är het.',
+    'de man': 'Personer är oftast de-ord.', 'de vrouw': 'Personer är oftast de-ord.', 'het kind': 'Undantag: ett barn – het kind (som på svenska!).',
+    'tata': 'Undantag: slutar på -a men är maskulinum – det är en man.', 'mężczyzna': 'Undantag: slutar på -a men är maskulinum – det betyder man.',
+    'noc': 'Slutar på konsonant men är femininum.', 'mysz': 'Slutar på konsonant men är femininum.',
+    'imię': 'Ord på -ę är neutrum.', 'zwierzę': 'Ord på -ę är neutrum.',
+    'o planeta': 'Undantag: slutar på -a men är maskulinum.', 'o idioma': 'Ord på -ma från grekiskan är o.', 'o sistema': 'Ord på -ma från grekiskan är o.', 'o clima': 'Ord på -ma från grekiskan är o.',
+    'a foto': 'Undantag: slutar på -o men är femininum (kortform av a fotografia).', 'a tribo': 'Undantag: slutar på -o men är femininum.',
+    'a viagem': 'Ord på -gem är a.', 'a mensagem': 'Ord på -gem är a.', 'a garagem': 'Ord på -gem är a.',
+    'a estação': 'Ord på -ção är a.', 'a canção': 'Ord på -ção är a.', 'a informação': 'Ord på -ção är a.', 'a televisão': 'Ord på -são är a.',
+    'a liberdade': 'Ord på -dade är a.', 'a verdade': 'Ord på -dade är a.', 'a água': 'Femininum – a água (vattnet).',
+    'o coração': 'Undantag: slutar på -ão men är maskulinum.', 'a gente': 'a gente = "vi/man" i vardagligt tal – grammatiskt femininum.',
   };
   // "ett hus" → { n: 'hus', why: 'ett hus. …' }. Ryska skrivs utan artikel.
-  const strip = s => s.replace(/^(en|ett|der|die|das|le|la|el|il|lo|o|a)\s+/i, '').replace(/^l'/, '');
+  const strip = s => s.replace(/^(en|ett|der|die|das|de|het|le|la|el|il|lo|o|a)\s+/i, '').replace(/^l'/, '');
   const set = (id, name, icon, desc, baskets) => ({
     id, name, icon, desc,
     baskets: baskets.map(([bid, bname, bicon]) => ({ id: bid, name: bname, icon: bicon })),
@@ -71,9 +83,20 @@
           ['f', 'femininum (la)', '🔴', 'la casa, la sedia, la porta, la strada, la luna, la madre, la sorella, la mela, la settimana, la notte, la chiave, la finestra, la mano, la città'],
         ]),
       set('pt-genus', 'Portugisiska: o eller a?', '📓',
-        'Tips: -o är oftast o och -a oftast a – men se upp för undantagen.', [
-          ['o', 'o (maskulinum)', '🔵', 'o cão, o gato, o livro, o pão, o sol, o carro, o irmão, o pai, o mês, o céu, o dia, o mapa, o problema'],
-          ['a', 'a (femininum)', '🔴', 'a casa, a mesa, a cadeira, a porta, a rua, a cidade, a lua, a mãe, a irmã, a maçã, a semana, a flor, a noite, a mão'],
+        'Tips: -o är oftast o och -a oftast a – men se upp för undantagen. -ção, -dade, -gem och -são är a. -ma från grekiskan är o.', [
+          ['o', 'o (maskulinum)', '🔵', 'o cão, o gato, o livro, o pão, o sol, o carro, o irmão, o pai, o mês, o céu, o dia, o mapa, o problema, o homem, o menino, o filho, o avô, o amigo, o professor, o médico, o leite, o café, o queijo, o peixe, o ovo, o arroz, o açúcar, o sal, o vinho, o copo, o prato, o garfo, o quarto, o avião, o barco, o trem, o hotel, o mar, o rio, o lago, o vento, o país, o coração, o olho, o braço, o pé, o dente, o nariz, o cabelo, o tempo, o ano, o nome, o trabalho, o dinheiro, o telefone, o computador, o jogo, o planeta, o idioma, o sistema, o clima, o sofá, o chá'],
+          ['a', 'a (femininum)', '🔴', 'a casa, a mesa, a cadeira, a porta, a rua, a cidade, a lua, a mãe, a irmã, a maçã, a semana, a flor, a noite, a mão, a mulher, a menina, a filha, a avó, a amiga, a professora, a água, a carne, a fruta, a laranja, a sopa, a manteiga, a cerveja, a garrafa, a colher, a faca, a cozinha, a cama, a janela, a parede, a escola, a praia, a montanha, a árvore, a chuva, a neve, a estrela, a cabeça, a boca, a orelha, a perna, a cor, a dor, a viagem, a mensagem, a garagem, a estação, a canção, a informação, a televisão, a liberdade, a verdade, a foto, a tribo, a ponte, a gente'],
+        ]),
+      set('nl-genus', 'Holländska: de eller het?', '📒',
+        'Tips: ungefär två av tre ord är de-ord. Alla diminutiver på -je är het (het meisje). Verb som används som substantiv är het (het eten). Personer är oftast de.', [
+          ['de', 'de', '🔵', 'de hond, de kat, de tafel, de stoel, de deur, de straat, de stad, de auto, de boom, de zon, de maan, de vriend, de vrouw, de man, de appel, de sleutel, de week, de bloem, de vogel, de vis, de koffie, de school, de fiets, de trein, de koe, de kaas, de melk, de soep, de keuken, de lamp'],
+          ['het', 'het', '🟢', 'het huis, het boek, het raam, het water, het brood, het kind, het meisje, het jaar, het land, het bed, het oog, het oor, het hart, het hoofd, het paard, het konijn, het schaap, het ei, het vlees, het station, het hotel, het vliegtuig, het strand, het geld, het weer, het eten, het huisje, het museum, het meer, het bos'],
+        ]),
+      set('pl-genus', 'Polska: vilket genus?', '📕',
+        'Tips: slutar ordet på konsonant är det oftast maskulinum, på -a femininum och på -o, -e eller -ę neutrum. Men män på -a (tata, mężczyzna) är maskulinum, och vissa ord på konsonant är femininum (noc, mysz).', [
+          ['m', 'maskulinum', '🔵', 'dom, pies, kot, stół, chleb, samochód, ptak, syn, brat, ojciec, dzień, ser, klucz, las, pociąg, rower, tata, mężczyzna'],
+          ['f', 'femininum', '🔴', 'książka, kobieta, matka, ulica, woda, ryba, noc, rzeka, mysz, góra, siostra, kawa, herbata, lampa, ręka, szkoła'],
+          ['n', 'neutrum', '🟢', 'okno, mleko, drzewo, jabłko, słońce, morze, miasto, dziecko, serce, oko, ucho, jajko, łóżko, krzesło, imię, zwierzę'],
         ]),
       set('ru-genus', 'Ryska: vilket genus?', '📔',
         'Tips: konsonant på slutet = maskulinum, -а/-я = femininum, -о/-е = neutrum. -ь kan vara båda.', [

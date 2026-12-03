@@ -22,7 +22,7 @@ const EN = {
   'Från': 'From', 'Till': 'To', '⇄ Vänd': '⇄ Flip', 'Träna bara ord jag inte kan': "Only practise words I don't know", 'Bara ord jag inte kan': "Only words I don't know",
   'Träna bara det jag inte kan': "Only practise what I don't know", 'Träna mest på det jag inte kan': "Practise mostly what I don't know",
   'Svenska': 'Swedish', 'Engelska': 'English', 'Spanska': 'Spanish', 'Portugisiska': 'Portuguese', 'Tyska': 'German', 'Franska': 'French', 'Italienska': 'Italian',
-  'Ryska': 'Russian', 'Kinesiska': 'Chinese', 'Danska': 'Danish', 'Norska': 'Norwegian', 'Visa språk:': 'Show languages:', 'Alla': 'All', 'Återställ': 'Reset',
+  'Ryska': 'Russian', 'Kinesiska': 'Chinese', 'Holländska': 'Dutch', 'Polska': 'Polish', 'Holländska: de eller het?': 'Dutch: de or het?', 'Polska: vilket genus?': 'Polish: which gender?', 'Danska': 'Danish', 'Norska': 'Norwegian', 'Visa språk:': 'Show languages:', 'Alla': 'All', 'Återställ': 'Reset',
   '➕ Lägg till ordlista': '➕ Add a word list', '📊 Vanligaste orden & nivå': '📊 Most common words & level', '🎯 Ordförråd för ett mål': '🎯 Vocabulary for a goal',
   'Vardagsord': 'Everyday words', 'Siffror 1–10': 'Numbers 1–10', 'Färger': 'Colours', 'Djur': 'Animals', 'Mat & dryck': 'Food & drink', 'Kroppen': 'The body',
   'Familjen': 'Family', 'Kläder': 'Clothes', 'Dagar & tid': 'Days & time', 'Väder & natur': 'Weather & nature', 'Vanliga verb': 'Common verbs', 'Motsatser': 'Opposites',
