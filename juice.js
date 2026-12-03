@@ -1,6 +1,7 @@
 // 🎉 Spelglädje: konfetti och ett kort, mjukt ljud när man lyckas. Ljudet skapas i webbläsaren (inga ljudfiler)
 // och slås av/på med 🔊-knappen i sidhuvudet (sparas). Konfetti visas inte för den som valt "minska rörelse".
-// Används än så länge i Högre eller lägre? – juice(ok, element, svit).
+// Spel kan anropa juice(ok, element, svit) direkt. Dessutom lyssnar en observatör längst ner på alla spel:
+// när ett svar markeras rätt/fel (klasserna ok/right/good resp. bad/wrong) eller en resultatskärm dyker upp.
 const SOUND_KEY = 'larospel-sound';
 const soundOn = () => { try { return localStorage.getItem(SOUND_KEY) !== 'off'; } catch { return true; } };
 let juiceCtx = null;
@@ -29,7 +30,9 @@ function confetti(el, n) {
     setTimeout(() => p.remove(), 1000);
   }
 }
+let lastJuice = 0;
 function juice(ok, el, streak = 0) {
+  lastJuice = Date.now();
   sfx(ok, ok && streak >= 3);
   if (ok) confetti(el, streak >= 3 ? 40 : 18);
   else if (el) { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
@@ -40,4 +43,41 @@ function juice(ok, el, streak = 0) {
   b.onclick = () => { try { localStorage.setItem(SOUND_KEY, soundOn() ? 'off' : 'on'); } catch {} paint(); if (soundOn()) sfx(true); };
   paint();
   document.querySelector('header .hbtns')?.prepend(b);
+})();
+
+// Spelglädje i alla spel, utan att varje motor behöver ändras.
+(() => {
+  const root = document.getElementById('app'); if (!root || !window.MutationObserver) return;
+  const OK = /\b(ok|right|good)\b/, BAD = /\b(bad|wrong)\b/;
+  let streak = 0, pend = null;
+  const flush = () => {
+    const p = pend; pend = null;
+    if (Date.now() - lastJuice < 400) return;   // spelet har redan firat själv
+    if (p.result) {
+      const m = p.result.textContent.match(/(\d+)\s*(?:av|\/)\s*(\d+)/), r = m && +m[2] ? +m[1] / +m[2] : null;
+      streak = 0; lastJuice = Date.now();
+      if (r == null || r >= 0.5) { sfx(true, r == null || r >= 0.8); confetti(p.result.querySelector('h2,h3,strong') || p.result, r != null && r >= 0.8 ? 60 : 20); }
+      return;
+    }
+    if (p.bad) { streak = 0; juice(false, p.bad); }
+    else if (p.ok) { streak++; juice(true, p.ok, streak); if (streak < 3) document.querySelectorAll('.confetti').forEach((c, i) => { if (i >= 8) c.remove(); }); }
+  };
+  const note = (k, el) => { if (!pend) { pend = {}; setTimeout(flush, 30); } if (!pend[k]) pend[k] = el; };
+  new MutationObserver(muts => muts.forEach(m => {
+    if (m.type === 'attributes') {
+      const el = m.target, was = m.oldValue || '', now = el.className;
+      if (typeof now !== 'string' || el === root || el.classList.contains('confetti')) return;
+      if (BAD.test(now) && !BAD.test(was)) note('bad', el);
+      else if (OK.test(now) && !OK.test(was)) note('ok', el);
+    } else m.addedNodes.forEach(n => {
+      if (n.nodeType !== 1) return;
+      const res = n.matches('.result') ? n : n.querySelector('.result');
+      if (res) note('result', res);
+      else if (m.target === root) return;   // hela sidor som ritas om (med varningsrutor) räknas inte
+      else if (n.matches('.rnote.bad')) note('bad', n);
+      else if (n.matches('.rnote.ok')) note('ok', n);
+    });
+  })).observe(root, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'], attributeOldValue: true });
+  // Ny sida = ny svit
+  new MutationObserver(() => { streak = 0; }).observe(root, { childList: true });
 })();

@@ -832,3 +832,8 @@ button.chip:hover { background: #dfe4ec; }
 .pttable { width: 100%; border-collapse: collapse; font-size: .85rem; margin: 6px 0; }
 .pttable th, .pttable td { text-align: left; padding: 4px 6px; border-bottom: 1px solid #eef0f4; }
 .ptbtns { white-space: nowrap; }
+.sttime { height: 6px; background: #e1e5ee; border-radius: 3px; overflow: hidden; margin: 6px 0; }
+.sttime div { height: 100%; width: 100%; background: linear-gradient(90deg, #ff6b6b, #ffcf4a, #2e9d5b); transition: width .1s linear; }
+.stlog { border-left: 3px solid #e1e5ee; padding-left: 10px; margin-bottom: 8px; font-size: .92em; color: #555; }
+.stlog .stme { color: #2b3a55; margin-bottom: 4px; }
+.stammo.season { border-left-color: #4ecdc4; }

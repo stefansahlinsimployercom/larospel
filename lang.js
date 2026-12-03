@@ -57,7 +57,7 @@ function playTiles(quiz, onBack, onFlip) {
   const showPin = () => Store.getSetting('zhPinyin') !== false;
   // Brickor: rätt tecken (första alternativet) + några lockande tecken från andra ord
   const right = quiz.items.map(it => it.tile);
-  const pool = TRACKS.find(t => t.id === 'sprak').categories.flatMap(c => c.words.map(w => alts(w.zh)[0]))
+  const pool = TRACKS.find(t => t.id === 'sprak').categories.flatMap(c => c.words.filter(w => w.zh).map(w => alts(w.zh)[0]))
     .filter(z => !right.some(r => zhChar(r) === zhChar(z)));
   const tiles = shuffle([...right, ...shuffle([...new Set(pool)]).slice(0, Math.min(4, Math.ceil(right.length / 3)))]);
   const used = new Set();

@@ -80,13 +80,16 @@ if (catIds.length) err('språk', `dubbla kategori-id:n: ${catIds.join(', ')}`);
 sprak.categories.forEach(c => {
   const where = `${sprak.id}:${c.id}`;
   if (!c.name || !c.icon || !c.words || !c.words.length) return err(where, 'saknar namn, ikon eller ord');
+  // langs = listan finns bara på vissa språk (t.ex. nya ord på svenska, engelska och portugisiska först)
+  const CL = c.langs || LANGS;
+  if (c.langs && (!c.langs.includes('sv') || c.langs.some(l => !LANGS.includes(l)))) err(where, `konstiga langs: ${c.langs.join(', ')}`);
   c.words.forEach(w => {
     words++;
-    LANGS.forEach(l => { if (!w[l] || !String(w[l]).trim()) err(where, `"${w.sv}" saknas på ${sprak.languages[l]}`); });
+    CL.forEach(l => { if (!w[l] || !String(w[l]).trim()) err(where, `"${w.sv}" saknas på ${sprak.languages[l]}`); });
     if (w.zh && !String(w.zh).split('/').every(x => /^[^|\s]+\|[^|]+$/.test(x))) err(where, `"${w.sv}": kinesiska ska skrivas tecken|pinyin (${w.zh})`);
   });
   // Samma ord två gånger på ett språk = två likadana frågor i quizet
-  LANGS.forEach(l => {
+  CL.forEach(l => {
     const first = c.words.map(w => String(w[l] || '').split('/')[0].trim().toLowerCase());
     const d = first.filter((x, i) => x && first.indexOf(x) !== i);
     if (d.length) err(where, `samma ord två gånger på ${sprak.languages[l]}: ${[...new Set(d)].join(', ')}`);
