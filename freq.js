@@ -63,7 +63,8 @@ async function showFreq(track) {
     if (!pick.length) return alert('Du kan redan alla spelets ord som finns i listan! 🎉');
     // Ett tillfälligt quiz – men progressen sparas på ordens vanliga platser
     const q = buildVocabQuiz(track, { id: 'vanligast', name: 'De vanligaste orden', icon: '📊', words: pick.map(x => x.w) }, from, to, false);
-    q.items.forEach((it, k) => { it.key = wordKey(track, pick[k].c, pick[k].w); });
+    const first = Object.keys(track.languages)[0], byWord = new Map(pick.map(x => [alts(x.w[first])[0], wordKey(track, x.c, x.w)]));
+    q.items.forEach(it => { const k = byWord.get(it.key.slice(it.key.indexOf('/') + 1)); if (k) it.key = k; });   // orden blandas – matcha på ordet
     q.rebuild = null;
     startVocab(q, () => showFreq(track));
   };

@@ -123,6 +123,7 @@ Knappen med din emoji i sidhuvudet byter spelare. Varje spelare har sin egen pro
 - `picquiz.js` – Känn igen bilden (Wikimedia Commons)
 - `themes.js` – Utseende: välj bakgrund, rörelse och egna teman
 - `freq.js` – ordfrekvens, vanligaste orden, uppskattad nivå och ordförråd för ett mål
+- `textcover.js` – 📖 Hur mycket av texten förstår jag? (färgmarkerad täckning, böjningar, förslag på ord och listor)
 - `etym.js` – ordets ursprung från Wiktionary i ⓘ-rutan (hämtas vid klick)
 - `eggs.js` – påskägg (dolda bedrifter) och samlingen
 - `nav.js` – webbläsarens bakåtknapp inne i spelet

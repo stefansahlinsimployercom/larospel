@@ -839,3 +839,13 @@ button.chip:hover { background: #dfe4ec; }
 .stammo.season { border-left-color: #4ecdc4; }
 #speedsel { background: none; border: 1px solid #fff6; color: #fff; border-radius: 6px; padding: 5px 4px; font: inherit; cursor: pointer; }
 #speedsel option { color: #000; }
+
+/* 📖 Textkoll (textcover.js) */
+.tcbox { background: #fff; border: 1px solid #dde3ea; border-radius: 10px; padding: 14px 16px; line-height: 1.9; white-space: pre-wrap; max-height: 420px; overflow: auto; }
+.tc-k { background: #c9f2d4; border-radius: 4px; padding: 0 2px; }
+.tc-l { background: #ffe9a8; border-radius: 4px; padding: 0 2px; }
+.tc-u { background: #ffd0d0; border-radius: 4px; padding: 0 2px; }
+.tc-n { background: #e6e8ec; color: #555; border-radius: 4px; padding: 0 2px; }
+.tc-b { text-decoration: underline dotted #2b7a3f; text-underline-offset: 3px; }
+.tclist { display: flex; flex-wrap: wrap; gap: 6px; }
+#tctext { width: 100%; box-sizing: border-box; margin-top: 8px; font: inherit; }
