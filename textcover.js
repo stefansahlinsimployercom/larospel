@@ -144,6 +144,99 @@ function showTextCover(track) {
     const play = out.querySelector('#tcplay');
     if (play) play.onclick = () => train(topW.slice(0, 20).map(x => x.h), 'Ord ur din text', '📖');
     out.querySelectorAll('[data-c]').forEach(b => { const x = topC[+b.dataset.c]; b.onclick = () => train([...x.words.values()], x.c.name, x.c.icon); });
+    if (lang === 'sv') { const h = document.createElement('h3'), sub = document.createElement('div'); h.textContent = '🧠 Saker från spelets andra ämnen i texten'; out.append(h, sub); tcConceptRender(sub, text); }
+  };
+}
+
+// ---------- 🧠 Ämneskunskap i en text: vilka saker från spelets ALLA ämnen nämns, och kan du dem? ----------
+// Bygger på kunskapskartans inventering (samma lägen: kan / repetera / på gång / inte än).
+// Bara korta namn (1–3 ord) används – platser, djur, organ, begrepp, företag, byggdelar … – inte hela meningar.
+const TC_STATE = { known: ['tc-k', '✅ Du kan'], due: ['tc-d', '🔁 Dags att repetera'], half: ['tc-l', '🟡 På gång'], none: ['tc-o', '⬜ Finns i spelet, inte spelat än'] };
+const TC_RANK = { known: 3, due: 2, half: 1, none: 0 };
+const TC_SKIP = ['grammatik', 'grannsprak', 'meningar', 'fulknep'];
+function tcConceptIndex() {
+  const out = new Map();   // normaliserad fras → [{ label, state, track, area }]
+  if (typeof knowledgeInventory !== 'function') return out;
+  knowledgeInventory().forEach(x => {
+    if (x.track.languages || TC_SKIP.includes(x.track.id)) return;   // språk sköts av ordkollen; grammatikens ordlistor är inga ämnesbegrepp
+    x.areas.forEach(a => a.items.forEach(i => {
+      if (i.state === 'soon' || /[:→?!]/.test(i.label)) return;
+      const name = i.label.replace(/\s*\(.*?\)\s*/g, ' ').trim();
+      const toks = name.toLowerCase().match(TC_RE) || [];
+      if (!toks.length || toks.length > 3 || name.length < 3) return;
+      const k = toks.join(' ');
+      (out.get(k) || out.set(k, []).get(k)).push({ label: name, state: i.state, track: x.track, area: a.name });
+    }));
+  });
+  return out;
+}
+
+// Hitta fraserna i texten (längsta först, böjda svenska former för enstaka ord)
+function tcConcepts(text) {
+  const idx = tcConceptIndex(), words = [];
+  let m; TC_RE.lastIndex = 0;
+  while ((m = TC_RE.exec(text))) words.push({ s: m.index, e: m.index + m[0].length, t: m[0].toLowerCase() });
+  const single = new Map();   // ordstam → fras (bara enkla ord, minst 4 bokstäver)
+  idx.forEach((v, k) => { if (!k.includes(' ') && k.length >= 3) tcStems(k, 'sv').forEach(s => single.has(s) || single.set(s, k)); });
+  const hits = [];
+  for (let i = 0; i < words.length; i++) {
+    let found = null;
+    for (let n = 3; n >= 1 && !found; n--) {
+      if (i + n > words.length) continue;
+      const k = words.slice(i, i + n).map(w => w.t).join(' ');
+      if (idx.has(k)) found = { k, n, bent: false };
+      else if (n === 1 && k.length >= 4) { const s = tcStems(k, 'sv').find(x => single.has(x)); if (s) found = { k: single.get(s), n, bent: true }; }
+    }
+    if (found) {
+      const items = idx.get(found.k), best = items.reduce((a, b) => (TC_RANK[b.state] > TC_RANK[a.state] ? b : a));
+      hits.push({ s: words[i].s, e: words[i + found.n - 1].e, bent: found.bent, best });
+      i += found.n - 1;
+    }
+  }
+  return hits;
+}
+
+// Visa resultatet i en låda och koppla knapparna (ett klick på ett ämne öppnar det)
+function tcConceptRender(box, text) {
+  const hits = tcConcepts(text);
+  if (!hits.length) { box.innerHTML = '<p class="small">Hittade inga saker från spelets ämnen i texten.</p>'; return; }
+  let html = '', last = 0;
+  hits.forEach(h => {
+    const b = h.best, [cls, lbl] = TC_STATE[b.state];
+    html += esc(text.slice(last, h.s)) + `<span class="${cls}${h.bent ? ' tc-b' : ''}" title="${esc(`${lbl}: ${b.label} – ${b.track.icon} ${b.track.name} › ${b.area}${h.bent ? ' · böjd form' : ''}`)}">${esc(text.slice(h.s, h.e))}</span>`;
+    last = h.e;
+  });
+  html += esc(text.slice(last));
+  const uniq = new Map(); hits.forEach(h => uniq.set(`${h.best.track.id}|${h.best.label}`, h.best));
+  const items = [...uniq.values()], known = items.filter(b => b.state === 'known' || b.state === 'due').length;
+  const byTrack = new Map(); items.forEach(b => (byTrack.get(b.track) || byTrack.set(b.track, []).get(b.track)).push(b));
+  const order = [...byTrack].sort((a, b) => b[1].length - a[1].length);
+  box.innerHTML = `<div class="gstats">
+      <div class="gstat"><span>🧠</span><strong>${known} av ${items.length}</strong><small>saker i texten som finns i spelet kan du</small></div>
+      <div class="gstat"><span>📚</span><strong>${byTrack.size}</strong><small>ämnen i spelet som texten berör</small></div>
+    </div>
+    <p class="small"><span class="tc-k">grönt</span> = kan · <span class="tc-d">orange</span> = dags att repetera · <span class="tc-l">gult</span> = på gång · <span class="tc-o">blått</span> = finns i spelet, inte spelat än.
+      Bara saker med korta namn känns igen (platser, djur, begrepp, organ, företag …). Håll muspekaren över ett ord för detaljer.</p>
+    <div class="tcbox">${html}</div>
+    <h3>📚 Ämnen i texten</h3>
+    <div>${order.map(([t, list], i) => `<div class="tcsubjrow"><button class="btn secondary" data-t="${i}">${t.icon} ${esc(t.name)}</button>
+      ${list.map(b => `<span class="chip ${TC_STATE[b.state][0]}" title="${esc(b.area)}">${esc(b.label)}</span>`).join(' ')}</div>`).join('')}</div>
+    <p class="small">Klicka på ett ämne för att öva på det.</p>`;
+  box.querySelectorAll('[data-t]').forEach(b => { b.onclick = () => showTrack(order[+b.dataset.t][0]); });
+}
+
+// Egen sida (från kunskapskartan): klistra in en svensk text om vad som helst
+function showTextKnowledge() {
+  stopTimer();
+  app.innerHTML = `<button class="back">← Kunskapskartan</button><h2>🧠 Vad känner jag igen i texten?</h2>
+    <p class="legend">Klistra in en svensk text – en nyhet, en Wikipedia-artikel, ett läxkapitel. Spelet letar upp allt som finns i spelets ämnen (platser, djur, begrepp, organ, företag …) och visar vad du kan. Texten stannar i din webbläsare och sparas inte.</p>
+    <textarea id="tctext" rows="8" placeholder="Klistra in en text här …"></textarea>
+    <p><button class="btn" id="tcok">🔍 Leta</button></p><div id="tcout"></div>`;
+  app.querySelector('.back').onclick = () => showKnowledgeMap();
+  app.querySelector('#tcok').onclick = () => {
+    const text = app.querySelector('#tctext').value, out = app.querySelector('#tcout');
+    if ((text.match(TC_RE) || []).length < 5) { out.innerHTML = '<p class="rnote bad">Klistra in lite mer text – minst en mening.</p>'; return; }
+    tcConceptRender(out, text);
   };
 }
 

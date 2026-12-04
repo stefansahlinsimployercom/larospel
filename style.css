@@ -849,3 +849,7 @@ button.chip:hover { background: #dfe4ec; }
 .tc-b { text-decoration: underline dotted #2b7a3f; text-underline-offset: 3px; }
 .tclist { display: flex; flex-wrap: wrap; gap: 6px; }
 #tctext { width: 100%; box-sizing: border-box; margin-top: 8px; font: inherit; }
+.tc-d { background: #ffd3a6; border-radius: 4px; padding: 0 2px; }
+.tc-o { background: #d6e6ff; border-radius: 4px; padding: 0 2px; }
+.chip.tc-k, .chip.tc-d, .chip.tc-l, .chip.tc-o { padding: 3px 9px; }
+.tcsubjrow { margin: 6px 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
