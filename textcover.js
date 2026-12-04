@@ -154,6 +154,45 @@ function showTextCover(track) {
 const TC_STATE = { known: ['tc-k', '✅ Du kan'], due: ['tc-d', '🔁 Dags att repetera'], half: ['tc-l', '🟡 På gång'], none: ['tc-o', '⬜ Finns i spelet, inte spelat än'] };
 const TC_RANK = { known: 3, due: 2, half: 1, none: 0 };
 const TC_SKIP = ['grammatik', 'grannsprak', 'meningar', 'fulknep'];
+// Fler källor än kunskapskartan: bildsamlingarna, biologins släktträd och historiska händelser (via namn i händelsen)
+const TC_HIST_STOP = new Set(['första', 'den', 'det', 'de', 'en', 'ett', 'slaget', 'sverige', 'svenska', 'sveriges', 'kung', 'drottning', 'freden', 'franska', 'ryska',
+  'amerikanska', 'andra', 'stora', 'nya', 'kristendomen', 'nobelpriset', 'europa', 'europas', 'världens', 'usa', 'kina', 'tyskland', 'england', 'frankrike', 'ryssland']);
+function tcExtraConcepts(add) {
+  const T = id => TRACKS.find(t => t.id === id);
+  const st = (pk, key) => (typeof kmState === 'function' ? kmState(pk, key) : 'none');
+  const best = (...s) => s.reduce((a, b) => (TC_RANK[b] > TC_RANK[a] ? b : a), 'none');
+  const pics = T('bilder');
+  if (pics) pics.sets.filter(x => x.id !== 'flaggor').forEach(set => set.items.forEach(it =>
+    add(it.n, { state: st(`bilder/${set.id}`, it.n), track: pics, area: set.name })));
+  const bio = T('biologi');
+  if (bio && bio.tree) {
+    const m = Store.known('biologi/udda'), lvl = n => Math.max(0, ...Object.entries(m).filter(([k]) => k.split('|').includes(n)).map(([, v]) => v));
+    const walk = (node, path) => { const v = lvl(node.n); add(node.n, { state: v >= KNOWN_AT ? 'known' : v > 0 ? 'half' : 'none', track: bio, area: path || 'Släktträdet' });
+      (node.c || []).forEach(c => walk(c, node.n)); };
+    walk(bio.tree, '');
+  }
+  const h = T('historia');
+  if (h) {
+    const evs = [];
+    h.categories.forEach(c => (c.events || []).forEach(ev => evs.push({ ev, c, state: best(st('historia/fritext', `${c.id}/${ev.e}`), st('historia/tidslinje', `${c.id}/${ev.e}`)) })));
+    // Namn i händelserna: ord (eller par av ord) med stor bokstav, minst 4 tecken, inte vanliga startord
+    const names = new Map();
+    evs.forEach(x => {
+      const toks = x.ev.e.match(/\p{L}+(?:['’-]\p{L}+)*/gu) || [];
+      for (let i = 0; i < toks.length; i++) {
+        const a = toks[i], b = toks[i + 1];
+        if (!/^\p{Lu}/u.test(a) || a.length < 4 || TC_HIST_STOP.has(a.toLowerCase())) continue;
+        const k = b && /^\p{Lu}/u.test(b) ? `${a} ${b}` : a;
+        (names.get(k) || names.set(k, new Set()).get(k)).add(x);
+        if (k !== a) i++;
+      }
+    });
+    names.forEach((set, k) => { if (set.size <= 3) set.forEach(x => add(k, { label: x.ev.e, state: x.state, track: h, area: `${x.c.name} · ${fmtYear(x.ev.y)}` })); });
+    tcYears = new Map(); evs.forEach(x => { if (x.ev.y >= 1000 && x.ev.y <= 2100) (tcYears.get(x.ev.y) || tcYears.set(x.ev.y, []).get(x.ev.y)).push({ label: x.ev.e, state: x.state, track: h, area: `${x.c.name} · ${x.ev.y}` }); });
+  }
+}
+let tcYears = new Map();
+
 function tcConceptIndex() {
   const out = new Map();   // normaliserad fras → [{ label, state, track, area }]
   if (typeof knowledgeInventory !== 'function') return out;
@@ -167,6 +206,12 @@ function tcConceptIndex() {
       const k = toks.join(' ');
       (out.get(k) || out.set(k, []).get(k)).push({ label: name, state: i.state, track: x.track, area: a.name });
     }));
+  });
+  tcExtraConcepts((label, item) => {
+    const name = label.replace(/\s*\(.*?\)\s*/g, ' ').trim(), toks = name.toLowerCase().match(TC_RE) || [];
+    if (!toks.length || toks.length > 3 || name.length < 3) return;
+    const k = toks.join(' ');
+    (out.get(k) || out.set(k, []).get(k)).push({ label: item.label || name, ...item });
   });
   return out;
 }
@@ -193,7 +238,13 @@ function tcConcepts(text) {
       i += found.n - 1;
     }
   }
-  return hits;
+  const yr = /\b(1\d{3}|20\d{2})\b/g; let y;
+  while ((y = yr.exec(text))) {
+    const list = tcYears.get(+y[1]); if (!list) continue;
+    const best = list.reduce((a, b) => (TC_RANK[b.state] > TC_RANK[a.state] ? b : a));
+    hits.push({ s: y.index, e: y.index + y[0].length, bent: false, best, also: list.length - 1 });
+  }
+  return hits.sort((a, b) => a.s - b.s);
 }
 
 // Visa resultatet i en låda och koppla knapparna (ett klick på ett ämne öppnar det)
@@ -203,7 +254,7 @@ function tcConceptRender(box, text) {
   let html = '', last = 0;
   hits.forEach(h => {
     const b = h.best, [cls, lbl] = TC_STATE[b.state];
-    html += esc(text.slice(last, h.s)) + `<span class="${cls}${h.bent ? ' tc-b' : ''}" title="${esc(`${lbl}: ${b.label} – ${b.track.icon} ${b.track.name} › ${b.area}${h.bent ? ' · böjd form' : ''}`)}">${esc(text.slice(h.s, h.e))}</span>`;
+    html += esc(text.slice(last, h.s)) + `<span class="${cls}${h.bent ? ' tc-b' : ''}" title="${esc(`${lbl}: ${b.label} – ${b.track.icon} ${b.track.name} › ${b.area}${h.bent ? ' · böjd form' : ''}${h.also ? ` · +${h.also} händelse(r) till samma år` : ''}`)}">${esc(text.slice(h.s, h.e))}</span>`;
     last = h.e;
   });
   html += esc(text.slice(last));
@@ -216,7 +267,7 @@ function tcConceptRender(box, text) {
       <div class="gstat"><span>📚</span><strong>${byTrack.size}</strong><small>ämnen i spelet som texten berör</small></div>
     </div>
     <p class="small"><span class="tc-k">grönt</span> = kan · <span class="tc-d">orange</span> = dags att repetera · <span class="tc-l">gult</span> = på gång · <span class="tc-o">blått</span> = finns i spelet, inte spelat än.
-      Bara saker med korta namn känns igen (platser, djur, begrepp, organ, företag …). Håll muspekaren över ett ord för detaljer.</p>
+      Känner igen platser, djur, bilder, begrepp, organ, företag – och historiska händelser via namn och årtal. Håll muspekaren över ett ord för detaljer.</p>
     <div class="tcbox">${html}</div>
     <h3>📚 Ämnen i texten</h3>
     <div>${order.map(([t, list], i) => `<div class="tcsubjrow"><button class="btn secondary" data-t="${i}">${t.icon} ${esc(t.name)}</button>
