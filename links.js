@@ -29,6 +29,7 @@ function openRoute(r) {
   const [tid, item, extra] = String(r || '').split('/');
   const t = TRACKS.find(x => x.id === tid);
   if (!t) return showHome();
+  if (t.secret) try { localStorage.setItem('larospel-secret-' + t.id, '1'); } catch {}   // hemlig länk öppnad → visa ämnet på startsidan
   const back = () => showTrack(t), only = Store.getSetting('onlyUnknown') !== false;
   const pick = arr => (arr || []).find(x => x.id === item);
   if (!item) return showTrack(t);

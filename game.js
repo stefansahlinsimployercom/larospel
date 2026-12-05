@@ -205,6 +205,8 @@ function card(html, onClick) {
 }
 
 // ---------- Startsida ----------
+// Hemliga ämnen (secret: true) syns bara efter att man öppnat deras länk, t.ex. #/juju (kommer ihåg per webbläsare)
+const secretOpen = t => { try { return localStorage.getItem('larospel-secret-' + t.id) === '1'; } catch { return false; } };
 function showHome() {
   stopTimer();
   if (!Profiles.active()) return showProfiles();
@@ -246,6 +248,7 @@ function showHome() {
   const box = app.querySelector('.tracks');
   TRACKS.forEach(t => {
     if (typeof contribHideTrack === 'function' && contribHideTrack(t)) return;
+    if (t.secret && !secretOpen(t)) return;
     const n = t.home ? 1 : (t.categories || t.branches || t.sets || t.recipes || t.cases || t.chains || t.builds || t.claims || t.questions || t.sentences || t.templates || (t.tree ? t.picks : null) || (t.type === 'tagger' ? t.items : null) || t.scenes || t.quizzes || []).length;
     const sub = t.home ? t.home : n ? `${n} ${t.categories ? 'kategorier' : t.branches ? 'grenar' : t.sets ? 'sorteringsspel' : t.recipes ? 'recept' : t.cases ? 'fall' : t.chains ? (n === 1 ? 'kedja' : 'kedjor') : t.builds ? 'konstruktioner' : t.claims ? 'påståenden' : t.questions ? 'frågor' : t.sentences ? 'meningar' : t.templates ? 'figurer' : t.tree ? 'släktskapsfrågor + livets träd' : t.type === 'tagger' ? (t.id === 'skamt' ? 'skämt' : 'saker') : t.scenes ? 'situationer + ämnen' : 'quiz'}` : 'Kommer snart';
     // Ämnen med group: 'ovrigt' samlas i en egen sektion längst ner
@@ -366,6 +369,7 @@ function showVocabTrack(track) {
     </div>
     <div class="quizzes"></div>`;
   app.querySelector('.back').onclick = showHome;
+  if (typeof track.onShow === 'function') track.onShow(track);   // t.ex. juju.js lägger till genvägar
   if (useLf) app.querySelector('.langbar').before(lfBar(Object.keys(track.languages), () => showVocabTrack(track)));
 
   const fromSel = app.querySelector('#from'), toSel = app.querySelector('#to');

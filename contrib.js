@@ -26,7 +26,7 @@ const cYearStr = y => (y < 0 ? `${-y} f.Kr.` : String(y));
 // arr = listan i spåret som bidraget hamnar i. fields = formuläret. parse = formulär → data (eller fel). toForm = data → formulär.
 const CONTRIB_KINDS = {
   vocab: {
-    match: t => !!t.languages, arr: 'categories', label: 'ordlista', icon: '📝',
+    match: t => !!t.languages && !t.secret, arr: 'categories', label: 'ordlista', icon: '📝',
     fields: track => [
       { k: 'langs', type: 'langs', label: 'Språk i listan' },
       { k: 'words', type: 'area', rows: 10, label: 'Orden – ett ord per rad, språken i samma ordning som ovan, åtskilda med =',

@@ -1,0 +1,54 @@
+# Juju – så lägger du till fler ord själv
+
+Alla Juju-ord finns i **en enda fil**: [`quizzes/juju-ord.js`](../quizzes/juju-ord.js).
+Lägger du till en rad där hamnar ordet automatiskt på tre ställen:
+
+- **🌟 Juju**, det hemliga ämnet. Där tränar man ordet i alla former: grundform, bestämd form, plural, bestämd plural och engelska.
+- **Grammatik**: *Svenska: en eller ett? (hemmet och familjen)* och *Svenska: vilken plural?*. Pluralkorgen räknas ut automatiskt från formerna.
+- **Språk**: en svensk–engelsk ordlista med samma namn som gruppen.
+
+Den hemliga länken är **https://stefansahlinsimployercom.github.io/larospel/#/juju**.
+Juju syns inte på startsidan förrän man har öppnat länken en gång i sin webbläsare. Efter det ligger det kvar där.
+Det är ingen riktig säkerhetsspärr, eftersom koden är öppen. Det är bara dolt.
+
+---
+
+## Lägga till ord direkt på GitHub (ingen Claude behövs)
+
+1. Öppna https://github.com/stefansahlinsimployercom/larospel/blob/main/quizzes/juju-ord.js
+2. Klicka på pennan ✏️ (*Edit this file*) uppe till höger.
+3. Skriv in en ny rad under rätt grupp, till exempel:
+   ```
+   en lampa, lampan, lampor, lamporna = lamp
+   ```
+4. Klicka på **Commit changes…** och sedan **Commit changes** igen.
+5. Vänta en till två minuter. Ladda sedan om sidan med **Ctrl + F5**.
+
+### Regler för en rad
+
+```
+en/ett ord, bestämd form, plural, bestämd plural = engelska
+```
+
+| Vad | Exempel |
+|---|---|
+| Börja alltid med **en** eller **ett** | `ett hus, huset, hus, husen = house` |
+| Exakt **fyra former**, åtskilda med komma | `en bok, boken, böcker, böckerna = book` |
+| Flera rätta svar skiljs med **snedstreck** | `en teve/en tv, teven/tv:n, …` · `= fridge/refrigerator` |
+| Det **första** engelska ordet visas som fråga. Det måste vara unikt inom gruppen | `en tjej, … = girl (informal)/girl/gal` |
+| Ny grupp: en rad som börjar med **#** | `# Sovrummet | The bedroom | 🛏️` |
+| Kommentar eller tom rad hoppas över | `// gamla ord från vecka 3` |
+
+**Tänk på:**
+- Använd inget kommatecken inuti ett ord. Komma skiljer formerna åt.
+- Har ordet ingen naturlig plural, skriv ändå den form som finns (till exempel `ett vatten, vattnet, vatten, vattnen`).
+- En rad med fel format hoppas bara över. Resten av listan fungerar ändå. På datorn syns en varning i webbläsarens konsol (F12).
+- En ny grupp blir automatiskt en egen kategori i Juju och en egen ordlista under Språk.
+
+### Kontrollera innan du sparar (valfritt, på datorn)
+
+Har du projektmappen på datorn kan du köra valideringen. Den varnar till exempel om samma engelska ord står två gånger i en grupp:
+
+```powershell
+node tools/validera.js
+```

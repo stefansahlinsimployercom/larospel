@@ -14,7 +14,7 @@ const kmNode = n => { if (n.soon) return 'soon'; const s = mathState(n.id); retu
 
 // Alla ämnen → områden → saker med läge
 function knowledgeInventory() {
-  return TRACKS.map(t => {
+  return TRACKS.filter(t => !t.secret || (typeof secretOpen === 'function' && secretOpen(t))).map(t => {
     let areas = [], note = '';
     if (t.type === 'tree') {
       areas = t.branches.map(b => ({ name: b.name, icon: b.icon, items: b.nodes.map(n => ({ label: n.name, state: kmNode(n) })) }));

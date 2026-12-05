@@ -153,7 +153,7 @@ function showTextCover(track) {
 // Bara korta namn (1–3 ord) används – platser, djur, organ, begrepp, företag, byggdelar … – inte hela meningar.
 const TC_STATE = { known: ['tc-k', '✅ Du kan'], due: ['tc-d', '🔁 Dags att repetera'], half: ['tc-l', '🟡 På gång'], none: ['tc-o', '⬜ Finns i spelet, inte spelat än'] };
 const TC_RANK = { known: 3, due: 2, half: 1, none: 0 };
-const TC_SKIP = ['grammatik', 'grannsprak', 'meningar', 'fulknep'];
+const TC_SKIP = ['grammatik', 'grannsprak', 'meningar', 'fulknep', 'juju'];
 // Fler källor än kunskapskartan: bildsamlingarna, biologins släktträd och historiska händelser (via namn i händelsen)
 const TC_HIST_STOP = new Set(['första', 'den', 'det', 'de', 'en', 'ett', 'slaget', 'sverige', 'svenska', 'sveriges', 'kung', 'drottning', 'freden', 'franska', 'ryska',
   'amerikanska', 'andra', 'stora', 'nya', 'kristendomen', 'nobelpriset', 'europa', 'europas', 'världens', 'usa', 'kina', 'tyskland', 'england', 'frankrike', 'ryssland']);
@@ -296,6 +296,6 @@ if (typeof freqCards === 'function') {
   const tcBaseCards = freqCards;
   freqCards = function (track, box, from, to) {
     tcBaseCards(track, box, from, to);
-    box.appendChild(card('<strong>📖 Hur mycket av texten förstår jag?</strong><small>Klistra in en text – se hur stor del du kan, färgmarkerat, och vilka ord som ger mest</small>', () => showTextCover(track)));
+    if (!track.secret) box.appendChild(card('<strong>📖 Hur mycket av texten förstår jag?</strong><small>Klistra in en text – se hur stor del du kan, färgmarkerat, och vilka ord som ger mest</small>', () => showTextCover(track)));
   };
 }
