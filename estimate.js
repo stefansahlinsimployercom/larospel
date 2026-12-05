@@ -35,6 +35,20 @@ function estScale(guess, ans) {
   </div><p class="small center">Grönt område = inom en faktor 2 · ljusgrönt = rätt storleksordning (inom en faktor 10)</p>`;
 }
 
+// Delområden: räknas ut från refs (eller q.area). Frågor som kräver kunskap från två eller fler ämnesfamiljer hamnar i "mix".
+const EST_AREAS = [
+  { id: 'mix', icon: '🧩', name: 'Över flera ämnen', desc: 'Kombinera historia, geografi, djur, matte och fysik i samma fråga' },
+  { id: 'tid', icon: '⏳', name: 'Tid och historia', desc: 'Hur långt det är mellan händelser – och hur länge sedan' },
+  { id: 'fysik', icon: '⚡', name: 'Fysik och energi', desc: 'Energi, fart, tryck och el i vardagen' },
+  { id: 'matte', icon: '📐', name: 'Matte i vardagen', desc: 'Ytor, procent och sannolikheter' },
+  { id: 'natur', icon: '🌍', name: 'Jorden och djuren', desc: 'Platser, djur och naturens mått' },
+];
+function estArea(q) {
+  if (q.area) return q.area;
+  const fam = new Set(q.refs.map(r => r.t === 'node' ? (String(r.id).startsWith('fy') ? 'fysik' : 'matte') : r.t === 'hist' ? 'tid' : 'natur'));
+  return fam.size >= 2 ? 'mix' : [...fam][0] || 'matte';
+}
+
 function showEstimateTrack(track) {
   stopTimer();
   const m = Store.known('uppskatta');
@@ -47,24 +61,33 @@ function showEstimateTrack(track) {
       Facit visar uträkningen och vilka saker du lärt dig på olika ställen i spelet som leder fram till svaret.</p>
     <div class="quizzes"></div>`;
   app.querySelector('.back').onclick = showHome;
-  app.querySelector('.quizzes').appendChild(card(`<strong>🎯 Uppskatta!</strong>
+  const box = app.querySelector('.quizzes');
+  const again = () => showEstimateTrack(track);
+  box.appendChild(card(`<strong>🎯 Uppskatta! – blandat</strong>
     <small>${track.questions.length} frågor · ${kn === track.questions.length ? '✅ Du kan alla' : `${kn} klarade`}</small>
     <small>🔓 ${ready} bygger helt på sådant du redan visat att du kan · ⚙️ + nya genererade varje runda</small>
     <div class="progress"><div style="width:${Math.round(100 * kn / track.questions.length)}%"></div></div>`,
-    () => playEstimate(track, () => showEstimateTrack(track))));
+    () => playEstimate(track, again)));
+  EST_AREAS.forEach(a => {
+    const qs = track.questions.filter(q => estArea(q) === a.id); if (!qs.length) return;
+    const k = qs.filter(q => (m[q.id] || 0) >= KNOWN_AT).length;
+    box.appendChild(card(`<strong>${a.icon} ${a.name}</strong><small>${a.desc}</small>
+      <small>${qs.length} frågor · ${k === qs.length ? '✅ Du kan alla' : `${k} klarade`}</small>
+      <div class="progress"><div style="width:${Math.round(100 * k / qs.length)}%"></div></div>`, () => playEstimate(track, again, a.id)));
+  });
 }
 
-function playEstimate(track, onBack) {
+function playEstimate(track, onBack, area) {
   stopTimer();
   const m = Store.known('uppskatta');
-  const pool = [...track.questions, ...(window.genEstimates ? genEstimates(8) : [])].filter(q => !isFlagged(q.id));
+  const pool = [...track.questions, ...(window.genEstimates ? genEstimates(8) : [])].filter(q => !isFlagged(q.id) && (!area || estArea(q) === area));
   const round = shuffle(pool).sort((a, b) =>
     ((m[a.id] || 0) >= KNOWN_AT) - ((m[b.id] || 0) >= KNOWN_AT) || estReady(b) / b.refs.length - estReady(a) / a.refs.length).slice(0, EST_ROUND);
   const results = [];
   let i = 0, points = 0;
   app.innerHTML = `
     <button class="back">← ${track.name}</button>
-    <h2>🎯 Uppskatta! <small class="lvl" id="pts">0 p</small></h2>
+    <h2>${area ? EST_AREAS.find(a => a.id === area).icon + ' ' + EST_AREAS.find(a => a.id === area).name : '🎯 Uppskatta!'} <small class="lvl" id="pts">0 p</small></h2>
     <div class="dots" id="dots"></div>
     <div id="stage"></div><div id="msg"></div>`;
   app.querySelector('.back').onclick = onBack;
@@ -134,7 +157,7 @@ function playEstimate(track, onBack) {
       ${fresh ? `<br>📚 ${fresh === 1 ? '1 ny fråga' : fresh + ' nya frågor'} som du nu kan!` : ''}
       <br><button class="btn" id="again">Kör igen</button></div>`;
     app.querySelector('#msg').innerHTML = '';
-    app.querySelector('#again').onclick = () => playEstimate(track, onBack);
+    app.querySelector('#again').onclick = () => playEstimate(track, onBack, area);
   }
   show();
 }

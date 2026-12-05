@@ -884,7 +884,7 @@ button.chip:hover { background: #dfe4ec; }
 .nplist li.npdone span { text-decoration: line-through; opacity: .55; }
 
 /* ⏸ Paus (pause.js) */
-.pausebtn { position: fixed; left: 14px; bottom: 14px; z-index: 60; padding: 10px 16px; border-radius: 22px; border: 0; background: #2b3a55; color: #fff; font-size: 1rem; font-weight: 600; box-shadow: 0 3px 10px rgba(0,0,0,.25); cursor: pointer; }
+.pausebtn { position: fixed; left: 72px; bottom: 16px; z-index: 60; padding: 10px 16px; border-radius: 22px; border: 0; background: #2b3a55; color: #fff; font-size: 1rem; font-weight: 600; box-shadow: 0 3px 10px rgba(0,0,0,.25); cursor: pointer; }
 .pausebtn:hover { background: #3c4f73; }
 .pauseov { position: fixed; inset: 0; z-index: 55; background: rgba(244,245,247,.98); display: flex; align-items: center; justify-content: center; }
 .pauseov[hidden] { display: none; }
@@ -926,3 +926,20 @@ body.playing main h2, body.playing main .legend, body.playing main > p { text-sh
 @keyframes kmadrift { from { transform: translateX(0); } to { transform: translateX(80px); } }
 @keyframes kmabob { 50% { transform: translateY(-4px) rotate(-4deg); } }
 @keyframes kmablink { 50% { opacity: .35; } }
+
+.pausebtn.inline { position: static; padding: 8px 14px; border-radius: 8px; box-shadow: none; margin-left: 4px; font-size: .95rem; }
+/* Brödsmulor (crumbs.js) */
+.crumbs { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 0 0 6px 8px; font-size: .9rem; color: #667; vertical-align: middle; }
+.crumbs button { background: none; border: 0; padding: 2px 4px; color: #2b5bb5; cursor: pointer; font: inherit; text-decoration: underline; }
+.crumbs .sep { color: #99a; }
+/* Laddar … (loading.js) */
+.loadingbar { position: fixed; left: 0; top: 0; height: 3px; width: 100%; z-index: 3000; background: linear-gradient(90deg, transparent, #4f6bed, #8e44ad, transparent); background-size: 40% 100%; background-repeat: no-repeat; animation: loadslide 1s linear infinite; }
+.loadingmsg { position: fixed; left: 50%; top: 70px; transform: translateX(-50%); z-index: 3000; background: #2b3a55; color: #fff; padding: 8px 16px; border-radius: 20px; font-size: .95rem; box-shadow: 0 3px 10px rgba(0,0,0,.2); }
+@keyframes loadslide { from { background-position: -40% 0; } to { background-position: 140% 0; } }
+body.isloading, body.isloading * { cursor: progress !important; }
+/* Historia: tema per kategorikort (historia-teman.js) */
+.card.themed { background-repeat: no-repeat, no-repeat; background-position: right 8px bottom 8px, 0 0; background-size: auto 52%, 100% 100%; min-height: 96px; }
+.card.themed[data-theme=lusofon] { background-repeat: repeat-x, no-repeat; background-position: left bottom, 0 0; background-size: 28px 28px, 100% 100%; }
+.card.themed.dark { color: #fff; border-color: #3b3170; }
+.card.themed.dark small { color: #d8dcf0; }
+.card.themed.dark .progress { background: rgba(255,255,255,.2); }

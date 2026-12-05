@@ -39,7 +39,13 @@ function playSentence(track, onBack) {
   stopTimer();
   const round = shuffle([...track.sentences]).slice(0, SENT_ROUND), results = [];
   let i = 0;
-  app.innerHTML = `<button class="back">← ${track.name}</button><h2>🧩 Bygg om meningen</h2><div class="dots" id="dots"></div><div id="sstage"></div>`;
+  app.innerHTML = `<button class="back">← ${track.name}</button><h2>🧩 Bygg om meningen</h2>
+    <div class="qprompt sguide"><strong>Uppgiften:</strong> Du får en mening (<em>Från</em>) och ett mål (<em>🎯 Mål</em>). Gör om meningen så att den blir <strong>exakt som målet</strong>.
+      Det gör du genom att klicka på <strong>regelkorten</strong> längst ner. Varje kort ändrar meningen på ett bestämt sätt, och du ser direkt resultatet i den stora rutan "Din mening just nu".
+      <br>👉 <strong>Exempel:</strong> Från <em>Du äter glass.</em> till målet <em>Åt du glass?</em> Klicka på <b>⏪ Dåtid</b> (äter → åt) och sedan <b>❓ Fråga</b> (verbet flyttar först). Klart på två kort!
+      <details><summary>Vad gör korten?</summary><ul class="srules">${Object.values(SENT_OPS).map(o => `<li><b>${o.label}</b> – ${esc(o.rule)}</li>`).join('')}</ul></details>
+      <span class="small">Försök klara det med så få kort som möjligt. Fel kort? Tryck ↩ Ångra.</span></div>
+    <div class="dots" id="dots"></div><div id="sstage"></div>`;
   app.querySelector('.back').onclick = onBack;
   const dots = () => app.querySelector('#dots').innerHTML = round.map((_, k) => `<span class="fdot ${k < results.length ? (results[k] ? 'ok' : 'bad') : k === i ? 'cur' : ''}"></span>`).join('');
 
@@ -61,9 +67,9 @@ function playSentence(track, onBack) {
       const done = sentKey(cur) === sentKey(goal);
       st.innerHTML = `<p class="small">Från: <strong>${esc(sentRender(d, start))}</strong></p>
         <div class="sgoal">🎯 Mål: <strong>${esc(sentRender(d, goal))}</strong></div>
-        <div class="scur ${done ? 'ok' : ''}">${esc(sentRender(d, cur))}</div>
-        <div class="sused">${used.map(o => `<span class="chip">${SENT_OPS[o].label}</span>`).join(' → ') || '<span class="small">Inga kort än – klicka på ett kort nedan.</span>'}</div>
-        <div class="sops">${Object.entries(SENT_OPS).map(([k, o]) => `<button class="btn secondary" data-op="${k}" ${done ? 'disabled' : ''}>${o.label}</button>`).join('')}</div>
+        <p class="small">Din mening just nu:</p><div class="scur ${done ? 'ok' : ''}">${esc(sentRender(d, cur))}</div>
+        <div class="sused">${used.map(o => `<span class="chip">${SENT_OPS[o].label}</span>`).join(' → ') || '<span class="small">Inga kort än – välj ett regelkort nedan.</span>'}</div>
+        <p class="small"><strong>Regelkort</strong> – klicka för att ändra meningen:</p><div class="sops">${Object.entries(SENT_OPS).map(([k, o]) => `<button class="btn secondary" data-op="${k}" ${done ? 'disabled' : ''}>${o.label}</button>`).join('')}</div>
         <p><button class="link" id="sundo" ${used.length && !done ? '' : 'disabled'}>↩ Ångra</button> · <button class="link" id="sreset" ${done ? 'disabled' : ''}>Börja om</button> · <button class="link" id="shint" ${done ? 'disabled' : ''}>💡 Ledtråd</button></p>
         <div id="smsg"></div>`;
       st.querySelectorAll('[data-op]').forEach(b => b.onclick = () => { cur = SENT_OPS[b.dataset.op].apply(cur); used.push(b.dataset.op); tries++; render(); });

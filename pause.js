@@ -8,6 +8,7 @@
 // Laddas sist (efter themes.js, som ersätter setScene).
 (() => {
   const T = (sv, en) => { try { return localStorage.getItem('larospel-ui-lang') === 'en' ? en : sv; } catch { return sv; } };
+  const app = document.getElementById('app');
   const active = new Set();
   let paused = false;
   const baseSet = window.setInterval.bind(window), baseClear = window.clearInterval.bind(window);
@@ -24,7 +25,14 @@
   const ov = Object.assign(document.createElement('div'), { id: 'pauseov', className: 'pauseov', hidden: true });
   ov.setAttribute('role', 'dialog');
   document.body.append(btn, ov);
+  // Lägg knappen bredvid spelets Start/Stopp-knapp (som på Sporcle), annars flytande
+  function place() {
+    const a = app.querySelector('#start') || app.querySelector('.bar .btn') || app.querySelector('#stop');
+    if (a) { if (btn.previousElementSibling !== a) a.after(btn); btn.classList.add('inline'); }
+    else { if (btn.parentNode !== document.body) document.body.append(btn); btn.classList.remove('inline'); }
+  }
   function sync() {
+    place();
     btn.hidden = !active.size || !document.body.classList.contains('playing');
     btn.textContent = paused ? T('▶ Fortsätt', '▶ Resume') : T('⏸ Paus', '⏸ Pause');
     btn.title = T('Pausa spelet – klockan stannar', 'Pause the game – the clock stops');
@@ -50,8 +58,6 @@
     else if (e.target !== ov.querySelector('#pausego')) { e.stopImmediatePropagation(); e.preventDefault(); }
   }, true);
   document.addEventListener('visibilitychange', () => { if (document.hidden && active.size && !paused) setPaused(true); });
-  // Ny sida (t.ex. "Avsluta" eller tillbaka) → ingen paus kvar
-  const app = document.getElementById('app');
 
   // ---- Lugn bakgrund på spelsidor ----
   let listPage = app.firstElementChild;
