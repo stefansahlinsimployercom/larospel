@@ -82,7 +82,7 @@ sprak.categories.forEach(c => {
   if (!c.name || !c.icon || !c.words || !c.words.length) return err(where, 'saknar namn, ikon eller ord');
   // langs = listan finns bara på vissa språk (t.ex. nya ord på svenska, engelska och portugisiska först)
   const CL = c.langs || LANGS;
-  if (c.langs && (!c.langs.includes('sv') || c.langs.some(l => !LANGS.includes(l)))) err(where, `konstiga langs: ${c.langs.join(', ')}`);
+  if (c.langs && (!c.langs.includes(LANGS[0]) || c.langs.some(l => !LANGS.includes(l)))) err(where, `konstiga langs: ${c.langs.join(', ')}`);
   c.words.forEach(w => {
     words++;
     CL.forEach(l => { if (!w[l] || !String(w[l]).trim()) err(where, `"${w.sv}" saknas på ${sprak.languages[l]}`); });

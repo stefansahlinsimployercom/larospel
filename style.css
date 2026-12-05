@@ -857,3 +857,10 @@ button.chip:hover { background: #dfe4ec; }
 /* Sorteringsspelen: klickbar startruta och tempoval */
 .toast.toastgo { cursor: pointer; }
 .sortspeed select { margin-left: 4px; }
+
+/* Språkknappen: aktivt språk fetstilt */
+#uilang span { opacity: .5; }
+#uilang span.on { opacity: 1; font-weight: 800; text-decoration: underline; }
+/* Juju: lägen och övningslägets märke */
+.jmodes { margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(0,0,0,.2); display: flex; flex-direction: column; gap: 4px; }
+.practicebadge { background: #f39c12 !important; color: #fff !important; font-weight: 700; border-radius: 8px; }

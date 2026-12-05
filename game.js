@@ -336,7 +336,7 @@ function buildVocabQuiz(track, cat, from, to, onlyUnknown) {
     id: `${track.id}/${cat.id}/${from}-${to}`,
     title: `${cat.icon} ${cat.name}: ${L[from]} → ${L[to]}${note}`,
     baseTitle: `${cat.icon} ${cat.name}: ${L[from]} → ${L[to]}`,
-    prompt: to === 'ru' ? 'Skriv ordet på ryska – med det kyrilliska tangentbordet nedanför eller med latinska bokstäver (t.ex. sobaka). Rätt svar fylls i automatiskt.'
+    prompt: track.promptFor ? track.promptFor(from, to, words) : to === 'ru' ? 'Skriv ordet på ryska – med det kyrilliska tangentbordet nedanför eller med latinska bokstäver (t.ex. sobaka). Rätt svar fylls i automatiskt.'
       : to === 'zh' ? 'Dra rätt kinesiskt tecken till varje ord.' : `Skriv ordet på ${L[to].toLowerCase()}. Rätt svar fylls i automatiskt.`,
     time: Math.max(30, words.length * 6),
     pairKey: pk,

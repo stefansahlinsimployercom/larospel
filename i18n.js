@@ -66,7 +66,9 @@ function trNode(root) {
   root.querySelectorAll?.('[title], [placeholder]').forEach(el => ['title', 'placeholder'].forEach(a => { const v = el.getAttribute(a); if (v && EN[v]) el.setAttribute(a, EN[v]); }));
 }
 (() => {
-  const btn = Object.assign(document.createElement('button'), { id: 'uilang', title: uiLang() === 'en' ? 'Byt till svenska' : 'Switch to English', textContent: uiLang() === 'en' ? 'SV' : 'EN' });
+  // Visar vilket språk som gäller just nu (fetstilt) – klick byter till det andra
+  const btn = Object.assign(document.createElement('button'), { id: 'uilang', title: uiLang() === 'en' ? 'Language: English – click for Swedish (Byt till svenska)' : 'Språk: svenska – klicka för engelska (Switch to English)' });
+  btn.innerHTML = `🌐 <span class="${uiLang() === 'en' ? '' : 'on'}">SV</span> | <span class="${uiLang() === 'en' ? 'on' : ''}">EN</span>`;
   btn.onclick = () => {
     try { localStorage.setItem(UI_LANG_KEY, uiLang() === 'en' ? 'sv' : 'en'); } catch {}
     // Stanna på samma sida: lägg sidans direktlänk i adressen innan omladdningen (links.js läser den vid start)
