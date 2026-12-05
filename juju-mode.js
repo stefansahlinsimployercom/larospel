@@ -55,7 +55,11 @@
       <span class="small">${practice() ? '🧪 ' + T('Just nu: <b>övningsläge</b> – inget sparas.', 'Right now: <b>practice mode</b> – nothing is saved.')
         : '💾 ' + T(`Just nu: <b>sparar</b> för spelaren <b>${p ? p.name : ''}</b>. Ett ord räknas som "kan" när du svarat rätt, och "Träna bara ord jag inte kan" hoppar då över det.`,
           `Right now: <b>saving</b> for player <b>${p ? p.name : ''}</b>. A word counts as known once you answer it right, and "Only practise words I don't know" then skips it.`)}</span>`;
+    div.insertAdjacentHTML('beforeend', `<label class="check"><input type="checkbox" id="jinf" ${Store.getSetting('infinite') ? 'checked' : ''}> <strong>♾️ ${T('Ingen tidsgräns', 'No time limit')}</strong> –
+        ${T('quizen tar inte slut när tiden går ut; klockan räknar uppåt tills du hittat allt eller ger upp. Gäller alla ordquiz.', 'quizzes do not end when time runs out; the clock counts up until you find everything or give up. Applies to all word quizzes.')}</label>
+      ${typeof talkSupported === 'function' && talkSupported() ? `<span class="small">🎤 ${T('Tips: tryck <b>🎤 Prata</b> i ett quiz och säg orden högt i stället för att skriva.', 'Tip: press <b>🎤 Talk</b> in a quiz and say the words out loud instead of typing.')}</span>` : ''}`);
     box.appendChild(div);
+    div.querySelector('#jinf').onchange = e => Store.setSetting('infinite', e.target.checked);
     div.querySelector('#jpractice').onchange = e => { Store.setSetting('practiceMode', e.target.checked); practiceBadge(); showTrack(jujuTrack()); };
   };
 

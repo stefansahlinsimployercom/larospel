@@ -20,12 +20,21 @@ function keyPoints(s) {
   if (s.t === 'arc') return [0, .5, 1].map(f => { const a = (s.a0 + (s.a1 - s.a0) * f) * Math.PI / 180; return [s.c[0] + s.r * Math.cos(a), s.c[1] + s.r * Math.sin(a)]; });
   return s.p;
 }
+// Poäng (skärpt 2026-12-05): strecken samplas om jämnt (annars väger långsamma streck för mycket),
+// avståndet graderas (≤ 2 enheter av 100 = fullt, sedan linjärt ned till 0 vid 5) och poängen = täckning × √precision:
+// ett enda rätt placerat streck ger hög precision men liten täckning – alltså lågt. Klotter överallt ger låg precision.
+// Saknas hela former (masten, ett hjul …) dras poängen ned ytterligare.
 function drawScore(tpl, strokes) {
-  const T = tpl.shapes.flatMap(s => shapePoints(s)), D = strokes.flat();
+  const T = tpl.shapes.flatMap(s => shapePoints(s));
+  const D = strokes.flatMap(st => { const out = []; st.forEach((p, i) => { if (!i) return out.push(p); const q = st[i - 1], d = Math.hypot(p[0] - q[0], p[1] - q[1]), n = Math.max(1, Math.ceil(d / 1.5)); for (let k = 1; k <= n; k++) out.push([q[0] + (p[0] - q[0]) * k / n, q[1] + (p[1] - q[1]) * k / n]); }); return out; });
   if (D.length < 5) return { score: 0, cover: 0, prec: 0 };
-  const near = (p, set, lim) => set.some(q => (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 <= lim * lim);
-  const cover = T.filter(p => near(p, D, 5)).length / T.length, prec = D.filter(p => near(p, T, 6)).length / D.length;
-  return { score: Math.round(100 * (0.6 * cover + 0.4 * prec)), cover: Math.round(100 * cover), prec: Math.round(100 * prec) };
+  const dist = (p, set) => Math.sqrt(set.reduce((m, q) => Math.min(m, (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2), Infinity));
+  const w = d => (d <= 2 ? 1 : d >= 5 ? 0 : (5 - d) / 3);
+  const cover = T.reduce((s, p) => s + w(dist(p, D)), 0) / T.length, prec = D.reduce((s, p) => s + w(dist(p, T)), 0) / D.length;
+  // Varje form ska finnas med: andelen former som är minst hälften täckta drar ned poängen om något saknas
+  const hit = tpl.shapes.filter(sh => { const P = shapePoints(sh); return P.reduce((s, p) => s + w(dist(p, D)), 0) / P.length >= 0.5; }).length / tpl.shapes.length;
+  const score = cover * Math.sqrt(prec) * (0.4 + 0.6 * hit);
+  return { score: Math.round(100 * score), cover: Math.round(100 * cover), prec: Math.round(100 * prec) };
 }
 
 function showDrawTrack(track) {

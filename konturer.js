@@ -34,17 +34,24 @@ function showContourTrack(track) {
   app.querySelector('.back').onclick = showHome;
   app.querySelector('.quizzes').appendChild(card(`<strong>🌍 Världens länder</strong><small>${track.countries.length} länder · ${kn} kan du</small>
     <div class="progress"><div style="width:${Math.round(100 * kn / track.countries.length)}%"></div></div>`, () => playContour(track)));
+  // En per världsdel (quizzes/konturer-alla.js)
+  Object.entries(track.continents || {}).forEach(([c, [name, icon]]) => {
+    const list = track.countries.filter(([en]) => track.contOf[en] === c), k = list.filter(([, sv]) => (m[sv] || 0) >= KNOWN_AT).length;
+    app.querySelector('.quizzes').appendChild(card(`<strong>${icon} ${esc(name)}</strong><small>${list.length} länder · ${k} kan du</small>
+      <div class="progress"><div style="width:${Math.round(100 * k / list.length)}%"></div></div>`, () => playContour(track, c)));
+  });
 }
 
-async function playContour(track) {
+async function playContour(track, cont) {
   stopTimer();
-  app.innerHTML = `<button class="back">← ${esc(track.name)}</button><h2>🌍 Vilket land? <small class="lvl" id="ctsc"></small></h2><div class="dots" id="dots"></div><div id="ctst"><p>Hämtar kartan …</p></div>`;
+  app.innerHTML = `<button class="back">← ${esc(track.name)}</button><h2>${cont && track.continents ? track.continents[cont][1] + ' ' + esc(track.continents[cont][0]) + ': vilket' : '🌍 Vilket'} land? <small class="lvl" id="ctsc"></small></h2><div class="dots" id="dots"></div><div id="ctst"><p>Hämtar kartan …</p></div>`;
   app.querySelector('.back').onclick = () => showContourTrack(track);
   const st = app.querySelector('#ctst');
   let topo;
   try { topo = await contourData(); } catch { st.innerHTML = '<p>Kunde inte hämta kartan – kontrollera nätet och försök igen.</p>'; contourTopo = null; return; }
   const m = Store.known('konturer/varlden');
-  const pool = shuffle(track.countries.filter(([en]) => contourShape(topo, en)));
+  const scope = cont ? track.countries.filter(([en]) => track.contOf[en] === cont) : track.countries;
+  const pool = shuffle(scope.filter(([en]) => contourShape(topo, en)));
   const qs = [...pool.filter(([, sv]) => (m[sv] || 0) < KNOWN_AT), ...pool.filter(([, sv]) => (m[sv] || 0) >= KNOWN_AT)].slice(0, CONTOUR_ROUND);
   const results = [];
   let i = 0;
@@ -52,7 +59,8 @@ async function playContour(track) {
   function show() {
     dots();
     const [en, sv] = qs[i], sh = contourShape(topo, en);
-    const opts = shuffle([sv, ...shuffle(track.countries.map(c => c[1]).filter(x => x !== sv)).slice(0, 3)]);
+    const near = track.contOf ? track.countries.filter(([e]) => track.contOf[e] === track.contOf[en]) : track.countries;
+    const opts = shuffle([sv, ...shuffle((near.length > 4 ? near : track.countries).map(c => c[1]).filter(x => x !== sv)).slice(0, 3)]);
     st.innerHTML = `<svg class="ctshape" viewBox="${sh.vb}" role="img" aria-label="Landets kontur"><path d="${sh.d}"/></svg>
       <div class="vopts">${opts.map(o => `<button class="vopt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div id="ctmsg"></div>`;
     st.querySelectorAll('.vopt').forEach(b => b.onclick = () => {
@@ -72,7 +80,7 @@ async function playContour(track) {
     Store.updateWords('konturer/varlden', qs.map((q, k) => ({ key: q[1], ok: results[k] })));
     Store.addAttempt({ quiz: 'konturer/varlden', title: '🌍 Konturer', at: new Date().toISOString(), score, total: qs.length, secs: 0, missed: qs.filter((_, k) => !results[k]).map(q => q[1]) });
     st.innerHTML = `<div class="result"><strong>${score === qs.length ? '🎉 Alla rätt!' : 'Klart!'}</strong> ${score} av ${qs.length} rätt<br><button class="btn" id="again">Kör igen</button></div>`;
-    st.querySelector('#again').onclick = () => playContour(track);
+    st.querySelector('#again').onclick = () => playContour(track, cont);
   }
   show();
 }

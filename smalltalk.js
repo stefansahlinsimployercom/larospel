@@ -14,7 +14,7 @@ function showSmalltalk(track) {
   const q = app.querySelector('.quizzes');
   q.appendChild(card(`<strong>🎯 Välj bästa repliken</strong><small>${track.scenes.length} minglingssituationer</small>`, () => playReplies(track)));
   if (track.threads) q.appendChild(card(`<strong>🧵 Bygg vidare</strong><small>${track.threads.length} samtal i flera led – håll tråden vid liv</small>`, () => playThread(track)));
-  q.appendChild(card(`<strong>⚡ Snabbtänkt</strong><small>${String(+(8 / gameSpeed()).toFixed(1)).replace('.', ',')} sekunder per replik – nytt ämne eller fortsättning, fort</small>`, () => playQuick(track)));
+  q.appendChild(card(`<strong>⚡ Snabbtänkt</strong><small>${String(+(8 / gameSpeed()).toFixed(1)).replace('.', ',')} sekunder per replik – nytt ämne eller fortsättning, fort</small>`, () => stPlayQuick(track)));
   q.appendChild(card(`<strong>🚦 Säkert eller riskabelt?</strong><small>${track.topics.length} ämnen – vad passar med någon du precis träffat?</small>`, () => playTopics(track)));
   q.appendChild(card(`<strong>💡 Dagens samtalsämnen</strong><small>Kul fakta från spelets andra ämnen – med en fråga att ställa</small>`, () => showAmmo(track)));
 }
@@ -40,7 +40,7 @@ function stRound(track, title, items, render, key) {
     Store.updateWords(`smalltalk/${key}`, items.map((it, k) => ({ key: it.id || it[0], ok: results[k] })));
     Store.addAttempt({ quiz: `smalltalk/${key}`, title, at: new Date().toISOString(), score, total: items.length, secs: 0, missed: [] });
     st.innerHTML = `<div class="result"><strong>${score === items.length ? '🥂 Mingelproffs!' : 'Klart!'}</strong> ${score} av ${items.length} rätt<br><button class="btn" id="again">Kör igen</button></div>`;
-    st.querySelector('#again').onclick = () => ({ repliker: playReplies, amnen: playTopics, tradar: playThread, snabb: playQuick })[key](track);
+    st.querySelector('#again').onclick = () => ({ repliker: playReplies, amnen: playTopics, tradar: playThread, snabb: stPlayQuick })[key](track);
   }
   dots(); render(st, items[0], next);
 }
@@ -87,7 +87,7 @@ function playThread(track) {
 }
 
 // ⚡ Snabbtänkt: blandat från situationer, trådar och snabbfrågor – 8 sekunder per replik
-function playQuick(track) {
+function stPlayQuick(track) {
   const pool = [...track.scenes, ...(track.quick || []),
     ...(track.threads || []).flatMap(th => th.turns.map((t, k) => ({ ...t, id: `${th.id}-${k}`, sit: k ? '' : th.start })))];
   stRound(track, '⚡ Snabbtänkt', shuffle(pool).slice(0, 8), (st, s, next) => stScene(st, s, next, '', 8 / gameSpeed()), 'snabb');

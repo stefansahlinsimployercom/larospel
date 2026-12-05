@@ -262,7 +262,7 @@ function showHome() {
     // Ämnen med group: 'ovrigt' samlas i en egen sektion längst ner
     let target = box;
     if (t.group === 'ovrigt') { target = app.querySelector('#ovrigt'); if (!target) { box.insertAdjacentHTML('afterend', '<h2>Övrigt</h2><div class="tracks" id="ovrigt"></div>'); target = app.querySelector('#ovrigt'); } }
-    target.appendChild(card(`<strong>${t.icon} ${t.name}</strong><small>${sub}</small>`, n ? () => showTrack(t) : null));
+    const c = card(`<strong>${t.icon} ${t.name}</strong><small>${sub}</small>`, n ? () => showTrack(t) : null); c.dataset.tid = t.id; target.appendChild(c);
   });
 }
 
@@ -466,7 +466,9 @@ function playQuiz(quiz, onBack, onFlip) {
   }));
 
   const found = new Set();
-  const QT = speedTime(quiz.time);   // ⏩ speltempo
+  // ♾️ Ingen tidsgräns (inställning per spelare): klockan räknar uppåt och spelet tar slut först när allt är hittat eller man ger upp
+  const INF = !!Store.getSetting('infinite');
+  const QT = INF ? 0 : speedTime(quiz.time);   // ⏩ speltempo
   let timeLeft = QT;
 
   app.innerHTML = `
@@ -476,7 +478,9 @@ function playQuiz(quiz, onBack, onFlip) {
     <div class="bar">
       <input id="guess" placeholder="Skriv ett svar…" autocomplete="off" disabled>
       <span class="stat" id="score">0/${quiz.items.length}</span>
-      <span class="stat" id="clock">${fmt(timeLeft)}</span>
+      <span class="stat" id="clock" title="${INF ? 'Ingen tidsgräns – klockan visar hur länge du hållit på' : ''}">${INF ? '♾️ 0:00' : fmt(timeLeft)}</span>
+      <label class="check" title="Ingen tidsgräns: spela tills du hittat allt eller ger upp"><input type="checkbox" id="qinf" ${INF ? 'checked' : ''}> ♾️ Ingen tidsgräns</label>
+      ${typeof talkSupported === 'function' && talkSupported() ? '<button class="btn secondary" id="qtalk" title="Säg orden högt i stället för att skriva">🎤 Prata</button>' : ''}
       ${quiz.rebuild ? `<label class="check qonly"><input type="checkbox" id="qonly" ${quiz.only ? 'checked' : ''}> Bara ord jag inte kan</label>` : ''}
       ${onFlip ? '<button class="btn secondary" id="flip" title="Vänd håll">⇄ Vänd</button>' : ''}
       <button class="btn" id="start">Starta</button>
@@ -494,6 +498,22 @@ function playQuiz(quiz, onBack, onFlip) {
   wireQuizFilter(quiz, onBack, onFlip, startBtn);
   if (flipBtn) flipBtn.onclick = () => startVocab(onFlip(), onBack, onFlip);
   if (quiz.cyr) wireCyrKeyboard(app, input);
+  app.querySelector('#qinf').onchange = e => { Store.setSetting('infinite', e.target.checked); if (startBtn.textContent === 'Starta') playQuiz(quiz, onBack, onFlip); };
+  let talk = null;
+  const talkBtn = app.querySelector('#qtalk');
+  if (talkBtn) talkBtn.onclick = () => {
+    if (talk) { talk.stop(); talk = null; talkBtn.textContent = '🎤 Prata'; talkBtn.classList.remove('on'); return; }
+    if (startBtn.textContent === 'Starta') start();
+    talk = startTalk(quiz, heard => {
+      // Prova hela frasen och varje ord/ordpar för sig – det som matchar ett svar fylls i
+      const w = heard.split(/\s+/).filter(Boolean), cands = [heard, ...w, ...w.slice(1).map((x, i) => w[i] + ' ' + x)];
+      let hit = false;
+      cands.forEach(c => { if (lookup.has(nk(c))) { input.value = c; input.dispatchEvent(new Event('input')); hit = true; } });
+      const msg = app.querySelector('#talkmsg'); if (msg) msg.textContent = `${hit ? '✅' : '🎤'} Hörde: "${heard}"`;
+    }, () => { talk = null; if (talkBtn.isConnected) { talkBtn.textContent = '🎤 Prata'; talkBtn.classList.remove('on'); } });
+    if (talk) { talkBtn.textContent = '⏹ Sluta prata'; talkBtn.classList.add('on'); }
+  };
+  if (talkBtn) app.querySelector('.bar').insertAdjacentHTML('afterend', '<p class="small" id="talkmsg"></p>');
 
   function start() {
     input.disabled = false; input.focus();
@@ -503,6 +523,7 @@ function playQuiz(quiz, onBack, onFlip) {
     startBtn.onclick = () => finish(false);
     timerId = setInterval(() => {
       timeLeft--;
+      if (INF) { app.querySelector('#clock').textContent = '♾️ ' + fmt(-timeLeft); return; }
       app.querySelector('#clock').textContent = fmt(timeLeft);
       if (timeLeft <= 0) finish(false);
     }, 1000);
@@ -526,6 +547,7 @@ function playQuiz(quiz, onBack, onFlip) {
 
   function finish(all) {
     stopTimer();
+    if (talk) { talk.stop(); talk = null; }
     input.disabled = true;
     const missed = [];
     quiz.items.forEach((it, i) => {

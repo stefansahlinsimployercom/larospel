@@ -34,14 +34,18 @@ function showNotesPanel() {
   const p = Object.assign(document.createElement('div'), { id: 'notespanel', className: 'notespanel' });
   p.setAttribute('role', 'dialog');
   let pg = 0, draft = '';
-  const line = x => `- [${x.page}] ${x.text} (${x.at.slice(0, 10)})`;
+  const line = x => `- [${x.page}] ${x.text} (${new Date(x.at).toLocaleString('sv-SE', { dateStyle: 'short', timeStyle: 'short' })})`;
   const copy = (txt, btn, ok) => navigator.clipboard?.writeText(txt).then(() => { btn.textContent = ok; }, () => prompt(T('Kopiera texten:', 'Copy the text:'), txt));
   const onKey = e => { if (e.key === 'Escape') close(); };
   const close = () => { p.remove(); obs.disconnect(); document.removeEventListener('keydown', onKey); };
   const render = () => {
     const all = Notes.all(), showDone = p.dataset.done === '1';
     const open = all.filter(x => !x.done).length, solved = all.length - open;
-    const list = all.map((x, i) => ({ x, i })).filter(({ x }) => showDone || !x.done).reverse();   // nyast först
+    const sort = p.dataset.sort || localStorage.getItem('notes-sort') || 'new';
+    const area = x => String(x.page || '').split(' › ')[0].trim();
+    let list = all.map((x, i) => ({ x, i })).filter(({ x }) => showDone || !x.done).reverse();   // nyast först
+    if (sort === 'old') list.reverse();
+    if (sort === 'area') list.sort((a, b) => area(a.x).localeCompare(area(b.x), 'sv') || String(b.x.at).localeCompare(String(a.x.at)));
     const pages = Math.max(1, Math.ceil(list.length / NOTES_PER_PAGE)); pg = Math.min(pg, pages - 1);
     const shown = list.slice(pg * NOTES_PER_PAGE, (pg + 1) * NOTES_PER_PAGE);
     draft = p.querySelector('#nptext')?.value ?? draft;
@@ -51,8 +55,9 @@ function showNotesPanel() {
       <textarea id="nptext" rows="3" placeholder="${T('Vad gjorde du, vad hände, vad väntade du dig?', 'What did you do, what happened, what did you expect?')}">${esc(draft)}</textarea>
       <p><button class="btn" id="npsave">${T('Spara anteckningen', 'Save the note')}</button> <button class="btn secondary" id="npclose2">${T('Stäng', 'Close')}</button></p>
       <h3>${T('Listan', 'The list')} (${open} ${T('öppna', 'open')}${solved ? `, ${solved} ${T('lösta', 'solved')}` : ''})</h3>
-      ${shown.length ? `<ul class="nplist">${shown.map(({ x, i }) => `<li class="${x.done ? 'npdone' : ''}"><label><input type="checkbox" data-i="${i}" ${x.done ? 'checked' : ''} title="${T('Bocka av när det är löst', 'Tick when solved')}">
-        <span><strong>${esc(x.page)}:</strong> ${esc(x.text)} <span class="small">(${new Date(x.at).toLocaleDateString('sv-SE')})</span></span></label>
+      <p class="small">${T('Sortera', 'Sort')}: <select id="npsort"><option value="new">${T('Nyast först', 'Newest first')}</option><option value="old">${T('Äldst först', 'Oldest first')}</option><option value="area">${T('Efter område', 'By area')}</option></select></p>
+      ${shown.length ? `<ul class="nplist">${shown.map(({ x, i }, k) => `${sort === 'area' && (k === 0 || area(shown[k - 1].x) !== area(x)) ? `<li class="nparea">${esc(area(x) || '–')}</li>` : ''}<li class="${x.done ? 'npdone' : ''}"><label><input type="checkbox" data-i="${i}" ${x.done ? 'checked' : ''} title="${T('Bocka av när det är löst', 'Tick when solved')}">
+        <span><strong>${esc(x.page)}:</strong> ${esc(x.text)} <span class="small" title="${T('När du skrev den', 'When you wrote it')}">🕒 ${new Date(x.at).toLocaleString('sv-SE', { dateStyle: 'short', timeStyle: 'short' })}</span></span></label>
         <span class="npact"><button class="link" data-copy="${i}" title="${T('Kopiera den här punkten', 'Copy this item')}">📋</button><button class="link" data-del="${i}" title="${T('Ta bort', 'Delete')}">🗑</button></span></li>`).join('')}</ul>`
         : `<p class="small">${T('Inget här än.', 'Nothing here yet.')}</p>`}
       ${pages > 1 ? `<p class="nppager"><button class="link" id="npprev" ${pg ? '' : 'disabled'}>← ${T('Nyare', 'Newer')}</button> ${T('Sida', 'Page')} ${pg + 1} / ${pages} <button class="link" id="npnext" ${pg < pages - 1 ? '' : 'disabled'}>${T('Äldre', 'Older')} →</button></p>` : ''}
@@ -60,6 +65,7 @@ function showNotesPanel() {
       <p><button class="btn secondary" id="npcopy">📋 ${T('Kopiera öppna', 'Copy open')} (${open})</button>
         ${solved ? `<button class="link" id="npshow">${showDone ? T('Dölj lösta', 'Hide solved') : T('Visa lösta', 'Show solved')}</button> <button class="link" id="npclear">${T('Ta bort lösta', 'Remove solved')}</button>` : ''}</p>`;
     p.querySelector('#npclose').onclick = close; p.querySelector('#npclose2').onclick = close;
+    const so = p.querySelector('#npsort'); so.value = sort; so.onchange = () => { p.dataset.sort = so.value; try { localStorage.setItem('notes-sort', so.value); } catch {} pg = 0; render(); };
     p.querySelector('#npsave').onclick = () => {
       const t = p.querySelector('#nptext').value.trim(); if (!t) return;
       Notes.save([...Notes.all(), { at: new Date().toISOString(), page: notesPageName(), text: t }]);

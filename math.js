@@ -237,7 +237,7 @@ function showMathTree(track) {
         const steps = !node.soon && nodeHasSteps(node);
         let status;
         if (node.soon) status = 'Kommer snart';
-        else if (!unlocked) status = '🔒 Kräver: ' + node.req.filter(r => !mathState(r).done).map(r => nodeName(track, r)).join(', ');
+        else if (!unlocked) status = '🔒 Låses upp när du klarat: ' + node.req.filter(r => !mathState(r).done).map(r => nodeName(track, r)).join(' och ') + ' · klicka för vägen dit';
         else if (isOrd && !node.stories) status = 'Inga ordproblem än';
         else if (st.done) status = isOrd ? '📖 Klar' : '✅ Klar';
         else status = `${isOrd ? '📖' : '🔥'} ${st.streak}/${MATH_GOAL} i rad`;
@@ -251,7 +251,8 @@ function showMathTree(track) {
           open ? () => {
             const back = () => showMathTree(track);
             (isOrd ? playStory : mode === 'steg' && steps ? playSteps : playQuick)(track, node, back);
-          } : null);
+          } : (!unlocked || node.soon) && typeof mathLockInfo === 'function' ? () => mathLockInfo(track, node) : null);
+        if (!open) el.classList.add('locked');
         el.classList.add('node');
         if (st.done) el.classList.add('done');
         col.appendChild(el);
