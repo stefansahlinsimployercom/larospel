@@ -11,7 +11,7 @@ Den hemliga länken är **https://stefansahlinsimployercom.github.io/larospel/#/
 Juju syns inte på startsidan förrän man har öppnat länken en gång i sin webbläsare. Efter det ligger det kvar där.
 Det är ingen riktig säkerhetsspärr, eftersom koden är öppen. Det är bara dolt.
 
-På Juju-sidan finns också fyra fasta spel. Deras innehåll ligger i `quizzes/juju.js`, inte i ordfilen: *vilket svar passar?*, *vädret* och *Vad är klockan?* (klockan slumpar fram tider själv).
+På Juju-sidan finns också tre fasta spel. Deras innehåll ligger i `quizzes/juju.js`, inte i ordfilen: *vilket svar passar?*, *vädret* och *Vad är klockan?* (klockan slumpar fram tider själv).
 
 ### Juju-läget
 Kommer man in via länken **stannar man i Juju**. Tillbaka-knapparna leder till Juju-sidan och adressen fortsätter vara `…/#/juju`, också när man byter språk med 🌐 SV | EN.
@@ -46,8 +46,8 @@ en/ett ord, bestämd form, plural, bestämd plural = engelska
 | Exakt **fyra former**, åtskilda med komma | `en bok, boken, böcker, böckerna = book` |
 | Flera rätta svar skiljs med **snedstreck** | `en teve/en tv, teven/tv:n, …` · `= fridge/refrigerator` |
 | Det **första** engelska ordet visas som fråga. Det måste vara unikt inom gruppen | `en tjej, … = girl (informal)/girl/gal` |
-| Ny grupp: en rad som börjar med **#** | `# Sovrummet | The bedroom | 🛏️` |
-| Grupp med **fraser eller ord utan böjning**: lägg till `| fras` sist. Raderna skrivs då `svenska = engelska` och får innehålla komma | `# Fritid | Free time | ⚽ | fras` och sedan `Jag gillar fotboll. = I like football.` |
+| Ny grupp: en rad som börjar med **#** | `# Sovrummet \| The bedroom \| 🛏️` |
+| Grupp med **fraser eller ord utan böjning**: lägg till `\| fras` sist. Raderna skrivs då `svenska = engelska` och får innehålla komma | `# Fritid \| Free time \| ⚽ \| fras` och sedan `Jag gillar fotboll. = I like football.` |
 | Kommentar eller tom rad hoppas över | `// gamla ord från vecka 3` |
 
 **Tänk på:**
