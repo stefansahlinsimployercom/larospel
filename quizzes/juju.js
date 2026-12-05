@@ -49,6 +49,7 @@
     bpl: T('Bestämd plural', 'Definite plural'), en: T('Engelska', 'English') };
   const juju = {
     id: 'juju', name: 'Juju', icon: '🌟', secret: true, languages: LN,
+    teaserAlso: ['grammatik/sv-juju-genus', 'grammatik/sv-juju-plural', 'grammatik/sv-juju-svar', 'grammatik/sv-juju-vader'],
     categories: [
       ...nounGroups.map(x => ({ id: x.id, name: T(x.name, x.en), icon: x.icon, words: x.words })),
       ...(nouns.length ? [{ id: 'alla', name: T('Alla substantiv', 'All nouns'), icon: '🌟', words: nouns }] : []),
@@ -66,10 +67,29 @@
     en: T('Skriv på engelska. Substantiv skrivs utan a, an och the.', 'Write in English. Nouns are written without a, an or the.'),
   };
   const EX = { grund: 'en lampa', best: 'lampan', pl: 'lampor', bpl: 'lamporna', en: 'lamp' };
+  // Engelsk motsvarighet till en svensk form, så att exemplet visar VILKEN form som väntas utan att avslöja svaret:
+  // fridge + bpl → "the fridges"
+  const IRR = { man: 'men', woman: 'women', child: 'children', person: 'people', mouse: 'mice', tooth: 'teeth', foot: 'feet', wife: 'wives', knife: 'knives', shelf: 'shelves' };
+  const plural = x => { const ws = x.split(' '), l = ws.pop();
+    const p = IRR[l] || (/(s|x|z|ch|sh)$/.test(l) ? l + 'es' : /[^aeiou]y$/.test(l) ? l.slice(0, -1) + 'ies' : l + 's');
+    return [...ws, p].join(' '); };
+  const gloss = (form, enWord) => { const b = first(enWord).replace(/\s*\(.*\)$/, '');
+    return { grund: `${/^[aeiou]/i.test(b) ? 'an' : 'a'} ${b}`, best: `the ${b}`, pl: plural(b), bpl: `the ${plural(b)}`, en: b }[form]; };
   juju.promptFor = (from, to, words) => {
-    const phrase = words.length && !words[0].best;
-    const ex = phrase ? T('Exempel: Det är kallt. ↔ It\'s cold.', 'Example: Det är kallt. ↔ It\'s cold.') : `${T('Exempel', 'Example')}: ${EX[from]} → ${EX[to]}`;
-    return `${HOW[to]} ${ex}`;
+    const w = words[0];
+    if (!w || !w.best) return `${HOW[to]} ${T('Exempel: Det är kallt. ↔ It\'s cold.', 'Example: Det är kallt. ↔ It\'s cold.')}`;
+    const q = first(w[from]);
+    const ex = to === 'en'
+      ? T(`Exempel: vid <b>${q}</b> skriver du bara det engelska ordet, utan a/the.`, `Example: for <b>${q}</b> just write the English word, without a/the.`)
+      : T(`Exempel: vid <b>${q}</b> ska du skriva svenskans <b>"${gloss(to, w.en)}"</b>${to === 'grund' ? ' – alltså med en eller ett' : ''}.`,
+          `Example: for <b>${q}</b> write the Swedish for <b>"${gloss(to, w.en)}"</b>${to === 'grund' ? ' – i.e. with en or ett' : ''}.`);
+    return `${HOW[to]}<br>👉 ${ex}`;
+  };
+  // Fraser m.m. finns bara på svenska och engelska – spela dem då svenska ↔ engelska, åt det håll som är valt
+  juju.catPair = (cat, from, to) => {
+    if (!cat.langs) return [from, to];
+    const f = from === 'en' ? 'en' : 'grund', t = to === 'en' ? 'en' : 'grund';
+    return f !== t ? [f, t] : f === 'en' ? ['en', 'grund'] : ['grund', 'en'];
   };
 
   // ---- 2) Grammatik ----

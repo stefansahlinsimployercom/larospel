@@ -15,7 +15,9 @@ På Juju-sidan finns också tre fasta spel. Deras innehåll ligger i `quizzes/ju
 
 ### Juju-läget
 Kommer man in via länken **stannar man i Juju**. Tillbaka-knapparna leder till Juju-sidan och adressen fortsätter vara `…/#/juju`, också när man byter språk med 🌐 SV | EN.
-Knappen **✕ Lämna Juju** längst upp till vänster tar en till hela Lärospel.
+Knappen **🏠 Till startsidan** längst upp till vänster tar en till hela Lärospel. Tillbaka till Juju kommer man via en liten, nästan genomskinlig 🌟 längst ner till höger på startsidan.
+
+Fraser, siffror, månader och väder finns bara på svenska och engelska. De spelas därför alltid svenska ↔ engelska, åt det håll som är valt, oavsett vilken böjningsform som står i *Till*.
 
 ### Sparar eller sparar inte
 - **Vanligt läge (💾 sparar):** ett ord räknas som "kan" när man har svarat rätt. Med *Träna bara ord jag inte kan* försvinner det sedan ur listan. Progressen sparas per spelare och webbläsare. Hon behöver inget konto. Det räcker att skriva ett namn under *Byt spelare*, annars spelar hon som *Gäst*.

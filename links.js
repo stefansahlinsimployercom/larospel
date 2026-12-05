@@ -115,7 +115,7 @@ new MutationObserver(() => {
   const p = Profiles.active() || { name: 'Gäst', emoji: '👋' };
   const url = `${location.origin}${location.pathname}#/${curRoute}?mot=${encodeURIComponent(`${at.score}-${at.total}-${p.name.replace(/-/g, ' ')}-${p.emoji}`)}`;
   const wrap = Object.assign(document.createElement('div'), { className: 'chalbtns' });
-  wrap.innerHTML = '<button class="btn secondary" data-c="link">🏆 Utmana en vän</button> <button class="btn secondary" data-c="img">🖼️ Resultatbild</button>';
+  wrap.innerHTML = '<button class="btn secondary" data-c="link">🏆 Utmana en vän</button> <button class="btn secondary" data-c="img" title="Laddar ner en bild med ditt resultat – spara den som minne eller skicka den till någon">💾 Spara ner resultatet</button>';
   wrap.querySelector('[data-c=link]').onclick = () => {
     const done = () => (typeof gameToast === 'function' ? gameToast('🏆 Utmaningen är kopierad – skicka den till någon!') : null);
     navigator.clipboard ? navigator.clipboard.writeText(url).then(done, () => prompt('Kopiera länken:', url)) : prompt('Kopiera länken:', url);

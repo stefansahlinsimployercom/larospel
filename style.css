@@ -864,3 +864,21 @@ button.chip:hover { background: #dfe4ec; }
 /* Juju: lägen och övningslägets märke */
 .jmodes { margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(0,0,0,.2); display: flex; flex-direction: column; gap: 4px; }
 .practicebadge { background: #f39c12 !important; color: #fff !important; font-weight: 700; border-radius: 8px; }
+
+/* Statistikrad på ämnessidan, Juju-ingång, tydlig instruktion i ordquiz */
+.teaser { font-size: .9em; margin: -4px 0 10px; opacity: .9; }
+.teaser .link { font-size: inherit; }
+.jujulink { display: block; text-align: right; opacity: .18; text-decoration: none; font-size: 14px; margin-top: 24px; }
+.jujulink:hover { opacity: .8; }
+.qprompt { background: #fff7d6; border: 1px solid #f1c40f; border-radius: 10px; padding: 8px 12px; }
+
+/* 📝 Något skaver-rutan */
+.notespanel { position: fixed; left: 16px; bottom: 70px; z-index: 50; width: min(460px, calc(100vw - 32px)); max-height: 75vh; overflow: auto;
+  background: #fff; border: 1px solid #ccd; border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,.25); padding: 12px 14px; }
+.notespanel .np-head { display: flex; justify-content: space-between; align-items: center; }
+.notespanel textarea { width: 100%; box-sizing: border-box; }
+.notespanel h3 { margin: 10px 0 4px; font-size: 1em; }
+.nplist { list-style: none; padding: 0; margin: 0; }
+.nplist li { padding: 4px 0; border-bottom: 1px solid #eee; font-size: .9em; }
+.nplist label { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; }
+.nplist li.npdone span { text-decoration: line-through; opacity: .55; }

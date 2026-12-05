@@ -17,7 +17,10 @@
   window.showHome = function (...a) {
     const j = jujuTrack();
     if (jujuOn() && j && Profiles.active()) return showTrack(j);
-    return baseHome.apply(this, a);
+    const r = baseHome.apply(this, a);
+    // Diskret ingång till Juju längst ner på startsidan (för den som vet var den ska titta)
+    if (j && !app.querySelector('.jujulink')) app.insertAdjacentHTML('beforeend', '<a class="jujulink" href="#/juju" title="Juju">🌟</a>');
+    return r;
   };
 
   // ---- Övningsläget ----
@@ -43,7 +46,7 @@
     setJuju(true);
     try { history.replaceState(history.state, '', location.pathname + location.search + '#/juju'); } catch {}
     const back = app.querySelector('.back');
-    if (back) { back.textContent = T('✕ Lämna Juju', '✕ Leave Juju'); back.onclick = () => { setJuju(false); try { history.replaceState(history.state, '', location.pathname + location.search); } catch {} baseHome(); }; }
+    if (back) { back.textContent = T('🏠 Till startsidan', '🏠 Go to main page'); back.onclick = () => { setJuju(false); try { history.replaceState(history.state, '', location.pathname + location.search); } catch {} window.showHome(); }; }
     const p = Profiles.active();
     const div = document.createElement('div');
     div.className = 'jmodes';

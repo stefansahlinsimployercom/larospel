@@ -50,7 +50,10 @@ const EN_RE = [
 ];
 // Sorteringsspelens startruta och tempoval
 Object.assign(EN, { 'Tempo': 'Speed', '▶ Tryck på': '▶ Press', '(eller här) – korten börjar falla.': '(or here) – the cards start falling.',
-  'Berömda konstverk': 'Famous artworks', 'Fler konstverk': 'More artworks' });
+  'Berömda konstverk': 'Famous artworks', 'Fler konstverk': 'More artworks',
+  '💾 Spara ner resultatet': '💾 Save your result', 'Laddar ner en bild med ditt resultat – spara den som minne eller skicka den till någon': 'Downloads a picture of your score – keep it or send it to someone',
+  'Skriv ett svar…': 'Type an answer…', 'Bara ord jag inte kan': "Only words I don't know", 'Finns bara på': 'Only available in', 'Vänd håll': 'Flip direction',
+  '📝 Något skaver?': '📝 Something feels off?', 'Spara anteckningen': 'Save the note', 'Visa lösta': 'Show solved', 'Löst': 'Solved', 'Stäng': 'Close' });
 function trText(s) {
   const t = s.trim(); if (!t) return s;
   let out = EN[t];

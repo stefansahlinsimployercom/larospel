@@ -262,7 +262,28 @@ function showHome() {
 function showTrack(track) {
   const r = showTrackPage(track);
   if (typeof addProgressTools === 'function') addProgressTools(track);
+  trackTeaser(track);
   return r;
+}
+
+// Liten statistikrad överst på ämnessidan: hur mycket man kan här + länk till 📊 Resultat.
+// track.teaserAlso (valfri): fler progressnycklar som räknas hit, t.ex. Jujus sorteringsspel i Grammatik.
+function trackTeaser(track) {
+  if (!Profiles.active()) return;
+  const d = Store.load(), pre = [track.id, ...(track.teaserAlso || [])];
+  const match = pk => pre.some(p => pk === p || pk.startsWith(p + '/'));
+  const wk = Store.now() - 7 * 864e5;
+  let known = 0, week = 0;
+  Object.entries(d.known || {}).forEach(([pk, m]) => { if (match(pk)) Object.values(m).forEach(v => { if (v >= KNOWN_AT) known++; }); });
+  Object.entries(d.stats || {}).forEach(([pk, st]) => { if (match(pk)) Object.values(st).forEach(x => { if ((x.knownAt || 0) >= wk || (x.relearnedAt || 0) >= wk) week++; }); });
+  let en = false; try { en = localStorage.getItem('larospel-ui-lang') === 'en'; } catch {}   // i18n.js kan vara oladdad vid direktlänk
+  const box = Object.assign(document.createElement('div'), { className: 'teaser' });
+  box.innerHTML = (known || week
+    ? (en ? `📈 You know <b>${known}</b> ${known === 1 ? 'thing' : 'things'} here · <b>${week}</b> learned in the last 7 days` : `📈 Du kan <b>${known}</b> ${known === 1 ? 'sak' : 'saker'} här · <b>${week}</b> ${week === 1 ? 'lärd' : 'lärda'} senaste 7 dagarna`)
+    : (en ? '📈 Nothing learned here yet – play a round!' : '📈 Inget lärt här än – kör en runda!'))
+    + ` · <button class="link" id="teaserres">${en ? '📊 See all your results →' : '📊 Se alla dina resultat →'}</button>`;
+  app.querySelector('h2')?.after(box);
+  box.querySelector('#teaserres').onclick = () => showResults();
 }
 function showTrackPage(track) {
   stopTimer();
@@ -336,6 +357,7 @@ function buildVocabQuiz(track, cat, from, to, onlyUnknown) {
     id: `${track.id}/${cat.id}/${from}-${to}`,
     title: `${cat.icon} ${cat.name}: ${L[from]} → ${L[to]}${note}`,
     baseTitle: `${cat.icon} ${cat.name}: ${L[from]} → ${L[to]}`,
+    promptBox: !!track.promptFor,
     prompt: track.promptFor ? track.promptFor(from, to, words) : to === 'ru' ? 'Skriv ordet på ryska – med det kyrilliska tangentbordet nedanför eller med latinska bokstäver (t.ex. sobaka). Rätt svar fylls i automatiskt.'
       : to === 'zh' ? 'Dra rätt kinesiskt tecken till varje ord.' : `Skriv ordet på ${L[to].toLowerCase()}. Rätt svar fylls i automatiskt.`,
     time: Math.max(30, words.length * 6),
@@ -394,21 +416,24 @@ function showVocabTrack(track) {
     const done = [];
     track.categories.forEach(cat => {
       if (contribSkip(cat)) return;
-      if (!cat.words.every(w => w[from] && w[to])) {   // egen ordlista som inte finns på de valda språken
+      // track.catPair (valfri): en kategori kan spelas med ett annat språkpar, t.ex. Juju-fraser alltid svenska ↔ engelska
+      const pair = (f, t) => track.catPair ? track.catPair(cat, f, t) : [f, t];
+      const [cf, ct] = pair(from, to);
+      if (!cat.words.every(w => w[cf] && w[ct])) {   // egen ordlista som inte finns på de valda språken
         const has = Object.keys(L).filter(c => cat.words.every(w => w[c])).map(c => L[c]).join(', ');
         const c = card(`<strong>${cat.icon} ${cat.name}</strong><small>Finns bara på ${has}</small>${byTag(cat)}`, null);
         c.classList.add('dim'); box.appendChild(c); return;
       }
-      const p = catProgress(track, cat, from, to);
+      const p = catProgress(track, cat, cf, ct);
       const pct = Math.round(100 * p.known / p.total);
       const status = p.known === p.total ? '✅ Du kan alla' : `${p.known}/${p.total} ord kan du`;
       const c = card(
-        `<strong>${cat.icon} ${cat.name}</strong><small>${status}</small>${byTag(cat)}
+        `<strong>${cat.icon} ${cat.name}</strong><small>${status}</small>${cf !== from || ct !== to ? `<small>${L[cf]} → ${L[ct]}</small>` : ''}${byTag(cat)}
          <div class="progress"><div style="width:${pct}%"></div></div>`,
-        () => startVocab(buildVocabQuiz(track, cat, from, to, onlySel.checked), () => showTrack(track), () => {
+        () => startVocab(buildVocabQuiz(track, cat, cf, ct, onlySel.checked), () => showTrack(track), () => {
           [from, to] = [to, from];
           Store.setSetting(track.id, { from, to });
-          return buildVocabQuiz(track, cat, from, to, Store.getSetting('onlyUnknown') !== false);
+          return buildVocabQuiz(track, cat, ...pair(from, to), Store.getSetting('onlyUnknown') !== false);
         }));
       if (onlySel.checked && p.known === p.total) done.push(c); else box.appendChild(c);
     });
@@ -437,7 +462,7 @@ function playQuiz(quiz, onBack, onFlip) {
   app.innerHTML = `
     <button class="back">← Tillbaka</button>
     <h2>${quiz.title}</h2>
-    <p>${quiz.prompt || ''}</p>
+    <p class="${quiz.promptBox ? 'qprompt' : ''}">${quiz.prompt || ''}</p>
     <div class="bar">
       <input id="guess" placeholder="Skriv ett svar…" autocomplete="off" disabled>
       <span class="stat" id="score">0/${quiz.items.length}</span>
