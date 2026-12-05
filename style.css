@@ -1008,3 +1008,18 @@ body.isloading, body.isloading * { cursor: progress !important; }
 
 /* Ordquiz: talläge */
 #qtalk.on { background: #c0392b; color: #fff; }
+
+/* Historia: årtal från högen (history-pile.js) */
+.pile { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px; margin: 10px 0; min-height: 44px; border-radius: 12px; background: #f3f6fb; border: 2px dashed #c9d3e3; position: sticky; top: 0; z-index: 2; }
+.ychip { display: inline-block; padding: 6px 12px; border-radius: 999px; background: #2b3a55; color: #fff; font-weight: 700; cursor: grab; user-select: none; }
+.ychip.picked { background: #f2c94c; color: #2b3a55; box-shadow: 0 0 0 3px #fff4d6; }
+.pilerows { display: grid; gap: 6px; }
+.pilerow { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; background: #fff; border: 1px solid #dde3ee; cursor: pointer; }
+.pilerow .slot { min-width: 110px; text-align: center; padding: 4px 8px; border-radius: 8px; border: 1px dashed #b8c3d6; color: #889; font-size: 13px; }
+.pilerow .slot.filled { border: none; padding: 0; }
+.pilerow.found { background: #e3f6e8; } .pilerow.missed { background: #fde8e6; }
+
+/* Ny flik-meny (newtab.js) */
+.ntmenu { position: fixed; z-index: 1000; display: flex; flex-direction: column; min-width: 180px; padding: 4px; border-radius: 10px; background: #fff; box-shadow: 0 6px 24px rgba(0,0,0,.2); }
+.ntmenu button { text-align: left; padding: 8px 12px; border: 0; background: none; border-radius: 6px; font: inherit; cursor: pointer; }
+.ntmenu button:hover { background: #eef2f8; }

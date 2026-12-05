@@ -14,6 +14,7 @@ let curRoute = '';
   wrap('startVocab', q => q.id);
   wrap('playYears', (t, c) => `${t.id}/${c.id}`);
   wrap('playTimeline', (t, c) => `${t.id}/${c.id}/tidslinje`);
+  wrap('playYearPile', (t, c) => `${t.id}/${c.id}/hog`);
   wrap('playSort', (t, s) => `${t.id}/${s.id}`);
   wrap('playRecipe', (t, r) => `${t.id}/${r.id}`);
   wrap('playMap', (t, c) => `${t.id}/${c.id}`);
@@ -40,7 +41,7 @@ function openRoute(r) {
     return startVocab(buildVocabQuiz(t, c, from, to, only), back);
   }
   if (t.type === 'events' && item === 'samtida') return playContemp(t, back);
-  if (t.type === 'events') { const c = pick(t.categories); return c ? (extra === 'tidslinje' ? playTimeline : playYears)(t, c, only, back) : showTrack(t); }
+  if (t.type === 'events') { const c = pick(t.categories); return c ? (extra === 'tidslinje' ? playTimeline : extra === 'hog' && typeof playYearPile === 'function' ? playYearPile : playYears)(t, c, only, back) : showTrack(t); }
   if (t.type === 'sort') { const s = pick(t.sets); return s ? playSort(t, s, only, back) : showTrack(t); }
   if (t.type === 'recipe') { const x = pick(t.recipes); return x ? playRecipe(t, x, back) : showTrack(t); }
   if (t.type === 'map') { const c = pick(t.categories); return c ? playMap(t, c, Store.getSetting(t.id + '-level') || 'allm', only, back) : showTrack(t); }

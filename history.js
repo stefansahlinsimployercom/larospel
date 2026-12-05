@@ -85,7 +85,7 @@ function showEventsTrack(track) {
       const c = card(
         `<strong>${cat.icon} ${cat.name}</strong><small>${status}</small>${byTag(cat)}
          <div class="progress"><div style="width:${pct}%"></div></div>`,
-        () => (mode === 'fritext' ? playYears : playTimeline)(track, cat, onlySel.checked, back));
+        () => (mode === 'fritext' ? playYears : mode === 'hog' && typeof playYearPile === 'function' ? playYearPile : playTimeline)(track, cat, onlySel.checked, back));
       if (onlySel.checked && p.known === p.total) done.push(c); else box.insertBefore(c, box.lastElementChild);
     });
     contribAddCard(track, box, back);
