@@ -31,6 +31,34 @@ async function picCredit(pic) {
   } catch { return 'Bild: Wikimedia Commons'; }
 }
 
+// Engelskt gränssnitt: alternativen visas på engelska – it.en om det finns, annars engelska Wikipedia-titeln
+// (en:-titlar direkt, andra via Wikipedias språklänkar). Nyckeln för progress är fortfarande it.n.
+const picEnCache = new Map();
+async function picEnNames(items) {
+  if (typeof uiLang !== 'function' || uiLang() !== 'en') return;
+  const need = items.filter(it => !it.en && !picEnCache.has(it.w));
+  need.filter(it => it.w.startsWith('en:')).forEach(it => picEnCache.set(it.w, it.w.slice(3).replace(/_/g, ' ')));
+  const byLang = {};
+  need.filter(it => !it.w.startsWith('en:')).forEach(it => { const [l, t] = it.w.split(/:(.+)/); (byLang[l] ||= []).push([it.w, t.replace(/_/g, ' ')]); });
+  for (const [lang, list] of Object.entries(byLang)) for (let k = 0; k < list.length; k += 50) {
+    const part = list.slice(k, k + 50);
+    try {
+      const j = await (await fetch(`https://${lang}.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=langlinks&lllang=en&lllimit=500&titles=${encodeURIComponent(part.map(x => x[1]).join('|'))}`)).json();
+      const q = j.query || {}, fwd = {};
+      [...(q.normalized || []), ...(q.redirects || [])].forEach(r => fwd[r.from] = r.to);
+      const en = {}; Object.values(q.pages || {}).forEach(pg => { if (pg.langlinks?.[0]) en[pg.title] = pg.langlinks[0]['*']; });
+      part.forEach(([w, t]) => { let x = t; for (let n = 0; n < 3 && fwd[x]; n++) x = fwd[x]; if (en[x]) picEnCache.set(w, en[x]); });
+    } catch {}
+  }
+}
+function picName(it) {
+  if (typeof uiLang !== 'function' || uiLang() !== 'en') return it.n;
+  if (it.en) return it.en;
+  const t = picEnCache.get(it.w); if (!t) return it.n;
+  const base = t.replace(/\s*\([^)]*\)\s*$/, ''), par = (it.n.match(/\(([^)]+)\)\s*$/) || [])[1];   // "The Scream" + "(Munch)"
+  return par && !base.includes(par) ? `${base} (${par})` : base;
+}
+
 function showPicTrack(track) {
   stopTimer();
   app.innerHTML = `<button class="back">← Alla ämnen</button><h2>${track.icon} ${track.name}</h2>
@@ -51,7 +79,7 @@ async function playPic(track, set, onBack) {
   app.querySelector('.back').onclick = onBack;
   const m = Store.known(`bilder/${set.id}`);
   const cand = shuffle([...set.items]).sort((a, b) => ((m[a.n] || 0) >= KNOWN_AT) - ((m[b.n] || 0) >= KNOWN_AT));
-  const pics = await Promise.all(cand.map(picFor));
+  const [pics] = await Promise.all([Promise.all(cand.map(picFor)), picEnNames(set.items)]);
   const round = cand.map((it, k) => ({ it, pic: pics[k] })).filter(x => x.pic).slice(0, PIC_ROUND);
   const stage = app.querySelector('#pstage');
   if (!stage) return;
@@ -62,16 +90,16 @@ async function playPic(track, set, onBack) {
   function show() {
     dots();
     const { it, pic } = round[i];
-    const opts = shuffle([it.n, ...shuffle(set.items.filter(x => x.n !== it.n)).slice(0, 3).map(x => x.n)]);
+    const opts = shuffle([it, ...shuffle(set.items.filter(x => x.n !== it.n)).slice(0, 3)]);
     stage.innerHTML = `<div class="picbox"><img src="${pic.src}" alt="Vad är det här?"><div class="small picc" id="picc">…</div></div>
-      <div class="vopts col picopts">${opts.map(o => `<button class="vopt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div id="pmsg"></div>`;
+      <div class="vopts col picopts">${opts.map(o => `<button class="vopt" data-o="${esc(o.n)}">${esc(picName(o))}</button>`).join('')}</div><div id="pmsg"></div>`;
     picCredit(pic).then(c => { const el = stage.querySelector('#picc'); if (el) el.innerHTML = `${c} · <a href="${pic.page}" target="_blank" rel="noopener">Wikimedia Commons ↗</a>`; });
     stage.querySelectorAll('.vopt').forEach(b => b.onclick = () => {
       const ok = b.dataset.o === it.n;
       results.push(ok);
       stage.querySelectorAll('.vopt').forEach(x => { x.disabled = true; if (x.dataset.o === it.n) x.classList.add('ok'); else if (x === b) x.classList.add('bad'); });
       app.querySelector('#pscore').textContent = `${results.filter(Boolean).length}/${round.length}`;
-      stage.querySelector('#pmsg').innerHTML = `<div class="rnote ${ok ? 'ok' : 'bad'}"><strong>${ok ? '✅ Rätt!' : `❌ Det är ${esc(it.n)}.`}</strong>
+      stage.querySelector('#pmsg').innerHTML = `<div class="rnote ${ok ? 'ok' : 'bad'}"><strong>${ok ? '✅ Rätt!' : `❌ ${uiLang?.() === 'en' ? 'It is' : 'Det är'} ${esc(picName(it))}.`}</strong>
         ${typeof kgHtml === 'function' ? kgHtml(`bild:${set.id}:${it.n}`) : ''}<br><button class="btn" id="pnext">${i + 1 < round.length ? 'Nästa bild →' : 'Se resultatet →'}</button></div>`;
       const nb = stage.querySelector('#pnext'); nb.focus();
       nb.onclick = () => { i++; i < round.length ? show() : finish(); };

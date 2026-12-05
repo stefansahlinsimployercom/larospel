@@ -93,11 +93,12 @@ function playSort(track, set, onlyUnknown, onBack) {
       <span class="stat" id="score">0/${items.length}</span>
       <span class="stat small" id="left">${items.length} kort kvar</span>
       <button class="btn" id="start">Starta</button>
+      ${calm ? '' : `<label class="small sortspeed">Tempo <select id="sortspeed" title="Hur fort korten faller – kan ändras mitt i spelet">${SPEEDS.map(v => `<option value="${v}" ${v === gameSpeed() ? 'selected' : ''}>${v < 1 ? '🐢' : v > 1 ? '🐇' : '⏩'} ${String(v).replace('.', ',')}×</option>`).join('')}</select></label>`}
     </div>
     <div id="result"></div>
     <div class="sortarea" id="area">
       <div class="faller" id="faller" draggable="true" hidden></div>
-      <div class="toast" id="toast">Tryck <strong>Starta</strong> – korten börjar falla.</div>
+      <div class="toast toastgo" id="toast" role="button" tabindex="0">▶ Tryck på <strong>Starta</strong> (eller här) – korten börjar falla.</div>
     </div>
     <div class="baskets">${set.baskets.map((b, i) => `
       <div class="basket" data-b="${b.id}">
@@ -205,6 +206,16 @@ function playSort(track, set, onlyUnknown, onBack) {
     startBtn.onclick = () => playSort(track, set, onlyUnknown, onBack);
   }
   startBtn.onclick = start;
+  // Rutan i spelplanen startar också spelet – många trycker där först
+  toast.onclick = () => { if (!started && startBtn.textContent === 'Starta') start(); };
+  // Tempo direkt i spelet: ändrar fallfarten på en gång och sparas som sidans speltempo
+  const spSel = app.querySelector('#sortspeed');
+  if (spSel) spSel.onchange = () => {
+    const v = +spSel.value; Store.setSetting('gameSpeed', v);
+    speed = SORT_SPEED * (set.speed || 1) * v;
+    const hs = document.getElementById('speedsel'); if (hs) hs.value = String(v);
+    spSel.blur();
+  };
 }
 
 // ---------- Statistik på resultatsidan ----------

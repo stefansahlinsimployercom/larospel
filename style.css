@@ -853,3 +853,7 @@ button.chip:hover { background: #dfe4ec; }
 .tc-o { background: #d6e6ff; border-radius: 4px; padding: 0 2px; }
 .chip.tc-k, .chip.tc-d, .chip.tc-l, .chip.tc-o { padding: 3px 9px; }
 .tcsubjrow { margin: 6px 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+/* Sorteringsspelen: klickbar startruta och tempoval */
+.toast.toastgo { cursor: pointer; }
+.sortspeed select { margin-left: 4px; }

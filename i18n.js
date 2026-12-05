@@ -48,6 +48,9 @@ const EN_RE = [
   [/^(\d+)\/(\d+) kan du$/, 'You know $1/$2'], [/^✅ Du kan alla$/, '✅ You know them all'], [/^Du kan (\d+) av (\d+) saker i spelet/, 'You know $1 of $2 things in the game'],
   [/^(\d+) XP till nivå (\d+)/, '$1 XP to level $2'], [/^Kommer snart$/, 'Coming soon'],
 ];
+// Sorteringsspelens startruta och tempoval
+Object.assign(EN, { 'Tempo': 'Speed', '▶ Tryck på': '▶ Press', '(eller här) – korten börjar falla.': '(or here) – the cards start falling.',
+  'Berömda konstverk': 'Famous artworks', 'Fler konstverk': 'More artworks' });
 function trText(s) {
   const t = s.trim(); if (!t) return s;
   let out = EN[t];
@@ -64,7 +67,13 @@ function trNode(root) {
 }
 (() => {
   const btn = Object.assign(document.createElement('button'), { id: 'uilang', title: uiLang() === 'en' ? 'Byt till svenska' : 'Switch to English', textContent: uiLang() === 'en' ? 'SV' : 'EN' });
-  btn.onclick = () => { try { localStorage.setItem(UI_LANG_KEY, uiLang() === 'en' ? 'sv' : 'en'); } catch {} location.reload(); };
+  btn.onclick = () => {
+    try { localStorage.setItem(UI_LANG_KEY, uiLang() === 'en' ? 'sv' : 'en'); } catch {}
+    // Stanna på samma sida: lägg sidans direktlänk i adressen innan omladdningen (links.js läser den vid start)
+    const r = typeof curRoute === 'string' && curRoute ? '#/' + curRoute : '';
+    try { history.replaceState(history.state, '', location.pathname + location.search + r); } catch {}
+    location.reload();
+  };
   document.querySelector('header .hbtns')?.prepend(btn);
   if (uiLang() !== 'en') return;
   document.documentElement.lang = 'en';
