@@ -943,3 +943,33 @@ body.isloading, body.isloading * { cursor: progress !important; }
 .card.themed.dark { color: #fff; border-color: #3b3170; }
 .card.themed.dark small { color: #d8dcf0; }
 .card.themed.dark .progress { background: rgba(255,255,255,.2); }
+
+/* 📝-rutan: tydlig stäng, åtgärder per rad, sidor */
+.notespanel .np-head { display: flex; justify-content: space-between; align-items: center; }
+.npclose { width: 34px; height: 34px; border-radius: 50%; border: 0; background: #2b3a55; color: #fff; font-size: 1.1rem; cursor: pointer; flex: none; }
+.npclose:hover { background: #c0392b; }
+.nplist li { display: flex; gap: 6px; align-items: flex-start; }
+.nplist li label { flex: 1; }
+.npact { flex: none; display: flex; gap: 2px; }
+.npact .link { padding: 0 3px; font-size: 1rem; text-decoration: none; }
+.nppager { display: flex; gap: 10px; align-items: center; justify-content: center; }
+
+/* Version längst ner till höger (verstamp.js) */
+.verstamp { position: fixed; right: 8px; bottom: 4px; z-index: 5; font-size: .72rem; color: #8a93a3; opacity: .7; pointer-events: auto; }
+.verstamp.newver { opacity: 1; background: #fff8de; border: 1px solid #ffcf4a; border-radius: 10px; padding: 2px 8px; font-size: .85rem; }
+/* Latinläge (sort.js) */
+.latin { font-style: italic; color: #5a6472; font-size: .9em; }
+
+/* Politisk labyrint: karta (civics.js) */
+.mzmap { margin: 10px 0; }
+.mzmap svg { width: 100%; height: auto; display: block; }
+.mzpeople { margin: 6px 0; }
+.stammo .mzpeople strong { color: #2b3a55; }
+
+/* Smalltalker: utmärkelser (quizzes/smalltalk-mer2.js) */
+.stbadges { margin: 14px 0; padding: 10px 14px; border-radius: 12px; background: #fff8e6; border: 1px solid #f0dca6; }
+.stbadges summary { cursor: pointer; font-weight: 600; }
+.stbgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; margin-top: 10px; }
+.stbadge { display: flex; gap: 10px; align-items: flex-start; padding: 8px; border-radius: 10px; background: #fff; opacity: .65; }
+.stbadge.got { opacity: 1; box-shadow: 0 0 0 2px #f2c94c inset; }
+.stbicon { font-size: 26px; line-height: 1; }

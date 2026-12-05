@@ -28,7 +28,9 @@
   // Lägg knappen bredvid spelets Start/Stopp-knapp (som på Sporcle), annars flytande
   function place() {
     const a = app.querySelector('#start') || app.querySelector('.bar .btn') || app.querySelector('#stop');
+    const h = app.querySelector('h2');
     if (a) { if (btn.previousElementSibling !== a) a.after(btn); btn.classList.add('inline'); }
+    else if (h) { if (btn.parentNode !== h) h.append(btn); btn.classList.add('inline'); }   // spel utan startknapp: bredvid rubriken
     else { if (btn.parentNode !== document.body) document.body.append(btn); btn.classList.remove('inline'); }
   }
   function sync() {

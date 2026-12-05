@@ -19,45 +19,69 @@ function updateNotesBtn() {
   b.hidden = !notesOn();
 }
 
-// 📝-rutan: skriv en ny anteckning + hela listan, där man bockar av det som är löst
+// 📝-rutan: skriv en ny anteckning + hela listan, där man bockar av det som är löst.
+// Sidans namn räknas ut när man sparar (och uppdateras medan rutan är öppen), så det blir rätt även om man bytt sida.
+const NOTES_PER_PAGE = 15;
+function notesPageName() {
+  const h = (app.querySelector('h2')?.textContent || '').replace(/\s*[⏸▶] (Paus|Pause|Fortsätt|Resume)\s*$/, '').replace(/\s+/g, ' ').trim();
+  const tr = typeof crumbTrack === 'function' ? crumbTrack() : null;
+  if (!h) return 'Startsidan';
+  return tr && !h.includes(tr.name) ? `${tr.icon} ${tr.name} › ${h}` : h;
+}
 function showNotesPanel() {
   document.getElementById('notespanel')?.remove();
   const en = typeof uiLang === 'function' && uiLang() === 'en', T = (sv, e) => en ? e : sv;
-  const page = (app.querySelector('h2')?.textContent || T('Startsidan', 'Start page')).trim();
   const p = Object.assign(document.createElement('div'), { id: 'notespanel', className: 'notespanel' });
+  p.setAttribute('role', 'dialog');
+  let pg = 0, draft = '';
+  const line = x => `- [${x.page}] ${x.text} (${x.at.slice(0, 10)})`;
+  const copy = (txt, btn, ok) => navigator.clipboard?.writeText(txt).then(() => { btn.textContent = ok; }, () => prompt(T('Kopiera texten:', 'Copy the text:'), txt));
+  const onKey = e => { if (e.key === 'Escape') close(); };
+  const close = () => { p.remove(); obs.disconnect(); document.removeEventListener('keydown', onKey); };
   const render = () => {
     const all = Notes.all(), showDone = p.dataset.done === '1';
     const open = all.filter(x => !x.done).length, solved = all.length - open;
-    const list = all.map((x, i) => ({ x, i })).filter(({ x }) => showDone || !x.done);
-    p.innerHTML = `<div class="np-head"><strong>📝 ${T('Något skaver?', 'Something feels off?')}</strong><button class="link" id="npclose">✕ ${T('Stäng', 'Close')}</button></div>
-      <p class="small">${T('Sidan', 'Page')}: <b>${esc(page)}</b></p>
-      <textarea id="nptext" rows="3" placeholder="${T('Vad gjorde du, vad hände, vad väntade du dig?', 'What did you do, what happened, what did you expect?')}"></textarea>
-      <p><button class="btn" id="npsave">${T('Spara anteckningen', 'Save the note')}</button></p>
+    const list = all.map((x, i) => ({ x, i })).filter(({ x }) => showDone || !x.done).reverse();   // nyast först
+    const pages = Math.max(1, Math.ceil(list.length / NOTES_PER_PAGE)); pg = Math.min(pg, pages - 1);
+    const shown = list.slice(pg * NOTES_PER_PAGE, (pg + 1) * NOTES_PER_PAGE);
+    draft = p.querySelector('#nptext')?.value ?? draft;
+    p.innerHTML = `<div class="np-head"><strong>📝 ${T('Något skaver?', 'Something feels off?')}</strong>
+        <button class="npclose" id="npclose" title="${T('Stäng (Esc)', 'Close (Esc)')}" aria-label="${T('Stäng', 'Close')}">✕</button></div>
+      <p class="small">${T('Sidan', 'Page')}: <b id="nppage">${esc(notesPageName())}</b></p>
+      <textarea id="nptext" rows="3" placeholder="${T('Vad gjorde du, vad hände, vad väntade du dig?', 'What did you do, what happened, what did you expect?')}">${esc(draft)}</textarea>
+      <p><button class="btn" id="npsave">${T('Spara anteckningen', 'Save the note')}</button> <button class="btn secondary" id="npclose2">${T('Stäng', 'Close')}</button></p>
       <h3>${T('Listan', 'The list')} (${open} ${T('öppna', 'open')}${solved ? `, ${solved} ${T('lösta', 'solved')}` : ''})</h3>
-      ${list.length ? `<ul class="nplist">${list.map(({ x, i }) => `<li class="${x.done ? 'npdone' : ''}"><label><input type="checkbox" data-i="${i}" ${x.done ? 'checked' : ''} title="${T('Bocka av när det är löst', 'Tick when solved')}">
-        <span><strong>${esc(x.page)}:</strong> ${esc(x.text)} <span class="small">(${new Date(x.at).toLocaleDateString('sv-SE')})</span></span></label></li>`).join('')}</ul>`
+      ${shown.length ? `<ul class="nplist">${shown.map(({ x, i }) => `<li class="${x.done ? 'npdone' : ''}"><label><input type="checkbox" data-i="${i}" ${x.done ? 'checked' : ''} title="${T('Bocka av när det är löst', 'Tick when solved')}">
+        <span><strong>${esc(x.page)}:</strong> ${esc(x.text)} <span class="small">(${new Date(x.at).toLocaleDateString('sv-SE')})</span></span></label>
+        <span class="npact"><button class="link" data-copy="${i}" title="${T('Kopiera den här punkten', 'Copy this item')}">📋</button><button class="link" data-del="${i}" title="${T('Ta bort', 'Delete')}">🗑</button></span></li>`).join('')}</ul>`
         : `<p class="small">${T('Inget här än.', 'Nothing here yet.')}</p>`}
-      <p class="small">${T('Bocka av en rad när den är löst. "Kopiera öppna" tar bara med de olösta – klistra in dem till Claude.', 'Tick a line when it is solved. "Copy open" only includes unsolved ones – paste them to Claude.')}</p>
+      ${pages > 1 ? `<p class="nppager"><button class="link" id="npprev" ${pg ? '' : 'disabled'}>← ${T('Nyare', 'Newer')}</button> ${T('Sida', 'Page')} ${pg + 1} / ${pages} <button class="link" id="npnext" ${pg < pages - 1 ? '' : 'disabled'}>${T('Äldre', 'Older')} →</button></p>` : ''}
+      <p class="small">${T('Bocka av en rad när den är löst. 📋 kopierar en enskild punkt, "Kopiera öppna" tar alla olösta – klistra in dem till Claude.', 'Tick a line when solved. 📋 copies one item, "Copy open" copies all unsolved – paste them to Claude.')}</p>
       <p><button class="btn secondary" id="npcopy">📋 ${T('Kopiera öppna', 'Copy open')} (${open})</button>
         ${solved ? `<button class="link" id="npshow">${showDone ? T('Dölj lösta', 'Hide solved') : T('Visa lösta', 'Show solved')}</button> <button class="link" id="npclear">${T('Ta bort lösta', 'Remove solved')}</button>` : ''}</p>`;
-    p.querySelector('#npclose').onclick = () => p.remove();
+    p.querySelector('#npclose').onclick = close; p.querySelector('#npclose2').onclick = close;
     p.querySelector('#npsave').onclick = () => {
       const t = p.querySelector('#nptext').value.trim(); if (!t) return;
-      Notes.save([...Notes.all(), { at: new Date().toISOString(), page, text: t }]);
+      Notes.save([...Notes.all(), { at: new Date().toISOString(), page: notesPageName(), text: t }]);
       if (typeof gameToast === 'function') gameToast(T('📝 Antecknat!', '📝 Noted!'));
-      render();
+      draft = ''; p.querySelector('#nptext').value = ''; pg = 0; render();
     };
     p.querySelectorAll('input[data-i]').forEach(c => c.onchange = () => { const a = Notes.all(); a[+c.dataset.i].done = c.checked; Notes.save(a); render(); });
-    p.querySelector('#npcopy').onclick = e => {
-      const txt = Notes.all().filter(x => !x.done).map(x => `- [${x.page}] ${x.text} (${x.at.slice(0, 10)})`).join('\n');
-      navigator.clipboard?.writeText(txt).then(() => { e.target.textContent = T('✅ Kopierat', '✅ Copied'); }, () => prompt(T('Kopiera texten:', 'Copy the text:'), txt));
-    };
+    p.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => copy(line(Notes.all()[+b.dataset.copy]), b, '✅'));
+    p.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { if (confirm(T('Ta bort den här punkten?', 'Delete this item?'))) { const a = Notes.all(); a.splice(+b.dataset.del, 1); Notes.save(a); render(); } });
+    p.querySelector('#npprev')?.addEventListener('click', () => { pg--; render(); });
+    p.querySelector('#npnext')?.addEventListener('click', () => { pg++; render(); });
+    p.querySelector('#npcopy').onclick = e => copy(Notes.all().filter(x => !x.done).map(line).join('\n'), e.target, T('✅ Kopierat', '✅ Copied'));
     const sh = p.querySelector('#npshow'); if (sh) sh.onclick = () => { p.dataset.done = showDone ? '' : '1'; render(); };
     const cl = p.querySelector('#npclear'); if (cl) cl.onclick = () => { if (confirm(T('Ta bort alla lösta anteckningar?', 'Remove all solved notes?'))) { Notes.save(Notes.all().filter(x => !x.done)); render(); } };
-    setTimeout(() => p.querySelector('#nptext')?.focus(), 0);
   };
+  // Håll sidnamnet aktuellt om man byter sida medan rutan är öppen
+  const obs = new MutationObserver(() => { const el = p.querySelector('#nppage'); if (el) el.textContent = notesPageName(); });
+  obs.observe(app, { childList: true, subtree: true });
+  document.addEventListener('keydown', onKey);
   document.body.appendChild(p);
   render();
+  setTimeout(() => p.querySelector('#nptext')?.focus(), 0);
 }
 
 // Resultatsidan: listan bor numera i 📝-rutan – här bara en knapp dit + "dölj innehåll"

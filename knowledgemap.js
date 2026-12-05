@@ -29,7 +29,7 @@ function knowledgeInventory() {
     } else if (t.type === 'map') {
       const lvl = Store.getSetting(t.id + '-level') || 'allm';
       note = GEO_LEVELS[lvl].name;
-      areas = t.categories.map(c => ({ name: c.name, icon: c.icon, items: c.places.map(p => ({ label: p.n, state: kmState(`${t.id}/${lvl}`, `${c.id}/${p.n}`) })) }));
+      areas = t.categories.filter(c => !c.derived).map(c => ({ name: c.name, icon: c.icon, items: c.places.map(p => ({ label: p.n, state: kmState(`${t.id}/${lvl}`, `${c.id}/${p.n}`) })) }));
     } else if (t.type === 'sort') {
       areas = t.sets.map(s => ({ name: s.name, icon: s.icon, items: s.items.map(it => ({ label: `${it.n}`, state: kmState(`${t.id}/${s.id}`, it.n) })) }));
     } else if (t.type === 'recipe') {

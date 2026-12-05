@@ -182,7 +182,7 @@ function importDialog(d, fileName) {
     else {
       id = ov.querySelector('#itarget').value;
       const merged = mergeData(readProfileData(id) || { version: 1, settings: {}, attempts: [], known: {} }, clean);
-      try { localStorage.setItem(Store.keyFor(id), JSON.stringify(merged)); } catch {}
+      Store._memo = null; try { localStorage.setItem(Store.keyFor(id), JSON.stringify(merged)); } catch {}
     }
     close();
     switchTo(id);

@@ -37,7 +37,7 @@ const Profiles = {
     p.list.push({ id, name, emoji, created: new Date().toISOString() });
     p.active = id;
     this.write(p);
-    if (data) { try { localStorage.setItem(Store.keyFor(id), JSON.stringify(data)); } catch {} }
+    Store._memo = null; if (data) { try { localStorage.setItem(Store.keyFor(id), JSON.stringify(data)); } catch {} }
     return id;
   },
   rename(id, name, emoji) { const p = this.read(); const x = p.list.find(y => y.id === id); if (x) { x.name = name; x.emoji = emoji; this.write(p); } },
@@ -46,7 +46,7 @@ const Profiles = {
     p.list = p.list.filter(x => x.id !== id);
     if (p.active === id) p.active = null;
     this.write(p);
-    try { localStorage.removeItem(Store.keyFor(id)); } catch {}
+    Store._memo = null; try { localStorage.removeItem(Store.keyFor(id)); } catch {}
   },
   // Första gången: flytta befintlig progress (från tiden före profiler) till en första profil.
   // Den gamla nyckeln lämnas kvar orörd som säkerhetskopia.
@@ -62,10 +62,18 @@ const Profiles = {
 const Store = {
   keyFor: id => 'larospel-v1:' + id,
   get KEY() { const a = Profiles.active(); return a ? this.keyFor(a.id) : null; },
+  // Kortlivat minne: inom samma klick/rendering läses progressen in en gång (startsidan anropade
+  // annars load() tusentals gånger – sekunder av väntan med mycket progress). Töms vid save och efter varje tick.
+  _memo: null,
   load() {
+    if (this._memo && this._memo.key === this.KEY) return this._memo.d;
     try {
       const d = this.KEY && JSON.parse(localStorage.getItem(this.KEY));
-      if (d && d.version === 1) { d.known ||= {}; this.ensureReview(d); this.ensureXp(d); return d; }
+      if (d && d.version === 1) {
+        d.known ||= {}; this.ensureReview(d); this.ensureXp(d);
+        this._memo = { key: this.KEY, d }; setTimeout(() => { this._memo = null; }, 0);
+        return d;
+      }
     } catch {}
     return this.ensureXp({ version: 1, settings: {}, attempts: [], known: {}, review: {} });
   },
@@ -152,7 +160,7 @@ const Store = {
     else Object.keys(m).forEach(k => { if (k.startsWith(catId + '/')) delete m[k]; });
     this.save(d);
   },
-  save(d) { if (!this.KEY) return; try { localStorage.setItem(this.KEY, JSON.stringify(d)); } catch {} },
+  save(d) { this._memo = null; if (!this.KEY) return; try { localStorage.setItem(this.KEY, JSON.stringify(d)); } catch {} },
   addAttempt(a) { const d = this.load(); d.attempts.push(a); this.save(d); },
   attempts() { return this.load().attempts; },
   best(quizId) {
@@ -161,7 +169,7 @@ const Store = {
   },
   getSetting(k) { return this.load().settings[k]; },
   setSetting(k, v) { const d = this.load(); d.settings[k] = v; this.save(d); },
-  clear() { if (!this.KEY) return; try { localStorage.removeItem(this.KEY); } catch {} },
+  clear() { this._memo = null; if (!this.KEY) return; try { localStorage.removeItem(this.KEY); } catch {} },
 };
 
 // ---------- Hjälpfunktioner ----------

@@ -38,6 +38,14 @@ function sortProgress(track, set) {
 // Lugnt läge: förvalt på pekskärmar (mobil), annars av
 const sortCalm = () => { const v = Store.getSetting('sortCalm'); return v == null ? !!(window.matchMedia && matchMedia('(pointer: coarse)').matches) : v; };
 
+// Latinläge (setting latin-<spår>): track.latin = { namn: 'latinskt namn' } eller track.latinFromName (latinet står i parentes i namnet).
+function sortLatinOn(track) { return (track.latin || track.latinFromName) && !!Store.getSetting('latin-' + track.id); }
+function sortName(track, it) {
+  if (!sortLatinOn(track)) return esc(it.n);
+  if (track.latinFromName) { const m = /^(.*?)\s*\(([^)]+)\)\s*$/.exec(it.n); return m ? `<i>${esc(m[2])}</i> <span class="latin">(${esc(m[1])})</span>` : esc(it.n); }
+  const l = track.latin[it.n]; return l ? `${esc(it.n)} <span class="latin">· ${esc(l)}</span>` : esc(it.n);
+}
+
 function showSortTrack(track) {
   stopTimer();
   app.innerHTML = `
@@ -46,6 +54,7 @@ function showSortTrack(track) {
     <div class="langbar">
       <label class="check"><input type="checkbox" id="only" ${Store.getSetting('onlyUnknown') !== false ? 'checked' : ''}> Träna mest på det jag inte kan</label>
       <label class="check"><input type="checkbox" id="calm" ${sortCalm() ? 'checked' : ''}> 🐢 Lugnt läge – korten faller inte (bra på mobil)</label>
+      ${track.latin || track.latinFromName ? `<label class="check"><input type="checkbox" id="latin" ${sortLatinOn(track) ? 'checked' : ''}> 🏛️ Latinläge – ${track.latinFromName ? 'latinet först, svenskan i parentes' : 'visa de vetenskapliga namnen'}</label>` : ''}
     </div>
     <p class="legend">Korten faller allt snabbare. Dra dem till rätt korg – eller klicka på korgen / tryck siffran 1–6.</p>
     <div class="quizzes"></div>`;
@@ -53,6 +62,7 @@ function showSortTrack(track) {
   const onlySel = app.querySelector('#only');
   onlySel.onchange = () => Store.setSetting('onlyUnknown', onlySel.checked);
   app.querySelector('#calm').onchange = e => Store.setSetting('sortCalm', e.target.checked);
+  app.querySelector('#latin')?.addEventListener('change', e => Store.setSetting('latin-' + track.id, e.target.checked));
   const box = app.querySelector('.quizzes');
   const useLf = track.id === 'grammatik' && typeof lfGet === 'function';
   if (useLf) app.querySelector('.legend').after(lfBar([...new Set(track.sets.map(lfSetLang))], () => showSortTrack(track)));
@@ -119,7 +129,7 @@ function playSort(track, set, onlyUnknown, onBack) {
     if (gone()) return;
     if (idx >= items.length) return finish();
     cur = items[idx++];
-    faller.innerHTML = `<span class="emo">${cur.e || set.icon || '🐾'}</span> ${esc(cur.n)}`;
+    faller.innerHTML = `<span class="emo">${cur.e || set.icon || '🐾'}</span> ${sortName(track, cur)}`;
     faller.hidden = false;
     const long = cur.n.length > 40; faller.classList.toggle('long', long);   // långa meningar: bred ruta i mitten
     faller.style.left = long || calm ? '50%' : (25 + Math.random() * 50) + '%';
@@ -198,7 +208,7 @@ function playSort(track, set, onlyUnknown, onBack) {
     app.querySelector('#result').innerHTML = `<div class="result">
       <strong>${score === results.length && results.length ? '🎉 Alla rätt!' : 'Klart!'}</strong> ${score} av ${results.length} rätt.
       ${fresh ? `<br>📚 ${fresh === 1 ? '1 nytt djur' : fresh + ' nya djur'} som du nu kan!` : ''}
-      ${wrong.length ? `<ul class="misslist">${wrong.map(r => `<li><strong>${r.it.e || ''} ${esc(r.it.n)}</strong> → ${esc(basketById[r.it.b].name)}
+      ${wrong.length ? `<ul class="misslist">${wrong.map(r => `<li><strong>${r.it.e || ''} ${sortName(track, r.it)}</strong> → ${esc(basketById[r.it.b].name)}
         <span class="small">(${r.chosen ? 'du valde ' + esc(basketById[r.chosen].name) : 'för sent'}) – ${esc(r.it.why || '')}</span></li>`).join('')}</ul>` : ''}
       <p class="small">Alla i rundan – klicka på ⓘ för att läsa mer:</p>
       <div>${results.map(r => `<span class="chip ${r.chosen === r.it.b ? 'known' : ''}">${r.it.e || ''} ${esc(r.it.n)}${infoBtn(r.it.n, `<p>${esc(r.it.why || '')}</p><p class="small">Hör till: <strong>${esc(basketById[r.it.b].name)}</strong></p>${(typeof crossLinksHtml === 'function' ? crossLinksHtml({ t: 'zoo', set: set.id, n: r.it.n }) : '')}`)}</span>`).join(' ')}</div>

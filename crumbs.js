@@ -6,15 +6,17 @@
   const T = (sv, en) => { try { return localStorage.getItem('larospel-ui-lang') === 'en' ? en : sv; } catch { return sv; } };
   let lastTrack = null;
   const wrap = (name, f) => { const b = window[name]; if (typeof b === 'function') window[name] = function (...a) { f(a); return b.apply(this, a); }; };
-  wrap('showTrack', a => { lastTrack = a[0] || null; });
-  wrap('showHome', () => { lastTrack = null; });
+  // Byter man till en ämnessida eller startsidan ska ingen spelklocka ticka kvar (då syns heller ingen pausknapp)
+  wrap('showTrack', a => { lastTrack = a[0] || null; if (typeof stopTimer === 'function') stopTimer(); });
+  wrap('showHome', () => { lastTrack = null; if (typeof stopTimer === 'function') stopTimer(); });
+  window.crumbTrack = () => lastTrack;
   function add() {
     const back = app.querySelector(':scope > .back');
     if (!back || app.querySelector('.crumbs')) return;
     const bt = back.textContent.trim();
     if (/Alla ämnen|All subjects|startsidan|main page|Byt spelare/i.test(bt)) return;   // redan ett steg från start
     const tr = lastTrack;
-    const h2 = (app.querySelector('h2')?.textContent || '').trim();
+    const h2 = (app.querySelector('h2')?.textContent || '').replace(/\s*[⏸▶] (Paus|Pause|Fortsätt|Resume)\s*$/, '').trim();
     const nav = document.createElement('nav');
     nav.className = 'crumbs';
     nav.setAttribute('aria-label', T('Var du är', 'Where you are'));

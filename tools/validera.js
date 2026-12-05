@@ -24,7 +24,7 @@ const err = (where, msg) => errors.push(`✗ ${where}: ${msg}`);
 
 // ---------- Referenser ----------
 const events = T('historia').categories.flatMap(c => c.events);
-const places = T('geografi').categories.flatMap(c => c.places);
+const places = T('geografi').categories.filter(c => !c.derived).flatMap(c => c.places);
 const nodes = TRACKS.filter(t => t.type === 'tree').flatMap(t => t.branches.flatMap(b => b.nodes));
 function refOk(r) {
   if (r.t === 'hist') return events.some(e => e.e === r.n);
