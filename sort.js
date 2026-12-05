@@ -89,6 +89,8 @@ function playSort(track, set, onlyUnknown, onBack) {
     <button class="back">← ${track.name}</button>
     <h2>${set.icon} ${set.name}</h2>
     <p>${esc(set.desc)}</p>
+    ${set.baskets.some(b => b.def) ? `<details class="defbox" ${set.defOpen ? 'open' : ''}><summary>ⓘ ${esc(set.defTitle || 'Vad betyder korgarna?')}</summary>
+      <dl>${set.baskets.map(b => `<dt>${b.icon} ${esc(b.name)}</dt><dd>${esc(b.def || '')}${b.where ? `<br><span class="small">📍 Vanligt i: ${esc(b.where)}</span>` : ''}</dd>`).join('')}</dl></details>` : ''}
     <div class="bar">
       <span class="stat" id="score">0/${items.length}</span>
       <span class="stat small" id="left">${items.length} kort kvar</span>

@@ -358,6 +358,7 @@ function buildVocabQuiz(track, cat, from, to, onlyUnknown) {
     title: `${cat.icon} ${cat.name}: ${L[from]} → ${L[to]}${note}`,
     baseTitle: `${cat.icon} ${cat.name}: ${L[from]} → ${L[to]}`,
     promptBox: !!track.promptFor,
+    fold: track.fold,
     prompt: track.promptFor ? track.promptFor(from, to, words) : to === 'ru' ? 'Skriv ordet på ryska – med det kyrilliska tangentbordet nedanför eller med latinska bokstäver (t.ex. sobaka). Rätt svar fylls i automatiskt.'
       : to === 'zh' ? 'Dra rätt kinesiskt tecken till varje ord.' : `Skriv ordet på ${L[to].toLowerCase()}. Rätt svar fylls i automatiskt.`,
     time: Math.max(30, words.length * 6),
@@ -365,7 +366,7 @@ function buildVocabQuiz(track, cat, from, to, onlyUnknown) {
     only: !!onlyUnknown, rebuild: o => buildVocabQuiz(track, cat, from, to, o),
     items: words.map(w => ({ q: dispWord(from, alts(w[from])[0]), a: answersFor(to, w[to]), show: dispWord(to, alts(w[to])[0]),
       tile: alts(w[to])[0], key: wordKey(track, cat, w),
-      info: Object.entries(L).map(([c, n]) => `<p><strong>${n}:</strong> ${esc(alts(w[c]).map(x => dispWord(c, x)).join(' / '))}</p>`).join('')
+      info: Object.entries(L).filter(([c]) => w[c]).map(([c, n]) => `<p><strong>${n}:</strong> ${esc(alts(w[c]).map(x => dispWord(c, x)).join(' / '))}</p>`).join('')
         + `<div class="etym" data-w="${esc(JSON.stringify([from, to].map(c => [c, alts(w[c])[0].split('|')[0]])))}"></div>` })),
     tiles: to === 'zh', cyr: to === 'ru',
   };
@@ -448,9 +449,10 @@ function showVocabTrack(track) {
 // onFlip (valfri): returnerar samma quiz åt andra hållet.
 function playQuiz(quiz, onBack, onFlip) {
   stopTimer();
+  const nk = s => quiz.fold ? quiz.fold(norm(s)) : norm(s);   // t.ex. grannspråk: aa/ae/oe = å/æ/ø
   const lookup = new Map(); // normaliserat svar -> index
   quiz.items.forEach((it, i) => [].concat(it.a).forEach(ans => {
-    const k = norm(ans);
+    const k = nk(ans);
     if (!lookup.has(k)) lookup.set(k, []);
     lookup.get(k).push(i);
   }));
@@ -499,7 +501,7 @@ function playQuiz(quiz, onBack, onFlip) {
   }
 
   input.addEventListener('input', () => {
-    const fresh = (lookup.get(norm(input.value)) || []).filter(i => !found.has(i));
+    const fresh = (lookup.get(nk(input.value)) || []).filter(i => !found.has(i));
     if (!fresh.length) return;
     fresh.forEach(i => {
       found.add(i);

@@ -13,6 +13,12 @@ Det är ingen riktig säkerhetsspärr, eftersom koden är öppen. Det är bara d
 
 På Juju-sidan finns också tre fasta spel. Deras innehåll ligger i `quizzes/juju.js`, inte i ordfilen: *vilket svar passar?*, *vädret* och *Vad är klockan?* (klockan slumpar fram tider själv).
 
+Böjningsspelen *bra – bättre – bäst*, *sortera: hur jämförs ordet?* och *oregelbundna verb* har sina ord i `quizzes/juju-bojning.js`. Där finns två listor:
+- `COMP`: `grundform | komparativ | superlativ | engelska | mönster`. Mönstret är `are`, `re`, `oregel` eller `mer`, till exempel `smal | smalare | smalast | thin | are`.
+- `VERBS`: `infinitiv | presens | preteritum | supinum | engelska`, till exempel `skina | skiner | sken | skinit | shine`.
+
+Flera rätta former skiljs med `/`, till exempel `sa/sade`.
+
 ### Juju-läget
 Kommer man in via länken **stannar man i Juju**. Tillbaka-knapparna leder till Juju-sidan och adressen fortsätter vara `…/#/juju`, också när man byter språk med 🌐 SV | EN.
 Knappen **🏠 Till startsidan** längst upp till vänster tar en till hela Lärospel. Tillbaka till Juju kommer man via en liten, nästan genomskinlig 🌟 längst ner till höger på startsidan.

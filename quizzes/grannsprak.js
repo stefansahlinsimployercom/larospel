@@ -4,6 +4,8 @@
 (window.TRACKS ||= []).push({
   id: 'grannsprak', name: 'Grannspråk', icon: '🤝',
   languages: { sv: 'Svenska', da: 'Danska', nb: 'Norska' },
+  // Godkänn svenska tecken och ersättningsstavning: æ/ae = ä, ø/oe = ö, aa = å (båda sidor jämförs så)
+  fold: s => s.replace(/aa/g, 'å').replace(/ae|æ/g, 'ä').replace(/oe|ø/g, 'ö'),
   categories: [
     {
       id: 'olika', name: 'Ord som skiljer sig', icon: '🔀',

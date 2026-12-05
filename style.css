@@ -882,3 +882,47 @@ button.chip:hover { background: #dfe4ec; }
 .nplist li { padding: 4px 0; border-bottom: 1px solid #eee; font-size: .9em; }
 .nplist label { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; }
 .nplist li.npdone span { text-decoration: line-through; opacity: .55; }
+
+/* ⏸ Paus (pause.js) */
+.pausebtn { position: fixed; left: 14px; bottom: 14px; z-index: 60; padding: 10px 16px; border-radius: 22px; border: 0; background: #2b3a55; color: #fff; font-size: 1rem; font-weight: 600; box-shadow: 0 3px 10px rgba(0,0,0,.25); cursor: pointer; }
+.pausebtn:hover { background: #3c4f73; }
+.pauseov { position: fixed; inset: 0; z-index: 55; background: rgba(244,245,247,.98); display: flex; align-items: center; justify-content: center; }
+.pauseov[hidden] { display: none; }
+.pausecard { background: #fff; border-radius: 14px; padding: 26px 30px; text-align: center; box-shadow: 0 6px 24px rgba(0,0,0,.12); max-width: 340px; }
+.pausebig { font-size: 3rem; line-height: 1; margin-bottom: 6px; }
+/* Lugn bakgrund bakom frågorna på spelsidor */
+#scene svg { transition: opacity .4s, filter .4s; }
+body.playing #scene svg { opacity: .1; filter: saturate(.3); }
+body.playing main h2, body.playing main .legend, body.playing main > p { text-shadow: none; }
+/* Fulknep m.fl.: definitioner av korgarna */
+.defbox { background: #fff; border: 1px solid #d9dde5; border-radius: 10px; padding: 8px 12px; margin: 6px 0 10px; }
+.defbox summary { cursor: pointer; font-weight: 600; }
+.defbox dl { margin: 8px 0 0; }
+.defbox dt { font-weight: 600; margin-top: 8px; }
+.defbox dd { margin: 2px 0 0 1.6em; }
+/* Juju: böjningsspel */
+.qcard { background: #fff; border-radius: 12px; padding: 14px; text-align: center; margin: 8px 0; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.frow { font-size: 1.5rem; font-weight: 600; margin-bottom: 6px; }
+.fblank { color: #c0392b; }
+/* 🏝️ Äventyrskartan (kmadventure.js) */
+.kmaview { display: flex; gap: 8px; margin: 0 0 10px; }
+.kmawrap { position: relative; }
+.kmahint { margin: 0 0 6px; color: #556; }
+.kmazoom { position: absolute; right: 10px; top: 34px; z-index: 2; display: flex; flex-direction: column; gap: 4px; }
+.kmazoom .btn { width: 38px; padding: 4px 0; font-size: 1.1rem; }
+.kmascroll { height: min(70vh, 640px); overflow: auto; border-radius: 14px; border: 3px solid #2b3a55; cursor: grab; touch-action: none; background: #2d6f9e; user-select: none; }
+.kmascroll.dragging { cursor: grabbing; }
+.kmasvg { display: block; }
+.kmaisle { cursor: pointer; outline: none; }
+.kmaisle:hover > path:nth-of-type(3), .kmaisle:focus > path:nth-of-type(3) { stroke: #ffcf4a; stroke-width: 4; }
+.kmalabel { font-size: 15px; font-weight: 700; fill: #1f2a3d; paint-order: stroke; stroke: #fffdf6; stroke-width: 5px; stroke-linejoin: round; }
+.kmafog ellipse { fill: #fff; }
+.kmaroute { fill: none; stroke: #fffdf6; stroke-opacity: .55; stroke-width: 2.5; stroke-dasharray: 2 9; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .kmawaves { animation: kmadrift 14s linear infinite; }
+  .kmaship { animation: kmabob 3s ease-in-out infinite; transform-box: fill-box; }
+  .kmabeacon { animation: kmablink 2s ease-in-out infinite; }
+}
+@keyframes kmadrift { from { transform: translateX(0); } to { transform: translateX(80px); } }
+@keyframes kmabob { 50% { transform: translateY(-4px) rotate(-4deg); } }
+@keyframes kmablink { 50% { opacity: .35; } }
