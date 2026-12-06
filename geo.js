@@ -10,6 +10,12 @@ const GEO_LEVELS = {
 };
 const GEO_LAND_URL = 'https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-110m.json';
 let geoLandPath = null; // cache: SVG-path för land
+// Detaljerad karta (1:50 miljoner) – hämtas bara för små regioner som Karibien där småöarna annars saknas
+let geoLandHi = null;
+async function loadLandHi() {
+  if (geoLandHi) return geoLandHi;
+  try { geoLandHi = topoToPath(await (await fetch(GEO_LAND_URL.replace('110m', '50m'))).json()); return geoLandHi; } catch { return loadLand(); }
+}
 
 // lon/lat → kartans koordinater (enkel rektangulär projektion)
 const gx = lon => lon + 180, gy = lat => 90 - lat;
@@ -165,7 +171,11 @@ function playMap(track, cat, level, onlyUnknown, onBack) {
   for (let lo = -150; lo <= 150; lo += 30) grid += `<line x1="${gx(lo)}" y1="0" x2="${gx(lo)}" y2="180"/>`;
   for (let la = -60; la <= 60; la += 30) grid += `<line x1="0" y1="${gy(la)}" x2="360" y2="${gy(la)}"/>`;
   app.querySelector('#grid').innerHTML = grid;
-  loadLand().then(d => { const el = app.querySelector('#land'); if (el) el.setAttribute('d', d); });
+  const pl0 = cat.places, lon0 = pl0.map(p => gx(p.lon)), lat0 = pl0.map(p => gy(p.lat));
+  const smallRegion = pl0.length > 1 && Math.max(...lon0) - Math.min(...lon0) < 90 && Math.max(...lat0) - Math.min(...lat0) < 50;
+  (smallRegion ? loadLandHi() : loadLand()).then(d => { const el = app.querySelector('#land'); if (el) el.setAttribute('d', d); });
+  // Öar: rita en liten ö-prick för varje ö så att även de minsta syns
+  if (cat.islands) app.querySelector('#land').insertAdjacentHTML('afterend', `<g class="islets">${pl0.map(p => `<circle cx="${gx(p.lon)}" cy="${gy(p.lat)}" r="${Math.max(0.18, Math.min(0.6, p.r / 111 / 2))}" class="land"/>`).join('')}</g>`);
 
   // ---- Zoom & panorering ----
   const setVB = () => {

@@ -3,7 +3,7 @@
 //     till andra skrivsätt (ax + by = c, y − y₁ = k(x − x₁), lodräta/vågräta) och till sist baklänges: graf → ekvation.
 //  📑 Läs aktierapporten – en påhittad kvartalsrapport: peka ut nyckeltalen (EBIT, vinst per aktie …) och dra/klicka in
 //     siffrorna i formler för rörelsemarginal, P/E, soliditet m.m.
-// Korten visas under matteträdet (showMathTree), på Ekonomi och i Vardagsmatte. Laddas efter math.js.
+// Linjespelet visas under matteträdet (showMathTree), aktierapporten på Ekonomi. Laddas efter math.js.
 (() => {
   const r = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
   const pick = a => a[Math.floor(Math.random() * a.length)];
@@ -38,7 +38,45 @@
     { name: 'Lutning som bråk', tip: 'k = ½ betyder ett steg upp för varje två steg åt höger. k = −⅔: två ner för tre åt höger.' },
     { name: 'Andra skrivsätt', tip: 'Skriv om till y = kx + m: 2x + y = 4 → y = −2x + 4. y − 1 = 3(x − 2) går genom (2, 1) med k = 3. x = 3 är lodrät, y = 3 vågrät.' },
     { name: 'Baklänges: vilken ekvation?', tip: 'Läs av m där linjen korsar y-axeln och räkna lutningen mellan två tydliga rutpunkter.' },
+    { name: 'Kurvor: känn igen formen', tip: 'x² = parabel (U), x³ = S-form, |x| = V, √x startar i en punkt och planar ut, 1/x har två grenar, 2ˣ växer allt snabbare.' },
+    { name: 'Kurvor: flyttad och vänd', tip: '(x − 2)² flyttar parabeln 2 steg åt HÖGER (inte vänster!). + 3 sist flyttar den 3 steg upp. Minus framför vänder den upp och ner.' },
   ];
+  // Kurvor (nivå 5–6) – förberedelse inför derivator: känn igen formen och hur den flyttas. { s: ekvation, f, d: om lutningen }
+  const coef = a => (a === 1 ? '' : a === -1 ? '−' : a === 0.5 ? '½' : a === -0.5 ? '−½' : MIN(a));
+  const xin = h => (h ? `(x${plus(-h)})` : 'x');
+  const FAM = {
+    para: { d: 'Lutningen ändras jämnt: brant långt ut, noll i vändpunkten. Derivatan av x² är 2x.', mk: (a, h, k) => ({ s: `y = ${coef(a)}${xin(h)}²${plus(k)}`, f: x => a * (x - h) ** 2 + k }) },
+    cube: { d: 'Lutningen är noll i mitten (en terrasspunkt) men kurvan fortsätter åt samma håll. Derivatan av x³ är 3x².', mk: (a, h, k) => ({ s: `y = ${coef(a)}${xin(h)}³${plus(k)}`, f: x => a * (x - h) ** 3 + k }) },
+    abs: { d: 'Lutningen är −1 till vänster och +1 till höger – i spetsen finns ingen lutning alls (ingen derivata).', mk: (a, h, k) => ({ s: `y = ${coef(a)}|x${plus(-h)}|${plus(k)}`, f: x => a * Math.abs(x - h) + k }) },
+    sqrt: { d: 'Lodrät i startpunkten och sedan allt flackare. Derivatan av √x är 1/(2√x).', mk: (a, h, k) => ({ s: `y = ${coef(a)}√${h ? xin(h) : 'x'}${plus(k)}`, f: x => (x < h ? NaN : a * Math.sqrt(x - h) + k) }) },
+    hyp: { d: 'Två grenar som kommer allt närmare två linjer utan att nå dem (asymptoter). Derivatan av 1/x är −1/x² – alltid negativ.', mk: (a, h, k) => ({ s: `y = ${a < 0 ? '−' : ''}1/${h ? xin(h) : 'x'}${plus(k)}`, f: x => (Math.abs(x - h) < 0.04 ? NaN : Math.sign(a) / (x - h) + k) }) },
+    exp: { d: 'Lutningen växer i takt med höjden – ju högre, desto brantare. eˣ är till och med sin egen derivata.', mk: (a, h, k) => ({ s: `y = ${a < 0 ? '−' : ''}2${h ? `^${xin(h)}` : 'ˣ'}${plus(k)}`, f: x => Math.sign(a) * 2 ** (x - h) + k }) },
+  };
+  const curveSame = (a, b) => [-4.3, -2.1, -0.7, 0.6, 1.9, 3.7, 5.2].every(x => { const u = a.f(x), v = b.f(x); return (isNaN(u) && isNaN(v)) || Math.abs(u - v) < 1e-6; });
+  function genCurve(lv, fam) {
+    const f = fam || pick(Object.keys(FAM));
+    const a = lv === 5 ? pick([1, 1, 1, -1]) : pick([1, 1, -1, 2, 0.5]), h = lv === 5 ? 0 : pick([-3, -2, -1, 0, 1, 2, 3]), k = lv === 5 ? pick([0, 0, 0, 1, -2]) : r(-3, 3);
+    const aa = f === 'hyp' || f === 'exp' ? Math.sign(a) : a;
+    return Object.assign(FAM[f].mk(aa, h, k), { fam: f, a: aa, h, k });
+  }
+  function curveTraps(c) {        // typiska misstag: fel håll i sidled, fel tecken, upp och ner
+    const F = FAM[c.fam].mk, t = [];
+    if (c.h) t.push(F(c.a, -c.h, c.k));
+    if (c.k) t.push(F(c.a, c.h, -c.k));
+    t.push(F(-c.a, c.h, c.k));
+    if (c.h && c.k) t.push(F(c.a, c.k, c.h));
+    return t.map(x => Object.assign(x, { fam: c.fam }));
+  }
+  function curveSvg(c, col, i, label) {
+    let d = '', pen = false, lab = null;
+    for (let x = -6; x <= 6.001; x += 0.05) {
+      const y = c.f(x);
+      if (isNaN(y) || Math.abs(y) > 9) { pen = false; continue; }
+      d += `${pen ? 'L' : 'M'}${X(x).toFixed(1)} ${Y(y).toFixed(1)}`; pen = true;
+      if (!lab && Math.abs(y) < 5 && x > -5.5 + i * 1.3) lab = [X(x) + 4, Y(y) - 5];
+    }
+    return `<path d="${d}" fill="none" stroke="${col}" stroke-width="3" data-i="${i}" class="lgline"/>` + (label && lab ? `<text x="${lab[0]}" y="${lab[1]}" fill="${col}" font-weight="700" font-size="14">${label}</text>` : '');
+  }
   function genLine(lv) {
     if (lv === 1) return L(r(-3, 3) || 1, 1, r(-4, 4));
     if (lv === 2) { const [p, q] = pick([[1, 2], [-1, 2], [1, 3], [-1, 3], [2, 3], [-2, 3], [3, 2], [-3, 2], [1, 4], [-3, 4]]); return L(p, q, r(-3, 3)); }
@@ -73,10 +111,11 @@
 
   window.playLines = function (onBack) {
     stopTimer();
-    const plan = [1, 1, 1, 2, 2, 3, 3, 3, 4, 4], res = [];
+    const plan = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6], res = [];
     let i = 0, tries = 0;
     function show() {
       if (i >= plan.length) return done();
+      if (plan[i] >= 5) return showCurve(plan[i]);
       const lv = plan[i], form = lv >= 3 ? pick(['km', 'std', 'ps', 'std']) : 'km';
       const right = genLine(Math.min(lv, 3)), cands = [right], tr = trap(right, form);
       if (!cands.some(c => same(c, tr))) cands.push(tr);
@@ -113,14 +152,51 @@
       app.querySelectorAll('.lgopt').forEach(b => b.onclick = () => answer(+b.dataset.k));
       if (!rev) app.querySelectorAll('.lgline').forEach(l => l.onclick = () => { if (!app.querySelector('#lgnext')) answer(+l.dataset.i); });
     }
+    function showCurve(lv) {
+      const right = genCurve(lv), cands = [right];
+      const add = c => { if (cands.length < 4 && !cands.some(x => curveSame(x, c))) cands.push(c); };
+      if (lv === 6) shuffle(curveTraps(right)).forEach(add);
+      let guard = 0;
+      while (cands.length < 4 && guard++ < 200) add(lv === 5 ? genCurve(5, pick(Object.keys(FAM).filter(f => !cands.some(c => c.fam === f)))) : genCurve(6, right.fam));
+      const order = shuffle([...cands]), ri = order.indexOf(right);
+      app.innerHTML = `
+        <button class="back">← Tillbaka</button>
+        <h2>📈 Vilken kurva? <small>${i + 1}/${plan.length} · nivå ${lv}: ${LEVELS[lv].name}</small></h2>
+        <p class="small">${LEVELS[lv].tip}</p>
+        <div class="lgwrap">
+          ${gridSvg(order.map((c, k) => curveSvg(c, COLORS[k], k, 'ABCD'[k])).join(''))}
+          <div class="lgside">
+            <p class="lgeq">${right.s}</p><p>Vilken kurva är det? Klicka på kurvan eller bokstaven.</p>
+            <div class="lgopts">${order.map((c, k) => `<button class="btn secondary lgopt" data-k="${k}" style="border-color:${COLORS[k]};color:${COLORS[k]}">${'ABCD'[k]}</button>`).join('')}</div>
+            <div id="lgfeed"></div>
+          </div>
+        </div>`;
+      app.querySelector('.back').onclick = onBack;
+      const answer = k => {
+        const ok = k === ri, feed = app.querySelector('#lgfeed');
+        if (!ok) {
+          tries++;
+          feed.innerHTML = `<p class="rnote bad">❌ Den kurvan är ${order[k].s}.</p>`;
+          if (tries < 2) return;
+        }
+        res.push(ok && tries === 0);
+        feed.innerHTML += `<p class="rnote ${ok ? 'good' : ''}">${ok ? (tries ? '✅ Rätt nu!' : '✅ Rätt!') : '👉 Rätt svar var ' + 'ABCD'[ri]} – <strong>${right.s}</strong></p>
+          <p class="small">📐 Inför derivator: ${FAM[right.fam].d}</p><p><button class="btn" id="lgnext">Nästa →</button></p>`;
+        app.querySelectorAll('.lgopt').forEach(b => b.disabled = true);
+        app.querySelector('#lgnext').onclick = () => { i++; tries = 0; show(); };
+        app.querySelector('#lgnext').focus();
+      };
+      app.querySelectorAll('.lgopt').forEach(b => b.onclick = () => answer(+b.dataset.k));
+      app.querySelectorAll('.lgline').forEach(l => l.onclick = () => { if (!app.querySelector('#lgnext')) answer(+l.dataset.i); });
+    }
     function done() {
       const score = res.filter(Boolean).length;
-      const byLv = [1, 2, 3, 4].map(lv => ({ key: 'niva' + lv, ok: plan.every((p, k) => p !== lv || res[k]) }));
+      const byLv = [1, 2, 3, 4, 5, 6].map(lv => ({ key: 'niva' + lv, ok: plan.every((p, k) => p !== lv || res[k]) }));
       Store.updateWords('matte/linjer', byLv);
       Store.addAttempt({ quiz: 'matte/linjer', title: '📈 Vilken linje?', at: new Date().toISOString(), score, total: plan.length, secs: 0, missed: [] });
       app.innerHTML = `<button class="back">← Tillbaka</button><h2>📈 Vilken linje? – klart</h2>
         <p class="big">${score} av ${plan.length} rätt på första försöket</p>
-        <p>${[1, 2, 3, 4].map(lv => `${byLv[lv - 1].ok ? '✅' : '🔁'} Nivå ${lv}: ${LEVELS[lv].name}`).join('<br>')}</p>
+        <p>${[1, 2, 3, 4, 5, 6].map(lv => `${byLv[lv - 1].ok ? '✅' : '🔁'} Nivå ${lv}: ${LEVELS[lv].name}`).join('<br>')}</p>
         <p><button class="btn" id="again">Spela igen</button></p>`;
       app.querySelector('.back').onclick = onBack;
       app.querySelector('#again').onclick = () => playLines(onBack);
@@ -254,7 +330,7 @@
   };
 
   // ---------- Kort ----------
-  const lineCard = back => card(`<strong>📈 Vilken linje?</strong><small>Para ihop ekvation och graf – från y = kx + m till andra skrivsätt och baklänges</small>`, () => playLines(back));
+  const lineCard = back => card(`<strong>📈 Vilken linje?</strong><small>Para ihop ekvation och graf – från y = kx + m via andra skrivsätt till kurvor (x², √x, 1/x, 2ˣ) inför derivator</small>`, () => playLines(back));
   const repCard = back => card(`<strong>📑 Läs aktierapporten</strong><small>Hitta nyckeltalen i en kvartalsrapport och räkna marginal, P/E och soliditet</small>`, () => playReport(back));
   const origTree = window.showMathTree;
   if (typeof origTree === 'function') window.showMathTree = function (track) {
@@ -264,14 +340,14 @@
       const box = document.createElement('div'); box.className = 'quizzes mspel';
       tree.insertAdjacentHTML('afterend', '<h3 class="mspelh">🎮 Fler mattespel</h3>');
       app.querySelector('.mspelh').after(box);
-      box.append(lineCard(() => showMathTree(track)), repCard(() => showMathTree(track)));
+      box.append(lineCard(() => showMathTree(track)));
     }
     return out;
   };
   const origShow = window.showTrack;
   if (typeof origShow === 'function') window.showTrack = function (track) {
     const out = origShow.apply(this, arguments);
-    if (track && (track.id === 'ekonomi' || track.type === 'mtpl')) {
+    if (track && track.id === 'ekonomi') {
       const q = app.querySelector('.quizzes');
       if (q && !app.querySelector('.repcard')) { const c = repCard(() => showTrack(track)); c.classList.add('repcard'); q.prepend(c); }
     }

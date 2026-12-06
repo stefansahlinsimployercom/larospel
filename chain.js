@@ -186,7 +186,7 @@ function playChain(track, ch, onBack) {
     const poolEl = stage.querySelector('#pool');
     function renderPool() {
       poolEl.innerHTML = actors.map((a, i) => placed.has(i) ? '' :
-        `<span class="actor-wrap"><button class="actor ${selected === i ? 'sel' : ''}" draggable="true" data-i="${i}">${esc(a.n)}</button>${infoBtn(a.n, `<p>${esc(a.note)}</p><p class="small">💡 Att läsa om ett företag innan du placerat det räknas som en ledtråd.</p>`, () => firstTry.set(a.n, false))}</span>`).join('')
+        `<span class="actor-wrap"><button class="actor ${selected === i ? 'sel' : ''}" draggable="true" data-i="${i}">${esc(a.n)}</button>${infoBtn(a.n, `<p>${esc(a.note)}</p><p class="small">💡 Att läsa om ${esc(ch.actorOne || 'ett företag')} innan du placerat det räknas som en ledtråd.</p>`, () => firstTry.set(a.n, false))}</span>`).join('')
         || '<span class="empty">Alla är placerade!</span>';
     }
     function place(i, bid) {

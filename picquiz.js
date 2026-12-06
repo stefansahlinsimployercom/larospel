@@ -3,6 +3,7 @@
 // Inget lagras här – bilderna visas direkt från Wikimedia. Använder Store, KNOWN_AT, esc, card, shuffle, stopTimer.
 
 const PIC_ROUND = 8;
+const picKey = it => it.k || it.n;   // k = egen nyckel när flera bilder har samma svar (t.ex. konststil)
 const picCache = new Map();
 async function picFor(item) {
   if (picCache.has(item.w)) return picCache.get(item.w);
@@ -64,9 +65,9 @@ function showPicTrack(track) {
   app.innerHTML = `<button class="back">← Alla ämnen</button><h2>${track.icon} ${track.name}</h2>
     <p class="legend">Fria bilder från Wikimedia Commons – visas direkt därifrån, med fotograf eller konstnär och licens. Vad är det på bilden?</p><div class="quizzes"></div>`;
   app.querySelector('.back').onclick = showHome;
-  const m = k => Store.known(`bilder/${k}`);
+  const m = k => Store.known(`${track.id}/${k}`);
   track.sets.forEach(s => {
-    const kn = s.items.filter(it => (m(s.id)[it.n] || 0) >= KNOWN_AT).length;
+    const kn = s.items.filter(it => (m(s.id)[picKey(it)] || 0) >= KNOWN_AT).length;
     app.querySelector('.quizzes').appendChild(card(`<strong>${s.icon} ${s.name}</strong><small>${s.items.length} bilder · ${kn} kan du</small>
       <div class="progress"><div style="width:${Math.round(100 * kn / s.items.length)}%"></div></div>`, () => playPic(track, s, () => showPicTrack(track))));
   });
@@ -77,8 +78,8 @@ async function playPic(track, set, onBack) {
   app.innerHTML = `<button class="back">← ${track.name}</button><h2>${set.icon} ${set.name} <small class="lvl" id="pscore"></small></h2>
     ${set.warn ? `<p class="rnote bad small">⚠️ ${esc(set.warn)}</p>` : ''}<div class="dots" id="dots"></div><div id="pstage"><p>Hämtar bilder från Wikimedia Commons …</p></div>`;
   app.querySelector('.back').onclick = onBack;
-  const m = Store.known(`bilder/${set.id}`);
-  const cand = shuffle([...set.items]).sort((a, b) => ((m[a.n] || 0) >= KNOWN_AT) - ((m[b.n] || 0) >= KNOWN_AT));
+  const m = Store.known(`${track.id}/${set.id}`);
+  const cand = shuffle([...set.items]).sort((a, b) => ((m[picKey(a)] || 0) >= KNOWN_AT) - ((m[picKey(b)] || 0) >= KNOWN_AT));
   const [pics] = await Promise.all([Promise.all(cand.map(picFor)), picEnNames(set.items)]);
   const round = cand.map((it, k) => ({ it, pic: pics[k] })).filter(x => x.pic).slice(0, PIC_ROUND);
   const stage = app.querySelector('#pstage');
@@ -90,9 +91,10 @@ async function playPic(track, set, onBack) {
   function show() {
     dots();
     const { it, pic } = round[i];
-    const opts = shuffle([it, ...shuffle(set.items.filter(x => x.n !== it.n)).slice(0, 3)]);
-    stage.innerHTML = `<div class="picbox"><img src="${pic.src}" alt="Vad är det här?"><div class="small picc" id="picc">…</div></div>
-      <div class="vopts col picopts">${opts.map(o => `<button class="vopt" data-o="${esc(o.n)}">${esc(picName(o))}</button>`).join('')}</div><div id="pmsg"></div>`;
+    const uniq = [...new Map(set.items.map(x => [x.n, x])).values()].filter(x => x.n !== it.n);
+    const opts = set.opts === 'all' ? [it, ...uniq].sort((a, b) => a.n.localeCompare(b.n, 'sv')) : shuffle([it, ...shuffle(uniq).slice(0, 3)]);
+    stage.innerHTML = `<div class="picbox"><img src="${pic.src}" alt="Vad är det här?"><div class="small picc" id="picc">…</div></div>${it.t ? `<p class="pict"><strong>${esc(it.t)}</strong></p>` : ''}
+      <div class="vopts col picopts${set.opts === 'all' ? ' picall' : ''}">${opts.map(o => `<button class="vopt" data-o="${esc(o.n)}">${esc(picName(o))}</button>`).join('')}</div><div id="pmsg"></div>`;
     picCredit(pic).then(c => { const el = stage.querySelector('#picc'); if (el) el.innerHTML = `${c} · <a href="${pic.page}" target="_blank" rel="noopener">Wikimedia Commons ↗</a>`; });
     stage.querySelectorAll('.vopt').forEach(b => b.onclick = () => {
       const ok = b.dataset.o === it.n;
@@ -100,7 +102,7 @@ async function playPic(track, set, onBack) {
       stage.querySelectorAll('.vopt').forEach(x => { x.disabled = true; if (x.dataset.o === it.n) x.classList.add('ok'); else if (x === b) x.classList.add('bad'); });
       app.querySelector('#pscore').textContent = `${results.filter(Boolean).length}/${round.length}`;
       stage.querySelector('#pmsg').innerHTML = `<div class="rnote ${ok ? 'ok' : 'bad'}"><strong>${ok ? '✅ Rätt!' : `❌ ${uiLang?.() === 'en' ? 'It is' : 'Det är'} ${esc(picName(it))}.`}</strong>
-        ${typeof kgHtml === 'function' ? kgHtml(`bild:${set.id}:${it.n}`) : ''}<br><button class="btn" id="pnext">${i + 1 < round.length ? 'Nästa bild →' : 'Se resultatet →'}</button></div>`;
+        ${it.info ? `<br><span class="small">${esc(it.info)}</span>` : ''}${typeof kgHtml === 'function' ? kgHtml(`bild:${set.id}:${it.n}`) : ''}<br><button class="btn" id="pnext">${i + 1 < round.length ? 'Nästa bild →' : 'Se resultatet →'}</button></div>`;
       const nb = stage.querySelector('#pnext'); nb.focus();
       nb.onclick = () => { i++; i < round.length ? show() : finish(); };
     });
@@ -108,8 +110,8 @@ async function playPic(track, set, onBack) {
   function finish() {
     dots();
     const score = results.filter(Boolean).length;
-    Store.updateWords(`bilder/${set.id}`, round.map((r, k) => ({ key: r.it.n, ok: results[k] })));
-    Store.addAttempt({ quiz: `bilder/${set.id}`, title: `${set.icon} ${set.name}`, at: new Date().toISOString(), score, total: round.length, secs: 0, missed: [] });
+    Store.updateWords(`${track.id}/${set.id}`, round.map((r, k) => ({ key: picKey(r.it), ok: results[k] })));
+    Store.addAttempt({ quiz: `${track.id}/${set.id}`, title: `${set.icon} ${set.name}`, at: new Date().toISOString(), score, total: round.length, secs: 0, missed: [] });
     stage.innerHTML = `<div class="result"><strong>${score === round.length ? '🎉 Alla rätt!' : 'Klart!'}</strong> ${score} av ${round.length} rätt
       <br><button class="btn" id="again">Kör igen</button></div>`;
     stage.querySelector('#again').onclick = () => playPic(track, set, onBack);

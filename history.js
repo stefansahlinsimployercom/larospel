@@ -5,7 +5,7 @@
 
 const EV_MODES = { fritext: '✍️ Årtal (fritext)', tidslinje: '↕️ Tidslinje', koppling: '🔗 Orsak & verkan' };
 const evKey = (cat, ev) => `${cat.id}/${ev.e}`;
-const evPair = (track, mode) => `${track.id}/${mode}`;
+const evPair = (track, mode) => `${track.id}/${mode === 'ungefar' ? 'fritext' : mode}`;   // ungefär-läget räknar bara exakta svar – som fritext
 const fmtYear = y => (y < 0 ? `${-y} f.Kr.` : String(y));
 
 // "753 f.Kr.", "753 fkr", "753 bc" och "-753" → -753
@@ -85,7 +85,7 @@ function showEventsTrack(track) {
       const c = card(
         `<strong>${cat.icon} ${cat.name}</strong><small>${status}</small>${byTag(cat)}
          <div class="progress"><div style="width:${pct}%"></div></div>`,
-        () => (mode === 'fritext' ? playYears : mode === 'hog' && typeof playYearPile === 'function' ? playYearPile : playTimeline)(track, cat, onlySel.checked, back));
+        () => (mode === 'fritext' ? playYears : mode === 'ungefar' && typeof playYearsApprox === 'function' ? playYearsApprox : mode === 'hog' && typeof playYearPile === 'function' ? playYearPile : playTimeline)(track, cat, onlySel.checked, back));
       if (onlySel.checked && p.known === p.total) done.push(c); else box.insertBefore(c, box.lastElementChild);
     });
     contribAddCard(track, box, back);
@@ -296,7 +296,7 @@ function eventsStatsHtml() {
   const knownAll = Store.load().known;
   let html = '';
   TRACKS.filter(t => t.type === 'events').forEach(track => {
-    Object.keys(EV_MODES).filter(m => m !== 'koppling').forEach(mode => {
+    Object.keys(EV_MODES).filter(m => m !== 'koppling' && m !== 'ungefar').forEach(mode => {
       const pk = evPair(track, mode);
       const m = knownAll[pk];
       if (!m) return;

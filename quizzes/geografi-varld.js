@@ -150,7 +150,7 @@
 
   // 🏝️ Pricka Karibiens öar
   const kb = (n, lat, lon, r, more) => P(n, lat, lon, r, more, 'nordam');
-  g.categories.push({ id: 'karibien', name: 'Karibiens öar', icon: '🏝️', places: [
+  g.categories.push({ id: 'karibien', name: 'Karibiens öar', icon: '🏝️', islands: true, places: [
     kb('Hispaniola', 19, -71, 250, 'Ön som delas av Haiti och Dominikanska republiken.'),
     kb('Jamaica', 18.15, -77.3, 100, 'Reggaens och Usain Bolts ö.'),
     kb('Puerto Rico', 18.22, -66.5, 80, 'Hör till USA men är ingen delstat.'),

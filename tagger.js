@@ -8,7 +8,7 @@ function showTagTrack(track) {
   stopTimer();
   const m = Store.known(track.id), kn = track.items.filter(it => (m[it.id] || 0) >= KNOWN_AT).length;
   app.innerHTML = `<button class="back">← Alla ämnen</button><h2>${track.icon} ${track.name}</h2><p class="legend">${esc(track.intro)}</p>
-    <div class="taglegend">${Object.values(track.tags).map(t => `<div><strong>${t.icon} ${esc(t.n)}</strong> <span class="small">– ${esc(t.desc)}</span></div>`).join('')}</div>
+    <div class="taglegend">${Object.values(track.tags).map(t => `<div><strong>${t.icon} ${esc(t.n)}</strong> <span class="small">– ${esc(t.desc)}</span>${track.tagInfo && t.more ? ' ' + infoBtn(`${t.icon} ${t.n}`, track.tagInfo(t)) : ''}</div>`).join('')}</div>
     <div class="quizzes"></div>`;
   app.querySelector('.back').onclick = showHome;
   app.querySelector('.quizzes').appendChild(card(`<strong>${track.icon} ${esc(track.play)}</strong><small>${track.items.length} st · ${kn} klarade</small>
@@ -46,7 +46,7 @@ function playTag(track, onBack) {
       tagsOk = right.size === chosen.size && [...right].every(t => chosen.has(t));
       st.querySelectorAll('.tagbtn').forEach(b => { b.disabled = true; const t = b.dataset.t; b.classList.add(right.has(t) ? (chosen.has(t) ? 'ok' : 'missed') : chosen.has(t) ? 'bad' : 'off'); });
       st.querySelector('#tgcheck').remove();
-      st.querySelector('#tgmsg').innerHTML = `<div class="rnote ${tagsOk ? 'ok' : 'bad'}"><strong>${tagsOk ? '✅ Rätt!' : '❌ Inte riktigt.'}</strong> ${it.tags.map(t => `${track.tags[t].icon} ${esc(track.tags[t].n)}`).join(' + ')}${tagsOk ? '' : ' <span class="small">(streckade = missade, röda = stämmer inte)</span>'}</div>`;
+      st.querySelector('#tgmsg').innerHTML = `<div class="rnote ${tagsOk ? 'ok' : 'bad'}"><strong>${tagsOk ? '✅ Rätt!' : '❌ Inte riktigt.'}</strong> ${it.tags.map(t => `${track.tags[t].icon} ${esc(track.tags[t].n)}`).join(' + ')}${tagsOk ? '' : ' <span class="small">(streckade = missade, röda = stämmer inte)</span>'}${track.extra ? track.extra(it) : ''}</div>`;
       if (!it.parts) return finishItem(tagsOk);
       // Steg 2: var sitter det?
       st.querySelector('#tgmsg').insertAdjacentHTML('beforeend', `<p class="center"><strong>👆 ${esc(track.where)}</strong></p>`);

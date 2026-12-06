@@ -3,26 +3,27 @@
 // Laddas efter geo.js (loadLand, gx, gy, haversine, kmStr) och game.js. Wrappar showTrackPage för typen 'story'.
 const TALE_ROUND = 8, TALE_KM = 700;
 const taleTol = y => (y < 0 ? 100 : y < 1500 ? 30 : 10);
+const taleKey = t => t.key || 'berattelser/varnar';
 const taleYear = y => (y < 0 ? `${-y} f.Kr.` : String(y));
 
 function showTaleTrack(track) {
   stopTimer();
-  const m = Store.known('berattelser/varnar'), kn = track.stories.filter(s => (m[s.t] || 0) >= KNOWN_AT).length;
+  const m = Store.known(taleKey(track)), kn = track.stories.filter(s => (m[s.t] || 0) >= KNOWN_AT).length;
   app.innerHTML = `<button class="back">← Alla ämnen</button><h2>${track.icon} ${track.name}</h2>
-    <p class="legend">Böcker och filmer utspelar sig någonstans och någon gång. Placera berättelsen på kartan och i tiden – det är ett bra sätt att knyta ihop historia, geografi och kultur.
-    Tiden gäller när handlingen utspelar sig, inte när boken skrevs eller filmen spelades in.</p><div class="quizzes"></div>`;
+    <p class="legend">${track.legend || `Böcker och filmer utspelar sig någonstans och någon gång. Placera berättelsen på kartan och i tiden – det är ett bra sätt att knyta ihop historia, geografi och kultur.
+    Tiden gäller när handlingen utspelar sig, inte när boken skrevs eller filmen spelades in.`}</p><div class="quizzes"></div>`;
   app.querySelector('.back').onclick = showHome;
-  app.querySelector('.quizzes').appendChild(card(`<strong>📍 Var och när?</strong><small>${track.stories.length} berättelser · ${kn} kan du</small>
+  app.querySelector('.quizzes').appendChild(card(`<strong>${track.title || '📍 Var och när?'}</strong><small>${track.stories.length} berättelser · ${kn} kan du</small>
     <div class="progress"><div style="width:${Math.round(100 * kn / track.stories.length)}%"></div></div>`, () => playTale(track)));
 }
 
 function playTale(track) {
   stopTimer();
-  const m = Store.known('berattelser/varnar'), pool = shuffle(track.stories);
+  const m = Store.known(taleKey(track)), pool = shuffle(track.stories);
   const qs = [...pool.filter(s => (m[s.t] || 0) < KNOWN_AT), ...pool.filter(s => (m[s.t] || 0) >= KNOWN_AT)].slice(0, TALE_ROUND);
   const res = []; let i = 0, guess = null, done = false;
   const VB0 = { x: 0, y: 5, w: 360, h: 150 }; let vb = { ...VB0 };
-  app.innerHTML = `<button class="back">← ${esc(track.name)}</button><h2>📍 Var och när? <small class="lvl" id="tsc"></small></h2><div class="dots" id="dots"></div>
+  app.innerHTML = `<button class="back">← ${esc(track.name)}</button><h2>${track.title || '📍 Var och när?'} <small class="lvl" id="tsc"></small></h2><div class="dots" id="dots"></div>
     <div class="geo-ask" id="ask"></div>
     <div class="mapwrap"><svg id="map" viewBox="${VB0.x} ${VB0.y} ${VB0.w} ${VB0.h}"><rect x="-360" y="-180" width="1080" height="540" class="ocean"/><path id="land" class="land" d=""/><g id="marks"></g></svg>
       <div class="zoomctl"><button data-z="in" title="Zooma in">＋</button><button data-z="out" title="Zooma ut">－</button><button data-z="reset" title="Hela världen">⟲</button></div>
@@ -63,7 +64,7 @@ function playTale(track) {
     done = false; guess = null; dots();
     const q = qs[i];
     app.querySelector('#ask').className = 'geo-ask';
-    app.querySelector('#ask').innerHTML = `${q.k} <strong>${esc(q.t)}</strong> <span class="small">(${esc(q.by)})</span><br>Var och när utspelar sig berättelsen?`;
+    app.querySelector('#ask').innerHTML = q.txt ? `${q.k} <span class="small">${esc(q.by)}</span><p class="taletxt">${esc(q.txt)}</p>Var och när är du?` : `${q.k} <strong>${esc(q.t)}</strong> <span class="small">(${esc(q.by)})</span><br>Var och när utspelar sig berättelsen?`;
     tyn.value = tyr.value = 1500; tyn.disabled = tyr.disabled = false;
     app.querySelector('#tres').innerHTML = '';
     const b = app.querySelector('#tok'); b.textContent = 'Svara'; b.onclick = answer;
@@ -79,7 +80,7 @@ function playTale(track) {
     app.querySelector('#tsc').textContent = `${res.filter(Boolean).length}/${qs.length}`;
     app.querySelector('#ask').className = 'geo-ask ' + (ok ? 'ok' : 'bad');
     app.querySelector('#tres').innerHTML = `<div class="rnote ${ok ? 'ok' : 'bad'}"><strong>${ok ? '✅ Rätt plats och tid!' : okP ? '📍 Rätt plats – men fel tid' : okT ? '🕰️ Rätt tid – men fel plats' : '❌ Inte riktigt'}</strong>
-      <br>📍 ${esc(q.place)} – du var ${kmStr(km)} bort ${okP ? '✅' : '❌'} · 🕰️ ${taleYear(q.y)} – du sa ${taleYear(y)} (${dy} år fel) ${okT ? '✅' : '❌'}
+      ${q.txt ? `<br>${q.k} <strong>${esc(q.t)}</strong>` : ''}<br>📍 ${esc(q.place)} – du var ${kmStr(km)} bort ${okP ? '✅' : '❌'} · 🕰️ ${taleYear(q.y)} – du sa ${taleYear(y)} (${dy} år fel) ${okT ? '✅' : '❌'}
       <br><span class="small">${esc(q.note)}</span></div>`;
     if (typeof juice === 'function') juice(ok, app.querySelector('#ask'), 0);
     const b = app.querySelector('#tok'); b.textContent = i + 1 < qs.length ? 'Nästa →' : 'Se resultatet →'; b.onclick = () => { i++; i < qs.length ? show() : finish(); };
@@ -88,8 +89,8 @@ function playTale(track) {
   function finish() {
     dots();
     const score = res.filter(Boolean).length;
-    Store.updateWords('berattelser/varnar', qs.map((q, k) => ({ key: q.t, ok: res[k] })));
-    Store.addAttempt({ quiz: 'berattelser/varnar', title: '📍 Var och när?', at: new Date().toISOString(), score, total: qs.length, secs: 0, missed: qs.filter((_, k) => !res[k]).map(q => ({ q: q.t, a: `${q.place}, ${taleYear(q.y)}` })) });
+    Store.updateWords(taleKey(track), qs.map((q, k) => ({ key: q.t, ok: res[k] })));
+    Store.addAttempt({ quiz: taleKey(track), title: track.title || '📍 Var och när?', at: new Date().toISOString(), score, total: qs.length, secs: 0, missed: qs.filter((_, k) => !res[k]).map(q => ({ q: q.t, a: `${q.place}, ${taleYear(q.y)}` })) });
     app.querySelector('#ask').className = 'geo-ask';
     app.querySelector('#ask').innerHTML = `<strong>${score === qs.length ? '🎉 Alla rätt!' : 'Klart!'}</strong> ${score} av ${qs.length} rätt`;
     app.querySelector('#tres').innerHTML = `<ul>${qs.map((q, k) => `<li>${res[k] ? '✅' : '❌'} ${esc(q.t)} – ${esc(q.place)}, ${taleYear(q.y)}</li>`).join('')}</ul>`;
