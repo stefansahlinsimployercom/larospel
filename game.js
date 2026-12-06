@@ -16,6 +16,9 @@ const app = document.getElementById('app');
 // }
 // Ett ord räknas som "kan" när det klarats KNOWN_AT gånger i rad. En miss nollställer.
 const KNOWN_AT = 2;
+// Regeln i klartext – visas i ordquizen och på sidan med de vanligaste orden
+const KNOWN_RULE = 'Ett ord räknas som <b>kan</b> när du har svarat rätt <b>2 gånger i rad</b>. Svarar du rätt redan <b>första gången</b> du någonsin ser ordet räknas det som kan direkt – du kunde det ju redan. Ett fel nollställer, och då krävs 2 rätt i rad igen. Ord du kan kommer tillbaka för repetition efter 1, 3, 7, 30 och 90 dagar.';
+function knownRuleHtml() { return `<details class="knownrule"><summary>ℹ️ När räknas ett ord som "kan"?</summary><p>${KNOWN_RULE}</p></details>`; }
 
 // ---------- Profiler ----------
 // Flera spelare på samma dator: varje profil har en egen lagringsplats ('larospel-v1:<id>').
@@ -118,7 +121,7 @@ const Store = {
   // results: [{ key: 'farger/röd', ok: true }] → returnerar antal saker som just blev "kan"
   // Anpassad tröskel:
   //   – rätt första gången man någonsin möter något → "kan" direkt (man kunde det redan)
-  //   – fel innan man har lärt sig något → ett extra rätt krävs (värdet blir −1 i stället för 0)
+  //   – annars: KNOWN_AT (2) rätt i rad; ett fel nollställer räknaren (KNOWN_RULE nedan förklarar det för spelaren)
   // Statistik per sak (stats[pk][key]): first, tries, wrong, ever (har kunnat), knownAt, triesToKnow, waste
   //   waste = rätt svar på något man redan kunde när det inte var dags att repetera (svinn)
   updateWords(pk, results) {
@@ -130,7 +133,7 @@ const Store = {
     const xpBefore = typeof xpOf === 'function' ? xpOf(d) : 0;
     let fresh = 0;
     results.forEach(({ key, ok }) => {
-      const before = m[key] || 0;
+      const before = Math.max(0, m[key] || 0);   // äldre data kan ha −1 (tidigare regel)
       const firstTime = !st[key] && before === 0 && !rv[key];
       const s = st[key] ||= { first: t, tries: 0, wrong: 0, ever: before >= KNOWN_AT };
       s.tries++;
@@ -140,7 +143,7 @@ const Store = {
       if (ok && wasDue && before >= KNOWN_AT) this.logAdd(d, { r: 1, x: 3 });
       if (ok && before >= KNOWN_AT && !wasDue) s.waste = (s.waste || 0) + 1;
       if (ok) m[key] = firstTime ? Math.max(KNOWN_AT, before + 1) : before + 1;
-      else m[key] = s.ever ? 0 : -1;
+      else m[key] = 0;   // ett fel nollställer – sedan krävs KNOWN_AT rätt i rad
       if (!ok) delete rv[key];
       else if (before < KNOWN_AT && m[key] >= KNOWN_AT) {
         fresh++;
@@ -475,6 +478,7 @@ function playQuiz(quiz, onBack, onFlip) {
     <button class="back">← Tillbaka</button>
     <h2>${quiz.title}</h2>
     <p class="${quiz.promptBox ? 'qprompt' : ''}">${quiz.prompt || ''}</p>
+    ${quiz.pairKey ? knownRuleHtml() : ''}
     <div class="bar">
       <input id="guess" placeholder="Skriv ett svar…" autocomplete="off" disabled>
       <span class="stat" id="score">0/${quiz.items.length}</span>

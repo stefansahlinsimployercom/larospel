@@ -18,6 +18,9 @@
     playPic: (t, s) => `${t.id}/${s.id}`,
     playContemp: t => `${t.id}/samtida`,
     showMathTree: t => t.id,
+    playSteps: (t, n) => `${t.id}/${n.id}`,
+    playQuick: (t, n) => `${t.id}/${n.id}/snabb`,
+    playStory: (t, n) => `${t.id}/${n.id}/ord`,
   };
   Object.entries(ROUTES).forEach(([name, route]) => {
     const f = window[name]; if (typeof f !== 'function') return;

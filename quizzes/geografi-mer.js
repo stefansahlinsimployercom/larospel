@@ -61,20 +61,5 @@
     ] },
   );
 
-  // Längre quiz per världsdel, byggda av alla platser i alla kategorier
-  const cont = ({ lat, lon }) => {
-    if (lon < -140 && lat < 30) return 'oceanien';
-    if (lon < -25) return lat >= 8 ? 'nordam' : 'sydam';
-    if (lat >= 35 && lon <= 40) return 'europa';
-    if (lon <= 52 && lat < 37 && !(lon > 34 && lat > 12)) return 'afrika';
-    if (lat < -10 && lon > 110) return 'oceanien';
-    return 'asien';
-  };
-  const C = { europa: ['Europa', '🏰'], afrika: ['Afrika', '🦁'], asien: ['Asien', '🏯'], nordam: ['Nordamerika', '🗽'], sydam: ['Sydamerika', '🦜'], oceanien: ['Oceanien', '🦘'] };
-  const by = {};
-  g.categories.forEach(c => c.places.forEach(p => { const k = cont(p); (by[k] ||= new Map()).has(p.n) || by[k].set(p.n, p); }));
-  Object.entries(C).forEach(([k, [name, icon]]) => {
-    const places = [...(by[k]?.values() || [])];
-    if (places.length >= 8) g.categories.push({ derived: true, id: 'del-' + k, name: `${name} – allt på en gång (${places.length} platser)`, icon, places });
-  });
+  // "Allt på en gång" per världsdel byggs i geografi-varld.js (laddas efter).
 })();

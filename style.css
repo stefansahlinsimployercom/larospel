@@ -1023,3 +1023,31 @@ body.isloading, body.isloading * { cursor: progress !important; }
 .ntmenu { position: fixed; z-index: 1000; display: flex; flex-direction: column; min-width: 180px; padding: 4px; border-radius: 10px; background: #fff; box-shadow: 0 6px 24px rgba(0,0,0,.2); }
 .ntmenu button { text-align: left; padding: 8px 12px; border: 0; background: none; border-radius: 6px; font: inherit; cursor: pointer; }
 .ntmenu button:hover { background: #eef2f8; }
+
+/* Regeln för "kan" */
+.knownrule { margin: 6px 0; font-size: 14px; } .knownrule summary { cursor: pointer; color: #2f5d9a; }
+/* Hur vet vi det? – frågesteg (❓, orange ram) och läs­steg (📖, ingen ram); besökta steg är klickbara */
+.hkstep { border: 2px solid transparent; }
+.hkstep.ask { border-color: #f0a03c; }
+.hkstep.done[role="button"] { cursor: pointer; text-decoration: underline dotted; }
+.hkstep.done[role="button"]:hover { filter: brightness(.95); }
+.hkkind.ask { border: 2px solid #f0a03c; border-radius: 10px; padding: 0 4px; }
+.hklegend { margin: 6px 0 10px; }
+#hkprev { margin-top: 14px; }
+.ctmodes { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; margin: 4px 0 12px; }
+.ctmodes label { cursor: pointer; }
+.ctrotnote { text-align: center; margin: -4px 0 6px; }
+/* Underämnen */
+.htsubs { display: none; margin-top: 6px; font-size: .85rem; }
+.card.htgrouped .htsubs { display: block; }
+.htsub { border: 1px solid #c9d2e3; background: #f4f6fb; border-radius: 14px; padding: 2px 9px; margin: 2px 2px; cursor: pointer; font-size: .85rem; color: inherit; }
+.htsub:hover { background: #e3e9f6; }
+.subnav { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; margin: -4px 0 12px; }
+.htsub { display: inline-block; }
+/* Dansk uttal */
+.dasounds { display: grid; gap: 10px; }
+.dasound { background: #f4f6fb; border-radius: 10px; padding: 10px 14px; }
+.dasound p { margin: 4px 0 8px; }
+.daex .dasay { padding: 3px 10px; margin: 2px 0; font-size: .9rem; }
+.dabig { text-align: center; margin: 14px 0; }
+.dabig .btn { font-size: 1.2rem; }

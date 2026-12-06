@@ -26,11 +26,32 @@ function contourShape(topo, name) {
   return { d, vb: `${(x0 - pad).toFixed(2)} ${(y0 - pad).toFixed(2)} ${(x1 - x0 + 2 * pad).toFixed(2)} ${(y1 - y0 + 2 * pad).toFixed(2)}` };
 }
 
+// Lägen (sparas i webbläsaren): svar med fyra alternativ eller ✍️ skriv namnet (Sporcle-läge), och 🔄 roterade former.
+const ctPref = (k, v) => { try { if (v === undefined) return localStorage.getItem('ct-' + k); localStorage.setItem('ct-' + k, v); } catch {} };
+const ctKey = s => norm(String(s)).replace(/[^a-z0-9åäöæøü]/g, '');
+function ctClose(a, b) {   // högst ett skrivfel (för namn på minst 6 bokstäver)
+  if (a === b) return true; if (b.length < 6 || Math.abs(a.length - b.length) > 1) return false;
+  let i = 0, j = 0, e = 0;
+  while (i < a.length && j < b.length) { if (a[i] === b[j]) { i++; j++; continue; } if (++e > 1) return false; if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; } }
+  return e + (a.length - i) + (b.length - j) <= 1;
+}
+function ctRotated(sh, deg) {   // kvadratisk ruta runt mitten så att den roterade formen alltid får plats
+  const [x, y, w, h] = sh.vb.split(' ').map(Number), cx = x + w / 2, cy = y + h / 2, r = Math.hypot(w, h) / 2;
+  return { vb: `${(cx - r).toFixed(2)} ${(cy - r).toFixed(2)} ${(2 * r).toFixed(2)} ${(2 * r).toFixed(2)}`, g: `rotate(${deg} ${cx.toFixed(2)} ${cy.toFixed(2)})` };
+}
+
 function showContourTrack(track) {
   stopTimer();
   const m = Store.known('konturer/varlden'), kn = track.countries.filter(([, sv]) => (m[sv] || 0) >= KNOWN_AT).length;
   app.innerHTML = `<button class="back">← Alla ämnen</button><h2>${track.icon} ${track.name}</h2>
-    <p class="legend">Bara formen – inga grannländer, inget hav, ingen skala. Känner du igen landet? Kartdata: Natural Earth (fri att använda).</p><div class="quizzes"></div>`;
+    <p class="legend">Bara formen – inga grannländer, inget hav, ingen skala. Känner du igen landet? Kartdata: Natural Earth (fri att använda).</p>
+    <div class="ctmodes"><span>Svara:</span>
+      <label><input type="radio" name="ctmode" value="val" ${ctPref('mode') !== 'skriv' ? 'checked' : ''}> 🔘 Fyra alternativ</label>
+      <label><input type="radio" name="ctmode" value="skriv" ${ctPref('mode') === 'skriv' ? 'checked' : ''}> ✍️ Skriv namnet (Sporcle-läge)</label>
+      <label><input type="checkbox" id="ctrot" ${ctPref('rot') === '1' ? 'checked' : ''}> 🔄 Roterade former</label></div>
+    <div class="quizzes"></div>`;
+  app.querySelectorAll('input[name=ctmode]').forEach(r => r.onchange = () => ctPref('mode', r.value));
+  app.querySelector('#ctrot').onchange = e => ctPref('rot', e.target.checked ? '1' : '0');
   app.querySelector('.back').onclick = showHome;
   app.querySelector('.quizzes').appendChild(card(`<strong>🌍 Världens länder</strong><small>${track.countries.length} länder · ${kn} kan du</small>
     <div class="progress"><div style="width:${Math.round(100 * kn / track.countries.length)}%"></div></div>`, () => playContour(track)));
@@ -60,18 +81,39 @@ async function playContour(track, cont) {
     dots();
     const [en, sv] = qs[i], sh = contourShape(topo, en);
     const near = track.contOf ? track.countries.filter(([e]) => track.contOf[e] === track.contOf[en]) : track.countries;
-    const opts = shuffle([sv, ...shuffle((near.length > 4 ? near : track.countries).map(c => c[1]).filter(x => x !== sv)).slice(0, 3)]);
-    st.innerHTML = `<svg class="ctshape" viewBox="${sh.vb}" role="img" aria-label="Landets kontur"><path d="${sh.d}"/></svg>
-      <div class="vopts">${opts.map(o => `<button class="vopt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div id="ctmsg"></div>`;
-    st.querySelectorAll('.vopt').forEach(b => b.onclick = () => {
-      const ok = b.dataset.o === sv;
+    const typing = ctPref('mode') === 'skriv', rot = ctPref('rot') === '1' ? ctRotated(sh, 45 + Math.floor(Math.random() * 271)) : null;
+    const svg = `<svg class="ctshape" viewBox="${rot ? rot.vb : sh.vb}" role="img" aria-label="Landets kontur"><path d="${sh.d}" ${rot ? `transform="${rot.g}"` : ''}/></svg>${rot ? '<p class="small ctrotnote">🔄 Formen är vriden</p>' : ''}`;
+    const answer = (ok, given) => {
       results.push(ok);
-      st.querySelectorAll('.vopt').forEach(x => { x.disabled = true; x.classList.add(x.dataset.o === sv ? 'ok' : x === b ? 'bad' : 'off'); });
       app.querySelector('#ctsc').textContent = `${results.filter(Boolean).length}/${qs.length}`;
-      st.querySelector('#ctmsg').innerHTML = `<div class="rnote ${ok ? 'ok' : 'bad'}"><strong>${ok ? '✅ Rätt!' : `❌ Det är ${esc(sv)}.`}</strong><br><button class="btn" id="ctn">${i + 1 < qs.length ? 'Nästa →' : 'Se resultatet →'}</button></div>`;
+      st.querySelector('#ctmsg').innerHTML = `<div class="rnote ${ok ? 'ok' : 'bad'}"><strong>${ok ? `✅ Rätt – ${esc(sv)}!` : `❌ Det är ${esc(sv)}${given ? ` (du skrev ${esc(given)})` : ''}.`}</strong>${rot ? `<br><button class="btn secondary" id="ctunrot">↻ Visa rättvänd</button>` : ''}<br><button class="btn" id="ctn">${i + 1 < qs.length ? 'Nästa →' : 'Se resultatet →'}</button></div>`;
       if (typeof juice === 'function') juice(ok, st.querySelector('.ctshape'), 0);
+      const ur = st.querySelector('#ctunrot'); if (ur) ur.onclick = () => { const sv0 = st.querySelector('.ctshape'); sv0.setAttribute('viewBox', sh.vb); sv0.querySelector('path').removeAttribute('transform'); ur.remove(); };
       const nb = st.querySelector('#ctn'); nb.focus();
       nb.onclick = () => { i++; i < qs.length ? show() : finish(); };
+    };
+    if (typing) {
+      const ok = [sv, en, ...alts(sv), ...alts(en)].map(ctKey);
+      st.innerHTML = `${svg}<form class="estform" id="ctf"><input id="ctin" autocomplete="off" placeholder="Landets namn (svenska eller engelska)"> <button class="btn" type="submit">Svara</button> <button class="btn secondary" type="button" id="ctgive">🤷 Vet inte</button></form><div id="ctmsg"></div>`;
+      const inp = st.querySelector('#ctin'); inp.focus();
+      const lock = () => st.querySelectorAll('#ctf input, #ctf button').forEach(x => x.disabled = true);
+      st.querySelector('#ctgive').onclick = () => { lock(); answer(false); };
+      st.querySelector('#ctf').onsubmit = e => {
+        e.preventDefault();
+        const v = ctKey(inp.value); if (!v) return;
+        // Exakt rätt, eller ett skrivfel – men bara om inget annat land också ligger ett skrivfel bort (Irland/Island)
+        const other = track.countries.filter(c => c[1] !== sv).flatMap(c => [...alts(c[0]), ...alts(c[1])]).map(ctKey);
+        const hit = ok.includes(v) || (!other.includes(v) && ok.some(k => ctClose(v, k)) && !other.some(k => ctClose(v, k)));
+        lock(); answer(hit, hit ? '' : inp.value.trim());
+      };
+      return;
+    }
+    const opts = shuffle([sv, ...shuffle((near.length > 4 ? near : track.countries).map(c => c[1]).filter(x => x !== sv)).slice(0, 3)]);
+    st.innerHTML = `${svg}
+      <div class="vopts">${opts.map(o => `<button class="vopt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><div id="ctmsg"></div>`;
+    st.querySelectorAll('.vopt').forEach(b => b.onclick = () => {
+      st.querySelectorAll('.vopt').forEach(x => { x.disabled = true; x.classList.add(x.dataset.o === sv ? 'ok' : x === b ? 'bad' : 'off'); });
+      answer(b.dataset.o === sv);
     });
   }
   function finish() {

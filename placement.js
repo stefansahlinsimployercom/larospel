@@ -9,6 +9,8 @@ function playPlacement(track, onBack) {
   const branches = track.branches.map(br => ({ br, nodes: br.nodes.filter(n => n.gen && !n.soon) })).filter(b => b.nodes.length);
   const status = new Map(); // nod-id → 'done' | 'stop' | 'had'
   let bi = 0, ni = 0, inRow = 0, task = null, node = null, asked = 0;
+  // Ögonblicksbild – "Avbryt utan att spara" återställer exakt som det var. Testet kan bara klara steg, aldrig ta bort ett klarat.
+  const snap = (() => { const d = Store.load(); return JSON.stringify({ math: d.math || {}, log: d.log || {} }); })();
 
   app.innerHTML = `
     <button class="back">← ${track.name}</button>
@@ -22,8 +24,14 @@ function playPlacement(track, onBack) {
         <button class="btn" type="submit">Svara</button><button class="btn secondary" type="button" id="pdk">Vet inte</button></form>
     </div>
     <div class="pfeed" id="pfeed"></div>
-    <div id="presult"></div>`;
+    <div id="presult"></div>
+    <p class="small">Tar det för lång tid? <button class="link" id="pquit">✋ Avbryt utan att spara</button> återställer allt som det var innan testet. <b>← ${esc(track.name)}</b> sparar det du hunnit klara. Testet kan bara låsa upp steg – ett steg du redan klarat blir aldrig oklart av ett fel här.</p>`;
   app.querySelector('.back').onclick = onBack;
+  app.querySelector('#pquit').onclick = () => {
+    if (!confirm('Avbryta inplaceringstestet och glömma allt som hänt i det?')) return;
+    const d = Store.load(), o = JSON.parse(snap); d.math = o.math; d.log = o.log; Store.save(d);
+    stopTimer(); onBack();
+  };
   const inp = app.querySelector('#pans');
 
   function renderBar() {

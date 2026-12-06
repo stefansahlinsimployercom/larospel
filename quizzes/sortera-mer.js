@@ -111,3 +111,24 @@
     ['Urinledare (ureter)', '💧', 'urin', 'Leder urinen från njurarna till urinblåsan.'],
   ]);
 })();
+
+// ♟️ Spelteori: förklaring till varje mekanism (ⓘ på korgen och i "Vad betyder valen?").
+(() => {
+  const t = (window.TRACKS || []).find(x => x.id === 'spelteori'), s = t && t.sets.find(x => x.id === 'mekanismer'); if (!s) return;
+  const D = {
+    fangar: ['Två (eller flera) som var för sig tjänar på att svika – men om båda sviker får båda det sämre än om de hade samarbetat. Det egna bästa valet leder till ett gemensamt dåligt läge.',
+      'priskrig, kapprustning, reklamkrig, doping i idrott, att alla ställer sig upp på konserten'],
+    allmanning: ['En gemensam resurs som alla får använda men ingen äger. Var och en tar lite mer, vinsten blir din men kostnaden delas av alla – tills resursen är förstörd.',
+      'överfiske, betesmark, trafikstockning, klimat och utsläpp, fikarummets disk, delade budgetar'],
+    fripass: ['Någon får del av något gemensamt utan att bidra till det. Går bra så länge andra betalar – men om alla tänker likadant blir det aldrig av.',
+      'skatter och public service, grupparbeten, föreningsarbete, fackföreningar, öppen källkod, vaccination (flockimmunitet)'],
+    kyckling: ['Två kör mot varandra: den som viker av förlorar ansiktet, men krockar båda blir det katastrof. Det handlar om att verka mest bestämd – och om vem som backar först.',
+      'förhandlingar i sista minuten, budgetstrider, kärnvapenhot, strejker och lockouter, vem som viker undan i en smal gång'],
+    samordning: ['Alla vill samma sak – bara man väljer samma alternativ som de andra. Det svåra är inte att lita på varandra utan att veta vad de andra väljer.',
+      'vilken sida av vägen man kör på, standarder (USB, språk, filformat), mötesplats utan telefon, vilket socialt nätverk alla är på'],
+    signal: ['Man gör något kostsamt för att visa en egenskap som andra inte kan se direkt. Signalen fungerar just för att den är dyr eller svår att fejka.',
+      'utbildning och examina, garantier, dyra märkesvaror, påfågelns stjärt, långa anställningsintervjuer, att bjuda på dyr middag'],
+  };
+  s.baskets.forEach(b => { const d = D[b.id]; if (d && !b.def) { b.def = d[0]; b.where = d[1]; } });
+  s.defTitle = 'Vad betyder valen? (tryck på i på en korg)';
+})();

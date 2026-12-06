@@ -116,7 +116,7 @@ function playSort(track, set, onlyUnknown, onBack) {
       <div class="basket" data-b="${b.id}">
         <span class="key">${i + 1}</span>
         <div class="bimg">${b.map ? mapSvg(b.map) : `<span class="bemo">${b.icon}</span>`}</div>
-        <div class="bname">${esc(b.name)}${b.more ? infoBtn(b.name, `<p>${esc(b.more)}</p>`) : ''}</div>
+        <div class="bname">${esc(b.name)}${b.more ? infoBtn(b.name, `<p>${esc(b.more)}</p>`) : b.def ? infoBtn(`${b.icon} ${b.name}`, `<p>${esc(b.def)}</p>${b.where ? `<p>📍 <strong>Vanligt i:</strong> ${esc(b.where)}</p>` : ''}`) : ''}</div>
       </div>`).join('')}
     </div>`;
   app.querySelector('.back').onclick = () => { document.removeEventListener('keydown', onKey); onBack(); };

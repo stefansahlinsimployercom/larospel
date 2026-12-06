@@ -7,8 +7,16 @@ let curRoute = '';
 (() => {
   const wrap = (name, route) => {
     const f = window[name]; if (typeof f !== 'function') return;
-    window[name] = function (...a) { try { curRoute = route(...a) || ''; } catch { curRoute = ''; } return f.apply(this, a); };
+    window[name] = function (...a) { try { curRoute = route(...a) || ''; } catch { curRoute = ''; } const r = f.apply(this, a); syncUrl(); return r; };
   };
+  // Adressfältet visar alltid sidan man står på (#/ämne/kategori …), så att den går att kopiera eller bokmärka.
+  // replaceState skapar ingen ny historik och utlöser inte hashchange.
+  function syncUrl() {
+    try {
+      const want = curRoute ? '#/' + curRoute : '';
+      if (location.hash !== want && !(want === '' && /^#\/juju/.test(location.hash))) history.replaceState(history.state, '', location.pathname + location.search + want);
+    } catch {}
+  }
   wrap('showHome', () => '');
   wrap('showTrack', t => t.id);
   wrap('startVocab', q => q.id);
@@ -22,6 +30,9 @@ let curRoute = '';
   wrap('playPic', (t, s) => `${t.id}/${s.id}`);
   wrap('playContemp', t => `${t.id}/samtida`);
   wrap('showMathTree', t => t.id);
+  wrap('playSteps', (t, n) => `${t.id}/${n.id}`);
+  wrap('playQuick', (t, n) => `${t.id}/${n.id}/snabb`);
+  wrap('playStory', (t, n) => `${t.id}/${n.id}/ord`);
   wrap('playBluff', t => t.id);
   wrap('playEstimate', t => t.id);
 })();
@@ -34,6 +45,12 @@ function openRoute(r) {
   const back = () => showTrack(t), only = Store.getSetting('onlyUnknown') !== false;
   const pick = arr => (arr || []).find(x => x.id === item);
   if (!item) return showTrack(t);
+  if (t.branches && typeof allNodes === 'function') {   // matte/fysik: ett steg i trädet
+    const n = allNodes(t).find(x => x.id === item), tree = () => showMathTree(t);
+    if (!n || !isUnlocked(n)) return showTrack(t);
+    if (extra === 'ord' && n.stories) return playStory(t, n, tree);
+    return (extra !== 'snabb' && nodeHasSteps(n) ? playSteps : playQuick)(t, n, tree);
+  }
   if (t.languages) {
     const c = pick(t.categories); if (!c) return showTrack(t);
     let { from, to } = getPair(t);
@@ -61,8 +78,7 @@ function followLink() {
   const m = location.hash.match(/^#\/([^?]+)(?:\?(.*))?$/);
   if (!m) return;
   if (!Profiles.active()) playAsGuest();
-  history.replaceState(history.state, '', location.pathname + location.search);   // städa adressen
-  openRoute(decodeURIComponent(m[1]));
+  openRoute(decodeURIComponent(m[1]));   // adressen skrivs om till sidan som öppnades (syncUrl)
   // Utmaning: #/…?mot=8-10-Namn-🦉 → "Namn fick 8 av 10 – kan du slå det?"
   const mot = new URLSearchParams(m[2] || '').get('mot');
   if (mot) {

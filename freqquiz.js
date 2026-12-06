@@ -71,6 +71,7 @@
       ${shared} av orden finns också i spelets andra ordlistor – kan du dem där räknas de redan här, och tvärtom.</p>
       <p><label>Riktning: <select id="fqdir">${fl.langs.filter(c => c !== base).flatMap(c => [[c, base], [base, c]]).map(([f, t]) => `<option value="${f}-${t}" ${f === from && t === to ? 'selected' : ''}>${esc(L[f])} → ${esc(L[t])}</option>`).join('')}</select></label>
         <span class="small">Progressen räknas per riktning, precis som i de andra ordlistorna.</span></p>
+      ${knownRuleHtml()}
       <div class="gstats"><div class="gstat"><span>🧠</span><strong>${nKan} / ${rows.length}</strong><small>av de vanligaste orden kan du</small></div></div>
       <p><button class="btn" id="fqnext">🎯 Nästa 20 vanliga ord jag inte kan</button></p>
       <div class="quizzes" id="fqblocks"></div>
@@ -93,9 +94,9 @@
 
   // Infoverktygen: ℹ️-märkning + förklaring av hur det räknas
   const INFO = {
-    '📊': 'Så räknas det: varje ord i spelets ordlistor slås upp i en frekvenslista med de 50 000 vanligaste orden i filmundertexter. <em>Täckning</em> = hur stor andel av alla ord i undertexterna som utgörs av orden du kan (vanliga ord väger tungt – "e" och "que" står för flera procent var). Ett ord räknas som <em>kan</em> när du svarat rätt på det minst ' + KNOWN_AT + ' gånger i rad. <em>Nivån</em> är en grov tumregel efter antal ord du kan (~500 ≈ A1 … ~8 000 ≈ C1), inte ett riktigt prov.',
+    '📊': 'Så räknas det: varje ord i spelets ordlistor slås upp i en frekvenslista med de 50 000 vanligaste orden i filmundertexter. <em>Täckning</em> = hur stor andel av alla ord i undertexterna som utgörs av orden du kan (vanliga ord väger tungt – "e" och "que" står för flera procent var). Ett ord räknas som <em>kan</em> enligt regeln: 2 rätt i rad, eller rätt redan första gången du ser det. <em>Nivån</em> är en grov tumregel efter antal ord du kan (~500 ≈ A1 … ~8 000 ≈ C1), inte ett riktigt prov.',
     '🎯': 'Så räknas det: texten delas upp i ord, och varje ord jämförs med hur vanligt det är i vanligt språk (frekvenslistan). Ord som är <em>mycket vanligare i din text än i vanligt språk</em> är typiska för just det ämnet och hamnar överst; de 150 allra vanligaste orden (och, att …) hoppas över. Inget sparas – det är ett verktyg för att hitta ord, inte ett quiz.',
-    '📖': 'Så räknas det: varje ord i texten jämförs med spelets ordlistor för det språket. Böjningar matchas ungefär med enkla ändelseregler (katten → katt, running → run). Ett ord räknas som känt om du kan det i spelet (rätt minst ' + KNOWN_AT + ' gånger). <em>Täckningen</em> är andelen av textens ord – upprepningar räknas – som du kan. Texten sparas inte och skickas ingenstans.',
+    '📖': 'Så räknas det: varje ord i texten jämförs med spelets ordlistor för det språket. Böjningar matchas ungefär med enkla ändelseregler (katten → katt, running → run). Ett ord räknas som känt om du kan det i spelet (2 rätt i rad, eller rätt första gången). <em>Täckningen</em> är andelen av textens ord – upprepningar räknas – som du kan. Texten sparas inte och skickas ingenstans.',
   };
   const TAG = '<span class="infotag" title="Ett verktyg som visar information – inget quiz och ingen poäng">ℹ️ Info – inget quiz</span>';
   if (typeof freqCards === 'function') {

@@ -9,6 +9,12 @@
     ['vardag', '🛠️ Vardag, teknik och skapande', ['fulknep', 'matlagning', 'bygg', 'kedjor', 'webb', 'rita', 'bilder']],
     ['ovrigt', '🥂 Övrigt', ['skamt', 'smalltalk']],
   ];
+  // Underämnen: barn → huvudämne. I läget "Grupperat" visas bara huvudämnena, med underämnena listade på kortet.
+  const PARENT = { grammatik: 'sprak', grannsprak: 'sprak', meningar: 'sprak', kroppen: 'biologi', celler: 'biologi', zoologi: 'biologi',
+    bygg: 'ekonomi', kedjor: 'ekonomi', vardagsmatte: 'matte', konturer: 'geografi', mekanik: 'fysik' };
+  window.TRACK_PARENT = PARENT;
+  const T = id => (window.TRACKS || []).find(x => x.id === id);
+  const kids = id => Object.keys(PARENT).filter(k => PARENT[k] === id && T(k));
   const areaOf = id => (AREAS.find(a => a[2].includes(id)) || AREAS[AREAS.length - 1])[0];
   const PER = 12;
   const get = (k, d) => { try { return localStorage.getItem('home-' + k) || d; } catch { return d; } };
@@ -37,16 +43,30 @@
         <option value="std">Sortera: standard</option><option value="az">A–Ö</option><option value="area">Efter område</option>
         <option value="recent">Senast spelade</option><option value="plays">Mest spelade</option><option value="known">Kan mest</option><option value="least">Kan minst – nytt för mig</option>
       </select>
+      <select id="htgroup" title="Visa underämnen för sig eller under sitt huvudämne">
+        <option value="">Visa: alla ämnen</option><option value="1">Visa: grupperat (underämnen under huvudämnet)</option>
+      </select>
       <div class="htareas"><button data-a="" class="htchip">Alla</button>${AREAS.map(([k, n]) => `<button data-a="${k}" class="htchip">${n}</button>`).join('')}</div></div>`);
     main.insertAdjacentHTML('afterend', '<div id="htpager" class="htpager"></div>');
     const q = app.querySelector('#htq'), so = app.querySelector('#htsort');
     so.value = get('sort', 'std');
+    const gr = app.querySelector('#htgroup'); gr.value = get('group', '');
+    // Underämnes-rad på huvudämnenas kort (visas i grupperat läge)
+    cards.forEach(c => {
+      const ks = kids(c.dataset.tid); if (!ks.length) return;
+      const box = document.createElement('div'); box.className = 'htsubs';
+      box.innerHTML = '📂 ' + ks.map(k => `<span class="htsub" role="link" tabindex="0" data-k="${k}">${T(k).icon} ${esc(T(k).name)}</span>`).join(' ');
+      box.querySelectorAll('.htsub').forEach(b => b.onclick = e => { e.stopPropagation(); showTrack(T(b.dataset.k)); });
+      c.appendChild(box);
+    });
     const name = c => (c.querySelector('strong')?.textContent || '').replace(/^\S+\s/, '');
     const t = c => c.dataset.tid;
     function render() {
       const area = get('area', ''), term = q.value.trim().toLowerCase(), sort = so.value, S = stats();
       app.querySelectorAll('.htchip[data-a]').forEach(b => b.classList.toggle('on', b.dataset.a === area));
-      const list = cards.filter(c => (!area || areaOf(t(c)) === area) && (!term || c.textContent.toLowerCase().includes(term)));
+      const grouped = gr.value === '1';
+      cards.forEach(c => c.classList.toggle('htgrouped', grouped));
+      const list = cards.filter(c => (!grouped || term || !PARENT[t(c)]) && (!area || areaOf(t(c)) === area) && (!term || c.textContent.toLowerCase().includes(term)));
       const ai = c => AREAS.findIndex(x => x[0] === areaOf(t(c)));
       const cmp = {
         az: (a, b) => name(a).localeCompare(name(b), 'sv'),
@@ -72,10 +92,28 @@
       pg.querySelector('#htall')?.addEventListener('click', () => { set('all', all ? '' : '1'); render(); });
     }
     q.oninput = () => { set('q', q.value); page = 0; render(); };
+    gr.onchange = () => { set('group', gr.value); page = 0; render(); };
     so.onchange = () => { set('sort', so.value); page = 0; render(); };
     app.querySelectorAll('.htchip[data-a]').forEach(b => { b.onclick = () => { set('area', b.dataset.a); page = 0; render(); }; });
     render();
   }
+
+  // Ämnessidan: länkar till underämnen (på huvudämnet) och till huvudämnet (på underämnet)
+  const origTrack = window.showTrack;
+  if (typeof origTrack === 'function') window.showTrack = function (track) {
+    const r = origTrack.apply(this, arguments);
+    try {
+      const h = app.querySelector('h2'), ks = track && kids(track.id), par = track && T(PARENT[track.id]);
+      if (h && !app.querySelector('.subnav') && (ks.length || par)) {
+        const nav = document.createElement('div'); nav.className = 'subnav';
+        nav.innerHTML = (par ? `<span class="small">↑ Del av</span> <button class="htsub" data-k="${par.id}">${par.icon} ${esc(par.name)}</button>` : '')
+          + (ks.length ? `<span class="small">📂 Underämnen:</span> ${ks.map(k => `<button class="htsub" data-k="${k}">${T(k).icon} ${esc(T(k).name)}</button>`).join(' ')}` : '');
+        nav.querySelectorAll('.htsub').forEach(b => b.onclick = () => showTrack(T(b.dataset.k)));
+        h.after(nav);
+      }
+    } catch (e) { console.warn('subnav', e); }
+    return r;
+  };
 
   const orig = window.showHome;
   if (typeof orig !== 'function') return;
