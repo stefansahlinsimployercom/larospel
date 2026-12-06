@@ -6,12 +6,14 @@
     ['natur', '🔬 Natur och vetenskap', ['zoologi', 'biologi', 'kroppen', 'kemi', 'celler', 'fysik', 'mekanik', 'hurvetvi']],
     ['matte', '🧮 Matte och logik', ['matte', 'vardagsmatte', 'spelteori', 'algoritmer', 'felsokning', 'uppskatta', 'hogrelagre']],
     ['samhalle', '🌍 Historia, samhälle och geografi', ['historia', 'vadvisste', 'samhalle', 'ekonomi', 'geografi', 'konturer', 'bluff']],
-    ['vardag', '🛠️ Vardag, teknik och skapande', ['fulknep', 'matlagning', 'bygg', 'kedjor', 'webb', 'rita', 'bilder']],
+    ['vardag', '🛠️ Vardag, teknik och skapande', ['fulknep', 'matlagning', 'bygg', 'kedjor', 'webb', 'rita']],
+    ['kultur', '🎭 Kultur', ['kultur', 'kulturtid', 'berattelser', 'bilder', 'mytologi']],
     ['ovrigt', '🥂 Övrigt', ['skamt', 'smalltalk']],
   ];
   // Underämnen: barn → huvudämne. I läget "Grupperat" visas bara huvudämnena, med underämnena listade på kortet.
   const PARENT = { grammatik: 'sprak', grannsprak: 'sprak', meningar: 'sprak', kroppen: 'biologi', celler: 'biologi', zoologi: 'biologi',
-    bygg: 'ekonomi', kedjor: 'ekonomi', vardagsmatte: 'matte', konturer: 'geografi', mekanik: 'fysik' };
+    bygg: 'ekonomi', kedjor: 'ekonomi', vardagsmatte: 'matte', konturer: 'geografi', mekanik: 'fysik',
+    kulturtid: 'kultur', berattelser: 'kultur', bilder: 'kultur' };
   window.TRACK_PARENT = PARENT;
   const T = id => (window.TRACKS || []).find(x => x.id === id);
   const kids = id => Object.keys(PARENT).filter(k => PARENT[k] === id && T(k));

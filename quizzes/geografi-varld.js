@@ -148,6 +148,35 @@
     oc('Kakadu', -12.8, 132.6, 80, 'Nationalpark med krokodiler och tusenåriga hällmålningar.'), oc('Fraser Island (K\'gari)', -25.25, 153.15, 40, 'Världens största sandö.'),
   ] });
 
+  // 🏝️ Pricka Karibiens öar
+  const kb = (n, lat, lon, r, more) => P(n, lat, lon, r, more, 'nordam');
+  g.categories.push({ id: 'karibien', name: 'Karibiens öar', icon: '🏝️', places: [
+    kb('Hispaniola', 19, -71, 250, 'Ön som delas av Haiti och Dominikanska republiken.'),
+    kb('Jamaica', 18.15, -77.3, 100, 'Reggaens och Usain Bolts ö.'),
+    kb('Puerto Rico', 18.22, -66.5, 80, 'Hör till USA men är ingen delstat.'),
+    kb('Bahamas', 24.25, -76, 300, 'Omkring 700 öar på grunda bankar norr om Kuba.'),
+    kb('Trinidad', 10.45, -61.25, 40, 'Bara 11 km från Venezuelas kust – steelpannans och calypsons hem.'),
+    kb('Tobago', 11.23, -60.7, 20, 'Trinidads lugnare lillasyster.'),
+    kb('Barbados', 13.17, -59.55, 20, 'Längst österut av Karibiens öar.'),
+    kb('Martinique', 14.64, -61.02, 30, 'Fransk ö – en del av EU – med vulkanen Mont Pelée.'),
+    kb('Guadeloupe', 16.25, -61.58, 35, 'Fransk fjärilsformad ö. Var svensk 1813–1814!'),
+    kb('Dominica', 15.42, -61.35, 25, 'Regnskog och kokande sjö – inte samma land som Dominikanska republiken.'),
+    kb('Saint Lucia', 13.9, -60.97, 20, 'Känd för de två spetsiga bergen Pitons.'),
+    kb('Grenada', 12.12, -61.68, 15, 'Kryddön – muskot på flaggan.'),
+    kb('Saint Vincent', 13.25, -61.2, 15, 'Huvudön i Saint Vincent och Grenadinerna.'),
+    kb('Antigua', 17.07, -61.8, 15, 'Sägs ha en strand för varje dag på året.'),
+    kb('Saint Kitts', 17.3, -62.73, 12, 'Del av Saint Kitts och Nevis, Amerikas minsta land.'),
+    kb('Saint-Barthélemy', 17.9, -62.83, 8, 'Var svensk koloni 1784–1878 – huvudorten heter Gustavia!'),
+    kb('Saint-Martin / Sint Maarten', 18.07, -63.05, 10, 'En liten ö delad mellan Frankrike och Nederländerna.'),
+    kb('Montserrat', 16.75, -62.19, 10, 'Brittisk ö där vulkanen begravde huvudstaden 1997.'),
+    kb('Aruba', 12.52, -69.97, 15, 'Nederländsk ö utanför Venezuela – ABC-öarna.'),
+    kb('Curaçao', 12.17, -68.98, 20, 'C:et i ABC-öarna – likören har fått namn efter ön.'),
+    kb('Bonaire', 12.15, -68.27, 15, 'B:et i ABC-öarna – dykarnas paradis.'),
+    kb('Caymanöarna', 19.31, -81.25, 40, 'Brittiska öar – ett känt skatteparadis.'),
+    kb('Turks- och Caicosöarna', 21.75, -71.8, 60, 'Brittiska öar sydost om Bahamas.'),
+    kb('Jungfruöarna', 18.35, -64.75, 40, 'Delade mellan USA och Storbritannien.'),
+  ] });
+
   // Längre quiz per världsdel, byggda av alla platser i alla kategorier
   const cont = p => {
     const { lat, lon } = p; if (p.c) return p.c;

@@ -284,6 +284,15 @@ function playMap(track, cat, level, onlyUnknown, onBack) {
     app.querySelector('#again').onclick = () => playMap(track, cat, level, onlyUnknown, onBack);
   }
 
+  // Små regioner (t.ex. Karibiens öar): börja inzoomat över kategorins platser. ⟲ visar hela världen.
+  const lons = cat.places.map(p => gx(p.lon)), lats = cat.places.map(p => gy(p.lat));
+  const spanX = Math.max(...lons) - Math.min(...lons), spanY = Math.max(...lats) - Math.min(...lats);
+  if (cat.places.length > 1 && spanX < 90 && spanY < 50) {
+    vb.w = Math.max(spanX * 1.6, spanY * 1.6 * VB0.w / VB0.h, 24);
+    vb.x = (Math.min(...lons) + Math.max(...lons)) / 2 - vb.w / 2;
+    vb.y = (Math.min(...lats) + Math.max(...lats)) / 2 - vb.w * VB0.h / VB0.w / 2;
+    setVB();
+  }
   ask();
 }
 

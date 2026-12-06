@@ -45,6 +45,24 @@ function tcIndex(track, lang) {
       });
     });
   }));
+  // De vanligaste orden (FREQ_WORDS, t.ex. 1000 portugisiska) räknas också – samma nycklar som i 🔢-listan
+  const F = (window.FREQ_WORDS || {})[lang];
+  if (F) {
+    const strip = x => String(x).replace(/\s*\[[^\]]*\]/g, '').trim(), low = x => alts(strip(x))[0].toLowerCase();
+    const existing = new Map();
+    track.categories.forEach(c => c.words.forEach(w => { if (w[lang]) { const k = low(w[lang]); if (!existing.has(k)) existing.set(k, wordKey(track, c, w)); } }));
+    const fc = { id: 'freq-' + lang, name: 'De vanligaste orden', icon: '🔢' };
+    F.rows.trim().split(/\n/).forEach(r => {
+      const p = r.split('=').map(x => strip(x)), w = {}; F.langs.forEach((c, k) => { if (p[k]) w[c] = p[k]; });
+      if (!w[lang]) return;
+      const key = existing.get(low(w[lang])) || `freq-${lang}/${alts(w[lang])[0]}`, lvl = Math.max(0, ...maps.map(m => m[key] || 0));
+      const e = { c: fc, w, key, kan: lvl >= KNOWN_AT };
+      alts(w[lang]).forEach(a => (a.toLowerCase().match(TC_RE) || []).slice(0, 1).forEach(t => {
+        (exact.get(t) || exact.set(t, []).get(t)).push(e);
+        if (t.length >= 3) tcStems(t, lang).forEach(st => (stem.get(st) || stem.set(st, []).get(st)).push(e));
+      }));
+    });
+  }
   return { exact, stem };
 }
 
@@ -65,9 +83,11 @@ function showTextCover(track) {
   stopTimer();
   const L = track.languages, { from, to } = getPair(track);
   const langs = Object.keys(L).filter(c => c !== 'zh');
-  app.innerHTML = `<button class="back">← ${esc(track.name)}</button><h2>📖 Hur mycket av texten förstår jag?</h2>
+  app.innerHTML = `<button class="back">← ${esc(track.name)}</button><h2>📖 Det här kan du – i en text på ${esc(L[to].toLowerCase())}</h2>
     <p class="legend">Klistra in en text – en nyhet, en sångtext, undertexter. Varje ord färgas efter vad du kan i spelet, och du ser vilka ord som skulle ge mest ny förståelse.
     Texten stannar i din webbläsare och sparas inte.</p>
+    <p class="rnote">🌍 Utgår från ditt <strong>till-språk: ${esc(L[to])}</strong> (det du valt på språksidan, ${esc(L[from])} → ${esc(L[to])}). Är texten på ett annat språk – välj det nedan.
+      Både ordlistorna och listan med de vanligaste orden räknas.</p>
     <label>Textens språk: <select id="tclang">${langs.map(c => `<option value="${c}" ${c === to ? 'selected' : ''}>${esc(L[c])}</option>`).join('')}</select></label>
     <textarea id="tctext" rows="8" placeholder="Klistra in en text här …"></textarea>
     <p><button class="btn" id="tcok">🔍 Räkna ut</button></p><div id="tcout"></div>`;
@@ -85,8 +105,8 @@ function showTextCover(track) {
       let cls, tip;
       if (r) {
         const best = r.hits.find(h => h.kan) || r.hits[0];
-        cls = best.kan ? 'tc-k' : 'tc-l';
-        tip = `${best.kan ? '✅ Du kan' : '🟡 Finns i spelet'}: ${alts(best.w[lang])[0]} = ${alts(best.w[lang === 'sv' ? (from !== 'sv' ? from : to) : 'sv'] || '–')[0]} (${best.c.name})${r.bent ? ' · böjd form' : ''}`;
+        cls = best.kan ? (r.bent ? 'tc-kb' : 'tc-k') : 'tc-l';
+        tip = `${best.kan ? (r.bent ? '🔵 Du kan grundordet – det här är en böjd form' : '✅ Du kan') : '🟡 Finns i spelet'}: ${alts(best.w[lang])[0]} = ${alts(best.w[lang === 'sv' ? (from !== 'sv' ? from : to) : 'sv'] || '–')[0]} (${best.c.name})${r.bent ? ' · böjd form' : ''}`;
       } else if (!sentenceStart && lang !== 'de' && /^\p{Lu}/u.test(raw)) { cls = 'tc-n'; tip = 'Troligen ett namn – räknas inte'; }
       else { cls = 'tc-u'; tip = 'Finns inte i spelets ordlistor än'; }
       toks.push({ tok, cls, r });
@@ -96,7 +116,7 @@ function showTextCover(track) {
     html += esc(text.slice(last));
     const counted = toks.filter(t => t.cls !== 'tc-n'), n = counted.length || 1;
     const pct = k => Math.round(1000 * k / n) / 10, fmt = k => pct(k).toLocaleString('sv-SE');
-    const nK = counted.filter(t => t.cls === 'tc-k').length, nL = counted.filter(t => t.cls === 'tc-l').length;
+    const nK = counted.filter(t => t.cls === 'tc-k' || t.cls === 'tc-kb').length, nKB = counted.filter(t => t.cls === 'tc-kb').length, nL = counted.filter(t => t.cls === 'tc-l').length;
     // Vilka okända spelord ger mest? Räkna förekomster per ord och per lista.
     const gainW = new Map(), gainC = new Map();
     counted.filter(t => t.cls === 'tc-l').forEach(t => {
@@ -116,12 +136,12 @@ function showTextCover(track) {
       : p >= 80 ? '🟡 Du förstår huvuddragen men missar en del.' : p >= 50 ? '🟠 Du känner igen mycket, men texten blir svår att följa.' : '🔴 Texten är fortfarande svår – börja med orden nedan.');
     out.innerHTML = `
       <div class="gstats">
-        <div class="gstat"><span>✅</span><strong>${fmt(nK)} %</strong><small>av orden i texten kan du</small></div>
+        <div class="gstat"><span>✅</span><strong>${fmt(nK)} %</strong><small>av orden i texten kan du${nKB ? ` (varav ${fmt(nKB)} % böjda former)` : ''}</small></div>
         <div class="gstat"><span>🟡</span><strong>${fmt(nK + nL)} %</strong><small>om du lär dig alla spelets ord i texten</small></div>
         <div class="gstat"><span>🔤</span><strong>${n}</strong><small>ord räknade (namn borträknade)</small></div>
       </div>
       <p>${level(pct(nK))} <span class="small">Forskning om läsning säger ungefär: man behöver kunna 95–98 % av orden i en text för att förstå den bra.</span></p>
-      <p class="small"><span class="tc-k">grönt</span> = kan · <span class="tc-l">gult</span> = finns i spelet, inte inlärt än · <span class="tc-u">rött</span> = finns inte i spelet än · <span class="tc-n">grått</span> = namn ·
+      <p class="small"><span class="tc-k">grönt</span> = kan · <span class="tc-kb">blått</span> = du kan grundordet, här i en böjd form · <span class="tc-l">gult</span> = finns i spelet, inte inlärt än · <span class="tc-u">rött</span> = finns inte i spelet än · <span class="tc-n">grått</span> = namn ·
         <span class="tc-k tc-b">prickat</span> = böjd form (gissad – kan bli fel). Håll muspekaren över ett ord för detaljer.</p>
       <div class="tcbox">${html}</div>
       ${topW.length ? `<h3>🎯 Lär dig dessa för att förstå mer</h3>
@@ -282,7 +302,9 @@ function showTextKnowledge() {
   app.innerHTML = `<button class="back">← Kunskapskartan</button><h2>🧠 Vad känner jag igen i texten?</h2>
     <p class="legend">Klistra in en svensk text – en nyhet, en Wikipedia-artikel, ett läxkapitel. Spelet letar upp allt som finns i spelets ämnen (platser, djur, begrepp, organ, företag …) och visar vad du kan. Texten stannar i din webbläsare och sparas inte.</p>
     <textarea id="tctext" rows="8" placeholder="Klistra in en text här …"></textarea>
-    <p><button class="btn" id="tcok">🔍 Leta</button></p><div id="tcout"></div>`;
+    <p><button class="btn" id="tcok">🔍 Leta</button></p><div id="tcout"></div>
+    <p class="small">🌍 Är texten på ett annat språk? Öppna <a href="#/sprak" id="tcsprak">Språk</a> → <em>📖 Det här kan du – i en text</em>: där markeras orden du kan på ditt till-språk.</p>`;
+  const ts = app.querySelector('#tcsprak'); if (ts) ts.onclick = e => { e.preventDefault(); showTrack(TRACKS.find(t => t.id === 'sprak')); };
   app.querySelector('.back').onclick = () => showKnowledgeMap();
   app.querySelector('#tcok').onclick = () => {
     const text = app.querySelector('#tctext').value, out = app.querySelector('#tcout');
@@ -296,6 +318,6 @@ if (typeof freqCards === 'function') {
   const tcBaseCards = freqCards;
   freqCards = function (track, box, from, to) {
     tcBaseCards(track, box, from, to);
-    if (!track.secret) box.appendChild(card('<strong>📖 Hur mycket av texten förstår jag?</strong><small>Klistra in en text – se hur stor del du kan, färgmarkerat, och vilka ord som ger mest</small>', () => showTextCover(track)));
+    if (!track.secret) box.appendChild(card(`<strong>📖 Det här kan du – i en text på ${esc((track.languages[to] || '').toLowerCase())}</strong><small>Klistra in en text: grönt = kan, blått = böjd form av ett ord du kan, gult = finns i spelet</small>`, () => showTextCover(track)));
   };
 }
