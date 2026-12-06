@@ -58,7 +58,7 @@ function playPlacement(track, onBack) {
     const p = app.querySelector('#pproblem');
     if (task.geo) p.innerHTML = `<div class="fig small">${figSvg(task.geo.fig)}</div><div class="geo-q">${esc(task.geo.question)}</div>`;
     else if (task.eq) p.textContent = eqStr({ L: side(task.eq.L), R: side(task.eq.R) });
-    else p.innerHTML = `<div class="geo-q">${esc(task.text)}</div>`;
+    else p.innerHTML = task.html ? `<div class="geo-q">${task.html}</div>` : `<div class="geo-q">${esc(task.text)}</div>`;
     p.insertAdjacentHTML('afterbegin', `<div class="slabel">${esc(branches[bi].br.name)} · ${esc(node.name)} · ${inRow + 1}/${PLACE_NEEDED}</div>`);
     app.querySelector('#pprefix').textContent = task.eq ? 'x =' : task.geo ? task.geo.ansLabel + ' =' : task.phys ? task.phys.ask + ' =' : '=';
     inp.value = ''; inp.focus();

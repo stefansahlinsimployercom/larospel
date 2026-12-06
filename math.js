@@ -791,6 +791,7 @@ function playQuick(track, node, onBack) {
     task = node.gen();
     const p = app.querySelector('#problem');
     if (task.geo) p.innerHTML = `<div class="fig small">${figSvg(task.geo.fig)}</div><div class="geo-q">${esc(task.geo.question)}</div>`;
+    else if (task.html) p.innerHTML = task.html;
     else p.textContent = qText(task);
     app.querySelector('#prefix').textContent = task.eq ? 'x =' : task.geo ? task.geo.ansLabel + ' =' : '=';
     input.value = '';
