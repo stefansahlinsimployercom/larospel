@@ -1142,3 +1142,10 @@ table.mtx td { border: 0 !important; padding: .1em .45em; text-align: center; mi
 .htresults{display:flex;flex-direction:column;gap:6px;margin:8px 0 14px;padding:10px;border:2px solid #cfd6e6;border-radius:12px;background:#fff}
 .htres{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;padding:8px 10px;border-radius:8px;border:1px solid #e3e7f1;background:#f7f9fd;cursor:pointer;font:inherit}
 .htres:hover{background:#eaf0ff}
+.tagrow{margin:8px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.92rem}
+.tagchip{display:inline-flex;align-items:center;border-radius:999px;border:1px solid #cfd6e6;background:#f3f6fd;overflow:hidden}
+.tagchip.mine{background:#fff6dd;border-color:#e8cf86}
+.tagbtn,.tagx,.tagadd{border:0;background:transparent;cursor:pointer;font:inherit;padding:3px 10px}
+.tagx{padding:3px 8px 3px 0;color:#a33}
+.tagadd{border:1px dashed #9aa6c4;border-radius:999px;color:#445}
+#httag{max-width:180px}

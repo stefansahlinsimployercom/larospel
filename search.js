@@ -9,7 +9,7 @@
     (window.TRACKS || []).forEach(t => {
       if (t.secret) return;
       const path = `${t.icon || ''} ${t.name}`.trim();
-      add(list, { text: t.name, type: 0, label: `${t.icon || ''} ${t.name}`, sub: 'Ämne', t });
+      add(list, { text: `${t.name} ${window.trackTags ? window.trackTags(t).map(g => g.n).join(' ') : ''}`, type: 0, label: `${t.icon || ''} ${t.name}`, sub: 'Ämne', t });
       (t.categories || []).forEach(c => {
         const route = `${t.id}/${c.id}`;
         add(list, { text: c.name, type: 1, label: `${c.icon || ''} ${c.name}`, sub: path, t, route });
@@ -49,7 +49,7 @@
     app.querySelector('#hometools').after(box);
     const run = () => {
       const term = q.value.trim();
-      if (term.length < 2) { box.hidden = true; box.innerHTML = ''; return; }
+      if (term.length < 2 || term[0] === '#') { box.hidden = true; box.innerHTML = ''; return; }
       const res = search(term), shown = res.slice(0, 30);
       box.hidden = false;
       box.innerHTML = `<div class="small">🔎 ${res.length ? `${res.length} träffar i innehållet${res.length > shown.length ? ` – visar de ${shown.length} första, skriv mer för att snäva in` : ''}` : 'Inga träffar i innehållet'}</div>` +

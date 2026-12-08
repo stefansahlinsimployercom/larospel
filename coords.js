@@ -30,12 +30,12 @@ const LL_LV = [
 function showLatLon(track) {
   stopTimer();
   app.innerHTML = `<button class="back">← Alla ämnen</button><h2>${track.icon} ${track.name}</h2>
-    <p class="legend">En stad visas – gissa var den ligger som <strong>latitud</strong> (hur långt norr eller söder om ekvatorn) och <strong>longitud</strong> (hur långt öster eller väster om Greenwich).
+    <p class="legend">${track.intro || 'En stad visas'} – gissa var den ligger som <strong>latitud</strong> (hur långt norr eller söder om ekvatorn) och <strong>longitud</strong> (hur långt öster eller väster om Greenwich).
       Du får poäng efter hur många kilometer fel du hamnar.</p>
     <div class="rnote"><strong>📏 Tumregler</strong><br>Latitud: 0° = ekvatorn, 90° N = nordpolen, 90° S = sydpolen. Stockholm ligger på ca 59° N, Kairo på 30° N, Sydney på 34° S.
       <br>Longitud: 0° = Greenwich (London), plus österut och minus västerut. Stockholm ca 18° Ö, New York ca 74° V.
       <br>Skriv till exempel <em>59,3</em> och <em>18,1</em> – eller <em>34 S</em> och <em>151 Ö</em>. Ett grad latitud är ca 111 km.</div>
-    <p><button class="btn" id="llgo">▶ Starta (${LL_ROUND} städer)</button></p>`;
+    <p><button class="btn" id="llgo">▶ Starta (${LL_ROUND} ${track.units || 'städer'})</button></p>`;
   app.querySelector('.back').onclick = showHome;
   app.querySelector('#llgo').onclick = () => playLatLon(track);
 }
@@ -44,7 +44,7 @@ function playLatLon(track) {
   stopTimer();
   const round = shuffle([...track.cities]).slice(0, LL_ROUND), res = [];
   let i = 0;
-  app.innerHTML = `<button class="back">← ${track.name}</button><h2>${track.icon} Var ligger staden? <small class="lvl" id="llsc">0 p</small></h2>
+  app.innerHTML = `<button class="back">← ${track.name}</button><h2>${track.icon} ${track.ask || 'Var ligger staden?'} <small class="lvl" id="llsc">0 p</small></h2>
     <div class="dots" id="dots"></div><div id="llstage"></div>`;
   app.querySelector('.back').onclick = () => showLatLon(track);
   const stage = app.querySelector('#llstage');

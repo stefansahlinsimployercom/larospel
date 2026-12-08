@@ -5,7 +5,7 @@
     ['sprak', '🗣️ Språk', ['sprak', 'grammatik', 'grannsprak', 'meningar']],
     ['natur', '🔬 Natur och vetenskap', ['zoologi', 'biologi', 'kroppen', 'kemi', 'celler', 'fysik', 'mekanik', 'hurvetvi', 'flygplan', 'meteorologi']],
     ['matte', '🧮 Matte och logik', ['matte', 'vardagsmatte', 'spelteori', 'algoritmer', 'felsokning', 'uppskatta', 'hogrelagre', 'minne']],
-    ['samhalle', '🌍 Historia, samhälle och geografi', ['historia', 'ogonblick', 'vadvisste', 'samhalle', 'ekonomi', 'geografi', 'vapen', 'konturer', 'bluff', 'landnamn', 'storstader', 'koordinater', 'svenskkanon', 'svenskpolitik']],
+    ['samhalle', '🌍 Historia, samhälle och geografi', ['historia', 'ogonblick', 'vadvisste', 'samhalle', 'ekonomi', 'geografi', 'vapen', 'konturer', 'bluff', 'landnamn', 'storstader', 'koordinater', 'koordinater-platser', 'svenskkanon', 'svenskpolitik', 'jordklotet']],
     ['astro', '🔭 Astronomi', ['astronomi', 'stjarnliv', 'rymdskala', 'rymduppskatta']],
     ['vardag', '🛠️ Vardag, teknik och skapande', ['fulknep', 'matlagning', 'bygg', 'kedjor', 'webb', 'rita']],
     ['kultur', '🎭 Kultur', ['kultur', 'kulturtid', 'berattelser', 'bilder', 'mytologi']],
@@ -15,8 +15,9 @@
   const PARENT = { grammatik: 'sprak', grannsprak: 'sprak', meningar: 'sprak', kroppen: 'biologi', celler: 'biologi', zoologi: 'biologi',
     bygg: 'ekonomi', kedjor: 'ekonomi', vardagsmatte: 'matte', konturer: 'geografi', mekanik: 'fysik', flygplan: 'fysik',
     kulturtid: 'kultur', berattelser: 'kultur', bilder: 'kultur',
-    ogonblick: 'historia', vapen: 'geografi', landnamn: 'geografi', storstader: 'geografi', koordinater: 'geografi', svenskkanon: 'samhalle', svenskpolitik: 'historia', stjarnliv: 'astronomi', rymdskala: 'astronomi', rymduppskatta: 'astronomi' };
+    ogonblick: 'historia', vapen: 'geografi', landnamn: 'geografi', storstader: 'geografi', koordinater: 'geografi', 'koordinater-platser': 'geografi', svenskkanon: 'samhalle', svenskpolitik: 'historia', jordklotet: 'geografi', stjarnliv: 'astronomi', rymdskala: 'astronomi', rymduppskatta: 'astronomi' };
   window.TRACK_PARENT = PARENT;
+  window.TRACK_AREAS = AREAS;
   const T = id => (window.TRACKS || []).find(x => x.id === id);
   const kids = id => Object.keys(PARENT).filter(k => PARENT[k] === id && T(k));
   const areaOf = id => (AREAS.find(a => a[2].includes(id)) || AREAS[AREAS.length - 1])[0];

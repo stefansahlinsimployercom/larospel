@@ -181,3 +181,12 @@ OMGÅNG 2026-12-08 (v122):
     Svensk politisk historia (quizzes/svensk-politik.js, 59 punkter i fyra avsnitt med förklaring till varför de är viktiga; historiamotorns lägen).
   • Sök i innehållet på startsidan (search.js): sökrutan hittar nu även kategorier, quiz, sorteringsspel, händelser, ord och bilder, och öppnar rätt övning.
   • 109 nya ord på franska, italienska, holländska, polska och ryska (quizzes/sprak-fem-sprak*.js, nio ämnen under Språk).
+
+OMGÅNG 2026-12-08 (v123):
+  • Fel rättat: ämnena "Var och när? Berättelser" (38 st) och "Ögonblick i historien" (14 st) visades som "Kommer snart" och gick inte att klicka på, trots att innehållet fanns (game.js räknade inte stories).
+  • Hur vet vi det?: fem fall till (jorden är rund, avstånd till stjärnor, vaccin, koldioxid, människa–schimpans) – quizzes/hurvetvi-mer.js.
+  • Högre eller lägre: fem nya områden (uppfinningar, svenska städer, hjärtslag, vattenfotavtryck, svenska sjöar) + tre geografiska (avstånd från Stockholm, norr/söder, öster/väster med Greenwich som nollpunkt) – quizzes/hogrelagre-mer4.js.
+  • Nytt spår Var på jordklotet? (sortera städer: norra/södra, östra/västra halvklotet, fyra väderstreck).
+  • Största städerna: tio länder till (USA, Brasilien, Kanada, Japan, Indien, Nederländerna, Polen, Turkiet, Norge, Australien). Källa, år och räknesätt står i varje quiz titel, även för de fem äldre – quizzes/storstader-mer.js.
+  • Koordinater: 40 städer till (80 totalt) och ett nytt spår med 37 platser (berg, vulkaner, sjöar, öar, kanaler …) – quizzes/koordinater-mer.js.
+  • Taggar (tags.js): varje ämne har automatiska och manuella taggar; egna taggar läggs till/tas bort på ämnessidan; filtrera startsidan med tagg-väljaren eller #tagg i sökrutan.
