@@ -92,8 +92,9 @@ D. 🏛️ Historia och Kultur (tidslinjer)
 [x] D9  Kultur på tidslinjen › Orsak och verkan: markera som skrivskyddat/inaktivt
         ↳ GJORT 2026-12-08 – history.js: kortet Orsak & verkan blir nedtonat och går inte att klicka på när spåret saknar kopplingar
         när kategorin saknar innehåll                                              (S)
-[ ] D10 Kultur › Vilken stil? Kännetecken: ikonerna avslöjar svaret + läge med
+[x] D10 Kultur › Vilken stil? Kännetecken: ikonerna avslöjar svaret + läge med
         rena bilder (open source)                                                  (M)
+        ↳ GJORT 2026-12-08 (v121) – kultur.js: kännetecknen har nu neutral ikon (🔍) så att emojin inte avslöjar stilen. Läget med rena bilder finns redan som Känn igen bilden › Vilken konststil? (Commons-bilder) och länkas från setets text
 
 --------------------------------------------------------------------------------
 E. 🔭 Rymd och naturvetenskap
@@ -168,7 +169,7 @@ SJÄTTE OMGÅNGEN (2026-12-08, v115)
 SJUNDE OMGÅNGEN (2026-12-08, v116)
   Gjort:       C2, C6, C8 (alternativläge)
   Delvis:      C3
-  Kvar:        C4, D10, E1.  E1: 'Vad behöver jag veta?' finns redan före svar – oklart vad som önskas utöver det (klickbara fakta utan svar?). F1: labyrinten bygger på två val per avvägning, tre alternativ kräver omarbetning av motorn och innehållet.
+  Kvar:        C4 (delvis), E1.  E1: 'Vad behöver jag veta?' finns redan före svar – oklart vad som önskas utöver det (klickbara fakta utan svar?). F1: labyrinten bygger på två val per avvägning, tre alternativ kräver omarbetning av motorn och innehållet.
 
 
 PORTUGISISKA ORD 2026-12-08 (v117): 503 nya ord i 24 ämnen (quizzes/sprak-pt500b.js och sprak-pt500c.js) under Språk. Dubbletter mot befintliga ord hoppas över automatiskt.
