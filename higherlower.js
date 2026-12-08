@@ -19,13 +19,15 @@ function showHLTrack(track) {
     <button class="back">← Alla ämnen</button>
     <h2>${track.icon} ${track.name}</h2>
     <p class="legend">Du ser en sak och dess värde. Är nästa sak högre eller lägre? Den nya blir sedan nästa att jämföra med – hur lång svit klarar du?</p>
+    <p class="small"><label><input type="checkbox" id="hlmag" ${Store.getSetting('hl-mag') ? 'checked' : ''}> 📏 Uppskatta storleksordningen i stället (hur många gånger större?) – när "högre eller lägre" är för enkelt</label></p>
     <div class="quizzes"></div>`;
   app.querySelector('.back').onclick = showHome;
+  app.querySelector('#hlmag').onchange = e => Store.setSetting('hl-mag', e.target.checked);
   const best = Store.getSetting('hl-best') || {};
   track.categories.forEach(cat => {
     const n = hlItems(cat).length; if (n < 2) return;
     app.querySelector('.quizzes').appendChild(card(`<strong>${cat.icon} ${cat.name}</strong>
-      <small>${n} saker${best[cat.id] ? ` · 🔥 bästa svit: ${best[cat.id]}` : ''}</small>`, () => playHL(track, cat, () => showHLTrack(track))));
+      <small>${n} saker${best[cat.id] ? ` · 🔥 bästa svit: ${best[cat.id]}` : ''}</small>`, () => (Store.getSetting('hl-mag') && !cat.fromHistory && typeof playHLMagnitude === 'function' ? playHLMagnitude : playHL)(track, cat, () => showHLTrack(track))));
   });
 }
 
