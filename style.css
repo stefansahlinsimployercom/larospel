@@ -1105,3 +1105,11 @@ table.mtx td { border: 0 !important; padding: .1em .45em; text-align: center; mi
 .mcell { height: 64px; border-radius: 8px; border: 2px solid #0002; background: #fff; cursor: pointer; }
 .mcell.bad { outline: 4px solid #d9534f; } .mcell.good { outline: 3px solid #3bb273; }
 .picopts.picall { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+
+/* 📝 Något skaver? – i sidhuvudet på mobil (den flytande knappen göms där) */
+#notehdr { display: none; }
+@media (max-width: 760px) {
+  #notebtn { display: none; }
+  #notehdr:not([hidden]) { display: inline-block; }
+  .notespanel { left: 8px; right: 8px; bottom: 8px; width: auto; max-height: 85vh; z-index: 1200; }
+}

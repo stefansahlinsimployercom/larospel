@@ -17,6 +17,17 @@ function updateNotesBtn() {
     document.body.appendChild(b);
   }
   b.hidden = !notesOn();
+  // Mobil: den flytande knappen göms (se style.css) och en 📝 finns i sidhuvudet i stället
+  let h = document.getElementById('notehdr');
+  if (!h) {
+    const box = document.querySelector('header .hbtns');
+    if (box) {
+      h = Object.assign(document.createElement('button'), { id: 'notehdr', textContent: '📝', title: 'Något skaver? Skriv en anteckning om den här sidan' });
+      h.onclick = () => showNotesPanel();
+      box.prepend(h);
+    }
+  }
+  if (h) h.hidden = !notesOn();
 }
 
 // 📝-rutan: skriv en ny anteckning + hela listan, där man bockar av det som är löst.
@@ -66,6 +77,10 @@ function showNotesPanel() {
         ${solved ? `<button class="link" id="npshow">${showDone ? T('Dölj lösta', 'Hide solved') : T('Visa lösta', 'Show solved')}</button> <button class="link" id="npclear">${T('Ta bort lösta', 'Remove solved')}</button>` : ''}</p>`;
     p.querySelector('#npclose').onclick = close; p.querySelector('#npclose2').onclick = close;
     const so = p.querySelector('#npsort'); so.value = sort; so.onchange = () => { p.dataset.sort = so.value; try { localStorage.setItem('notes-sort', so.value); } catch {} pg = 0; render(); };
+    // Enter sparar, Shift+Enter ger radbrytning (som i chattar)
+    p.querySelector('#nptext').onkeydown = e => {
+      if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); p.querySelector('#npsave').click(); }
+    };
     p.querySelector('#npsave').onclick = () => {
       const t = p.querySelector('#nptext').value.trim(); if (!t) return;
       Notes.save([...Notes.all(), { at: new Date().toISOString(), page: notesPageName(), text: t }]);

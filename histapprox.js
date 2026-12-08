@@ -1,5 +1,5 @@
 // 🎯 Årtal ungefär – ett mildare läge för alla händelsespår (Historia, Kultur på tidslinjen …).
-// Skriv ett årtal per händelse: poäng och färg efter hur nära du är (exakt 10, nära 7, ganska nära 4, i rätt trakt 1).
+// Skriv ett årtal per händelse: poäng och färg efter hur nära du är (exakt 10 + 2 i bonus, nära 7, ganska nära 4, i rätt trakt 1).
 // Slutresultat: total poäng, genomsnittligt avstånd och en färg. Bara EXAKTA svar räknas som "kan" (sparas som fritext);
 // ungefärliga svar sänker inte heller det man redan kan. Laddas efter history-pile.js.
 const APPROX_ROUND = 10;
@@ -12,7 +12,7 @@ const APPROX_ROUND = 10;
 // Toleransen växer ju längre tillbaka i tiden: [nära, ganska nära, rätt trakt] i år
 const approxTol = y => { const b = y < 0 ? 50 : y < 1000 ? 25 : y < 1500 ? 15 : y < 1800 ? 8 : 4; return [b, 2 * b, 5 * b]; };
 const APPROX_LV = [
-  { p: 10, c: 'ap0', t: '🎯 Exakt!' }, { p: 7, c: 'ap1', t: '🟢 Nära' }, { p: 4, c: 'ap2', t: '🟡 Ganska nära' }, { p: 1, c: 'ap3', t: '🟠 Rätt trakt' }, { p: 0, c: 'ap4', t: '🔴 Långt bort' },
+  { p: 12, c: 'ap0', t: '⭐ 🎯 Exakt! (+2 bonus)' }, { p: 7, c: 'ap1', t: '🟢 Nära' }, { p: 4, c: 'ap2', t: '🟡 Ganska nära' }, { p: 1, c: 'ap3', t: '🟠 Rätt trakt' }, { p: 0, c: 'ap4', t: '🔴 Långt bort' },
 ];
 function approxLevel(guess, y) {
   const d = Math.abs(guess - y), [a, b, c] = approxTol(y);
@@ -58,15 +58,15 @@ function playYearsApprox(track, cat, onlyUnknown, onBack) {
   }
   function finish() {
     dots();
-    const total = pts(), max = 10 * items.length, avg = Math.round(res.reduce((s, r) => s + r.d, 0) / res.length), exact = res.filter(r => r.d === 0);
-    const share = total / max, grade = share >= 0.8 ? 'ap0' : share >= 0.6 ? 'ap1' : share >= 0.4 ? 'ap2' : share >= 0.2 ? 'ap3' : 'ap4';
+    const total = pts(), max = 12 * items.length, avg = Math.round(res.reduce((s, r) => s + r.d, 0) / res.length), exact = res.filter(r => r.d === 0);
+    const share = Math.min(1, total / (10 * items.length)), grade = share >= 0.8 ? 'ap0' : share >= 0.6 ? 'ap1' : share >= 0.4 ? 'ap2' : share >= 0.2 ? 'ap3' : 'ap4';
     // Bara exakta svar sparas (som rätt) – ungefärliga påverkar inte det du redan kan
     if (exact.length) Store.updateWords(evPair(track, 'fritext'), exact.map(r => ({ key: evKey(cat, r.ev), ok: true })));
     Store.addAttempt({ quiz: `${track.id}/${cat.id}/ungefar`, title, at: new Date().toISOString(), score: total, total: max, secs: 0,
       missed: res.filter(r => r.d).map(r => ({ q: r.ev.e, a: fmtYear(r.ev.y) })) });
-    stage.innerHTML = `<div class="result ${grade}"><strong>${total} av ${max} poäng</strong> · i snitt ${avg} år fel · ${exact.length} exakt rätt
+    stage.innerHTML = `<div class="result ${grade}"><strong>${total} av ${max} poäng</strong> · i snitt ${avg} år fel · ${exact.length ? '⭐'.repeat(Math.min(exact.length, 10)) + ' ' : ''}${exact.length} exakt rätt
       ${exact.length ? `<br>📚 De exakta räknas nu som att du kan dem.` : ''}</div>
-      <ul class="aplist">${res.map(r => `<li><span class="apdot ${r.lv.c}"></span> ${esc(r.ev.e)} – ${fmtYear(r.ev.y)} ${r.d ? `<span class="small">(du: ${fmtYear(r.g)}, ${r.d} år)</span>` : '🎯'}</li>`).join('')}</ul>
+      <ul class="aplist">${res.map(r => `<li><span class="apdot ${r.lv.c}"></span> ${esc(r.ev.e)} – ${fmtYear(r.ev.y)} ${r.d ? `<span class="small">(du: ${fmtYear(r.g)}, ${r.d} år)</span>` : '⭐🎯'}</li>`).join('')}</ul>
       <p><button class="btn" id="apagain">Spela igen</button></p>`;
     stage.querySelector('#apagain').onclick = () => playYearsApprox(track, cat, onlyUnknown, onBack);
   }

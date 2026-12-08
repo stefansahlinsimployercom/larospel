@@ -69,9 +69,12 @@ function showEventsTrack(track) {
     if (mode === 'koppling') {
       const m = Store.known(evPair(track, 'koppling')), L = track.links || [];
       const kn = L.filter(l => (m[linkKey(l)] || 0) >= KNOWN_AT).length;
-      box.appendChild(card(`<strong>🔗 Orsak & verkan</strong><small>Vad ledde till vad – tvärs över alla kategorier</small>
+      // Saknas kopplingar (t.ex. Kultur på tidslinjen) visas kortet nedtonat och går inte att klicka på
+      box.appendChild(L.length
+        ? card(`<strong>🔗 Orsak & verkan</strong><small>Vad ledde till vad – tvärs över alla kategorier</small>
         <small>${kn === L.length ? '✅ Du kan alla' : `${kn}/${L.length} kopplingar kan du`}</small>
-        <div class="progress"><div style="width:${Math.round(100 * kn / L.length)}%"></div></div>`, () => playLinks(track, onlySel.checked, back)));
+        <div class="progress"><div style="width:${Math.round(100 * kn / L.length)}%"></div></div>`, () => playLinks(track, onlySel.checked, back))
+        : card(`<strong>🔗 Orsak & verkan</strong><small>Inga kopplingar i det här spåret än – välj ett annat läge</small>`));
     }
     box.appendChild(card(`<strong>🗺️ Tidslinjekarta</strong><small>Alla händelser på en tidslinje – med kopplingarna mellan dem</small>`, () => showTimelineMap(track, back)));
     if (typeof contempCard === 'function') box.appendChild(contempCard(track, back));
