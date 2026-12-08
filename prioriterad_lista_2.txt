@@ -7,18 +7,24 @@ Första urval ("låga frukter", görs först) märks med ★.
 --------------------------------------------------------------------------------
 A. 🌐 Webbutveckling
 --------------------------------------------------------------------------------
-[ ] A1  Webbsäkerhet: identifiera säkerhetsluckan                                  (M)
-[ ] A2  API-anrop: vilken typ som används var, inkl. att skicka med filer          (M)
-[ ] A3  HTTP-anrop: känn igen delarna (som nyckeltalen i aktieanalysen)            (M)
+[x] A1  Webbsäkerhet: identifiera säkerhetsluckan                                  (M)
+        ↳ GJORT 2026-12-08 (v112) – quizzes/tillagg-svep16.js: sorteringsspelet "Vilken säkerhetslucka?" (SQL-injektion, XSS, CSRF, lösenordsgissning, avlyssning)
+[x] A2  API-anrop: vilken typ som används var, inkl. att skicka med filer          (M)
+        ↳ GJORT 2026-12-08 (v112) – quizzes/tillagg-svep16.js: "Vilket API-anrop?" (GET, POST, POST med filer, PUT/PATCH, DELETE)
+[x] A3  HTTP-anrop: känn igen delarna (som nyckeltalen i aktieanalysen)            (M)
+        ↳ GJORT 2026-12-08 (v112) – quizzes/tillagg-svep16.js: "Vilken del av HTTP-anropet?" (metod, URL, rubrik, kropp, statuskod)
 [x] A4  Kedja: flödet av en https-handskakning                                     (S)
         ↳ GJORT 2026-12-08 – quizzes/webb-mer2.js: kedjan "Handskakningen bakom hänglåset (HTTPS)"
 [x] A5  Cache: känn igen de olika typerna och vilken som används var               (S)
         ↳ GJORT 2026-12-08 – quizzes/webb-mer2.js: sorteringsspelet "Vilken sorts cache?" (12 kort)
 [x] A6  Protokoll: vilket används till vad, för- och nackdelar                     (S)
         ↳ GJORT 2026-12-08 – quizzes/webb-mer2.js: sorteringsspelet "Vilket protokoll används till vad?" (12 kort)
-[ ] A7  Cloud: Azures delar och vilken som används till vad                        (M)
-[ ] A8  Språk: från high-level till ettor och nollor till grafikkort/halvledare    (M)
-[ ] A9  O-notation: känna igen O() och effektivitet i algoritmer                   (M)
+[x] A7  Cloud: Azures delar och vilken som används till vad                        (M)
+        ↳ GJORT 2026-12-08 (v112) – quizzes/tillagg-svep16.js: "Vilken Azure-tjänst?" (beräkning, lagring, databaser, nätverk, AI)
+[x] A8  Språk: från high-level till ettor och nollor till grafikkort/halvledare    (M)
+        ↳ GJORT 2026-12-08 (v112) – quizzes/tillagg-svep16.js: kedjan "Från kod till kisel" (6 steg, 9 aktörer)
+[x] A9  O-notation: känna igen O() och effektivitet i algoritmer                   (M)
+        ↳ GJORT 2026-12-08 (v112) – quizzes/tillagg-svep16.js: "Vilken tidskomplexitet?" (O(1) till O(n²))
 [x] A10 Intern användning: namn på spel-/tabelltyperna så att du kan referera
         ↳ GJORT 2026-12-08 (v111) – docs/SPELTYPER.md: typkatalog med namn på spårtyper, lägen och verktygssidor
         till dem när du beskriver en lösning (typkatalog)                          (S)
@@ -32,7 +38,8 @@ B. ⬆️ Högre eller lägre?
         ↳ DELVIS 2026-12-08 – quizzes/hogrelagre-mer3.js: "Länders befolkning (2024)", "Europas länder (befolkning)" och 6 nya länder i Ländernas yta. Kvar: fler länder / andra årtal
 [ ] B3  Storleksordningsläge: uppskatta ungefär hur långt det är mellan sakerna
         (när svaret är för uppenbart, t.ex. "Hur snabbt går det?")                 (M)
-[ ] B4  Större/mindre med jämförelser utanför solsystemet (som Europa/Pluto)       (S)
+[x] B4  Större/mindre med jämförelser utanför solsystemet (som Europa/Pluto)       (S)
+        ↳ GJORT 2026-12-08 (v112) – quizzes/tillagg-svep16.js: "Större än solsystemet? Stjärnor och världar" i Högre eller lägre (Pluto, Europa, Sirius, Betelgeuse m.fl.)
 
 --------------------------------------------------------------------------------
 C. 🗺️ Geografi och Konturer
@@ -74,11 +81,14 @@ E. 🔭 Rymd och naturvetenskap
 --------------------------------------------------------------------------------
 [ ] E1  Uppskatta!: "det här behöver du veta" ska gå att klicka även före svar –
         visar vilka fakta som behövs men inte svaret                               (S)
-[ ] E2  Astronomiquiz: stjärnor och stjärntecken (utseende, ursprung, praktisk
+[x] E2  Astronomiquiz: stjärnor och stjärntecken (utseende, ursprung, praktisk
+        ↳ GJORT 2026-12-08 (v112) – quizzes/tillagg-svep16.js: "Vad användes stjärnbilden till?" i Astronomi (navigation, kalender, myt). Kvar: bilder på stjärnbilderna
         användning: navigation, tidsräkning)                                       (M)
 [ ] E3  Flöden: hur elektricitet/energi genereras och flödar                       (M)
-[ ] E4  Kemi: vanligaste användning/unikt för varje grundämne                      (M)
-[ ] E5  Geologi: epoker och vad som hände under dem                                (M)
+[x] E4  Kemi: vanligaste användning/unikt för varje grundämne                      (M)
+        ↳ GJORT 2026-12-08 (v112) – quizzes/tillagg-svep16.js: "Vad används grundämnet till?" i Kemi (15 grundämnen). Kvar: användning för alla grundämnen
+[x] E5  Geologi: epoker och vad som hände under dem                                (M)
+        ↳ GJORT 2026-12-08 (v112) – quizzes/tillagg-svep16.js: "Vilken tidsålder (era)?" i Zoologi (prekambrium–kenozoikum, 15 händelser)
 [ ] E6  Mekanik/bygge: hur ett flygplan fungerar (delar + principer, Bernoulli)    (M)
 
 --------------------------------------------------------------------------------
@@ -110,3 +120,7 @@ FÖRSTA OMGÅNGEN (2026-12-08, v110) – "låga frukter"
 ANDRA OMGÅNGEN (2026-12-08, v111)
   Gjort:       A10, D4, D6
   Ej gjort:    övriga (se markeringarna ovan).
+
+TREDJE OMGÅNGEN (2026-12-08, v112)
+  Gjort:       A1, A2, A3, A7, A8, A9, B4, E2, E4, E5  (10 punkter)
+  Kvar att göra: A (inget), B3, C1–C9, D1–D3, D5, D8, D10, E1, E3, E6, F1, G3 och delarna av B2/G2.
