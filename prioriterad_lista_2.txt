@@ -19,7 +19,8 @@ A. 🌐 Webbutveckling
 [ ] A7  Cloud: Azures delar och vilken som används till vad                        (M)
 [ ] A8  Språk: från high-level till ettor och nollor till grafikkort/halvledare    (M)
 [ ] A9  O-notation: känna igen O() och effektivitet i algoritmer                   (M)
-[ ] A10 Intern användning: namn på spel-/tabelltyperna så att du kan referera
+[x] A10 Intern användning: namn på spel-/tabelltyperna så att du kan referera
+        ↳ GJORT 2026-12-08 (v111) – docs/SPELTYPER.md: typkatalog med namn på spårtyper, lägen och verktygssidor
         till dem när du beskriver en lösning (typkatalog)                          (S)
 
 --------------------------------------------------------------------------------
@@ -52,9 +53,11 @@ D. 🏛️ Historia och Kultur (tidslinjer)
 [ ] D1  Tidslinje: nuvarande dra-i-ordning-läge blir expertläge, inte enda läget   (M)
 [ ] D2  Tidslinje: dra och släpp in på en riktig tidslinje med poäng efter närhet  (M)
 [ ] D3  Upptäckare som avsnitt + spel "när upptäcktes platsen" (före/efter)        (M)
-[ ] D4  Svenska monarker: lustiga anekdoter                                        (S)
+[x] D4  Svenska monarker: lustiga anekdoter                                        (S)
+        ↳ GJORT 2026-12-08 (v111) – quizzes/historia-tillagg.js: avsnittet "Kungar och kuriosa" (9 kungar med anekdot)
 [ ] D5  Tidslinjespel för olika länders historia                                   (M)
-[ ] D6  Musikens historia: fler händelser (supertidslinje + små avsnitt)           (S)
+[x] D6  Musikens historia: fler händelser (supertidslinje + små avsnitt)           (S)
+        ↳ GJORT 2026-12-08 (v111) – quizzes/historia-tillagg.js: +12 händelser i Musikens historia (supertidslinje + avsnittet)
 [x] D7  Konststilarna – när började de? Årtal ungefär: stjärna + extrapoäng för
         ↳ GJORT 2026-12-08 – histapprox.js: exakt årtal ger ⭐ och +2 bonus (12 p i stället för 10)
         exakt årtal                                                                (S)
@@ -103,3 +106,7 @@ FÖRSTA OMGÅNGEN (2026-12-08, v110) – "låga frukter"
                D4/D6 (anekdoter, musikhändelser), E1 (Uppskatta! – klickbar ledtråd före svar),
                B4 (jämförelser utanför solsystemet), E4/E5 (innehåll Kemi/Geologi).
   Alla ändringar är gjorda i arbetsmappen men ännu inte committade eller pushade.
+
+ANDRA OMGÅNGEN (2026-12-08, v111)
+  Gjort:       A10, D4, D6
+  Ej gjort:    övriga (se markeringarna ovan).
