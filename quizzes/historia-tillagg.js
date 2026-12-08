@@ -12,7 +12,7 @@
     { e: 'Stravinskijs Vårens rit uruppförs i Paris', y: 1913, more: 'Musiken och dansen var så ovanliga att publiken sägs ha bråkat och buat under premiären.' },
     { e: 'LP-skivan introduceras', y: 1948, more: 'En skiva rymde omkring 20 minuter per sida – mycket mer än den gamla stenkakan.' },
     { e: 'Bob Dylan spelar på elgitarr på Newport Folk Festival', y: 1965, more: 'Delar av folkmusikpubliken buade – ett av musikhistoriens mest omtalade ögonblick.' },
-    { e: 'Beatles släpper Sgt. Pepper’s Lonely Hearts Club Band', y: 1967 },
+    { e: 'Beatles släpper Sgt Pepper’s Lonely Hearts Club Band', y: 1967 },
     { e: 'Woodstock-festivalen', y: 1969 },
     { e: 'Sony Walkman gör musik portabel', y: 1979 },
     { e: 'MTV börjar sända', y: 1981, more: 'Den första videon som visades var Video Killed the Radio Star.' },
