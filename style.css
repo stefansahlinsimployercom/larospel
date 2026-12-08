@@ -1131,3 +1131,8 @@ table.mtx td { border: 0 !important; padding: .1em .45em; text-align: center; mi
 /* Konturer: skalstock */
 .ctscale line { stroke: #2b3a55; }
 .ctscale text { fill: #2b3a55; font-family: inherit; }
+
+.ctgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:12px 0}
+.ctcell{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.ctcell .ctshape{height:120px;width:100%}
+.ctcell select.ok{outline:2px solid #2e8b57}.ctcell select.bad{outline:2px solid #c0392b}

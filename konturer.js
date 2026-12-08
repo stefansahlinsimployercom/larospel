@@ -48,6 +48,7 @@ function showContourTrack(track) {
     <div class="ctmodes"><span>Svara:</span>
       <label><input type="radio" name="ctmode" value="val" ${ctPref('mode') !== 'skriv' ? 'checked' : ''}> 🔘 Fyra alternativ</label>
       <label><input type="radio" name="ctmode" value="skriv" ${ctPref('mode') === 'skriv' ? 'checked' : ''}> ✍️ Skriv namnet (Sporcle-läge)</label>
+      <label><input type="radio" name="ctmode" value="alla" ${ctPref('mode') === 'alla' ? 'checked' : ''}> 🧩 Allt på en gång (matcha åtta former)</label>
       <label><input type="checkbox" id="ctrot" ${ctPref('rot') === '1' ? 'checked' : ''}> 🔄 Roterade former</label>
       <label><input type="checkbox" id="ctscale" ${ctPref('scale') === '1' ? 'checked' : ''}> 📏 Skalstock (visar hur stort landet är)</label></div>
     <div class="quizzes"></div>`;
@@ -76,6 +77,7 @@ async function playContour(track, cont) {
   const scope = cont ? track.countries.filter(([en]) => track.contOf[en] === cont) : track.countries;
   const pool = shuffle(scope.filter(([en]) => contourShape(topo, en)));
   const qs = [...pool.filter(([, sv]) => (m[sv] || 0) < KNOWN_AT), ...pool.filter(([, sv]) => (m[sv] || 0) >= KNOWN_AT)].slice(0, CONTOUR_ROUND);
+  if (ctPref('mode') === 'alla') return playContourAll(track, cont, topo, qs);
   const results = [];
   let i = 0;
   const dots = () => app.querySelector('#dots').innerHTML = qs.map((_, k) => `<span class="fdot ${k < results.length ? (results[k] ? 'ok' : 'bad') : k === i ? 'cur' : ''}"></span>`).join('');
@@ -133,4 +135,26 @@ async function playContour(track, cont) {
     st.querySelector('#again').onclick = () => playContour(track, cont);
   }
   show();
+}
+
+// 🧩 Allt på en gång: åtta former synliga samtidigt, och varje form får ett av de åtta namnen (rullgardin med samma namnbank).
+function playContourAll(track, cont, topo, qs) {
+  const st = app.querySelector('#ctst'), names = shuffle(qs.map(q => q[1]));
+  st.innerHTML = `<p class="small">Välj rätt namn under varje form – alla åtta namn används en gång var.</p>
+    <div class="ctgrid">${qs.map(([en], k) => `<div class="ctcell"><svg class="ctshape" viewBox="${contourShape(topo, en).vb}" role="img" aria-label="Landets kontur"><path d="${contourShape(topo, en).d}"/></svg>
+      <select data-k="${k}"><option value="">Välj land …</option>${names.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('')}</select></div>`).join('')}</div>
+    <p><button class="btn" id="ctcheck">Kontrollera</button></p><div id="ctmsg"></div>`;
+  st.querySelector('#ctcheck').onclick = () => {
+    const sels = [...st.querySelectorAll('select')];
+    if (sels.some(x => !x.value)) { st.querySelector('#ctmsg').innerHTML = '<div class="rnote bad">Välj ett namn för alla former först.</div>'; return; }
+    const results = qs.map((q, k) => sels[k].value === q[1]);
+    sels.forEach((x, k) => { x.disabled = true; x.classList.add(results[k] ? 'ok' : 'bad'); if (!results[k]) x.insertAdjacentHTML('afterend', `<div class="small">Det var ${esc(qs[k][1])}</div>`); });
+    const score = results.filter(Boolean).length;
+    Store.updateWords('konturer/varlden', qs.map((q, k) => ({ key: q[1], ok: results[k] })));
+    Store.addAttempt({ quiz: 'konturer/varlden', title: '🌍 Konturer (allt på en gång)', at: new Date().toISOString(), score, total: qs.length, secs: 0, missed: qs.filter((_, k) => !results[k]).map(q => q[1]) });
+    app.querySelector('#ctsc').textContent = `${score}/${qs.length}`;
+    st.querySelector('#ctcheck').outerHTML = `<button class="btn" id="again">Kör igen</button>`;
+    st.querySelector('#ctmsg').innerHTML = `<div class="rnote ${score === qs.length ? 'ok' : 'bad'}"><strong>${score === qs.length ? '🎉 Alla rätt!' : `${score} av ${qs.length} rätt`}</strong></div>`;
+    st.querySelector('#again').onclick = () => playContour(track, cont);
+  };
 }
