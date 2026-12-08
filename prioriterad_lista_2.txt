@@ -49,6 +49,7 @@ C. 🗺️ Geografi och Konturer
 [ ] C3  Amerika: storstäder och sevärdheter                                        (S)
 [ ] C4  Svensk kanon och samhällskunskap för Juju-sidan                            (M)
 [ ] C5  Sporcle-läge accepterar engelska namn + vanliga förkortningar              (S)
+        ↳ NOTERAT 2026-12-08 – Konturer accepterar redan svenska och engelska namn plus alternativ. Kartspelet i Geografi är inte kontrollerat
 [ ] C6  Konturer: läge med skala / utan skala                                      (S)
 [ ] C7  Konturer: "allt på en gång"-läge                                           (S)
 [ ] C8  Etymologiskt ursprung till landets namn (sporcle- + alternativläge)        (M)
@@ -59,16 +60,19 @@ D. 🏛️ Historia och Kultur (tidslinjer)
 --------------------------------------------------------------------------------
 [ ] D1  Tidslinje: nuvarande dra-i-ordning-läge blir expertläge, inte enda läget   (M)
 [ ] D2  Tidslinje: dra och släpp in på en riktig tidslinje med poäng efter närhet  (M)
-[ ] D3  Upptäckare som avsnitt + spel "när upptäcktes platsen" (före/efter)        (M)
+[x] D3  Upptäckare som avsnitt + spel "när upptäcktes platsen" (före/efter)        (M)
+        ↳ GJORT 2026-12-08 (v113) – quizzes/tillagg-svep17.js: avsnittet "Upptäckare och upptäcktsresor" (13 händelser). Kvar: före/efter-spel
 [x] D4  Svenska monarker: lustiga anekdoter                                        (S)
         ↳ GJORT 2026-12-08 (v111) – quizzes/historia-tillagg.js: avsnittet "Kungar och kuriosa" (9 kungar med anekdot)
-[ ] D5  Tidslinjespel för olika länders historia                                   (M)
+[~] D5  Tidslinjespel för olika länders historia                                   (M)
+        ↳ DELVIS 2026-12-08 (v113) – quizzes/tillagg-svep17.js: tre länders historia – USA, Kina och Ryssland (12 händelser vardera). Kvar: fler länder
 [x] D6  Musikens historia: fler händelser (supertidslinje + små avsnitt)           (S)
         ↳ GJORT 2026-12-08 (v111) – quizzes/historia-tillagg.js: +12 händelser i Musikens historia (supertidslinje + avsnittet)
 [x] D7  Konststilarna – när började de? Årtal ungefär: stjärna + extrapoäng för
         ↳ GJORT 2026-12-08 – histapprox.js: exakt årtal ger ⭐ och +2 bonus (12 p i stället för 10)
         exakt årtal                                                                (S)
-[ ] D8  Konststilarna: "Årtal från högen" – dra och släpp fungerar inte
+[~] D8  Konststilarna: "Årtal från högen" – dra och släpp fungerar inte
+        ↳ FIX (ej bekräftad) 2026-12-08 (v113) – history-pile.js + style.css: pekar-baserad dra-och-släpp för touch/penna, eftersom HTML5-drag inte fungerar på pekskärmar. Musdrag fungerade redan i test, så felet kunde inte återskapas. Testa på telefon/surfplatta
         (rutorna fastnar inte i boxarna) – FEL                                     (S)
 [x] D9  Kultur på tidslinjen › Orsak och verkan: markera som skrivskyddat/inaktivt
         ↳ GJORT 2026-12-08 – history.js: kortet Orsak & verkan blir nedtonat och går inte att klicka på när spåret saknar kopplingar
@@ -84,7 +88,8 @@ E. 🔭 Rymd och naturvetenskap
 [x] E2  Astronomiquiz: stjärnor och stjärntecken (utseende, ursprung, praktisk
         ↳ GJORT 2026-12-08 (v112) – quizzes/tillagg-svep16.js: "Vad användes stjärnbilden till?" i Astronomi (navigation, kalender, myt). Kvar: bilder på stjärnbilderna
         användning: navigation, tidsräkning)                                       (M)
-[ ] E3  Flöden: hur elektricitet/energi genereras och flödar                       (M)
+[~] E3  Flöden: hur elektricitet/energi genereras och flödar                       (M)
+        ↳ DELVIS 2026-12-08 (v113) – quizzes/tillagg-svep17.js: sorteringsspelet "Hur får vi elen?" i Ekonomi (vatten, vind, sol, kärnkraft, fossilt). Kvar: flödesspel
 [x] E4  Kemi: vanligaste användning/unikt för varje grundämne                      (M)
         ↳ GJORT 2026-12-08 (v112) – quizzes/tillagg-svep16.js: "Vad används grundämnet till?" i Kemi (15 grundämnen). Kvar: användning för alla grundämnen
 [x] E5  Geologi: epoker och vad som hände under dem                                (M)
@@ -104,7 +109,8 @@ G. 🧰 Gränssnitt och språkfunktioner
         ↳ GJORT 2026-12-08 – notes.js: Enter sparar, Shift+Enter ger radbrytning (testat)
 [~] G2  Något skaver-knappen synlig i mobilläget (Välj ämne)                       (S)
         ↳ DELVIS 2026-12-08 – notes.js + style.css: 📝 i sidhuvudet på skärmar under 760 px, panelen fyller bredden. Behöver ses på riktig mobil
-[ ] G3  Talläge i Vardagsord: visa vilket språk som lyssnas på, popup för val av
+[x] G3  Talläge i Vardagsord: visa vilket språk som lyssnas på, popup för val av
+        ↳ GJORT 2026-12-08 (v113) – talk.js + game.js: språkval för taligenkänningen, status ("Lyssnar på …", "Hörde inget"), tips vid fel språk, fältet töms vid rätt. Testat bara utan mikrofon
         igenkänningsspråk, tom skrivfältet vid rätt svar, bättre återkoppling
         ("hörde inget" / "hörde fel")                                              (M)
 
@@ -124,3 +130,8 @@ ANDRA OMGÅNGEN (2026-12-08, v111)
 TREDJE OMGÅNGEN (2026-12-08, v112)
   Gjort:       A1, A2, A3, A7, A8, A9, B4, E2, E4, E5  (10 punkter)
   Kvar att göra: A (inget), B3, C1–C9, D1–D3, D5, D8, D10, E1, E3, E6, F1, G3 och delarna av B2/G2.
+
+FJÄRDE OMGÅNGEN (2026-12-08, v113)
+  Gjort:       D3, G3
+  Delvis:      D5, E3, D8 (fix ej bekräftad)
+  Kvar:        B3, C1–C4, C6–C9, D1, D2, D10, E1, E6, F1 (E1 finns delvis: 💡 Vad behöver jag veta? före svar, men utan klickbara fakta)

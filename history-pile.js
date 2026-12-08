@@ -57,7 +57,7 @@ function playYearPile(track, cat, onlyUnknown, onBack) {
   };
   // Klick: välj ett årtal, tryck sedan på en händelse. Klick på ett placerat årtal lägger tillbaka det i högen.
   root.addEventListener('click', e => {
-    if (!root.querySelector('#pile')) return;
+    if (dragged || !root.querySelector('#pile')) return;
     const chip = e.target.closest('.ychip'), row = e.target.closest('.pilerow');
     if (chip && chip.closest('#pile')) { picked = picked === chip.dataset.c ? null : chip.dataset.c; render(); return; }
     if (row && picked) { put(picked, +row.dataset.i); return; }
@@ -72,6 +72,36 @@ function playYearPile(track, cat, onlyUnknown, onBack) {
     if (row) put(cid, +row.dataset.i);
     else if (e.target.closest('#pile')) { const k = placed.indexOf(cid); if (k >= 0) placed[k] = null; render(); }
   });
+
+  // Beröring och penna: HTML5-dra-och-släpp fungerar inte på pekskärmar, så dra med pekaren i stället (musen använder vanliga drag)
+  let drag = null, dragged = false;
+  root.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse') return;
+    const chip = e.target.closest('.ychip'); if (!chip) return;
+    drag = { cid: chip.dataset.c, x: e.clientX, y: e.clientY, ghost: null, el: chip };
+  });
+  document.addEventListener('pointermove', pileMove);
+  document.addEventListener('pointerup', pileUp);
+  document.addEventListener('pointercancel', pileUp);
+  function pileMove(e) {
+    if (!drag) return;
+    if (!drag.ghost && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 8) {
+      drag.ghost = drag.el.cloneNode(true); drag.ghost.classList.add('ychip-ghost'); document.body.appendChild(drag.ghost);
+    }
+    if (drag.ghost) { e.preventDefault(); drag.ghost.style.left = e.clientX + 'px'; drag.ghost.style.top = e.clientY + 'px'; }
+  }
+  function pileUp(e) {
+    if (!drag) return;
+    const d = drag; drag = null;
+    if (!d.ghost) return;
+    d.ghost.remove(); dragged = true; setTimeout(() => { dragged = false; }, 50);
+    const t = document.elementFromPoint(e.clientX, e.clientY), row = t && t.closest('.pilerow');
+    if (!root.isConnected) { cleanup(); return; }
+    if (row) put(d.cid, +row.dataset.i);
+    else if (t && t.closest('#pile')) { const k = placed.indexOf(d.cid); if (k >= 0) placed[k] = null; render(); }
+  }
+  const cleanup = () => { document.removeEventListener('pointermove', pileMove); document.removeEventListener('pointerup', pileUp); document.removeEventListener('pointercancel', pileUp); };
+  new MutationObserver((_, o) => { if (!root.isConnected) { cleanup(); o.disconnect(); } }).observe(app, { childList: true });
 
   app.querySelector('#check').onclick = () => {
     if (placed.some(x => !x) && !confirm('Alla händelser har inte fått ett årtal. Kontrollera ändå?')) return;

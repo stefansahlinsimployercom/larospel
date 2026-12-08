@@ -1113,3 +1113,7 @@ table.mtx td { border: 0 !important; padding: .1em .45em; text-align: center; mi
   #notehdr:not([hidden]) { display: inline-block; }
   .notespanel { left: 8px; right: 8px; bottom: 8px; width: auto; max-height: 85vh; z-index: 1200; }
 }
+
+/* Årtal från högen: dra med pekaren på pekskärmar */
+.ychip { touch-action: none; }
+.ychip-ghost { position: fixed; z-index: 3000; pointer-events: none; transform: translate(-50%, -50%); opacity: .9; box-shadow: 0 6px 16px #0004; }

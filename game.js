@@ -508,16 +508,25 @@ function playQuiz(quiz, onBack, onFlip) {
   if (talkBtn) talkBtn.onclick = () => {
     if (talk) { talk.stop(); talk = null; talkBtn.textContent = '🎤 Prata'; talkBtn.classList.remove('on'); return; }
     if (startBtn.textContent === 'Starta') start();
+    const msgEl = () => app.querySelector('#talkmsg');
+    const langSel = app.querySelector('#talklang');
     talk = startTalk(quiz, heard => {
       // Prova hela frasen och varje ord/ordpar för sig – det som matchar ett svar fylls i
       const w = heard.split(/\s+/).filter(Boolean), cands = [heard, ...w, ...w.slice(1).map((x, i) => w[i] + ' ' + x)];
       let hit = false;
       cands.forEach(c => { if (lookup.has(nk(c))) { input.value = c; input.dispatchEvent(new Event('input')); hit = true; } });
-      const msg = app.querySelector('#talkmsg'); if (msg) msg.textContent = `${hit ? '✅' : '🎤'} Hörde: "${heard}"`;
-    }, () => { talk = null; if (talkBtn.isConnected) { talkBtn.textContent = '🎤 Prata'; talkBtn.classList.remove('on'); } });
+      const msg = msgEl(); if (msg) msg.textContent = `${hit ? '✅' : '🤔'} Hörde: "${heard}"${hit ? '' : ' – inget ord som matchar. Fel språk? Byt igenkänningsspråk ovan.'}`;
+      if (hit) input.value = '';   // som i skrivläget: fältet töms när ett ord blev rätt
+    }, () => { talk = null; if (talkBtn.isConnected) { talkBtn.textContent = '🎤 Prata'; talkBtn.classList.remove('on'); } },
+    st => { const msg = msgEl(); if (msg) msg.textContent = st; }, langSel && langSel.value);
     if (talk) { talkBtn.textContent = '⏹ Sluta prata'; talkBtn.classList.add('on'); }
   };
-  if (talkBtn) app.querySelector('.bar').insertAdjacentHTML('afterend', '<p class="small" id="talkmsg"></p>');
+  if (talkBtn) {
+    const dflt = talkLangFor(quiz);
+    app.querySelector('.bar').insertAdjacentHTML('afterend', `<p class="small">🎤 Webbläsaren lyssnar på: <select id="talklang">${[...new Set(Object.values(TALK_LANG))].map(l => `<option value="${l}" ${l === dflt ? 'selected' : ''}>${talkName(l)}</option>`).join('')}</select>
+      <span class="small">(välj det språk du ska prata)</span></p><p class="small" id="talkmsg"></p>`);
+    const ls = app.querySelector('#talklang'); if (ls) ls.onchange = () => { if (talk) { talk.stop(); talk = null; talkBtn.textContent = '🎤 Prata'; talkBtn.classList.remove('on'); const m = app.querySelector('#talkmsg'); if (m) m.textContent = 'Språket ändrat – tryck 🎤 Prata igen.'; } };
+  }
 
   function start() {
     input.disabled = false; input.focus();
