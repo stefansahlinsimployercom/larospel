@@ -320,6 +320,8 @@ function showTrackPage(track) {
   if (track.type === 'civics') return showCivics(track);
   if (track.type === 'contour') return showContourTrack(track);
   if (track.type === 'mtpl') return showMtplTrack(track);
+  if (track.type === 'latlon') return showLatLon(track);
+  if (track.type === 'namnquiz') return showNameQuiz(track);
   if (track.categories) return showVocabTrack(track);
   app.innerHTML = `<button class="back">← Alla ämnen</button><h2>${track.icon} ${track.name}</h2><div class="quizzes"></div>`;
   app.querySelector('.back').onclick = showHome;

@@ -2,7 +2,7 @@
 // Format: { id, title, time, items: [{ q, a: [godkända svar], info }] }. Svar utan accenter godkänns också.
 (() => {
   const N = (q, a, info) => ({ q, a, ...(info ? { info } : {}) });
-  (window.TRACKS ||= []).push({ id: 'landnamn', name: 'Landets namn – vad betyder det?', icon: '📛', quizzes: [
+  (window.TRACKS ||= []).push({ id: 'landnamn', name: 'Landets namn – vad betyder det?', icon: '📛', type: 'namnquiz', quizzes: [
     { id: 'landnamn/ursprung', title: 'Vilket land? Namnets ursprung', time: 600, items: [
       N('Latin för "silver" (argentum)', ['Argentina']),
       N('Spanska för "ekvatorn" – landet ligger precis där', ['Ecuador']),

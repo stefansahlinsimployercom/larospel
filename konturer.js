@@ -23,7 +23,7 @@ function contourShape(topo, name) {
   const xy = pts.map(P), x0 = Math.min(...xy.map(p => p[0])), x1 = Math.max(...xy.map(p => p[0])), y0 = Math.min(...xy.map(p => p[1])), y1 = Math.max(...xy.map(p => p[1]));
   const pad = Math.max(x1 - x0, y1 - y0) * 0.05;
   const d = polys.map(p => p.map(r => 'M' + r.map(pt => P(pt).map(v => v.toFixed(3)).join(',')).join('L') + 'Z').join('')).join('');
-  return { d, vb: `${(x0 - pad).toFixed(2)} ${(y0 - pad).toFixed(2)} ${(x1 - x0 + 2 * pad).toFixed(2)} ${(y1 - y0 + 2 * pad).toFixed(2)}` };
+  return { km: Math.max(x1 - x0, y1 - y0) * 111.195, d, vb: `${(x0 - pad).toFixed(2)} ${(y0 - pad).toFixed(2)} ${(x1 - x0 + 2 * pad).toFixed(2)} ${(y1 - y0 + 2 * pad).toFixed(2)}` };
 }
 
 // Lägen (sparas i webbläsaren): svar med fyra alternativ eller ✍️ skriv namnet (Sporcle-läge), och 🔄 roterade former.
@@ -48,10 +48,12 @@ function showContourTrack(track) {
     <div class="ctmodes"><span>Svara:</span>
       <label><input type="radio" name="ctmode" value="val" ${ctPref('mode') !== 'skriv' ? 'checked' : ''}> 🔘 Fyra alternativ</label>
       <label><input type="radio" name="ctmode" value="skriv" ${ctPref('mode') === 'skriv' ? 'checked' : ''}> ✍️ Skriv namnet (Sporcle-läge)</label>
-      <label><input type="checkbox" id="ctrot" ${ctPref('rot') === '1' ? 'checked' : ''}> 🔄 Roterade former</label></div>
+      <label><input type="checkbox" id="ctrot" ${ctPref('rot') === '1' ? 'checked' : ''}> 🔄 Roterade former</label>
+      <label><input type="checkbox" id="ctscale" ${ctPref('scale') === '1' ? 'checked' : ''}> 📏 Skalstock (visar hur stort landet är)</label></div>
     <div class="quizzes"></div>`;
   app.querySelectorAll('input[name=ctmode]').forEach(r => r.onchange = () => ctPref('mode', r.value));
   app.querySelector('#ctrot').onchange = e => ctPref('rot', e.target.checked ? '1' : '0');
+  app.querySelector('#ctscale').onchange = e => ctPref('scale', e.target.checked ? '1' : '0');
   app.querySelector('.back').onclick = showHome;
   app.querySelector('.quizzes').appendChild(card(`<strong>🌍 Världens länder</strong><small>${track.countries.length} länder · ${kn} kan du</small>
     <div class="progress"><div style="width:${Math.round(100 * kn / track.countries.length)}%"></div></div>`, () => playContour(track)));
@@ -82,7 +84,13 @@ async function playContour(track, cont) {
     const [en, sv] = qs[i], sh = contourShape(topo, en);
     const near = track.contOf ? track.countries.filter(([e]) => track.contOf[e] === track.contOf[en]) : track.countries;
     const typing = ctPref('mode') === 'skriv', rot = ctPref('rot') === '1' ? ctRotated(sh, 45 + Math.floor(Math.random() * 271)) : null;
-    const svg = `<svg class="ctshape" viewBox="${rot ? rot.vb : sh.vb}" role="img" aria-label="Landets kontur"><path d="${sh.d}" ${rot ? `transform="${rot.g}"` : ''}/></svg>${rot ? '<p class="small ctrotnote">🔄 Formen är vriden</p>' : ''}`;
+    let svg = `<svg class="ctshape" viewBox="${rot ? rot.vb : sh.vb}" role="img" aria-label="Landets kontur"><path d="${sh.d}" ${rot ? `transform="${rot.g}"` : ''}/></svg>${rot ? '<p class="small ctrotnote">🔄 Formen är vriden</p>' : ''}`;
+    if (ctPref('scale') === '1' && sh.km) {   // skalstock: en stapel med ett runt antal km, ritad i samma enheter som formen (1 enhet = 1° latitud = 111 km)
+      const [vx, vy, vw, vh] = (rot ? rot.vb : sh.vb).split(' ').map(Number);
+      const nice = [50, 100, 200, 250, 500, 1000, 2000, 2500, 5000].filter(n => n <= sh.km * 0.4).pop() || 50, bw = nice / 111.195;
+      const bx = vx + vw * 0.05, by = vy + vh * 0.94, sw = vh * 0.012, fs = vh * 0.045;
+      svg = svg.replace('</svg>', `<g class="ctscale"><line x1="${bx}" y1="${by}" x2="${bx + bw}" y2="${by}" stroke-width="${sw}"/><line x1="${bx}" y1="${by - sw * 3}" x2="${bx}" y2="${by + sw * 3}" stroke-width="${sw}"/><line x1="${bx + bw}" y1="${by - sw * 3}" x2="${bx + bw}" y2="${by + sw * 3}" stroke-width="${sw}"/><text transform="translate(${bx} ${by - sw * 5}) scale(${fs / 12})" font-size="12">${nice} km</text></g></svg>`);
+    }
     const answer = (ok, given) => {
       results.push(ok);
       app.querySelector('#ctsc').textContent = `${results.filter(Boolean).length}/${qs.length}`;

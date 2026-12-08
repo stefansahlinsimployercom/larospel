@@ -1127,3 +1127,7 @@ table.mtx td { border: 0 !important; padding: .1em .45em; text-align: center; mi
 .axmarks { position: absolute; inset: 0; pointer-events: none; }
 .axguess { position: absolute; top: 6px; transform: translateX(-50%); color: #c0392b; font-size: 1.3rem; }
 .axright { position: absolute; top: 36px; transform: translateX(-50%); color: #2e9d5b; font-size: 1.7rem; line-height: 1; }
+
+/* Konturer: skalstock */
+.ctscale line { stroke: #2b3a55; }
+.ctscale text { fill: #2b3a55; font-family: inherit; }

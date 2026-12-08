@@ -48,14 +48,18 @@ C. 🗺️ Geografi och Konturer
 --------------------------------------------------------------------------------
 [~] C1  10 största städerna i olika länder, Sporcle-stil                           (S)
         ↳ DELVIS 2026-12-08 (v115) – quizzes/landnamn-stader.js: spåret "Största städerna" – Sverige (tätorter), Tyskland, Frankrike, Italien, Spanien. Sporcle-läge. Kvar: fler länder (ranking osäker för t.ex. Norge, Danmark, Storbritannien, USA)
-[ ] C2  Latitud/longitud-spel för städer, kopplat till avstånd (guesstimate)       (M)
-[ ] C3  Amerika: storstäder och sevärdheter                                        (S)
+[x] C2  Latitud/longitud-spel för städer, kopplat till avstånd (guesstimate)       (M)
+        ↳ GJORT 2026-12-08 (v116) – coords.js + quizzes/koordinater.js: spåret "Gissa koordinaterna" (40 städer, latitud/longitud, poäng efter km fel, testat)
+[~] C3  Amerika: storstäder och sevärdheter                                        (S)
+        ↳ DELVIS 2026-12-08 (v116) – Koordinatspelet täcker "latitud/longitud för städer med avstånd". Städer i Amerika finns med (New York, Mexico City, Lima m.fl.). Expert-läge inom 200 km ej gjort
 [ ] C4  Svensk kanon och samhällskunskap för Juju-sidan                            (M)
 [ ] C5  Sporcle-läge accepterar engelska namn + vanliga förkortningar              (S)
         ↳ NOTERAT 2026-12-08 – Konturer accepterar redan svenska och engelska namn plus alternativ. Kartspelet i Geografi är inte kontrollerat
-[ ] C6  Konturer: läge med skala / utan skala                                      (S)
+[x] C6  Konturer: läge med skala / utan skala                                      (S)
+        ↳ GJORT 2026-12-08 (v116) – konturer.js: kryssrutan "📏 Skalstock" ritar en skalstapel (t.ex. 50 km) i formen. Visuellt kontrollerad
 [ ] C7  Konturer: "allt på en gång"-läge                                           (S)
-[~] C8  Etymologiskt ursprung till landets namn (sporcle- + alternativläge)        (M)
+[x] C8  Etymologiskt ursprung till landets namn (sporcle- + alternativläge)        (M)
+        ↳ KLART 2026-12-08 (v116) – coords.js: "🔘 Välj bland fyra alternativ" för landnamnen (utöver Sporcle-läget)
         ↳ DELVIS 2026-12-08 (v115) – quizzes/landnamn-stader.js: spåret "Landets namn – vad betyder det?" (27 länder, Sporcle-läge). Kvar: alternativ-klickläge
 [~] C9  Meteorologi som område (Statsvapen › Europa-anteckningen)                  (L)
         ↳ DELVIS 2026-12-08 (v115) – quizzes/tillagg-svep19.js: "Vilket väderfenomen?" (regn, snö, hagel, dimma, åska). Kvar: vindar, årstider, klimat
@@ -157,3 +161,8 @@ SJÄTTE OMGÅNGEN (2026-12-08, v115)
   Gjort:       B2, B3, E3, E4
   Delvis:      C1, C8, C9
   Kvar:        C2–C4, C6, C7, D10, E1, F1
+
+SJUNDE OMGÅNGEN (2026-12-08, v116)
+  Gjort:       C2, C6, C8 (alternativläge)
+  Delvis:      C3
+  Kvar:        C4, C7, D10, E1, F1.  E1: 'Vad behöver jag veta?' finns redan före svar – oklart vad som önskas utöver det (klickbara fakta utan svar?). F1: labyrinten bygger på två val per avvägning, tre alternativ kräver omarbetning av motorn och innehållet.
