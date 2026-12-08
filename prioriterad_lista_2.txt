@@ -175,3 +175,9 @@ SJUNDE OMGÅNGEN (2026-12-08, v116)
 PORTUGISISKA ORD 2026-12-08 (v117): 503 nya ord i 24 ämnen (quizzes/sprak-pt500b.js och sprak-pt500c.js) under Språk. Dubbletter mot befintliga ord hoppas över automatiskt.
 
 KONSTVERK 2026-12-08 (v119): quizzes/bilder-konst2.js lägger 30 konstverk till Känn igen bilden › Berömda konstverk (alla med fri Commons-bild, kontrollerade mot Wikipedias API).
+
+OMGÅNG 2026-12-08 (v122):
+  • Juju-sidan delad i två flikar: 🗣️ Språk och 🏛️ Samhälle (juju-sektioner.js). Svensk kanon ligger nu under Samhälle, tillsammans med nya spelet
+    Svensk politisk historia (quizzes/svensk-politik.js, 59 punkter i fyra avsnitt med förklaring till varför de är viktiga; historiamotorns lägen).
+  • Sök i innehållet på startsidan (search.js): sökrutan hittar nu även kategorier, quiz, sorteringsspel, händelser, ord och bilder, och öppnar rätt övning.
+  • 109 nya ord på franska, italienska, holländska, polska och ryska (quizzes/sprak-fem-sprak*.js, nio ämnen under Språk).
