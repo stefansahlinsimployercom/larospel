@@ -52,7 +52,8 @@ C. 🗺️ Geografi och Konturer
         ↳ GJORT 2026-12-08 (v116) – coords.js + quizzes/koordinater.js: spåret "Gissa koordinaterna" (40 städer, latitud/longitud, poäng efter km fel, testat)
 [~] C3  Amerika: storstäder och sevärdheter                                        (S)
         ↳ DELVIS 2026-12-08 (v116) – Koordinatspelet täcker "latitud/longitud för städer med avstånd". Städer i Amerika finns med (New York, Mexico City, Lima m.fl.). Expert-läge inom 200 km ej gjort
-[ ] C4  Svensk kanon och samhällskunskap för Juju-sidan                            (M)
+[~] C4  Svensk kanon och samhällskunskap för Juju-sidan                            (M)
+        ↳ DELVIS 2026-12-08 (v119) – quizzes/svensk-kanon.js: tre Sporcle-quiz (litteratur, kulturpersoner, hur Sverige styrs). Kvar: bredare kanon, ev. Juju-läge
 [ ] C5  Sporcle-läge accepterar engelska namn + vanliga förkortningar              (S)
         ↳ NOTERAT 2026-12-08 – Konturer accepterar redan svenska och engelska namn plus alternativ. Kartspelet i Geografi är inte kontrollerat
 [x] C6  Konturer: läge med skala / utan skala                                      (S)
@@ -170,3 +171,5 @@ SJUNDE OMGÅNGEN (2026-12-08, v116)
 
 
 PORTUGISISKA ORD 2026-12-08 (v117): 503 nya ord i 24 ämnen (quizzes/sprak-pt500b.js och sprak-pt500c.js) under Språk. Dubbletter mot befintliga ord hoppas över automatiskt.
+
+KONSTVERK 2026-12-08 (v119): quizzes/bilder-konst2.js lägger 30 konstverk till Känn igen bilden › Berömda konstverk (alla med fri Commons-bild, kontrollerade mot Wikipedias API).
