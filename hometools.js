@@ -3,7 +3,7 @@
 (() => {
   const AREAS = [
     ['sprak', '🗣️ Språk', ['sprak', 'grammatik', 'grannsprak', 'meningar']],
-    ['natur', '🔬 Natur och vetenskap', ['zoologi', 'biologi', 'kroppen', 'kemi', 'celler', 'fysik', 'mekanik', 'hurvetvi']],
+    ['natur', '🔬 Natur och vetenskap', ['zoologi', 'biologi', 'kroppen', 'kemi', 'celler', 'fysik', 'mekanik', 'hurvetvi', 'flygplan', 'meteorologi']],
     ['matte', '🧮 Matte och logik', ['matte', 'vardagsmatte', 'spelteori', 'algoritmer', 'felsokning', 'uppskatta', 'hogrelagre', 'minne']],
     ['samhalle', '🌍 Historia, samhälle och geografi', ['historia', 'ogonblick', 'vadvisste', 'samhalle', 'ekonomi', 'geografi', 'vapen', 'konturer', 'bluff']],
     ['astro', '🔭 Astronomi', ['astronomi', 'stjarnliv', 'rymdskala', 'rymduppskatta']],
@@ -13,7 +13,7 @@
   ];
   // Underämnen: barn → huvudämne. I läget "Grupperat" visas bara huvudämnena, med underämnena listade på kortet.
   const PARENT = { grammatik: 'sprak', grannsprak: 'sprak', meningar: 'sprak', kroppen: 'biologi', celler: 'biologi', zoologi: 'biologi',
-    bygg: 'ekonomi', kedjor: 'ekonomi', vardagsmatte: 'matte', konturer: 'geografi', mekanik: 'fysik',
+    bygg: 'ekonomi', kedjor: 'ekonomi', vardagsmatte: 'matte', konturer: 'geografi', mekanik: 'fysik', flygplan: 'fysik',
     kulturtid: 'kultur', berattelser: 'kultur', bilder: 'kultur',
     ogonblick: 'historia', vapen: 'geografi', stjarnliv: 'astronomi', rymdskala: 'astronomi', rymduppskatta: 'astronomi' };
   window.TRACK_PARENT = PARENT;

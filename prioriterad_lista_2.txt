@@ -53,18 +53,22 @@ C. 🗺️ Geografi och Konturer
 [ ] C6  Konturer: läge med skala / utan skala                                      (S)
 [ ] C7  Konturer: "allt på en gång"-läge                                           (S)
 [ ] C8  Etymologiskt ursprung till landets namn (sporcle- + alternativläge)        (M)
-[ ] C9  Meteorologi som område (Statsvapen › Europa-anteckningen)                  (L)
+[~] C9  Meteorologi som område (Statsvapen › Europa-anteckningen)                  (L)
+        ↳ DELVIS 2026-12-08 (v114) – quizzes/tillagg-svep18.js: nytt spår "Meteorologi" (molntyper, högtryck/lågtryck/fronter). Kvar: fler delar
 
 --------------------------------------------------------------------------------
 D. 🏛️ Historia och Kultur (tidslinjer)
 --------------------------------------------------------------------------------
-[ ] D1  Tidslinje: nuvarande dra-i-ordning-läge blir expertläge, inte enda läget   (M)
-[ ] D2  Tidslinje: dra och släpp in på en riktig tidslinje med poäng efter närhet  (M)
+[x] D1  Tidslinje: nuvarande dra-i-ordning-läge blir expertläge, inte enda läget   (M)
+        ↳ GJORT 2026-12-08 (v114) – timelineaxis.js: den gamla tidslinjen heter nu "Tidslinje – ordna (expert)" och det nya läget "Tidslinje med årtal" ligger före
+[x] D2  Tidslinje: dra och släpp in på en riktig tidslinje med poäng efter närhet  (M)
+        ↳ GJORT 2026-12-08 (v114) – timelineaxis.js: klicka på en riktig tidslinje med årtalsaxel; poäng efter avstånd i procent av tidslinjen (testat)
 [x] D3  Upptäckare som avsnitt + spel "när upptäcktes platsen" (före/efter)        (M)
         ↳ GJORT 2026-12-08 (v113) – quizzes/tillagg-svep17.js: avsnittet "Upptäckare och upptäcktsresor" (13 händelser). Kvar: före/efter-spel
 [x] D4  Svenska monarker: lustiga anekdoter                                        (S)
         ↳ GJORT 2026-12-08 (v111) – quizzes/historia-tillagg.js: avsnittet "Kungar och kuriosa" (9 kungar med anekdot)
-[~] D5  Tidslinjespel för olika länders historia                                   (M)
+[x] D5  Tidslinjespel för olika länders historia                                   (M)
+        ↳ GJORT 2026-12-08 (v114) – quizzes/tillagg-svep18.js: Frankrike, Tyskland, Storbritannien, Indien och Japan (utöver USA, Kina, Ryssland)
         ↳ DELVIS 2026-12-08 (v113) – quizzes/tillagg-svep17.js: tre länders historia – USA, Kina och Ryssland (12 händelser vardera). Kvar: fler länder
 [x] D6  Musikens historia: fler händelser (supertidslinje + små avsnitt)           (S)
         ↳ GJORT 2026-12-08 (v111) – quizzes/historia-tillagg.js: +12 händelser i Musikens historia (supertidslinje + avsnittet)
@@ -94,7 +98,8 @@ E. 🔭 Rymd och naturvetenskap
         ↳ GJORT 2026-12-08 (v112) – quizzes/tillagg-svep16.js: "Vad används grundämnet till?" i Kemi (15 grundämnen). Kvar: användning för alla grundämnen
 [x] E5  Geologi: epoker och vad som hände under dem                                (M)
         ↳ GJORT 2026-12-08 (v112) – quizzes/tillagg-svep16.js: "Vilken tidsålder (era)?" i Zoologi (prekambrium–kenozoikum, 15 händelser)
-[ ] E6  Mekanik/bygge: hur ett flygplan fungerar (delar + principer, Bernoulli)    (M)
+[~] E6  Mekanik/bygge: hur ett flygplan fungerar (delar + principer, Bernoulli)    (M)
+        ↳ DELVIS 2026-12-08 (v114) – quizzes/tillagg-svep18.js: nytt spår "Hur flygplan fungerar" (delar och fyra krafter, med Bernoulli). Kvar: bygge/rundtur
 
 --------------------------------------------------------------------------------
 F. 🏛️ Samhälle
@@ -135,3 +140,8 @@ FJÄRDE OMGÅNGEN (2026-12-08, v113)
   Gjort:       D3, G3
   Delvis:      D5, E3, D8 (fix ej bekräftad)
   Kvar:        B3, C1–C4, C6–C9, D1, D2, D10, E1, E6, F1 (E1 finns delvis: 💡 Vad behöver jag veta? före svar, men utan klickbara fakta)
+
+FEMTE OMGÅNGEN (2026-12-08, v114)
+  Gjort:       D1, D2, D5
+  Delvis:      E6, C9
+  Kvar:        B3, C1–C4, C6–C8, D10, E1, E3 (flöde), F1

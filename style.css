@@ -1117,3 +1117,13 @@ table.mtx td { border: 0 !important; padding: .1em .45em; text-align: center; mi
 /* Årtal från högen: dra med pekaren på pekskärmar */
 .ychip { touch-action: none; }
 .ychip-ghost { position: fixed; z-index: 3000; pointer-events: none; transform: translate(-50%, -50%); opacity: .9; box-shadow: 0 6px 16px #0004; }
+
+/* 📏 Tidslinje med årtal */
+.axis { position: relative; height: 96px; margin: 24px 8px 12px; cursor: crosshair; background: #f4f7ff; border: 1px solid #c9d1de; border-radius: 10px; touch-action: manipulation; }
+.axisline { position: absolute; left: 0; right: 0; top: 46px; height: 4px; background: #2b3a55; }
+.axtick { position: absolute; top: 36px; transform: translateX(-50%); text-align: center; font-size: .75rem; color: #445; pointer-events: none; }
+.axtick i { display: block; width: 2px; height: 24px; background: #2b3a55; margin: 0 auto; }
+.axtick b { display: block; margin-top: 2px; font-weight: normal; white-space: nowrap; }
+.axmarks { position: absolute; inset: 0; pointer-events: none; }
+.axguess { position: absolute; top: 6px; transform: translateX(-50%); color: #c0392b; font-size: 1.3rem; }
+.axright { position: absolute; top: 36px; transform: translateX(-50%); color: #2e9d5b; font-size: 1.7rem; line-height: 1; }
