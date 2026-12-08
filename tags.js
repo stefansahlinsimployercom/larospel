@@ -7,7 +7,7 @@
 (() => {
   const TR = id => (window.TRACKS || []).find(t => t.id === id);
   const TYPE = { events: 'Tidslinje', sort: 'Sorteringsspel', map: 'Karta', pictures: 'Bilder', higherlower: 'Högre eller lägre', story: 'Var och när', latlon: 'Koordinater',
-    howknow: 'Detektivfall', estimate: 'Uppskatta', contour: 'Bilder', civics: 'Samhälle', recipe: 'Recept', draw: 'Rita', chain: 'Orsakskedjor', words: 'Ordträning', namnquiz: 'Namn' };
+    howknow: 'Detektivfall', estimate: 'Uppskatta', contour: 'Bilder', civics: 'Samhälle', recipe: 'Recept', draw: 'Rita', chain: 'Orsakskedjor', words: 'Ordträning', namnquiz: 'Namn', tree: 'Stegväg', sentence: 'Meningsbygge', evotree: 'Släktträd', tagger: 'Taggspel', smalltalk: 'Småprat', mtpl: 'Mattemallar', diag: 'Felsökning', build: 'Bygg', bluff: 'Bluffkollen', memory: 'Minne' };
   const MANUAL = {
     'Sverige': ['svenskkanon', 'svenskpolitik', 'storstader', 'vapen', 'landnamn'],
     'Geografi': ['geografi', 'konturer', 'vapen', 'landnamn', 'storstader', 'koordinater', 'koordinater-platser', 'jordklotet', 'hogrelagre', 'berattelser', 'ogonblick'],
@@ -60,6 +60,44 @@
     draw(); (app.querySelector('.teaser') || h2).after(row);
   }
 
+
+  // Översikt över alla speltyper (formaten). Varje rad = en tagg man kan söka på och peka på när man beställer ett nytt spel.
+  const FORMAT_INFO = {
+    'Tidslinje': 'Placera händelser på rätt årtal – flera lägen (fritext, högen, ungefär, tidslinje).',
+    'Sorteringsspel': 'Kort faller ner – dra dem till rätt korg. Förklaring visas efter varje svar.',
+    'Karta': 'Hitta platser på kartan.',
+    'Bilder': 'Känn igen bilden (fåglar, konst, vapen, konturer …).',
+    'Högre eller lägre': 'Är värdet högre eller lägre än det förra?',
+    'Var och när': 'En kort berättelse – gissa plats på kartan och år.',
+    'Koordinater': 'Gissa var på jorden en plats ligger.',
+    'Detektivfall': 'Hur vet vi det? Ledtrådar leder fram till rätt slutsats.',
+    'Uppskatta': 'Gissa ett tal – storleksordning och uppskattning.',
+    'Samhälle': 'Frågor om samhälle och medborgarskap.',
+    'Recept': 'Matlagning steg för steg.',
+    'Rita': 'Rita med geometriska former.',
+    'Orsakskedjor': 'Lägg orsak och verkan i rätt ordning.',
+    'Ordträning': 'Ordlistor på flera språk med flera övningslägen.',
+    'Namn': 'Skriv svaret själv (flera godkända svar), ofta på tid.',
+    'Sporcle-quiz': 'Skriv så många svar som möjligt på tid.',
+    'Stegväg': 'Matte och fysik i steg som låses upp.',
+    'Meningsbygge': 'Bygg meningar av ord.', 'Släktträd': 'Evolutionens träd.', 'Taggspel': 'Tagga/markera delar av en bild eller modell.',
+    'Småprat': 'Öva samtal.', 'Mattemallar': 'Genererade mattetal.', 'Felsökning': 'Hitta felet.', 'Bygg': 'Bygg något steg för steg.',
+    'Bluffkollen': 'Sant eller bluff? Avgör om ett påstående stämmer.', 'Minne': 'Memory-spel.',
+  };
+  function showFormats(host) {
+    const m = new Map();
+    (window.TRACKS || []).filter(t => !t.secret).forEach(t => { const ty = TYPE[t.type] || (t.languages ? TYPE.words : t.quizzes ? 'Sporcle-quiz' : null); if (ty) { if (!m.has(ty)) m.set(ty, []); m.get(ty).push(t); } });
+    // Sorteringsmotorn används även i spår som ligger under andra typer – räkna alla sorteringsspår
+    const rows = [...m.entries()].sort((a, b) => b[1].length - a[1].length);
+    let box = document.getElementById('htformats');
+    if (box) { box.remove(); return; }
+    box = document.createElement('div'); box.id = 'htformats'; box.className = 'htformats';
+    box.innerHTML = '<p class="small">Speltyper (format). Klicka på en rad för att filtrera, eller skriv <b>#Namn</b> i sökrutan. Vill du ha ett nytt spel, säg bara t.ex. "ett <b>Sorteringsspel</b> om …".</p>'
+      + rows.map(([n, ts]) => `<div class="htfrow"><button class="htchip" data-t="${esc(n)}">#${esc(n)} <small>(${ts.length})</small></button> <span>${esc(FORMAT_INFO[n] || '')}</span> <small class="muted">${ts.slice(0, 4).map(t => esc(t.name)).join(' · ')}${ts.length > 4 ? ' …' : ''}</small></div>`).join('');
+    host.after(box);
+    box.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { const q = app.querySelector('#htq'); q.value = '#' + b.dataset.t; q.dispatchEvent(new Event('input')); box.remove(); q.scrollIntoView({ block: 'center' }); });
+  }
+
   // Startsidan: korten får dolda taggar (så att #tagg i sökrutan filtrerar) och en tagglista att välja från
   const origHome = window.showHome;
   window.showHome = function () {
@@ -74,6 +112,7 @@
         if (q.value.startsWith('#')) sel.value = q.value.slice(1);
         sel.onchange = () => { q.value = sel.value ? '#' + sel.value : ''; q.dispatchEvent(new Event('input')); };
         q.after(sel);
+        const fb = document.createElement('button'); fb.id = 'htfmt'; fb.className = 'htchip'; fb.textContent = '🎮 Speltyper'; fb.title = 'Översikt över alla speltyper'; fb.onclick = () => showFormats(box.querySelector('.htareas') || sel); sel.after(fb);
       }
       if (q && q.value.startsWith('#')) q.dispatchEvent(new Event('input'));   // taggtexten fanns inte när hometools gjorde sin första filtrering
     } catch (e) { console.warn('tags', e); }

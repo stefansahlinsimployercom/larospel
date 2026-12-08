@@ -71,7 +71,7 @@
       app.querySelectorAll('.htchip[data-a]').forEach(b => b.classList.toggle('on', b.dataset.a === area));
       const grouped = gr.value === '1';
       cards.forEach(c => c.classList.toggle('htgrouped', grouped));
-      const list = cards.filter(c => (!grouped || term || !PARENT[t(c)]) && (!area || areaOf(t(c)) === area) && (!term || c.textContent.toLowerCase().includes(term)));
+      const list = cards.filter(c => (!grouped || term || !PARENT[t(c)]) && (!area || term.startsWith('#') || areaOf(t(c)) === area) && (!term || c.textContent.toLowerCase().includes(term)));
       const ai = c => AREAS.findIndex(x => x[0] === areaOf(t(c)));
       const cmp = {
         az: (a, b) => name(a).localeCompare(name(b), 'sv'),
