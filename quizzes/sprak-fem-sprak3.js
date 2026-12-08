@@ -41,9 +41,8 @@
   cat('fl5-slakt', 'Släkt, grannar och förpackningar (fem språk)', '👨‍👩‍👧', `
     svärson = son-in-law = gendre = genero = schoonzoon = zięć = зять
     svärdotter = daughter-in-law = belle-fille = nuora = schoondochter = synowa = невестка
-    kusin = cousin = cousin = cugino = neef = kuzyn = двоюродный брат
-    brorson = nephew = neveu = nipote = neef = bratanek = племянник
-    systerdotter = niece = nièce = nipote = nicht = siostrzenica = племянница
+    kusin = cousin = cousin = cugino = volle neef/volle nicht = kuzyn = двоюродный брат
+    brorson = nephew = neveu = nipote = broerszoon/neef = bratanek = племянник
     styvfar = stepfather = beau-père = patrigno = stiefvader = ojczym = отчим
     fadder = godparent = parrain = padrino = peetoom = ojciec chrzestny = крёстный
     tvillingar = twins = jumeaux = gemelli = tweeling = bliźnięta = близнецы
@@ -56,7 +55,7 @@
     säck = sack = sac = sacco = zak = worek = мешок
     tunna = barrel = tonneau = botte = ton = beczka = бочка
     korg = basket = panier = cesto = mand = kosz = корзина
-    kasse = carrier bag = sac = sacchetto = draagtas = torba = пакет
+    kasse = carrier bag = sac plastique/sac de courses = sacchetto = draagtas = torba = пакет
     tub = tube = tube = tubo = tube = tubka = тюбик
     burköppnare = can opener = ouvre-boîte = apriscatole = blikopener = otwieracz do puszek = консервный нож
     korkskruv = corkscrew = tire-bouchon = cavatappi = kurkentrekker = korkociąg = штопор
