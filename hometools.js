@@ -3,12 +3,12 @@
 (() => {
   const AREAS = [
     ['sprak', '🗣️ Språk', ['sprak', 'grammatik', 'grannsprak', 'meningar', 'lanord', 'falskavanner']],
-    ['natur', '🔬 Natur och vetenskap', ['zoologi', 'biologi', 'kroppen', 'kemi', 'celler', 'fysik', 'mekanik', 'hurvetvi', 'flygplan', 'meteorologi', 'natur-knep', 'natur-rekord']],
+    ['natur', '🔬 Natur och vetenskap', ['zoologi', 'biologi', 'kroppen', 'kemi', 'celler', 'fysik', 'mekanik', 'hurvetvi', 'flygplan', 'meteorologi', 'natur-knep', 'natur-rekord', 'kropp-hl']],
     ['matte', '🧮 Matte och logik', ['matte', 'vardagsmatte', 'spelteori', 'algoritmer', 'felsokning', 'uppskatta', 'hogrelagre', 'minne']],
-    ['samhalle', '🌍 Historia, samhälle och geografi', ['ekonomitid', 'historia', 'ogonblick', 'vadvisste', 'histsort', 'samhalle', 'ekonomi', 'geografi', 'vapen', 'konturer', 'bluff', 'landnamn', 'storstader', 'koordinater', 'koordinater-platser', 'svenskkanon', 'svenskpolitik', 'jordklotet']],
+    ['samhalle', '🌍 Historia, samhälle och geografi', ['ekonomitid', 'historia-hl', 'historia', 'ogonblick', 'vadvisste', 'histsort', 'samhalle', 'ekonomi', 'geografi', 'vapen', 'konturer', 'bluff', 'landnamn', 'storstader', 'koordinater', 'koordinater-platser', 'svenskkanon', 'svenskpolitik', 'jordklotet']],
     ['astro', '🔭 Astronomi', ['astronomi', 'stjarnliv', 'rymdskala', 'rymduppskatta']],
     ['vardag', '🛠️ Vardag, teknik och skapande', ['fulknep', 'matlagning', 'bygg', 'kedjor', 'webb', 'rita']],
-    ['kultur', '🎭 Kultur', ['seder', 'kultur', 'kulturtid', 'berattelser', 'bilder', 'mytologi']],
+    ['kultur', '🎭 Kultur', ['seder', 'kultur-hl', 'kultur', 'kulturtid', 'berattelser', 'bilder', 'mytologi']],
     ['ovrigt', '🥂 Övrigt', ['skamt', 'smalltalk', 'promptlab', 'nivamatare']],
   ];
   // Underämnen: barn → huvudämne. I läget "Grupperat" visas bara huvudämnena, med underämnena listade på kortet.
