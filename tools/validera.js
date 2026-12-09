@@ -10,7 +10,7 @@ const path = require('path');
 const vm = require('vm');
 
 const root = path.join(__dirname, '..');
-const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const html = fs.readFileSync(path.join(root, 'index.dev.html'), 'utf8');
 const files = [...html.matchAll(/<script src="([^"]+)"/g)].map(m => m[1]).filter(f => f.startsWith('quizzes/') || f === 'generators.js' || f === 'mathtpl-core.js');
 const ctx = { window: {}, console, Math, Date };
 ctx.window.window = ctx.window;
@@ -246,5 +246,7 @@ console.log(`Kontrollerat: ${claims.length} påståenden (${aiC} AI-skapade), ${
   + `${vocabCats} ordlistor (${words} ord), ${(W.CROSS_LINKS || []).length} kopplingar, ${(W.PROBLEM_TYPES || []).length} problemtyper, `
   + `${events.length} historiska händelser, ${places.length} platser, ${T('matlagning').recipes.length} recept, ${nodes.filter(n => !n.soon).length} matte/fysik-steg (${genTasks} uppgifter), `
   + `${Object.keys(W.KG_IDS || {}).length} Wikidata-id:n, ${genClaims} genererade påståenden, ${genEst} genererade uppskattningar och ${(W.MATH_TEMPLATES || []).length} mattemallar.`);
+// 📦 bundle.js måste vara nyare än alla skript i index.dev.html (annars publiceras gamla filer)
+try { const bt = fs.statSync(path.join(root, 'bundle.js')).mtimeMs; [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].forEach(m => { const f = path.join(root, m[1].split('?')[0]); if (fs.existsSync(f) && fs.statSync(f).mtimeMs > bt + 1000) errors.push('bundle.js är äldre än ' + m[1] + ' – kör: node tools/bundle.js'); }); } catch (e) { errors.push('bundle.js saknas – kör: node tools/bundle.js'); }
 if (errors.length) { console.log(`\n${errors.length} fel:`); [...new Set(errors)].forEach(e => console.log(e)); process.exit(1); }
 console.log('✅ Inga fel hittades.');

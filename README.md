@@ -137,3 +137,8 @@ Knappen med din emoji i sidhuvudet byter spelare. Varje spelare har sin egen pro
 - `server.py` – liten lokal webbserver utan cache
 
 Se även [DESIGNPRINCIPER.md](DESIGNPRINCIPER.md) – metoden och principerna bakom spelet –, [docs/PROJEKTHISTORIK.md](docs/PROJEKTHISTORIK.md) – vad som byggts, beslut och idébacklogg – och [docs/INNEHALL.md](docs/INNEHALL.md) – hur man fyller på innehåll.
+
+## Bygg och publicering (viktigt)
+Sidan laddas som **en** fil, `bundle.js`, som byggs av alla skript i `index.dev.html` med `node tools/bundle.js`.
+Kör det före varje commit (valideraren varnar om bundlen är äldre än någon källfil). `index.html` genereras – lägg nya
+skript i **`index.dev.html`** (samma ordning som förut). För att testa utan bygge: öppna `index.dev.html`.

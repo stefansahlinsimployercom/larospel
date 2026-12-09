@@ -1,7 +1,7 @@
 // Hjälpskript: node tools/dubbletter.js fil.txt – skriver ut vilka rader (svenska ordet före första =) som redan finns i Språk.
 const fs = require('fs'), vm = require('vm');
 global.window = global; global.document = {};
-const html = fs.readFileSync('index.html', 'utf8');
+const html = fs.readFileSync('index.dev.html', 'utf8');
 const list = [...html.matchAll(/src="([^"]+\.js)"/g)].map(m => m[1]).filter(f => /^quizzes\//.test(f));
 const stop = list.indexOf('quizzes/sprak-fem-sprak.js');
 for (let i = 0; i < stop; i++) vm.runInThisContext(fs.readFileSync(list[i], 'utf8'), { filename: list[i] });
