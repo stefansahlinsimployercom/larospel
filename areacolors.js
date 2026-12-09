@@ -2,7 +2,7 @@
 // ämnen som ligger mellan två områden får en gradient. Ändra färgerna i C nedan; ämnen utan egen färg ärver från huvudämnet,
 // och annars från området (window.TRACK_AREAS).
 (() => {
-  const AREA = { sprak: '#3f7fd8', natur: '#43a047', matte: '#f57c00', samhalle: '#a1744f', astro: '#6a3fb5', vardag: '#d9534f', kultur: '#d6408a', ovrigt: '#8a8f98' };
+  const AREA = { sprak: '#3f7fd8', natur: '#43a047', matte: '#f57c00', samhalle: '#a1744f', astro: '#6a3fb5', vardag: '#d9534f', teknik: '#00897b', kultur: '#d6408a', ovrigt: '#8a8f98' };
   // [färg] eller [från, till] (gradient uppifrån och ner)
   const C = {
     // Språk: blå – grannar mot varandra i nyanser

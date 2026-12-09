@@ -7,7 +7,8 @@
     ['matte', '🧮 Matte och logik', ['matte', 'algolab', 'statistik', 'vardagsmatte', 'spelteori', 'algoritmer', 'felsokning', 'uppskatta', 'hogrelagre', 'minne']],
     ['samhalle', '🌍 Historia, samhälle och geografi', ['ekonomitid', 'privatekonomi', 'juridik', 'historia-hl', 'historia', 'ogonblick', 'vadvisste', 'histsort', 'samhalle', 'ekonomi', 'geografi', 'vapen', 'konturer', 'bluff', 'landnamn', 'storstader', 'koordinater', 'koordinater-platser', 'svenskkanon', 'svenskpolitik', 'jordklotet']],
     ['astro', '🔭 Astronomi', ['astronomi', 'stjarnliv', 'rymdskala', 'rymduppskatta']],
-    ['vardag', '🛠️ Vardag, teknik och skapande', ['fulknep', 'hurfunkar', 'datorerai', 'energi', 'matlagning', 'bygg', 'kedjor', 'webb', 'rita']],
+    ['vardag', '🛠️ Vardag, teknik och skapande', ['fulknep', 'matlagning', 'bygg', 'kedjor', 'rita']],
+    ['teknik', '⚡ Elektronik och teknik', ['elektronik', 'elab', 'hurfunkar', 'energi', 'datorerai', 'webb']],
     ['kultur', '🎭 Kultur', ['seder', 'religioner', 'filosofi', 'kultur-hl', 'kultur', 'kulturtid', 'berattelser', 'bilder', 'mytologi']],
     ['ovrigt', '🥂 Övrigt', ['skamt', 'smalltalk', 'promptlab', 'nivamatare']],
   ];
