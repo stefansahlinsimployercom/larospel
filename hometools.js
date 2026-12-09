@@ -3,8 +3,8 @@
 (() => {
   const AREAS = [
     ['sprak', '🗣️ Språk', ['sprak', 'grammatik', 'grannsprak', 'meningar', 'lanord', 'falskavanner']],
-    ['natur', '🔬 Natur och vetenskap', ['zoologi', 'biologi', 'kroppen', 'kemi', 'celler', 'fysik', 'mekanik', 'hurvetvi', 'flygplan', 'meteorologi', 'natur-knep', 'natur-rekord', 'kropp-hl', 'psykologi', 'halsa']],
-    ['matte', '🧮 Matte och logik', ['matte', 'statistik', 'vardagsmatte', 'spelteori', 'algoritmer', 'felsokning', 'uppskatta', 'hogrelagre', 'minne']],
+    ['natur', '🔬 Natur och vetenskap', ['zoologi', 'biologi', 'kroppen', 'kemi', 'celler', 'fysik', 'mekanik', 'hurvetvi', 'flygplan', 'meteorologi', 'natur-knep', 'natur-rekord', 'kropp-hl', 'psykologi', 'halsa', 'genetik', 'ekologi']],
+    ['matte', '🧮 Matte och logik', ['matte', 'algolab', 'statistik', 'vardagsmatte', 'spelteori', 'algoritmer', 'felsokning', 'uppskatta', 'hogrelagre', 'minne']],
     ['samhalle', '🌍 Historia, samhälle och geografi', ['ekonomitid', 'privatekonomi', 'juridik', 'historia-hl', 'historia', 'ogonblick', 'vadvisste', 'histsort', 'samhalle', 'ekonomi', 'geografi', 'vapen', 'konturer', 'bluff', 'landnamn', 'storstader', 'koordinater', 'koordinater-platser', 'svenskkanon', 'svenskpolitik', 'jordklotet']],
     ['astro', '🔭 Astronomi', ['astronomi', 'stjarnliv', 'rymdskala', 'rymduppskatta']],
     ['vardag', '🛠️ Vardag, teknik och skapande', ['fulknep', 'hurfunkar', 'datorerai', 'energi', 'matlagning', 'bygg', 'kedjor', 'webb', 'rita']],
