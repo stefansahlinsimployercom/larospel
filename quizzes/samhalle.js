@@ -76,26 +76,26 @@
     dims: [{ id: 'm', neg: 'Marknad', pos: 'Stat' }, { id: 'i', neg: 'Individ', pos: 'Gemenskap' }, { id: 'f', neg: 'Bevara', pos: 'Förändra' }, { id: 'g', neg: 'Tillväxt', pos: 'Natur' }],
     forks: [
       { e: '🍌', sit: 'Zorbias bananlager räcker inte under torrår. Hur ska det lösas?', opts: [
-        { t: 'Staten bygger gemensamma lager, betalt med skatt.', cost: 'Högre skatt och mindre eget val.', fx: { m: 1, i: 0.5 } },
-        { t: 'Var och en sparar själv eller köper försäkring.', cost: 'Den som inte har råd att spara står mer utsatt.', fx: { m: -1, i: -0.5 } } ] },
+        { t: 'Staten bygger gemensamma lager, betalda med skatt.', cost: 'Skatten höjs och hushållen får mindre att själva bestämma över.', fx: { m: 1, i: 0.5 } },
+        { t: 'Hushållen sparar själva eller köper försäkring.', cost: 'Hushåll utan marginaler står oskyddade när skörden slår fel.', fx: { m: -1, i: -0.5 } } ] },
       { e: '🌲', sit: 'Ett bolag vill öppna en gruva i Blåskogen. Den ger jobb och metall till solpaneler.', opts: [
-        { t: 'Säg ja – jobben och metallen behövs.', cost: 'En unik skog försvinner för gott.', fx: { g: -1 } },
-        { t: 'Säg nej – skogen går inte att återskapa.', cost: 'Färre jobb i en region som krymper.', fx: { g: 1 } } ] },
-      { e: '🌕', sit: 'Månfesten är Zorbias äldsta tradition – men dyr, och många nyinflyttade känner sig utanför.', opts: [
-        { t: 'Behåll den – den håller ihop landet.', cost: 'Vissa fortsätter känna sig utanför.', fx: { f: -1, i: 0.5 } },
-        { t: 'Gör om den till något nytt som fler känner igen sig i.', cost: 'Något gammalt och gemensamt går förlorat.', fx: { f: 1 } } ] },
+        { t: 'Tillåt gruvan – jobben och metallen väger tyngst.', cost: 'Skogen försvinner och kan inte återskapas.', fx: { g: -1 } },
+        { t: 'Stoppa gruvan – skogen väger tyngst.', cost: 'Regionen går miste om jobben och metallen.', fx: { g: 1 } } ] },
+      { e: '🌕', sit: 'Månfesten är Zorbias äldsta tradition. Den kostar mycket, och många nyinflyttade känner sig inte hemma i den.', opts: [
+        { t: 'Behåll festen som den är.', cost: 'Nyinflyttade fortsätter känna sig utanför.', fx: { f: -1, i: 0.5 } },
+        { t: 'Gör om festen till något nytt som fler känner igen sig i.', cost: 'En gammal gemensam tradition går förlorad.', fx: { f: 1 } } ] },
       { e: '⛑️', sit: 'Skallskador vid kamelridning ökar.', opts: [
-        { t: 'Inför lag på hjälm.', cost: 'Mindre frihet att själv välja risk.', fx: { i: 1, m: 0.3 } },
-        { t: 'Informera, men låt var och en välja.', cost: 'Fler skador än med en lag.', fx: { i: -1, m: -0.3 } } ] },
+        { t: 'Inför lag på hjälm.', cost: 'Vuxna som vill rida utan hjälm förlorar rätten att välja.', fx: { i: 1, m: 0.3 } },
+        { t: 'Informera om riskerna, men låt var och en välja.', cost: 'Fler ryttare skadas, eftersom vissa väljer bort hjälmen.', fx: { i: -1, m: -0.3 } } ] },
       { e: '🤖', sit: 'Robotskördare kan ersätta tusentals bananplockare.', opts: [
-        { t: 'Släpp in dem fritt – billigare bananer och nya jobb uppstår.', cost: 'Snabb och hård omställning för plockarna.', fx: { m: -0.5, f: 0.7 } },
-        { t: 'Inför dem långsamt, med omställningsstöd.', cost: 'Högre priser längre, och stödet kostar skatt.', fx: { m: 0.5, f: -0.5 } } ] },
+        { t: 'Släpp in robotarna utan hinder.', cost: 'Plockarna förlorar jobben snabbt, och många hittar inget nytt.', fx: { m: -0.5, f: 0.7 } },
+        { t: 'Inför robotarna långsamt, med stöd till plockarna.', cost: 'Bananerna blir dyrare längre, och stödet betalas med skatt.', fx: { m: 0.5, f: -0.5 } } ] },
       { e: '🏫', sit: 'Hur ska Zorbias skolor organiseras?', opts: [
-        { t: 'Samma sorts skola för alla, nära hemmet.', cost: 'Mindre valfrihet för familjer.', fx: { m: 0.5, i: 0.5 } },
-        { t: 'Fritt skolval – familjer väljer.', cost: 'Risk att elever med olika bakgrund delas upp.', fx: { m: -0.5, i: -0.5 } } ] },
+        { t: 'Samma sorts skola för alla, nära hemmet.', cost: 'Familjer kan inte välja en skola som passar barnet bättre.', fx: { m: 0.5, i: 0.5 } },
+        { t: 'Fritt skolval – familjer väljer skola.', cost: 'Elever med olika bakgrund kan hamna i olika skolor.', fx: { m: -0.5, i: -0.5 } } ] },
       { e: '✨', sit: 'Eldflugeljusen som lyser upp städerna gör luften sämre.', opts: [
-        { t: 'Skatt på utsläppen – dyrare, men renare luft.', cost: 'Dyrare ljus, kännbart för dem med lite pengar.', fx: { g: 1, m: 0.3 } },
-        { t: 'Vänta på bättre teknik och håll priserna nere.', cost: 'Sämre luft under tiden.', fx: { g: -1, f: -0.3 } } ] },
+        { t: 'Inför skatt på utsläppen från ljusen.', cost: 'Ljusen blir dyrare, vilket drabbar hushåll med lite pengar mest.', fx: { g: 1, m: 0.3 } },
+        { t: 'Vänta på bättre teknik och håll priserna nere.', cost: 'Luften förblir sämre i flera år.', fx: { g: -1, f: -0.3 } } ] },
     ],
     // Idétraditioner i förenklad form – var och en beskriven i sina egna, starkaste ord.
     // p: typisk väg genom labyrinten (0/1 = alternativ per avvägning). Resultat = flest gemensamma val.

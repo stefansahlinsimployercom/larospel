@@ -2,10 +2,10 @@
 // Val sparas i localStorage så att de finns kvar när man går tillbaka.
 (() => {
   const AREAS = [
-    ['sprak', '🗣️ Språk', ['sprak', 'grammatik', 'grannsprak', 'meningar', 'lanord', 'falskavanner']],
-    ['natur', '🔬 Natur och vetenskap', ['zoologi', 'biologi', 'kroppen', 'kemi', 'celler', 'fysik', 'mekanik', 'hurvetvi', 'flygplan', 'meteorologi', 'natur-knep', 'natur-rekord', 'kropp-hl', 'psykologi', 'halsa', 'genetik', 'ekologi']],
-    ['matte', '🧮 Matte och logik', ['matte', 'algolab', 'statistik', 'vardagsmatte', 'spelteori', 'algoritmer', 'felsokning', 'uppskatta', 'hogrelagre', 'minne']],
-    ['samhalle', '🌍 Historia, samhälle och geografi', ['ekonomitid', 'privatekonomi', 'juridik', 'historia-hl', 'historia', 'ogonblick', 'vadvisste', 'histsort', 'samhalle', 'ekonomi', 'geografi', 'vapen', 'konturer', 'bluff', 'landnamn', 'storstader', 'koordinater', 'koordinater-platser', 'svenskkanon', 'svenskpolitik', 'jordklotet']],
+    ['sprak', '🗣️ Språk', ['sprak', 'sprakskillnader', 'grammatik', 'grannsprak', 'meningar', 'lanord', 'falskavanner']],
+    ['natur', '🔬 Natur och vetenskap', ['fylab', 'zoologi', 'biologi', 'kroppen', 'kemi', 'celler', 'fysik', 'mekanik', 'hurvetvi', 'flygplan', 'meteorologi', 'natur-knep', 'natur-rekord', 'kropp-hl', 'psykologi', 'halsa', 'genetik', 'ekologi']],
+    ['matte', '🧮 Matte och logik', ['matte', 'geometri', 'algolab', 'statistik', 'vardagsmatte', 'spelteori', 'algoritmer', 'felsokning', 'uppskatta', 'hogrelagre', 'minne']],
+    ['samhalle', '🌍 Historia, samhälle och geografi', ['varldsorg', 'ekonomitid', 'privatekonomi', 'juridik', 'historia-hl', 'historia', 'ogonblick', 'vadvisste', 'histsort', 'samhalle', 'ekonomi', 'geografi', 'vapen', 'konturer', 'bluff', 'landnamn', 'storstader', 'koordinater', 'koordinater-platser', 'svenskkanon', 'svenskpolitik', 'jordklotet']],
     ['astro', '🔭 Astronomi', ['astronomi', 'stjarnliv', 'rymdskala', 'rymduppskatta']],
     ['vardag', '🛠️ Vardag, teknik och skapande', ['fulknep', 'matlagning', 'bygg', 'kedjor', 'rita']],
     ['teknik', '⚡ Elektronik och teknik', ['elektronik', 'elab', 'hurfunkar', 'energi', 'datorerai', 'webb']],
@@ -21,7 +21,8 @@
     elab: 'elektronik', webb: 'datorerai', algolab: 'algoritmer', statistik: 'matte',
     religioner: 'kultur', filosofi: 'kultur', mytologi: 'kultur', seder: 'kultur', 'kultur-hl': 'kultur',
     privatekonomi: 'ekonomi', ekonomitid: 'ekonomi', 'historia-hl': 'historia', vadvisste: 'historia', juridik: 'samhalle',
-    lanord: 'sprak', falskavanner: 'sprak' };
+    lanord: 'sprak', falskavanner: 'sprak',
+    geometri: 'matte', fylab: 'fysik', varldsorg: 'geografi', sprakskillnader: 'sprak' };
   window.TRACK_PARENT = PARENT;
   window.TRACK_AREAS = AREAS;
   const T = id => (window.TRACKS || []).find(x => x.id === id);
