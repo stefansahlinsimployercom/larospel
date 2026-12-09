@@ -3,11 +3,11 @@
 (() => {
   const AREAS = [
     ['sprak', '🗣️ Språk', ['sprak', 'grammatik', 'grannsprak', 'meningar', 'lanord', 'falskavanner']],
-    ['natur', '🔬 Natur och vetenskap', ['zoologi', 'biologi', 'kroppen', 'kemi', 'celler', 'fysik', 'mekanik', 'hurvetvi', 'flygplan', 'meteorologi', 'natur-knep', 'natur-rekord', 'kropp-hl', 'psykologi']],
-    ['matte', '🧮 Matte och logik', ['matte', 'vardagsmatte', 'spelteori', 'algoritmer', 'felsokning', 'uppskatta', 'hogrelagre', 'minne']],
-    ['samhalle', '🌍 Historia, samhälle och geografi', ['ekonomitid', 'historia-hl', 'historia', 'ogonblick', 'vadvisste', 'histsort', 'samhalle', 'ekonomi', 'geografi', 'vapen', 'konturer', 'bluff', 'landnamn', 'storstader', 'koordinater', 'koordinater-platser', 'svenskkanon', 'svenskpolitik', 'jordklotet']],
+    ['natur', '🔬 Natur och vetenskap', ['zoologi', 'biologi', 'kroppen', 'kemi', 'celler', 'fysik', 'mekanik', 'hurvetvi', 'flygplan', 'meteorologi', 'natur-knep', 'natur-rekord', 'kropp-hl', 'psykologi', 'halsa']],
+    ['matte', '🧮 Matte och logik', ['matte', 'statistik', 'vardagsmatte', 'spelteori', 'algoritmer', 'felsokning', 'uppskatta', 'hogrelagre', 'minne']],
+    ['samhalle', '🌍 Historia, samhälle och geografi', ['ekonomitid', 'privatekonomi', 'juridik', 'historia-hl', 'historia', 'ogonblick', 'vadvisste', 'histsort', 'samhalle', 'ekonomi', 'geografi', 'vapen', 'konturer', 'bluff', 'landnamn', 'storstader', 'koordinater', 'koordinater-platser', 'svenskkanon', 'svenskpolitik', 'jordklotet']],
     ['astro', '🔭 Astronomi', ['astronomi', 'stjarnliv', 'rymdskala', 'rymduppskatta']],
-    ['vardag', '🛠️ Vardag, teknik och skapande', ['fulknep', 'hurfunkar', 'energi', 'matlagning', 'bygg', 'kedjor', 'webb', 'rita']],
+    ['vardag', '🛠️ Vardag, teknik och skapande', ['fulknep', 'hurfunkar', 'datorerai', 'energi', 'matlagning', 'bygg', 'kedjor', 'webb', 'rita']],
     ['kultur', '🎭 Kultur', ['seder', 'religioner', 'filosofi', 'kultur-hl', 'kultur', 'kulturtid', 'berattelser', 'bilder', 'mytologi']],
     ['ovrigt', '🥂 Övrigt', ['skamt', 'smalltalk', 'promptlab', 'nivamatare']],
   ];
