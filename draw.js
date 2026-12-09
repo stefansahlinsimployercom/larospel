@@ -44,8 +44,11 @@ function showDrawTrack(track) {
     <p class="legend">Nästan allt man ritar är byggt av enkla former – cirklar, ovaler, linjer och trianglar – på rätt ställen och i rätt proportioner. Då behöver du inte se bilden framför dig: du följer reglerna. Börja med att rita över mallen, sedan med bara hjälppunkter och till sist fritt.</p>
     <div class="quizzes"></div>`;
   app.querySelector('.back').onclick = showHome;
+  let lastCat = null;
   track.templates.forEach(t => {
     const b = best[t.id] || {};
+    const cat = t.cat || 'Grunderna';
+    if (cat !== lastCat && track.templates.some(x => x.cat)) { lastCat = cat; app.querySelector('.quizzes').insertAdjacentHTML('beforeend', `<h3 style="grid-column:1/-1;margin:10px 0 0">${esc(cat)}</h3>`); }
     app.querySelector('.quizzes').appendChild(card(`<strong>${t.icon} ${t.name}</strong><small>${Object.keys(DRAW_MODES).map((m, i) => `${i + 1}: ${b[m] != null ? b[m] + ' %' : '–'}`).join(' · ')}</small>`,
       () => playDraw(track, t, b.spara >= 70 ? (b.punkter >= 70 ? 'fritt' : 'punkter') : 'spara', () => showDrawTrack(track))));
   });
