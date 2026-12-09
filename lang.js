@@ -53,7 +53,8 @@ function wireCyrKeyboard(root, input) {
 function playTiles(quiz, onBack, onFlip) {
   stopTimer();
   const found = new Set(), missedOnce = new Set();
-  const QT = speedTime(quiz.time);   // ⏩ speltempo
+  const INF = gameInfinite();   // ♾️ ingen tidsgräns
+  const QT = INF ? 0 : speedTime(quiz.time);   // ⏩ speltempo
   let timeLeft = QT, selected = null, started = false;
   const showPin = () => Store.getSetting('zhPinyin') !== false;
   // Brickor: rätt tecken (första alternativet) + några lockande tecken från andra ord
@@ -69,7 +70,7 @@ function playTiles(quiz, onBack, onFlip) {
     <p>Dra rätt tecken till varje ord – eller klicka på ett tecken och sedan på ordet. Några tecken hör inte hit!</p>
     <div class="bar">
       <span class="stat" id="score">0/${quiz.items.length}</span>
-      <span class="stat" id="clock">${fmt(timeLeft)}</span>
+      <span class="stat" id="clock">${INF ? '♾️ 0:00' : fmt(timeLeft)}</span>
       <label class="check"><input type="checkbox" id="pin" ${showPin() ? 'checked' : ''}> Visa pinyin (uttal)</label>
       ${quiz.rebuild ? `<label class="check qonly"><input type="checkbox" id="qonly" ${quiz.only ? 'checked' : ''}> Bara ord jag inte kan</label>` : ''}
       ${onFlip ? '<button class="btn secondary" id="flip" title="Vänd håll">⇄ Vänd</button>' : ''}
@@ -121,7 +122,7 @@ function playTiles(quiz, onBack, onFlip) {
     if (flipBtn) flipBtn.remove();
     startBtn.textContent = 'Ge upp'; startBtn.className = 'btn secondary';
     startBtn.onclick = () => finish(false);
-    timerId = setInterval(() => { timeLeft--; app.querySelector('#clock').textContent = fmt(timeLeft); if (timeLeft <= 0) finish(false); }, 1000);
+    timerId = setInterval(() => { timeLeft--; if (INF) { app.querySelector('#clock').textContent = '♾️ ' + fmt(-timeLeft); return; } app.querySelector('#clock').textContent = fmt(timeLeft); if (timeLeft <= 0) finish(false); }, 1000);
   }
   function finish(all) {
     stopTimer(); started = false;

@@ -1154,3 +1154,5 @@ table.mtx td { border: 0 !important; padding: .1em .45em; text-align: center; mi
 .htformats { margin: .6rem 0; padding: .6rem .8rem; background: rgba(255,255,255,.85); border-radius: 12px; }
 .htformats .htfrow { display: flex; flex-wrap: wrap; gap: .4rem .7rem; align-items: baseline; padding: .25rem 0; border-top: 1px solid rgba(0,0,0,.08); }
 .htformats .muted { opacity: .65; }
+
+#speedsel.inf { background: #fff3c4; font-weight: 700; }

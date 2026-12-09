@@ -1,7 +1,7 @@
 // 🎤 Talläge för ordquizen: säg orden högt i stället för att skriva. Bygger på webbläsarens taligenkänning
 // (Web Speech API – finns i Chrome, Edge och Safari; inte i Firefox). Ljudet tolkas av webbläsaren/dess tjänst,
 // Lärospel sparar inget. Knappen 🎤 Prata visas bara där det stöds.
-const TALK_LANG = { sv: 'sv-SE', en: 'en-US', pt: 'pt-PT', es: 'es-ES', de: 'de-DE', fr: 'fr-FR', it: 'it-IT', ru: 'ru-RU', zh: 'zh-CN', da: 'da-DK', nb: 'nb-NO', no: 'nb-NO', nl: 'nl-NL', pl: 'pl-PL' };
+const TALK_LANG = { sv: 'sv-SE', en: 'en-US', pt: 'pt-PT', es: 'es-ES', de: 'de-DE', fr: 'fr-FR', it: 'it-IT', ru: 'ru-RU', zh: 'zh-CN', da: 'da-DK', nb: 'nb-NO', no: 'nb-NO', nl: 'nl-NL', pl: 'pl-PL', la: 'it-IT', grc: 'el-GR' };
 const TALK_NAMES = { 'sv-SE': 'svenska', 'en-US': 'engelska', 'pt-PT': 'portugisiska (Portugal)', 'pt-BR': 'portugisiska (Brasilien)', 'es-ES': 'spanska', 'de-DE': 'tyska', 'fr-FR': 'franska', 'it-IT': 'italienska', 'ru-RU': 'ryska', 'zh-CN': 'kinesiska', 'da-DK': 'danska', 'nb-NO': 'norska', 'nl-NL': 'holländska', 'pl-PL': 'polska' };
 const talkName = l => TALK_NAMES[l] || l;
 function talkSupported() { return !!(window.SpeechRecognition || window.webkitSpeechRecognition); }

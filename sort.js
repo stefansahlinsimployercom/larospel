@@ -36,7 +36,7 @@ function sortProgress(track, set) {
 
 // ---------- Ämnessida ----------
 // Lugnt läge: förvalt på pekskärmar (mobil), annars av
-const sortCalm = () => { const v = Store.getSetting('sortCalm'); return v == null ? !!(window.matchMedia && matchMedia('(pointer: coarse)').matches) : v; };
+const sortCalm = () => { if (typeof gameInfinite === 'function' && gameInfinite()) return true; const v = Store.getSetting('sortCalm'); return v == null ? !!(window.matchMedia && matchMedia('(pointer: coarse)').matches) : v; };
 
 // Latinläge (setting latin-<spår>): track.latin = { namn: 'latinskt namn' } eller track.latinFromName (latinet står i parentes i namnet).
 function sortLatinOn(track) { return (track.latin || track.latinFromName) && !!Store.getSetting('latin-' + track.id); }

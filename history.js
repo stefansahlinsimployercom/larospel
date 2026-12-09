@@ -105,7 +105,8 @@ function playYears(track, cat, onlyUnknown, onBack) {
   const title = `${cat.icon} ${cat.name}: Årtal`;
   const found = new Set();
   const total = items.length;
-  const time = speedTime(Math.max(30, total * 10));   // ⏩ speltempo
+  const INF = gameInfinite();   // ♾️ ingen tidsgräns
+  const time = INF ? 0 : speedTime(Math.max(30, total * 10));   // ⏩ speltempo
   let timeLeft = time;
 
   app.innerHTML = `
@@ -115,7 +116,7 @@ function playYears(track, cat, onlyUnknown, onBack) {
        Före Kristus: skriv t.ex. <em>753 f.Kr.</em> eller <em>-753</em>.</p>
     <div class="bar">
       <span class="stat" id="score">0/${total}</span>
-      <span class="stat" id="clock">${fmt(timeLeft)}</span>
+      <span class="stat" id="clock">${INF ? '♾️ 0:00' : fmt(timeLeft)}</span>
       <button class="btn" id="start">Starta</button>
     </div>
     <div id="result"></div>
@@ -147,6 +148,7 @@ function playYears(track, cat, onlyUnknown, onBack) {
     startBtn.onclick = () => finish(false);
     timerId = setInterval(() => {
       timeLeft--;
+      if (INF) { app.querySelector('#clock').textContent = '♾️ ' + fmt(-timeLeft); return; }
       app.querySelector('#clock').textContent = fmt(timeLeft);
       if (timeLeft <= 0) finish(false);
     }, 1000);

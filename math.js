@@ -763,7 +763,8 @@ function playStory(track, node, onBack) {
 // ---------- Snabbräkning ----------
 function playQuick(track, node, onBack) {
   stopTimer();
-  const TIME = speedTime(60);   // ⏩ speltempo
+  const INF = gameInfinite();   // ♾️ ingen tidsgräns
+  const TIME = INF ? 0 : speedTime(60);   // ⏩ speltempo
   let timeLeft = TIME, right = 0, wrong = 0, task = null, justDone = false;
   const log = [];
   const qText = t => (t.eq ? eqStr({ L: side(t.eq.L), R: side(t.eq.R) }) : t.text);
@@ -771,10 +772,10 @@ function playQuick(track, node, onBack) {
   app.innerHTML = `
     <button class="back">← Trädet</button>
     <h2>⚡ ${esc(node.name)}</h2>
-    <p>${esc(node.desc)} Så många du hinner på ${TIME} sekunder. Rätt svar godkänns direkt, Enter hoppar över (räknas som fel).</p>
+    <p>${esc(node.desc)} ${INF ? 'Ingen tidsgräns – öva i din takt och tryck Avsluta när du vill.' : `Så många du hinner på ${TIME} sekunder.`} Rätt svar godkänns direkt, Enter hoppar över (räknas som fel).</p>
     <div class="bar">
       <span class="stat" id="score">0 rätt</span>
-      <span class="stat" id="clock">${fmt(TIME)}</span>
+      <span class="stat" id="clock">${INF ? '♾️ 0:00' : fmt(TIME)}</span>
       <span class="stat small" id="streak">${streakHtml(node)}</span>
       <button class="btn" id="start">Starta</button>
     </div>
@@ -822,6 +823,7 @@ function playQuick(track, node, onBack) {
     startBtn.onclick = finish;
     timerId = setInterval(() => {
       timeLeft--;
+      if (INF) { app.querySelector('#clock').textContent = '♾️ ' + fmt(-timeLeft); return; }
       app.querySelector('#clock').textContent = fmt(timeLeft);
       if (timeLeft <= 0) finish();
     }, 1000);

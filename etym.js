@@ -2,8 +2,8 @@
 // Inget följer med spelet – bara ordet skickas till Wiktionary (ingen persondata). Saknas etymologi visas en länk.
 // ⓘ-rutans html innehåller <div class="etym" data-w='[["sv","hus"],["es","casa"]]'> (se buildVocabQuiz i game.js).
 
-const ETYM_LANG = { da: 'Danish', nb: 'Norwegian Bokmål', sv: 'Swedish', en: 'English', es: 'Spanish', pt: 'Portuguese', ru: 'Russian', zh: 'Chinese', de: 'German', fr: 'French', it: 'Italian', nl: 'Dutch', pl: 'Polish' };
-const ETYM_SV = { da: 'danska', nb: 'norska', sv: 'svenska', en: 'engelska', es: 'spanska', pt: 'portugisiska', ru: 'ryska', zh: 'kinesiska', de: 'tyska', fr: 'franska', it: 'italienska', nl: 'holländska', pl: 'polska' };
+const ETYM_LANG = { da: 'Danish', nb: 'Norwegian Bokmål', sv: 'Swedish', en: 'English', es: 'Spanish', pt: 'Portuguese', ru: 'Russian', zh: 'Chinese', de: 'German', fr: 'French', it: 'Italian', nl: 'Dutch', pl: 'Polish', la: 'Latin', grc: 'Ancient Greek' };
+const ETYM_SV = { da: 'danska', nb: 'norska', sv: 'svenska', en: 'engelska', es: 'spanska', pt: 'portugisiska', ru: 'ryska', zh: 'kinesiska', de: 'tyska', fr: 'franska', it: 'italienska', nl: 'holländska', pl: 'polska', la: 'latin', grc: 'grekiska' };
 const etymCache = new Map();
 
 // Språkkoder som ofta förekommer i etymologier → namn (engelska, som Wiktionary)

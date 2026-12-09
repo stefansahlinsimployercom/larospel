@@ -380,6 +380,7 @@ function buildVocabQuiz(track, cat, from, to, onlyUnknown) {
     items: words.map(w => ({ q: dispWord(from, alts(w[from])[0]), a: answersFor(to, w[to]), show: dispWord(to, alts(w[to])[0]),
       tile: alts(w[to])[0], key: wordKey(track, cat, w),
       info: Object.entries(L).filter(([c]) => w[c]).map(([c, n]) => `<p><strong>${n}:</strong> ${esc(alts(w[c]).map(x => dispWord(c, x)).join(' / '))}</p>`).join('')
+        + (w.ex ? `<p><strong>💡 Används i:</strong> ${esc(w.ex)}</p>` : '')
         + `<div class="etym" data-w="${esc(JSON.stringify([from, to].map(c => [c, alts(w[c])[0].split('|')[0]])))}"></div>` })),
     tiles: to === 'zh', cyr: to === 'ru',
   };
@@ -504,7 +505,7 @@ function playQuiz(quiz, onBack, onFlip) {
   wireQuizFilter(quiz, onBack, onFlip, startBtn);
   if (flipBtn) flipBtn.onclick = () => startVocab(onFlip(), onBack, onFlip);
   if (quiz.cyr) wireCyrKeyboard(app, input);
-  app.querySelector('#qinf').onchange = e => { Store.setSetting('infinite', e.target.checked); if (startBtn.textContent === 'Starta') playQuiz(quiz, onBack, onFlip); };
+  app.querySelector('#qinf').onchange = e => { Store.setSetting('infinite', e.target.checked); if (window.paintSpeed) paintSpeed(); if (startBtn.textContent === 'Starta') playQuiz(quiz, onBack, onFlip); };
   let talk = null;
   const talkBtn = app.querySelector('#qtalk');
   if (talkBtn) talkBtn.onclick = () => {

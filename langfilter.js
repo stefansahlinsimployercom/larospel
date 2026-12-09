@@ -1,7 +1,7 @@
 // Språkfilter i Språk och Grammatik: välj vilka språk som ska synas. Svenska är alltid med; engelska är förvalt.
 // Valet sparas i webbläsaren (gäller alla spelare här) – "Återställ" går tillbaka till svenska + engelska, "Alla" visar allt.
 const LF_KEY = 'larospel-langfilter', LF_DEFAULT = ['sv', 'en'];
-const LF_NAMES = { sv: 'Svenska', en: 'Engelska', es: 'Spanska', pt: 'Portugisiska', de: 'Tyska', fr: 'Franska', it: 'Italienska', ru: 'Ryska', zh: 'Kinesiska', nl: 'Holländska', pl: 'Polska' };
+const LF_NAMES = { sv: 'Svenska', en: 'Engelska', es: 'Spanska', pt: 'Portugisiska', de: 'Tyska', fr: 'Franska', it: 'Italienska', ru: 'Ryska', zh: 'Kinesiska', nl: 'Holländska', pl: 'Polska', la: 'Latin', grc: 'Vetenskapsgrekiska' };
 function lfGet() { try { const a = JSON.parse(localStorage.getItem(LF_KEY)); if (Array.isArray(a) && a.length) return [...new Set(['sv', ...a])]; } catch {} return LF_DEFAULT.slice(); }
 function lfSet(a) { try { localStorage.setItem(LF_KEY, JSON.stringify([...new Set(['sv', ...a])])); } catch {} }
 // Chipsrad. codes = språken som finns på sidan; rerender() ritar om sidan när valet ändras.
