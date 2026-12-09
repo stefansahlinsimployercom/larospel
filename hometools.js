@@ -9,7 +9,7 @@
     ['astro', '🔭 Astronomi', ['astronomi', 'stjarnliv', 'rymdskala', 'rymduppskatta']],
     ['vardag', '🛠️ Vardag, teknik och skapande', ['fulknep', 'matlagning', 'bygg', 'kedjor', 'webb', 'rita']],
     ['kultur', '🎭 Kultur', ['kultur', 'kulturtid', 'berattelser', 'bilder', 'mytologi']],
-    ['ovrigt', '🥂 Övrigt', ['skamt', 'smalltalk']],
+    ['ovrigt', '🥂 Övrigt', ['skamt', 'smalltalk', 'promptlab', 'nivamatare']],
   ];
   // Underämnen: barn → huvudämne. I läget "Grupperat" visas bara huvudämnena, med underämnena listade på kortet.
   const PARENT = { grammatik: 'sprak', grannsprak: 'sprak', meningar: 'sprak', kroppen: 'biologi', celler: 'biologi', zoologi: 'biologi',
