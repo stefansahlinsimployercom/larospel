@@ -650,7 +650,8 @@ body.admin header { box-shadow: inset 0 -4px 0 #ffd84d; }
 
 /* Bakgrunder per sida (scenes.js) */
 #scene { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
-#scene svg { width: 100%; height: 100%; display: block; opacity: .72; filter: saturate(1.35); }
+#scene { will-change: transform; transform: translateZ(0); contain: strict; }
+#scene svg { width: 100%; height: 100%; display: block; opacity: .8; }
 body.has-scene { background: #f4f5f7; }
 body.has-scene main h2, body.has-scene main .legend, body.has-scene main > p { text-shadow: 0 0 6px #fff, 0 0 12px #fff; }
 .sc-spin { animation: sc-spin 60s linear infinite; }
@@ -892,8 +893,8 @@ button.chip:hover { background: #dfe4ec; }
 .pausecard { background: #fff; border-radius: 14px; padding: 26px 30px; text-align: center; box-shadow: 0 6px 24px rgba(0,0,0,.12); max-width: 340px; }
 .pausebig { font-size: 3rem; line-height: 1; margin-bottom: 6px; }
 /* Lugn bakgrund bakom frågorna på spelsidor */
-#scene svg { transition: opacity .4s, filter .4s; }
-body.playing #scene svg { opacity: .1; filter: saturate(.3); }
+#scene svg { transition: opacity .4s; }
+body.playing #scene svg { opacity: .1; }
 body.playing main h2, body.playing main .legend, body.playing main > p { text-shadow: none; }
 /* Fulknep m.fl.: definitioner av korgarna */
 .defbox { background: #fff; border: 1px solid #d9dde5; border-radius: 10px; padding: 8px 12px; margin: 6px 0 10px; }
@@ -1171,3 +1172,9 @@ table.mtx td { border: 0 !important; padding: .1em .45em; text-align: center; mi
 .card.hoc.hopicked { outline: 3px solid #e0a030; box-shadow: 0 0 0 4px #e0a03055; }
 .card.hoc.hodrag { opacity: .5; }
 .hopar { margin-top: 4px; color: #667; }
+
+/* ⚡ Scenens animationer pausas medan man scrollar/rör sig (se homeperf.js) */
+body.scene-pause #scene svg * { animation-play-state: paused !important; }
+/* ⌨️ Tydlig fokusmarkering för tangentbordsnavigering */
+.tracks .card:focus-visible, .kmentry:focus-visible, .htchip:focus-visible { outline: 3px solid #2b3a55; outline-offset: 2px; box-shadow: 0 0 0 5px #ffd84d; transform: translateY(-1px); }
+.kmentry:focus-visible { background: #f7f9fd; }
