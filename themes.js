@@ -12,7 +12,7 @@ const Themes = {
   all() { try { const a = JSON.parse(localStorage.getItem(this.KEY)); if (Array.isArray(a)) return a; } catch {} return []; },
   save(a) { try { localStorage.setItem(this.KEY, JSON.stringify(a)); } catch {} },
 };
-const lookSettings = () => ({ all: null, motion: true, ...(Profiles.active() ? Store.getSetting('look') || {} : {}) });
+const lookSettings = () => ({ all: null, motion: false, ...(Profiles.active() ? Store.getSetting('look') || {} : {}) });
 
 // Kontrollera ett tema (t.ex. från en uppladdad fil): bara kända fält och tillåtna värden – ingen fri text som kod
 function cleanTheme(t) {
@@ -67,7 +67,7 @@ function showLook() {
     <h3>Bakgrund</h3><div class="lookgrid">
       ${opt('', '✨ Automatiskt – varje ämne har sin egen')}${Object.entries(SCENE_NAMES).map(([k, n]) => opt(k, n)).join('')}
       ${mine.map(t => opt('custom:' + t.id, `🎨 ${esc(t.name)}`)).join('')}${opt('none', '⬜ Ingen bakgrund')}</div>
-    <label class="check lookmotion"><input type="checkbox" id="lmotion" ${L.motion ? 'checked' : ''}> Rörelse i bakgrunden (blinkande stjärnor, svävande saker …)</label>
+    <label class="check lookmotion"><input type="checkbox" id="lmotion" ${L.motion ? 'checked' : ''}> Rörelse i bakgrunden (blinkande stjärnor, svävande saker … – tar CPU, av som standard)</label>
     <p class="small">Har du valt "minska rörelse" i din dator står allt still oavsett.</p>
     <h3>Skapa eget tema</h3>
     <form class="cform themeform" id="tform">
