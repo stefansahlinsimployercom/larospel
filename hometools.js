@@ -16,7 +16,12 @@
   const PARENT = { grammatik: 'sprak', grannsprak: 'sprak', meningar: 'sprak', kroppen: 'biologi', celler: 'biologi', zoologi: 'biologi',
     bygg: 'ekonomi', kedjor: 'ekonomi', vardagsmatte: 'matte', konturer: 'geografi', mekanik: 'fysik', flygplan: 'fysik',
     kulturtid: 'kultur', berattelser: 'kultur', bilder: 'kultur',
-    ogonblick: 'historia', histsort: 'historia', vapen: 'geografi', landnamn: 'geografi', storstader: 'geografi', koordinater: 'geografi', 'koordinater-platser': 'geografi', svenskkanon: 'samhalle', svenskpolitik: 'historia', jordklotet: 'geografi', stjarnliv: 'astronomi', rymdskala: 'astronomi', rymduppskatta: 'astronomi' };
+    ogonblick: 'historia', histsort: 'historia', vapen: 'geografi', landnamn: 'geografi', storstader: 'geografi', koordinater: 'geografi', 'koordinater-platser': 'geografi', svenskkanon: 'samhalle', svenskpolitik: 'historia', jordklotet: 'geografi', stjarnliv: 'astronomi', rymdskala: 'astronomi', rymduppskatta: 'astronomi',
+    genetik: 'biologi', ekologi: 'biologi', halsa: 'biologi', 'kropp-hl': 'biologi', meteorologi: 'fysik',
+    elab: 'elektronik', webb: 'datorerai', algolab: 'algoritmer', statistik: 'matte',
+    religioner: 'kultur', filosofi: 'kultur', mytologi: 'kultur', seder: 'kultur', 'kultur-hl': 'kultur',
+    privatekonomi: 'ekonomi', ekonomitid: 'ekonomi', 'historia-hl': 'historia', vadvisste: 'historia', juridik: 'samhalle',
+    lanord: 'sprak', falskavanner: 'sprak' };
   window.TRACK_PARENT = PARENT;
   window.TRACK_AREAS = AREAS;
   const T = id => (window.TRACKS || []).find(x => x.id === id);
@@ -71,6 +76,7 @@
     main.insertAdjacentHTML('afterend', '<div id="htpager" class="htpager"></div>');
     const q = app.querySelector('#htq'), so = app.querySelector('#htsort');
     so.value = get('sort', 'std');
+    try { if (localStorage.getItem('home-group') === null) localStorage.setItem('home-group', '1'); } catch {}
     const gr = app.querySelector('#htgroup'); gr.value = get('group', '');
     // Underämnes-rad på huvudämnenas kort (visas i grupperat läge)
     cards.forEach(c => {

@@ -45,8 +45,8 @@
     { t: 'Bygg nytt i den gamla stadens stil och låt kommunerna avgöra var det får byggas.', cost: 'Byggandet går långsamt och kan bli dyrare.', fx: { f: -0.7, m: 0.1, i: 0.3 },
       best: ['Staten kan garantera bostäder åt alla med rimliga hyror.', 'Mer fritt byggande ger fler hem – låt marknaden lösa det.', 'Städer är sammanhang som tagit generationer att bygga – bevara deras karaktär.'] },
   ];
-  if (M.forks.length === 10 && !M.forks[0].opts[2]) M.forks.forEach((f, k) => {
-    const T = THIRD[k]; f.opts.forEach((o, i) => { o.best = T.best[i]; });
+  if (!M.forks[0].opts[2]) M.forks.forEach((f, k) => {
+    const T = THIRD[k]; if (!T) return; f.opts.forEach((o, i) => { o.best = T.best[i]; });
     f.opts.push({ t: T.t, cost: T.cost, fx: T.fx, best: T.best[2] });
   });
   M.ideas.forEach(id => { if (id.n === 'Konservatism' && id.p.length === 10) id.p = '2222222222'; });
