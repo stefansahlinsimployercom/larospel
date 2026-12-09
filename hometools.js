@@ -2,13 +2,13 @@
 // Val sparas i localStorage så att de finns kvar när man går tillbaka.
 (() => {
   const AREAS = [
-    ['sprak', '🗣️ Språk', ['sprak', 'grammatik', 'grannsprak', 'meningar']],
-    ['natur', '🔬 Natur och vetenskap', ['zoologi', 'biologi', 'kroppen', 'kemi', 'celler', 'fysik', 'mekanik', 'hurvetvi', 'flygplan', 'meteorologi']],
+    ['sprak', '🗣️ Språk', ['sprak', 'grammatik', 'grannsprak', 'meningar', 'lanord', 'falskavanner']],
+    ['natur', '🔬 Natur och vetenskap', ['zoologi', 'biologi', 'kroppen', 'kemi', 'celler', 'fysik', 'mekanik', 'hurvetvi', 'flygplan', 'meteorologi', 'natur-knep', 'natur-rekord']],
     ['matte', '🧮 Matte och logik', ['matte', 'vardagsmatte', 'spelteori', 'algoritmer', 'felsokning', 'uppskatta', 'hogrelagre', 'minne']],
-    ['samhalle', '🌍 Historia, samhälle och geografi', ['historia', 'ogonblick', 'vadvisste', 'histsort', 'samhalle', 'ekonomi', 'geografi', 'vapen', 'konturer', 'bluff', 'landnamn', 'storstader', 'koordinater', 'koordinater-platser', 'svenskkanon', 'svenskpolitik', 'jordklotet']],
+    ['samhalle', '🌍 Historia, samhälle och geografi', ['ekonomitid', 'historia', 'ogonblick', 'vadvisste', 'histsort', 'samhalle', 'ekonomi', 'geografi', 'vapen', 'konturer', 'bluff', 'landnamn', 'storstader', 'koordinater', 'koordinater-platser', 'svenskkanon', 'svenskpolitik', 'jordklotet']],
     ['astro', '🔭 Astronomi', ['astronomi', 'stjarnliv', 'rymdskala', 'rymduppskatta']],
     ['vardag', '🛠️ Vardag, teknik och skapande', ['fulknep', 'matlagning', 'bygg', 'kedjor', 'webb', 'rita']],
-    ['kultur', '🎭 Kultur', ['kultur', 'kulturtid', 'berattelser', 'bilder', 'mytologi']],
+    ['kultur', '🎭 Kultur', ['seder', 'kultur', 'kulturtid', 'berattelser', 'bilder', 'mytologi']],
     ['ovrigt', '🥂 Övrigt', ['skamt', 'smalltalk', 'promptlab', 'nivamatare']],
   ];
   // Underämnen: barn → huvudämne. I läget "Grupperat" visas bara huvudämnena, med underämnena listade på kortet.
@@ -35,6 +35,21 @@
 
   function enhance() {
     const main = app.querySelector('.tracks'); if (!main || app.querySelector('#hometools')) return;
+    // 🧰 Metaämnen (verktyg som mäter eller använder din kunskap) ligger för sig, som Min kunskapskarta
+    const META = ['promptlab', 'nivamatare'];
+    if (!app.querySelector('#kmmeta')) {
+      const mc = META.map(id => app.querySelector('.tracks .card[data-tid="' + id + '"]')).filter(Boolean);
+      if (mc.length) {
+        const row = document.createElement('div'); row.id = 'kmmeta'; row.className = 'kmmeta';
+        mc.forEach(c => {
+          const t = T(c.dataset.tid), b = document.createElement('div'); b.className = 'kmentry kmmini'; b.setAttribute('role', 'button'); b.tabIndex = 0;
+          b.innerHTML = '<div class="kmicon">' + t.icon + '</div><div><strong>' + esc(t.name) + '</strong><br><span class="small">' + esc(t.home || '') + '</span></div>';
+          b.onclick = () => showTrack(t); b.onkeydown = e => { if (e.key === 'Enter') showTrack(t); };
+          row.appendChild(b); c.remove();
+        });
+        const km = app.querySelector('#kmentry'); (km || main).insertAdjacentElement(km ? 'afterend' : 'beforebegin', row);
+      }
+    }
     const cards = [...app.querySelectorAll('.tracks .card[data-tid]')];
     if (cards.length < 8) return;
     const order = new Map(cards.map((c, i) => [c, i]));

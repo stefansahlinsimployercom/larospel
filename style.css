@@ -1156,3 +1156,18 @@ table.mtx td { border: 0 !important; padding: .1em .45em; text-align: center; mi
 .htformats .muted { opacity: .65; }
 
 #speedsel.inf { background: #fff3c4; font-weight: 700; }
+
+/* 🧰 Metaämnen (Promptlabbet, Nivåmätaren) – egen rad under Min kunskapskarta */
+.kmmeta { display: flex; gap: 10px; flex-wrap: wrap; margin: 8px 0 14px; }
+.kmmeta .kmentry { flex: 1 1 240px; margin: 0; }
+.kmicon { font-size: 2rem; width: 52px; text-align: center; }
+
+/* 🔀 Ordna ämnen */
+.hozone { border: 2px dashed #8a8f98; border-radius: 12px; padding: 10px 14px; margin: 8px 0; background: #fff8; text-align: center; }
+.hozone.over { background: #fff3c4; border-color: #e0a030; }
+.hozone .hobtns { display: inline-flex; gap: 6px; margin-left: 10px; }
+.card.hoc { cursor: grab; outline: 2px dashed #0003; outline-offset: -2px; }
+.card.hoc.hoover { outline: 3px solid #3bb273; background-color: #eafaf1; }
+.card.hoc.hopicked { outline: 3px solid #e0a030; box-shadow: 0 0 0 4px #e0a03055; }
+.card.hoc.hodrag { opacity: .5; }
+.hopar { margin-top: 4px; color: #667; }
