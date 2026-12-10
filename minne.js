@@ -33,7 +33,7 @@
     app.innerHTML = `<button class="back">← Alla ämnen</button><h2>${track.icon} ${track.name}</h2>
       <p class="legend">Träna korttidsminnet och sifferminnet. Korttidsminnet rymmer bara runt sju saker – men med knep (dela upp i grupper, gör bilder, berättelser) går det att klara mycket mer.</p><div class="quizzes"></div>`;
     app.querySelector('.back').onclick = showHome;
-    GAMES.forEach(g => app.querySelector('.quizzes').appendChild(card(`<strong>${g.icon} ${g.name}</strong><small>${g.desc}</small><small>🏆 Ditt rekord: ${g.id === 'par' ? `4×4: ${best('par4') || '–'}, 6×4: ${best('par6') || '–'} drag` : `${best(g.id)} ${g.unit}`}</small>`, () => play(track, g))));
+    GAMES.forEach(g => app.querySelector('.quizzes').appendChild(card(`<strong>${g.icon} ${g.name}</strong><small>${g.desc}</small><small>🏆 Ditt rekord: ${g.bestTxt ? g.bestTxt() : g.id === 'par' ? `4×4: ${best('par4') || '–'}, 6×4: ${best('par6') || '–'} drag` : `${best(g.id)} ${g.unit}`}</small>`, () => play(track, g))));
     const info = document.createElement('div'); info.className = 'rnote mtech';
     info.innerHTML = `<strong>🧠 Minnestekniker</strong><ul>
       <li><strong>Minnespalats:</strong> tänk dig en välkänd rutt, till exempel hemma från ytterdörren till köket. Placera varje sak du vill minnas på en plats längs rutten, så hittar du dem genom att gå rutten i tankarna.</li>
@@ -42,10 +42,11 @@
       <li><strong>Chunking:</strong> dela långa rader i grupper om tre eller fyra, som ett telefonnummer. Sju grupper är lättare än tjugoett siffror.</li>
       <li><strong>Repetition med intervall:</strong> repetera efter en timme, en dag, en vecka och en månad. Det är bättre än att plugga allt på en gång.</li></ul>`;
     app.appendChild(info);
+    if (window.MINNE_AFTER) window.MINNE_AFTER(app);
   }
 
   function frame(track, g, inner) {
-    app.innerHTML = `<button class="back">← ${track.name}</button><h2>${g.icon} ${g.name} <small class="lvl">🏆 ${best(g.id)} ${g.unit}</small></h2>${inner}`;
+    app.innerHTML = `<button class="back">← ${track.name}</button><h2>${g.icon} ${g.name} <small class="lvl">🏆 ${g.bestTxt ? g.bestTxt() : best(g.id) + ' ' + g.unit}</small></h2>${inner}`;
     app.querySelector('.back').onclick = () => showMemoryTrack(track);
   }
   function result(track, g, score, extra = '') {
@@ -58,6 +59,7 @@
 
   function play(track, g) {
     stopTimer(); const my = ++token;
+    if (g.play) return g.play(track, g, my);
     if (g.id === 'pi' || g.id === 'e') return playDigits(track, g, g.id === 'pi' ? PI : E, g.id === 'pi' ? '3,' : '2,');
     if (g.id === 'spann') return playSpan(track, g, my);
     if (g.id === 'simon') return playSimon(track, g, my);
@@ -257,6 +259,7 @@
     result(track, g, bestK);
   }
 
+  window.MINNE = { GAMES, best, attempts, save, frame };
   window.showMemoryTrack = showMemoryTrack;
   const orig = window.showTrackPage; if (typeof orig !== 'function') return;
   window.showTrackPage = function (track) { if (track && track.type === 'memory') { stopTimer(); return showMemoryTrack(track); } return orig.apply(this, arguments); };
