@@ -106,7 +106,7 @@ T('historia').categories.forEach(c => {
 });
 
 // ---------- Geografi ----------
-const plNames = places.map(p => p.n), plDup = plNames.filter((x, i) => plNames.indexOf(x) !== i);
+const plNames = T('geografi').categories.filter(c => !c.derived && !c.overlap).flatMap(c => c.places).map(p => p.n), plDup = plNames.filter((x, i) => plNames.indexOf(x) !== i);
 if (plDup.length) err('geografi', `samma plats finns två gånger: ${[...new Set(plDup)].join(', ')}`);
 T('geografi').categories.forEach(c => (c.places || []).forEach(p => {
   if (!(Math.abs(p.lat) <= 90 && Math.abs(p.lon) <= 180)) err(`geografi:${c.id}`, `"${p.n}": ogiltiga koordinater (lat ${p.lat}, lon ${p.lon})`);

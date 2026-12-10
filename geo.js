@@ -103,7 +103,7 @@ function showMapTrack(track) {
 
   function render() {
     app.querySelectorAll('[data-level]').forEach(b => b.classList.toggle('active', b.dataset.level === level));
-    app.querySelector('#levelhelp').textContent = `Du måste klicka inom ${GEO_LEVELS[level].km} km från platsen (stora öknar, floder och skogar räknas som träff var som helst i dem). Varje nivå har sin egen progress.`;
+    app.querySelector('#levelhelp').textContent = `Du måste klicka inom ${GEO_LEVELS[level].km} km från platsen (stora öknar, floder och skogar räknas som träff var som helst i dem; i tätt packade områden som öar är träffradien mindre). Varje nivå har sin egen progress.`;
     const box = app.querySelector('.quizzes');
     box.innerHTML = '';
     track.categories.forEach(cat => {
@@ -120,7 +120,10 @@ function showMapTrack(track) {
 // ---------- Spelet ----------
 function playMap(track, cat, level, onlyUnknown, onBack) {
   stopTimer();
-  const L = GEO_LEVELS[level];
+  // Kategorier med tätt liggande mål (öar) får en mindre träffradie: cat.scale, annars en femtedel för öar
+  const scale = cat.scale || (cat.islands ? 0.2 : 1);
+  const L = { ...GEO_LEVELS[level], km: Math.max(25, Math.round(GEO_LEVELS[level].km * scale)) };
+  const capR = p => (cat.islands ? Math.min(p.r, L.km) : p.r);
   const pk = geoPair(track, level);
   const m = Store.known(pk);
   let places = cat.places;
@@ -218,7 +221,7 @@ function playMap(track, cat, level, onlyUnknown, onBack) {
     if (!shown) { marks.innerHTML = ''; return; }
     const s = vb.w / 360; // skala så markörer ser lika stora ut oavsett zoom
     const { p, glon, glat, ok } = shown;
-    const reach = L.km + p.r, ry = reach / 111, rx = reach / (111 * Math.max(0.2, Math.cos(p.lat * Math.PI / 180)));
+    const reach = L.km + capR(p), ry = reach / 111, rx = reach / (111 * Math.max(0.2, Math.cos(p.lat * Math.PI / 180)));
     marks.innerHTML = `
       <ellipse cx="${gx(p.lon)}" cy="${gy(p.lat)}" rx="${rx}" ry="${ry}" class="zone ${ok ? 'ok' : 'bad'}"/>
       <line x1="${gx(glon)}" y1="${gy(glat)}" x2="${gx(p.lon)}" y2="${gy(p.lat)}" class="gline ${ok ? 'ok' : 'bad'}" stroke-width="${1.2 * s}"/>
@@ -246,7 +249,7 @@ function playMap(track, cat, level, onlyUnknown, onBack) {
     const pt = toMap(e.clientX, e.clientY);
     const glon = pt.x - 180, glat = 90 - pt.y;
     const p = places[i];
-    const km = Math.max(0, haversine(glat, glon, p.lat, p.lon) - p.r);
+    const km = Math.max(0, haversine(glat, glon, p.lat, p.lon) - capR(p));
     const ok = km <= L.km;
     const pts = ok ? Math.round(50 + 50 * (1 - km / L.km)) : 0;
     points += pts;

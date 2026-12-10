@@ -49,6 +49,7 @@ function showEventsTrack(track) {
   app.innerHTML = `
     <button class="back">← Alla ämnen</button>
     <h2>${track.icon} ${track.name}</h2>
+    ${(window.INFO_TRACKS || []).includes(track.id) ? '<p class="legend">📖 <strong>Informationsspår:</strong> här är bredden stor och mycket är nytt. Spela som vanligt, men läs fördjupningen (ⓘ) efter varje svar – det är där du lär dig mest.</p>' : ''}
     <div class="langbar">
       <div class="modes">${Object.entries(EV_MODES).map(([k, n]) => `<button data-mode="${k}">${n}</button>`).join('')}</div>
       <label class="check"><input type="checkbox" id="only" ${Store.getSetting('onlyUnknown') !== false ? 'checked' : ''}> Träna bara det jag inte kan</label>

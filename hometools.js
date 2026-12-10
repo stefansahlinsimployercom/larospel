@@ -4,12 +4,12 @@
   const AREAS = [
     ['sprak', '🗣️ Språk', ['sprak', 'sprakskillnader', 'grammatik', 'grannsprak', 'meningar', 'lanord', 'falskavanner']],
     ['natur', '🔬 Natur och vetenskap', ['fylab', 'zoologi', 'biologi', 'kroppen', 'kemi', 'celler', 'fysik', 'mekanik', 'hurvetvi', 'flygplan', 'meteorologi', 'vaderbilder', 'natur-knep', 'natur-rekord', 'kropp-hl', 'psykologi', 'halsa', 'genetik', 'ekologi']],
-    ['matte', '🧮 Matte och logik', ['matte', 'geometri', 'algolab', 'statistik', 'vardagsmatte', 'spelteori', 'algoritmer', 'felsokning', 'uppskatta', 'hogrelagre', 'minne']],
+    ['matte', '🧮 Matte och logik', ['matte', 'geometri', 'matlab', 'mattemer', 'algolab', 'statistik', 'vardagsmatte', 'spelteori', 'algoritmer', 'felsokning', 'uppskatta', 'hogrelagre', 'minne']],
     ['samhalle', '🌍 Historia, samhälle och geografi', ['varldsorg', 'ekonomitid', 'privatekonomi', 'juridik', 'historia-hl', 'historia', 'landerhist', 'omradehist', 'vetupp', 'ogonblick', 'vadvisste', 'histsort', 'samhalle', 'ekonomi', 'geografi', 'vapen', 'konturer', 'bluff', 'landnamn', 'storstader', 'koordinater', 'koordinater-platser', 'svenskkanon', 'svenskpolitik', 'jordklotet']],
     ['astro', '🔭 Astronomi', ['astronomi', 'stjarnliv', 'rymdskala', 'rymduppskatta']],
     ['vardag', '🛠️ Vardag, teknik och skapande', ['fulknep', 'matlagning', 'bygg', 'kedjor', 'rita']],
     ['teknik', '⚡ Elektronik och teknik', ['elektronik', 'elab', 'hurfunkar', 'energi', 'datorerai', 'webb']],
-    ['kultur', '🎭 Kultur', ['seder', 'religioner', 'filosofi', 'kultur-hl', 'kultur', 'kulturtid', 'berattelser', 'bilder', 'mytologi', 'arketyper', 'filmmyter']],
+    ['kultur', '🎭 Kultur', ['seder', 'religioner', 'filosofi', 'kultur-hl', 'kultur', 'kulturtid', 'berattelser', 'bilder', 'mytologi', 'arketyper', 'filmmyter', 'filosofitid']],
     ['ovrigt', '🥂 Övrigt', ['skamt', 'smalltalk', 'promptlab', 'nivamatare']],
   ];
   // Underämnen: barn → huvudämne. I läget "Grupperat" visas bara huvudämnena, med underämnena listade på kortet.
@@ -23,7 +23,10 @@
     privatekonomi: 'ekonomi', ekonomitid: 'ekonomi', 'historia-hl': 'historia', vadvisste: 'historia', juridik: 'samhalle',
     lanord: 'sprak', falskavanner: 'sprak',
     geometri: 'matte', fylab: 'fysik', varldsorg: 'geografi', sprakskillnader: 'sprak',
-    landerhist: 'historia', omradehist: 'historia', vetupp: 'historia', vaderbilder: 'fysik', arketyper: 'kultur', filmmyter: 'kultur' };
+    landerhist: 'historia', omradehist: 'historia', vetupp: 'historia', vaderbilder: 'fysik', arketyper: 'kultur', filmmyter: 'kultur', matlab: 'matte', mattemer: 'matte', filosofitid: 'filosofi' };
+  // Informationsspår: mer att läsa och lära sig än att gissa – markeras med 📖
+  const INFO = ['omradehist', 'landerhist', 'vetupp', 'filosofitid', 'historia-hl', 'kultur-hl', 'kropp-hl', 'ekonomitid', 'kulturtid', 'svenskpolitik', 'religioner', 'filosofi'];
+  window.INFO_TRACKS = INFO;
   window.TRACK_PARENT = PARENT;
   window.TRACK_AREAS = AREAS;
   const T = id => (window.TRACKS || []).find(x => x.id === id);
@@ -84,10 +87,11 @@
     cards.forEach(c => {
       const ks = kids(c.dataset.tid); if (!ks.length) return;
       const box = document.createElement('div'); box.className = 'htsubs';
-      box.innerHTML = '📂 ' + ks.map(k => `<span class="htsub" role="link" tabindex="0" data-k="${k}">${T(k).icon} ${esc(T(k).name)}</span>`).join(' ');
+      box.innerHTML = '📂 ' + ks.map(k => `<span class="htsub" role="link" tabindex="0" data-k="${k}">${T(k).icon} ${esc(T(k).name)}${INFO.includes(k) ? ' <span title="Informationsspår: mycket att läsa och lära">📖</span>' : ''}</span>`).join(' ');
       box.querySelectorAll('.htsub').forEach(b => b.onclick = e => { e.stopPropagation(); showTrack(T(b.dataset.k)); });
       c.appendChild(box);
     });
+    cards.forEach(c => { if (INFO.includes(c.dataset.tid)) { const s = c.querySelector('strong'); if (s) s.insertAdjacentHTML('beforeend', ' <span title="Informationsspår: mycket att läsa och lära">📖</span>'); } });
     const name = c => (c.querySelector('strong')?.textContent || '').replace(/^\S+\s/, '');
     const t = c => c.dataset.tid;
     function render() {

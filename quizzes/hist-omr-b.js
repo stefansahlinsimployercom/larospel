@@ -123,7 +123,6 @@
       { e: 'De första olympiska spelen lockar åskådare till Olympia', y: -776, more: 'Resenärer från hela den grekiska världen färdades för att se spelen.' },
       { e: 'Romerska elit besöker kurorter och villor vid Neapelbukten', y: 50, more: 'Rika romare reste till kustorter som Baiae för nöje och vila.' },
       { e: 'Pilgrimsresor till Santiago de Compostela blir populära', y: 1100, more: 'Pilgrimsleden Jakobsleden lockade resenärer från hela Europa.' },
-      { e: 'Marco Polo återvänder från Kina', y: 1295, more: 'Hans reseskildringar väckte stort intresse i Europa.' },
       { e: 'Grand Tour blir modet för unga engelska adelsmän', y: 1660, more: 'Resan genom Frankrike och Italien var en del av utbildningen.' },
       { e: 'Thomas Cook organiserar sin första sällskapsresa', y: 1841, more: 'Tågresan i Storbritannien för en nykterhetsmöte brukar ses som början för moderna paketresor.' },
       { e: 'Baedekers reseguider får spridning', y: 1850, more: 'De tyska guideböckerna gjorde det lättare för resenärer att planera sina resor.' },
