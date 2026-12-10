@@ -3,13 +3,13 @@
 (() => {
   const AREAS = [
     ['sprak', '🗣️ Språk', ['sprak', 'sprakskillnader', 'grammatik', 'grannsprak', 'meningar', 'lanord', 'falskavanner']],
-    ['natur', '🔬 Natur och vetenskap', ['fylab', 'zoologi', 'biologi', 'kroppen', 'kemi', 'kememer', 'kemihist', 'celler', 'fysik', 'fysikomr', 'fysiklagar', 'fysikvagor', 'fysiktermo', 'fysikkarn', 'fysikrel', 'kvant', 'kvantlab', 'mekanik', 'hurvetvi', 'flygplan', 'meteorologi', 'vaderbilder', 'natur-knep', 'natur-rekord', 'kropp-hl', 'psykologi', 'halsa', 'genetik', 'ekologi']],
-    ['matte', '🧮 Matte och logik', ['matte', 'geometri', 'matlab', 'mattemer', 'algolab', 'statistik', 'vardagsmatte', 'spelteori', 'algoritmer', 'felsokning', 'uppskatta', 'hogrelagre', 'minne']],
-    ['samhalle', '🌍 Historia, samhälle och geografi', ['varldsorg', 'efterkrig', 'katastrofer', 'ekonomitid', 'privatekonomi', 'juridik', 'historia-hl', 'historia', 'landerhist', 'omradehist', 'vetupp', 'ogonblick', 'vadvisste', 'histsort', 'samhalle', 'ekonomi', 'geografi', 'vapen', 'konturer', 'bluff', 'landnamn', 'storstader', 'koordinater', 'koordinater-platser', 'svenskkanon', 'svenskpolitik', 'jordklotet']],
-    ['astro', '🔭 Astronomi', ['astronomi', 'stjarnliv', 'rymdskala', 'rymduppskatta']],
+    ['natur', '🔬 Natur och vetenskap', ['geologi', 'havet', 'mikrobio', 'fylab', 'zoologi', 'biologi', 'kroppen', 'kemi', 'kememer', 'kemihist', 'celler', 'fysik', 'fysikomr', 'fysiklagar', 'fysikvagor', 'fysiktermo', 'fysikkarn', 'fysikrel', 'kvant', 'kvantlab', 'mekanik', 'hurvetvi', 'flygplan', 'meteorologi', 'vaderbilder', 'natur-knep', 'natur-rekord', 'kropp-hl', 'psykologi', 'halsa', 'genetik', 'ekologi']],
+    ['matte', '🧮 Matte och logik', ['matte', 'mattelogik', 'geometri', 'matlab', 'mattemer', 'algolab', 'statistik', 'vardagsmatte', 'spelteori', 'algoritmer', 'felsokning', 'uppskatta', 'hogrelagre', 'minne']],
+    ['samhalle', '🌍 Historia, samhälle och geografi', ['varldsorg', 'demokrati', 'krigshist', 'kvinnohist', 'svenskhist', 'efterkrig', 'katastrofer', 'ekonomitid', 'privatekonomi', 'juridik', 'historia-hl', 'historia', 'landerhist', 'omradehist', 'vetupp', 'ogonblick', 'vadvisste', 'histsort', 'samhalle', 'ekonomi', 'geografi', 'vapen', 'konturer', 'bluff', 'landnamn', 'storstader', 'koordinater', 'koordinater-platser', 'svenskkanon', 'svenskpolitik', 'jordklotet']],
+    ['astro', '🔭 Astronomi', ['astronomi', 'rymdfard', 'stjarnliv', 'rymdskala', 'rymduppskatta']],
     ['vardag', '🛠️ Vardag, teknik och skapande', ['fulknep', 'matlagning', 'bygg', 'kedjor', 'rita']],
-    ['teknik', '⚡ Elektronik och teknik', ['elektronik', 'krypto', 'elab', 'hurfunkar', 'energi', 'datorerai', 'webb']],
-    ['kultur', '🎭 Kultur', ['seder', 'religioner', 'filosofi', 'kultur-hl', 'kultur', 'kulturtid', 'berattelser', 'bilder', 'mytologi', 'arketyper', 'filmmyter', 'filosofitid', 'spelhist', 'personer']],
+    ['teknik', '⚡ Elektronik och teknik', ['natverk', 'elektronik', 'krypto', 'elab', 'hurfunkar', 'energi', 'datorerai', 'webb']],
+    ['kultur', '🎭 Kultur', ['kulturepoker', 'vilketverk', 'seder', 'religioner', 'filosofi', 'kultur-hl', 'kultur', 'kulturtid', 'berattelser', 'bilder', 'mytologi', 'arketyper', 'filmmyter', 'filosofitid', 'spelhist', 'personer']],
     ['ovrigt', '🥂 Övrigt', ['skamt', 'smalltalk', 'promptlab', 'nivamatare']],
   ];
   // Underämnen: barn → huvudämne. I läget "Grupperat" visas bara huvudämnena, med underämnena listade på kortet.
@@ -23,9 +23,9 @@
     privatekonomi: 'ekonomi', ekonomitid: 'ekonomi', 'historia-hl': 'historia', vadvisste: 'historia', juridik: 'samhalle',
     lanord: 'sprak', falskavanner: 'sprak',
     geometri: 'matte', fylab: 'fysik', varldsorg: 'geografi', sprakskillnader: 'sprak',
-    landerhist: 'historia', omradehist: 'historia', vetupp: 'historia', vaderbilder: 'fysik', arketyper: 'kultur', filmmyter: 'kultur', matlab: 'matte', personer: 'historia', efterkrig: 'historia', katastrofer: 'historia', fysiktermo: 'fysik', fysikkarn: 'fysik', fysikrel: 'fysik', kememer: 'kemi', kemihist: 'historia', fysikomr: 'fysik', fysiklagar: 'fysik', fysikvagor: 'fysik', kvant: 'fysik', kvantlab: 'fysik', spelhist: 'historia', mattemer: 'matte', filosofitid: 'filosofi' };
+    landerhist: 'historia', omradehist: 'historia', vetupp: 'historia', vaderbilder: 'fysik', arketyper: 'kultur', filmmyter: 'kultur', matlab: 'matte', personer: 'historia', mikrobio: 'biologi', rymdfard: 'astronomi', mattelogik: 'matte', kulturepoker: 'kultur', krigshist: 'historia', kvinnohist: 'historia', svenskhist: 'historia', vilketverk: 'personer', efterkrig: 'historia', katastrofer: 'historia', fysiktermo: 'fysik', fysikkarn: 'fysik', fysikrel: 'fysik', kememer: 'kemi', kemihist: 'historia', fysikomr: 'fysik', fysiklagar: 'fysik', fysikvagor: 'fysik', kvant: 'fysik', kvantlab: 'fysik', spelhist: 'historia', mattemer: 'matte', filosofitid: 'filosofi' };
   // Informationsspår: mer att läsa och lära sig än att gissa – markeras med 📖
-  const INFO = ['efterkrig', 'katastrofer', 'spelhist', 'kemihist', 'omradehist', 'landerhist', 'vetupp', 'filosofitid', 'historia-hl', 'kultur-hl', 'kropp-hl', 'ekonomitid', 'kulturtid', 'svenskpolitik', 'religioner', 'filosofi'];
+  const INFO = ['krigshist', 'kvinnohist', 'svenskhist', 'efterkrig', 'katastrofer', 'spelhist', 'kemihist', 'omradehist', 'landerhist', 'vetupp', 'filosofitid', 'historia-hl', 'kultur-hl', 'kropp-hl', 'ekonomitid', 'kulturtid', 'svenskpolitik', 'religioner', 'filosofi'];
   window.INFO_TRACKS = INFO;
   window.TRACK_PARENT = PARENT;
   window.TRACK_AREAS = AREAS;
