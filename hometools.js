@@ -9,7 +9,7 @@
     ['astro', '🔭 Astronomi', ['astronomi', 'stjarnliv', 'rymdskala', 'rymduppskatta']],
     ['vardag', '🛠️ Vardag, teknik och skapande', ['fulknep', 'matlagning', 'bygg', 'kedjor', 'rita']],
     ['teknik', '⚡ Elektronik och teknik', ['elektronik', 'krypto', 'elab', 'hurfunkar', 'energi', 'datorerai', 'webb']],
-    ['kultur', '🎭 Kultur', ['seder', 'religioner', 'filosofi', 'kultur-hl', 'kultur', 'kulturtid', 'berattelser', 'bilder', 'mytologi', 'arketyper', 'filmmyter', 'filosofitid', 'spelhist']],
+    ['kultur', '🎭 Kultur', ['seder', 'religioner', 'filosofi', 'kultur-hl', 'kultur', 'kulturtid', 'berattelser', 'bilder', 'mytologi', 'arketyper', 'filmmyter', 'filosofitid', 'spelhist', 'personer']],
     ['ovrigt', '🥂 Övrigt', ['skamt', 'smalltalk', 'promptlab', 'nivamatare']],
   ];
   // Underämnen: barn → huvudämne. I läget "Grupperat" visas bara huvudämnena, med underämnena listade på kortet.
@@ -23,7 +23,7 @@
     privatekonomi: 'ekonomi', ekonomitid: 'ekonomi', 'historia-hl': 'historia', vadvisste: 'historia', juridik: 'samhalle',
     lanord: 'sprak', falskavanner: 'sprak',
     geometri: 'matte', fylab: 'fysik', varldsorg: 'geografi', sprakskillnader: 'sprak',
-    landerhist: 'historia', omradehist: 'historia', vetupp: 'historia', vaderbilder: 'fysik', arketyper: 'kultur', filmmyter: 'kultur', matlab: 'matte', kememer: 'kemi', kemihist: 'historia', fysikomr: 'fysik', fysiklagar: 'fysik', fysikvagor: 'fysik', kvant: 'fysik', kvantlab: 'fysik', spelhist: 'historia', mattemer: 'matte', filosofitid: 'filosofi' };
+    landerhist: 'historia', omradehist: 'historia', vetupp: 'historia', vaderbilder: 'fysik', arketyper: 'kultur', filmmyter: 'kultur', matlab: 'matte', personer: 'historia', kememer: 'kemi', kemihist: 'historia', fysikomr: 'fysik', fysiklagar: 'fysik', fysikvagor: 'fysik', kvant: 'fysik', kvantlab: 'fysik', spelhist: 'historia', mattemer: 'matte', filosofitid: 'filosofi' };
   // Informationsspår: mer att läsa och lära sig än att gissa – markeras med 📖
   const INFO = ['spelhist', 'kemihist', 'omradehist', 'landerhist', 'vetupp', 'filosofitid', 'historia-hl', 'kultur-hl', 'kropp-hl', 'ekonomitid', 'kulturtid', 'svenskpolitik', 'religioner', 'filosofi'];
   window.INFO_TRACKS = INFO;
