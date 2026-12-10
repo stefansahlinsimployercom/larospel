@@ -7,6 +7,7 @@
 //  5. Ordningen övre/undre/mitt får inte systematiskt placera ett politiskt håll först; blanda vänster/höger/konservativ på övre och undre.
 //  6. Varje idétradition ska vara närmast i ungefär lika många avvägningar, och ingen idé får vinna för mittvalen eller för slumpmässiga val.
 //  7. Lägg in avvägningar där varje håll får sitt starkaste moraliska argument (trygghet/jämlikhet, frihet/äganderätt, tradition/förnyelse, natur/tillväxt).
+//  9. Konservatismens två strängar: dels att bevara tradition, institutioner och förändra gradvis, dels ordning, plikt och moralisk styrning (förbud, lagkrav) i frågor om individens val, för människors eget och samhällets bästa. I livsstils- och moralfrågor ska det konservativa alternativet formuleras som dess egna anhängare gör (skydd av barn och svaga, gemensamma värden) och vara lika konkret och lika tungt som det kollektiva (stöd och trygghet) och det liberala (frihet och eget ansvar). Konservatismen får inte automatiskt landa i mittgången.
 //  8. Zorbia-fall ska vara påhittade och utan koppling till verkliga partier, personer eller händelser.
 // Varje avvägning har tre alternativ (övre / undre / mitt) med kostnad, effekt (fx) och starkaste argument (best).
 (() => {
@@ -73,6 +74,18 @@
   ];
   FIX.forEach((F, k) => { const f = M.forks[k]; if (F[0]) f.sit = F[0]; for (let i = 0; i < 3; i++) { const o = f.opts[i]; [o.t, o.cost, o.best] = F[i + 1]; } });
   // Idétraditionernas typiska val (0 = övre, 1 = undre, 2 = mitt) för alla 20 avvägningar, i ordningen ovan (efter ombyte av 3, 5, 9).
-  const P = { 'Liberalism': '10100001101012111222', 'Socialdemokrati och socialism': '02211100010200200001', 'Konservatism': '22022210022121212121', 'Grön ideologi': '01111100012200000002', 'Libertarianism': '10100011101011111111' };
+  const P = { 'Liberalism': '10110001101012111222', 'Socialdemokrati och socialism': '02201100010200200001', 'Konservatism': '22022210022101222100', 'Grön ideologi': '01101100012200000002', 'Libertarianism': '10110011101011111111' };
+  // Livsstils- och moralfrågor: tre jämbördiga hållningar (kollektivt stöd / frihet och eget ansvar / ordning och förbud). Placeringen blandas.
+  const SET = (k, rows) => rows.forEach((r, i) => { const o = M.forks[k].opts[i]; o.t = r[0]; o.cost = r[1]; o.best = r[2]; o.fx = r[3]; });
+  SET(3, [
+    ['Låt en gemensam olycksförsäkring stå för vården, och erbjud hjälm till reducerat pris.', 'Skatten höjs, och skadorna fortsätter att vara många.', 'Ingen lämnas utan vård och ersättning vid en olycka, vad de än valt.', { m: 0.7, i: 0.4, f: 0.2 }],
+    ['Informera om riskerna, men låt var och en välja.', 'Fler ryttare skadas, eftersom vissa väljer bort hjälmen.', 'Vuxna äger sin egen risk, och information respekterar deras omdöme.', { i: -1, m: -0.3 }],
+    ['Inför lag på hjälm, med böter för den som rider utan.', 'Vuxna som vill rida utan hjälm förlorar rätten att välja, och böter drabbar även dem som aldrig skadat sig.', 'Lagen skyddar ryttare och barn som tar efter, och sätter en gemensam norm om att man tar hand om sig.', { i: 0.8, m: 0.2, f: -0.4 }]]);
+  SET(11, [
+    ['Tillåt bruk och försäljning för vuxna, med åldersgräns och öppna regler.', 'Fler kan bli beroende, och den som blir det får klara det med eget ansvar.', 'Vuxna beslutar över sin egen kropp och sitt liv, och svartmarknaden försvinner.', { i: -0.9, m: -0.5, f: 0.5 }],
+    ['Behåll förbud och straff för både handel och bruk, med mer polis.', 'Fler hamnar i fängelse, och en del som är beroende vågar inte söka vård.', 'Tydliga gränser skyddar unga och sätter en norm om att man inte förstör sig själv eller andra.', { i: 0.8, f: -0.6, m: 0.2 }],
+    ['Avkriminalisera eget bruk och satsa pengarna på vård och stöd.', 'Bruket kan öka när straffet försvinner, och vården kostar skattepengar.', 'Missbruk är en hälsofråga, och ingen ska lämnas ensam med sitt beroende.', { m: 0.7, i: 0.2, f: 0.6 }]]);
+  M.forks[8].opts[0].fx = { i: 0.8, f: -0.5 };
+  M.forks[12].opts[0].fx = { i: 1, m: 0.3, f: -0.6 };
   M.ideas.forEach(id => { id.p = P[id.n]; });
 })();
