@@ -93,7 +93,7 @@
     };
     go(0, ''); return out;
   }
-  const MWORDS = 'mun ros nål lök mil tur tal tum ben bil bro bok mus nos lus ris kam rim mor kil fil vin ful tak dag lag rov tass tid tån dam fem sol lås sko nyp bad bil pil rak ton dom'.split(' ');
+  const MWORDS = 'mun ros nål lök mil tur tal tum ben bil bro bok mus nos lus ris kam rim mor kil fil vin ful tak dag lag rov tass tid tån dam fem sol lås sko nyp bad bil pil rak ton dom dusch duva tub nät nunna nemo norr nisch nyck nav näbb mås mat mamma mur mål maj mack muffa mopp rad ren rum rör rulla röja rik rev rep lada lån lamm lur lila leja lock liv lapp jus jade juni jam jura jul tjej jak tjuv jeep kiss kod kan kor kaj kaka kaffe kopp fas fot far väja fika fiffi vipa bus puma paj påve pipa'.split(' ');
   const M2 = MWORDS.map(w => [w, [...codes(w)]]).filter(([w, c]) => c.length === 1 && c[0].length === 2 && +c[0] >= 10).map(([w, c]) => [w, c[0]]);
   const MLV = [['major1', 'Nivå 1: siffra ↔ ljud'], ['major2', 'Nivå 2: ord → tal'], ['major3', 'Nivå 3: skapa ord för tal']];
   function majorBest() { return MLV.map((l, i) => `${i + 1}: ${bestOf(l[0])}`).join(', '); }

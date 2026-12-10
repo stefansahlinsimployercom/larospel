@@ -1,4 +1,4 @@
-// 🧭 Politisk labyrint: fler avvägningar (10 + 8 + 2 = 20). Laddas efter maze2.js.
+// 🧭 Politisk labyrint: fler avvägningar (10 + 8 + 2 + 1 = 21). Laddas efter maze2.js.
 // NEUTRALITETSPRINCIPER – allt nytt innehåll i labyrinten ska följa dessa:
 //  1. Symmetritestet: byt plats på alternativen – ska det fortfarande kännas lika rättvist.
 //  2. Alla alternativ har en lika konkret och lika tung kostnad (cost) och en lika stark fördel (best), i ungefär lika många ord.
@@ -55,6 +55,10 @@
       { t: 'Behåll byäldstes sedvänjor – lokal rättskipning som folk litar på.', cost: 'Lika fall kan bedömas olika, och den som inte passar in i byn får svagare skydd.', fx: { f: -1, i: 0.5 }, best: 'Sedvänjor bär generationers erfarenhet, och beslut nära de berörda är lättare att acceptera.' },
       { t: 'Inför enhetlig lag och domstolar för alla.', cost: 'Rättskipningen blir avlägsen och dyr, och lokal kunskap och tillit går förlorad.', fx: { f: 1, m: 0.4 }, best: 'Lika behandling inför lagen är en rättighet som inte ska bero på var man bor.' },
       { t: 'Behåll byäldste för små tvister men låt domstol pröva det som överklagas.', cost: 'Två system att hålla ordning på, och gränsen mellan dem blir oklar.', fx: { f: -0.3, m: 0.2 }, best: 'Man behåller det som fungerar lokalt och har en säkerhetsventil när det går fel.' } ] },
+    { e: '🍷', sit: 'Alkohol är en del av många umgängen i Zorbia, men leder också till sjukdom och olyckor. Hur ska samhället hantera den?', opts: [
+      { t: 'Gör vård och stöd vid alkoholproblem gratis och lättillgängligt, betalt med skatt.', cost: 'Skatten höjs, och bruket kan fortsätta eftersom ingen själv bär kostnaden.', fx: { m: 0.7, i: 0.2, f: 0.5 }, best: 'Ingen lämnas ensam med ett beroende, och hjälp i tid sparar både lidande och pengar.' },
+      { t: 'Behåll statligt monopol och höga skatter på alkohol, med strikt åldersgräns.', cost: 'Vuxna som dricker med måtta får längre till butiken och högre priser.', fx: { i: 0.8, f: -0.6, m: 0.2 }, best: 'Tydliga gränser skyddar unga och familjer, och sätter en norm om att man dricker med måtta.' },
+      { t: 'Låt vuxna köpa alkohol fritt i butik, och var och en bär sina egna val.', cost: 'Fler kan bli beroende, och den som blir det får själv betala för sin vård.', fx: { i: -0.9, m: -0.5, f: 0.4 }, best: 'Vuxna beslutar över sitt eget liv, och fri handel ger lägre priser och fler val.' } ] },
   );
   // Rättning av de 10 första avvägningarna (maze2.js/samhalle.js): lika långa, lika konkreta kostnader och argument.
   // Ordningen på 3 (hjälm), 5 (skola) och 9 (bostäder) byts så att övre gången inte alltid är det kollektiva alternativet.
@@ -73,8 +77,8 @@
     [null, ['Släpp byggreglerna så att det byggs mer.', 'Staden förändras snabbt, och priserna förblir höga ett tag.', 'Fler hem sänker priserna, och byggare får bygga det folk efterfrågar.'], ['Staten bygger hyresrätter och reglerar hyrorna.', 'Bostadsköerna blir långa, och privata aktörer bygger mindre.', 'Staten kan garantera bostäder åt alla till rimliga hyror.'], ['Bygg nytt i den gamla stadens stil och låt kommunerna avgöra var det får byggas.', 'Byggandet går långsamt och kan bli dyrare.', 'Städers karaktär tog generationer att bygga och bör bevaras.']],
   ];
   FIX.forEach((F, k) => { const f = M.forks[k]; if (F[0]) f.sit = F[0]; for (let i = 0; i < 3; i++) { const o = f.opts[i]; [o.t, o.cost, o.best] = F[i + 1]; } });
-  // Idétraditionernas typiska val (0 = övre, 1 = undre, 2 = mitt) för alla 20 avvägningar, i ordningen ovan (efter ombyte av 3, 5, 9).
-  const P = { 'Liberalism': '10110001101012111222', 'Socialdemokrati och socialism': '02201100010200200001', 'Konservatism': '22022210022101222100', 'Grön ideologi': '01101100012200000002', 'Libertarianism': '10110011101011111111' };
+  // Idétraditionernas typiska val (0 = övre, 1 = undre, 2 = mitt) för alla 21 avvägningar, i ordningen ovan (efter ombyte av 3, 5, 9).
+  const P = { 'Liberalism': '101100011010121112222', 'Socialdemokrati och socialism': '022011000102002000010', 'Konservatism': '220222100221012221001', 'Grön ideologi': '011011000122000000021', 'Libertarianism': '101100111010111111112' };
   // Livsstils- och moralfrågor: tre jämbördiga hållningar (kollektivt stöd / frihet och eget ansvar / ordning och förbud). Placeringen blandas.
   const SET = (k, rows) => rows.forEach((r, i) => { const o = M.forks[k].opts[i]; o.t = r[0]; o.cost = r[1]; o.best = r[2]; o.fx = r[3]; });
   SET(3, [
