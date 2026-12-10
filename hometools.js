@@ -3,13 +3,13 @@
 (() => {
   const AREAS = [
     ['sprak', '🗣️ Språk', ['sprak', 'sprakskillnader', 'grammatik', 'grannsprak', 'meningar', 'lanord', 'falskavanner']],
-    ['natur', '🔬 Natur och vetenskap', ['fylab', 'zoologi', 'biologi', 'kroppen', 'kemi', 'celler', 'fysik', 'mekanik', 'hurvetvi', 'flygplan', 'meteorologi', 'natur-knep', 'natur-rekord', 'kropp-hl', 'psykologi', 'halsa', 'genetik', 'ekologi']],
+    ['natur', '🔬 Natur och vetenskap', ['fylab', 'zoologi', 'biologi', 'kroppen', 'kemi', 'celler', 'fysik', 'mekanik', 'hurvetvi', 'flygplan', 'meteorologi', 'vaderbilder', 'natur-knep', 'natur-rekord', 'kropp-hl', 'psykologi', 'halsa', 'genetik', 'ekologi']],
     ['matte', '🧮 Matte och logik', ['matte', 'geometri', 'algolab', 'statistik', 'vardagsmatte', 'spelteori', 'algoritmer', 'felsokning', 'uppskatta', 'hogrelagre', 'minne']],
-    ['samhalle', '🌍 Historia, samhälle och geografi', ['varldsorg', 'ekonomitid', 'privatekonomi', 'juridik', 'historia-hl', 'historia', 'ogonblick', 'vadvisste', 'histsort', 'samhalle', 'ekonomi', 'geografi', 'vapen', 'konturer', 'bluff', 'landnamn', 'storstader', 'koordinater', 'koordinater-platser', 'svenskkanon', 'svenskpolitik', 'jordklotet']],
+    ['samhalle', '🌍 Historia, samhälle och geografi', ['varldsorg', 'ekonomitid', 'privatekonomi', 'juridik', 'historia-hl', 'historia', 'landerhist', 'omradehist', 'vetupp', 'ogonblick', 'vadvisste', 'histsort', 'samhalle', 'ekonomi', 'geografi', 'vapen', 'konturer', 'bluff', 'landnamn', 'storstader', 'koordinater', 'koordinater-platser', 'svenskkanon', 'svenskpolitik', 'jordklotet']],
     ['astro', '🔭 Astronomi', ['astronomi', 'stjarnliv', 'rymdskala', 'rymduppskatta']],
     ['vardag', '🛠️ Vardag, teknik och skapande', ['fulknep', 'matlagning', 'bygg', 'kedjor', 'rita']],
     ['teknik', '⚡ Elektronik och teknik', ['elektronik', 'elab', 'hurfunkar', 'energi', 'datorerai', 'webb']],
-    ['kultur', '🎭 Kultur', ['seder', 'religioner', 'filosofi', 'kultur-hl', 'kultur', 'kulturtid', 'berattelser', 'bilder', 'mytologi']],
+    ['kultur', '🎭 Kultur', ['seder', 'religioner', 'filosofi', 'kultur-hl', 'kultur', 'kulturtid', 'berattelser', 'bilder', 'mytologi', 'arketyper', 'filmmyter']],
     ['ovrigt', '🥂 Övrigt', ['skamt', 'smalltalk', 'promptlab', 'nivamatare']],
   ];
   // Underämnen: barn → huvudämne. I läget "Grupperat" visas bara huvudämnena, med underämnena listade på kortet.
@@ -22,7 +22,8 @@
     religioner: 'kultur', filosofi: 'kultur', mytologi: 'kultur', seder: 'kultur', 'kultur-hl': 'kultur',
     privatekonomi: 'ekonomi', ekonomitid: 'ekonomi', 'historia-hl': 'historia', vadvisste: 'historia', juridik: 'samhalle',
     lanord: 'sprak', falskavanner: 'sprak',
-    geometri: 'matte', fylab: 'fysik', varldsorg: 'geografi', sprakskillnader: 'sprak' };
+    geometri: 'matte', fylab: 'fysik', varldsorg: 'geografi', sprakskillnader: 'sprak',
+    landerhist: 'historia', omradehist: 'historia', vetupp: 'historia', vaderbilder: 'fysik', arketyper: 'kultur', filmmyter: 'kultur' };
   window.TRACK_PARENT = PARENT;
   window.TRACK_AREAS = AREAS;
   const T = id => (window.TRACKS || []).find(x => x.id === id);
