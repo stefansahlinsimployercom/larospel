@@ -1185,3 +1185,10 @@ body.scene-pause #scene svg * { animation-play-state: paused !important; }
 .htnyttRow { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scroll-snap-type: x proximity; }
 .htnyttCard { flex: 0 0 240px; margin: 0; scroll-snap-align: start; }
 .htnew { font-size: .85em; }
+/* Tidslinje med årtal: delstreck, zoomhjälp och antalskontroll */
+.axminor { position: absolute; top: 41px; width: 1px; height: 14px; background: #8a96ad; transform: translateX(-50%); pointer-events: none; }
+.axhint { min-height: 1.6em; margin: 4px 8px 0; }
+.axhint .btn { margin-left: 8px; padding: 3px 10px; font-size: .85rem; }
+.evcount { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 4px 0 12px; font-size: .92rem; }
+.evcount .evlab { color: #556; }
+.evcount input[type=number] { width: 70px; padding: 4px 6px; border: 1px solid #ccd; border-radius: 8px; font: inherit; }
