@@ -17,6 +17,7 @@ const AXIS_LV = [
   { max: 0.10, p: 4, c: 'ap2', t: '🟡 Ganska nära' }, { max: 0.20, p: 1, c: 'ap3', t: '🟠 Rätt trakt' }, { max: Infinity, p: 0, c: 'ap4', t: '🔴 Långt bort' },
 ];
 
+const AXIS_BONUS = 5;   // pluspoäng för exakt rätt årtal
 const AXIS_STEPS = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000];
 const AXIS_MINOR = { 1: 0, 2: 1, 5: 1, 10: 2, 20: 5, 25: 5, 50: 10, 100: 20, 200: 50, 250: 50, 500: 100, 1000: 200, 2000: 500 };
 const axisStep = (lo, hi) => AXIS_STEPS.find(s => (hi - lo) / s <= 8) || 2000;
@@ -51,8 +52,8 @@ function playTimelineAxis(track, cat, onlyUnknown, onBack) {
     <div class="dots" id="dots"></div><div id="axstage"></div>`;
   app.querySelector('.back').onclick = onBack;
   const stage = app.querySelector('#axstage');
-  const dots = () => app.querySelector('#dots').innerHTML = items.map((_, k) => `<span class="fdot ${k < res.length ? res[k].lv.c : k === i ? 'cur' : ''}"></span>`).join('');
-  const pts = () => res.reduce((s, r) => s + r.lv.p, 0);
+  const dots = () => app.querySelector('#dots').innerHTML = items.map((_, k) => `<span class="fdot ${k < res.length && res[k].bonus ? 'fstar ' : ''}${k < res.length ? res[k].lv.c : k === i ? 'cur' : ''}"></span>`).join('');
+  const pts = () => res.reduce((s, r) => s + r.lv.p + r.bonus, 0);
   const axisHtml = (a = lo, b = hi, marks = '') => { const p = y => ((y - a) / (b - a)) * 100; return `<div class="axis" id="axis" role="img" aria-label="Tidslinje">
     <div class="axisline"></div>${axisMinorTicks(a, b).map(t => `<span class="axminor" style="left:${p(t)}%"></span>`).join('')}${axisTicks(a, b).map(t => `<span class="axtick" style="left:${p(t)}%"><i></i><b>${esc(fmtYear(t))}</b></span>`).join('')}
     <div class="axmarks" id="axmarks">${marks}</div></div>`; };
@@ -87,13 +88,14 @@ function playTimelineAxis(track, cat, onlyUnknown, onBack) {
       const axis = slot.querySelector('#axis');
       axis.onclick = null;
       const frac = Math.abs(g - ev.y) / span, lv = AXIS_LV.find(l => frac <= l.max / ZN), d = Math.abs(g - ev.y);
-      res.push({ ev, g, d, lv });
+      const bonus = d === 0 ? AXIS_BONUS : 0;   // ⭐ exakt rätt år
+      res.push({ ev, g, d, lv, bonus });
       const m = stage.querySelector('#axmarks');
       m.innerHTML = `<span class="axguess" style="left:${pos(Math.min(hi, Math.max(lo, g)))}%" title="Din gissning">▼</span><span class="axright ${lv.c}" style="left:${pos(ev.y)}%" title="Rätt år">●</span>`;
       app.querySelector('#axsc').textContent = `${pts()} p`;
-      stage.querySelector('#axfeed').innerHTML = `<div class="rnote ${lv.c}"><strong>${lv.t} +${lv.p} p</strong> – rätt år: <strong>${esc(fmtYear(ev.y))}</strong>, du valde ca ${esc(fmtYear(g))} (${d} år ${g < ev.y ? 'för tidigt' : g > ev.y ? 'för sent' : ''}).
+      stage.querySelector('#axfeed').innerHTML = `<div class="rnote ${lv.c}"><strong>${bonus ? '⭐ Exakt rätt år!' : lv.t} +${lv.p} p${bonus ? ` +${bonus} bonus` : ''}</strong> – rätt år: <strong>${esc(fmtYear(ev.y))}</strong>, du valde ca ${esc(fmtYear(g))} ${d ? `(${d} år ${g < ev.y ? 'för tidigt' : 'för sent'}).` : ''}
         ${infoBtn(ev.e, evInfoHtml(ev))}<br><button class="btn" id="axnext">${i + 1 < items.length ? 'Nästa →' : 'Se resultatet →'}</button></div>`;
-      if (typeof juice === 'function') juice(lv.p >= 7, stage.querySelector('.geo-ask'), 0);
+      if (typeof juice === 'function') juice(lv.p >= 7 || bonus > 0, stage.querySelector('.geo-ask'), 0);
       const nb = stage.querySelector('#axnext'); nb.focus();
       nb.onclick = () => { i++; i < items.length ? show() : finish(); };
     }
@@ -101,16 +103,34 @@ function playTimelineAxis(track, cat, onlyUnknown, onBack) {
   }
   function finish() {
     dots();
-    const total = pts(), max = 10 * items.length, share = total / max, grade = share >= 0.8 ? 'ap0' : share >= 0.6 ? 'ap1' : share >= 0.4 ? 'ap2' : share >= 0.2 ? 'ap3' : 'ap4';
-    // Mitt i prick (inom 2 % av tidslinjen) räknas som att du kan händelsen
-    const hits = res.filter(r => r.lv.p === 10);
+    const base = res.reduce((s, r) => s + r.lv.p, 0), bonus = res.reduce((s, r) => s + r.bonus, 0), total = base + bonus, max = 10 * items.length;
+    const share = base / max, grade = share >= 0.8 ? 'ap0' : share >= 0.6 ? 'ap1' : share >= 0.4 ? 'ap2' : share >= 0.2 ? 'ap3' : 'ap4';
+    // Mitt i prick (inom 2 % av tidslinjen, strängare vid zoom) räknas som att du kan händelsen
+    const hits = res.filter(r => r.lv.p === 10), stars = res.filter(r => r.bonus);
     Store.updateWords(evPair(track, 'axel'), res.map(r => ({ key: evKey(cat, r.ev), ok: r.lv.p === 10 })));
     Store.addAttempt({ quiz: `${track.id}/${cat.id}/axel`, title, at: new Date().toISOString(), score: total, total: max, secs: 0,
       missed: res.filter(r => r.lv.p < 10).map(r => ({ q: r.ev.e, a: fmtYear(r.ev.y) })) });
-    stage.innerHTML = `<div class="result ${grade}"><strong>${total} av ${max} poäng</strong> · ${hits.length} mitt i prick</div>
-      <ul class="aplist">${res.map(r => `<li><span class="apdot ${r.lv.c}"></span> ${esc(r.ev.e)} – ${esc(fmtYear(r.ev.y))} <span class="small">(du: ca ${esc(fmtYear(r.g))})</span></li>`).join('')}</ul>
+    // Statistik om hela rundan
+    const ds = res.map(r => r.d).sort((a, b) => a - b), avg = Math.round(ds.reduce((s, d) => s + d, 0) / ds.length), med = ds[Math.floor(ds.length / 2)];
+    const early = res.filter(r => r.g < r.ev.y).length, late = res.filter(r => r.g > r.ev.y).length;
+    const closest = res.reduce((a, b) => (b.d < a.d ? b : a)), farthest = res.reduce((a, b) => (b.d > a.d ? b : a));
+    const bias = early > late * 1.5 && early >= 3 ? `Du hamnar oftast för <strong>tidigt</strong> (${early} av ${res.length}).` : late > early * 1.5 && late >= 3 ? `Du hamnar oftast för <strong>sent</strong> (${late} av ${res.length}).` : '';
+    const pct = Math.round(avg / span * 100);
+    const titleTxt = share >= 0.9 ? '🕰️ Tidsresenär' : share >= 0.75 ? '🏛️ Historiker' : share >= 0.55 ? '📜 Bra känsla för tiden' : share >= 0.35 ? '🧭 På rätt väg' : '🌱 Här finns mycket att upptäcka';
+    // Rekord: bästa totalpoäng för just den här kategorin, antalet händelser och zoomnivån (olika upplägg jämförs inte med varandra)
+    const rk = `${track.id}/${cat.id}/${items.length}/${ZN}`, recs = Store.getSetting('axrec') || {}, prev = recs[rk];
+    const isRec = !prev || total > prev.pts;
+    if (isRec) { recs[rk] = { pts: total, avg, at: new Date().toISOString() }; Store.setSetting('axrec', recs); }
+    const recTxt = isRec ? (prev ? `🏆 <strong>Nytt rekord!</strong> (förra: ${prev.pts} p)` : '🏆 <strong>Första resultatet på det här upplägget – rekordet är satt!</strong>') : `Rekord på det här upplägget: <strong>${prev.pts} p</strong>`;
+    const yrs = n => `${n} år`;
+    stage.innerHTML = `<div class="result ${grade}"><strong>${total} poäng</strong> av ${max}${bonus ? ` <span title="Exakt rätt årtal ger ${AXIS_BONUS} bonuspoäng">(inkl. ${bonus} bonus ⭐)</span>` : ''} · ${hits.length} mitt i prick${stars.length ? ` · ${'⭐'.repeat(Math.min(stars.length, 8))} ${stars.length} exakt` : ''}</div>
+      <div class="axstats"><p><strong>${titleTxt}</strong> – ${recTxt}</p>
+        <p class="small">Du låg i snitt <strong>${yrs(avg)}</strong> fel (${pct} % av tidslinjen), mittvärdet var ${yrs(med)}. ${bias}<br>
+        Närmast: ${esc(closest.ev.e)} (${closest.d ? yrs(closest.d) + ' fel' : '⭐ exakt'}). Längst bort: ${esc(farthest.ev.e)} (${yrs(farthest.d)}).</p></div>
+      <ul class="aplist">${res.map(r => `<li><span class="apdot ${r.lv.c}"></span> ${r.bonus ? '⭐ ' : ''}${esc(r.ev.e)} – <strong>${esc(fmtYear(r.ev.y))}</strong> <span class="small">(du: ca ${esc(fmtYear(r.g))}${r.d ? `, ${yrs(r.d)} ${r.g < r.ev.y ? 'för tidigt' : 'för sent'}` : ', exakt!'})</span> ${infoBtn(r.ev.e, evInfoHtml(r.ev))}</li>`).join('')}</ul>
       <p><button class="btn" id="axagain">Spela igen</button></p>`;
     stage.querySelector('#axagain').onclick = () => playTimelineAxis(track, cat, onlyUnknown, onBack);
+    if (isRec && typeof juice === 'function') try { juice(true, stage.querySelector('.result'), 0); } catch {}
   }
   show();
 }

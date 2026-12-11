@@ -1192,3 +1192,6 @@ body.scene-pause #scene svg * { animation-play-state: paused !important; }
 .evcount { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 4px 0 12px; font-size: .92rem; }
 .evcount .evlab { color: #556; }
 .evcount input[type=number] { width: 70px; padding: 4px 6px; border: 1px solid #ccd; border-radius: 8px; font: inherit; }
+.axstats { margin: 8px 0 4px; }
+.axstats p { margin: 4px 0; }
+.fdot.fstar { box-shadow: 0 0 0 3px #ffd84d; }
