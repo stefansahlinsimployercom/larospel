@@ -5,13 +5,31 @@
 const HL_ROUND = 10;
 const hlNum = (v, unit) => (unit === '' ? (v < 0 ? `${-v} f.Kr.` : String(v)) : `${Number(v).toLocaleString('sv-SE')} ${unit}`);
 // Kategorin "Vad hände senare?" byggs av historiens händelser
+// Bredd för "Allt blandat": epok + vilka händelsespår som är med (sparas i inställningen 'hl-scope')
+const HL_ERAS = [['all', 'Allt', -9999, 9999], ['ant', 'Forntid och antiken', -9999, 499], ['med', 'Medeltiden', 500, 1499], ['n1', '1500–1800', 1500, 1799], ['n2', '1800–1914', 1800, 1913], ['k', '1914–1945', 1914, 1944], ['ef', '1945–idag', 1945, 9999]];
+const hlLayers = () => TRACKS.filter(t => t.type === 'events' && (t.categories || []).some(c => (c.events || []).length));
+function hlAllItems() {
+  const sc = Store.getSetting('hl-scope') || {}, off = new Set(sc.off || []), era = HL_ERAS.find(e => e[0] === sc.era) || HL_ERAS[0];
+  const all = hlLayers().filter(t => !off.has(t.id)).flatMap(t => (t._base || t.categories).flatMap(c => (c.events || []).map(e => ({ n: e.e, v: e.y, e: t.icon || '📜', note: `${t.name} · ${c.name}` }))));
+  const seen = new Set();
+  return shuffle(all.filter(e => e.v >= era[2] && e.v <= era[3])).filter(e => !seen.has(e.v) && seen.add(e.v));
+}
 function hlItems(cat) {
+  if (cat.fromAll) return hlAllItems();
   if (!cat.fromHistory) return cat.items;
   const h = TRACKS.find(t => t.id === 'historia'); if (!h) return [];
   const seen = new Set();
   return (h._base || h.categories).flatMap(c => c.events).filter(e => !seen.has(e.y) && seen.add(e.y)).map(e => ({ n: e.e, v: e.y, e: '📜' }));
 }
 const hlPk = (track, cat) => `${track.id}/${cat.id}`;
+
+function hlScopeHtml() {
+  const sc = Store.getSetting('hl-scope') || {}, off = new Set(sc.off || []), era = sc.era || 'all';
+  return `<details class="rnote" open><summary><strong>🎚️ Välj bredd för "Allt blandat"</strong> – epok och vilka tidslinjer som blandas</summary>
+    <p>${HL_ERAS.map(e => `<button class="btn ${e[0] === era ? '' : 'secondary'}" data-hlera="${e[0]}">${e[1]}</button>`).join(' ')}</p>
+    <p class="small"><button class="btn secondary" data-hlall="all">Alla tidslinjer</button> <button class="btn secondary" data-hlall="none">Ingen</button></p>
+    <div style="display:flex;flex-wrap:wrap;gap:6px 14px">${hlLayers().map(t => `<label class="small"><input type="checkbox" data-hllay="${t.id}" ${off.has(t.id) ? '' : 'checked'}> ${t.icon || ''} ${esc(t.name)}</label>`).join('')}</div></details>`;
+}
 
 function showHLTrack(track) {
   stopTimer();
@@ -20,8 +38,11 @@ function showHLTrack(track) {
     <h2>${track.icon} ${track.name}</h2>
     <p class="legend">Du ser en sak och dess värde. Är nästa sak högre eller lägre? Den nya blir sedan nästa att jämföra med – hur lång svit klarar du?</p>
     <p class="small"><label><input type="checkbox" id="hlmag" ${Store.getSetting('hl-mag') ? 'checked' : ''}> 📏 Uppskatta storleksordningen i stället (hur många gånger större?) – när "högre eller lägre" är för enkelt</label></p>
-    <div class="quizzes"></div>`;
+    ${track.categories.some(c => c.fromAll) ? hlScopeHtml() : ''}<div class="quizzes"></div>`;
   app.querySelector('.back').onclick = showHome;
+  app.querySelectorAll('[data-hlera]').forEach(b => b.onclick = () => { Store.setSetting('hl-scope', { ...(Store.getSetting('hl-scope') || {}), era: b.dataset.hlera }); showHLTrack(track); });
+  app.querySelectorAll('[data-hllay]').forEach(b => b.onchange = () => { const sc = Store.getSetting('hl-scope') || {}, off = new Set(sc.off || []); b.checked ? off.delete(b.dataset.hllay) : off.add(b.dataset.hllay); Store.setSetting('hl-scope', { ...sc, off: [...off] }); showHLTrack(track); });
+  app.querySelectorAll('[data-hlall]').forEach(b => b.onclick = () => { Store.setSetting('hl-scope', { ...(Store.getSetting('hl-scope') || {}), off: b.dataset.hlall === 'none' ? hlLayers().map(t => t.id) : [] }); showHLTrack(track); });
   app.querySelector('#hlmag').onchange = e => Store.setSetting('hl-mag', e.target.checked);
   const best = Store.getSetting('hl-best') || {};
   track.categories.forEach(cat => {
