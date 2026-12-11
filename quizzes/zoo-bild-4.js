@@ -1,0 +1,111 @@
+// Djuren i bilder: Fiskar (sötvatten, havsfisk, korall/tropiska, hajar/rockor, övriga). Bilder från Wikipedia/Commons via picquiz.js.
+(() => {
+  const p = (window.TRACKS || []).find(t => t.id === 'zoobilder');
+  if (!p) return;
+  const have = new Set(); p.sets.forEach(s => s.items.forEach(i => have.add(i.w)));
+  const mk = (id, name, icon, items) => {
+    if (p.sets.some(s => s.id === id)) return;
+    items = items.filter(i => !have.has(i.w)); items.forEach(i => have.add(i.w));
+    p.sets.push({ id, name, icon, items });
+  };
+  mk('zb-fisk-sotvatten', 'Sötvattensfiskar', '🐟', [
+    { n: 'Gädda', w: 'sv:Gädda', info: 'Långsmal rovfisk med anka-lik nos och många tänder; lever i grunda, vegetationsrika sjöar och vikar.' },
+    { n: 'Abborre', w: 'sv:Abborre', info: 'Mörka tvärband och röda fenor, taggig ryggfena; vanlig i sjöar och kustvatten.' },
+    { n: 'Gös', w: 'sv:Gös', info: 'Slank rovfisk med stora glasartade ögon; lever i grumliga, näringsrika sjöar.' },
+    { n: 'Lax', w: 'sv:Lax', info: 'Silverglänsande vandringsfisk som växer i havet och leker i älvar.' },
+    { n: 'Öring', w: 'sv:Öring', info: 'Svarta och röda prickar med ljus ring; lever i bäckar, sjöar och längs kusten.' },
+    { n: 'Id', w: 'sv:Id (fisk)', info: 'Karpfisk med orangeröda bukfenor; lever i sjöar och lugna vattendrag.' },
+    { n: 'Mört', w: 'sv:Mört', info: 'Silvrig karpfisk med röd iris och röda fenor; mycket vanlig i sjöar.' },
+    { n: 'Braxen', w: 'sv:Braxen', info: 'Högryggad, plattvuxen karpfisk; lever i näringsrika sjöar och vikar.' },
+    { n: 'Sik', w: 'sv:Sik', info: 'Silvrig fisk med liten mun; lever i kalla sjöar och i Östersjön.' },
+    { n: 'Harr', w: 'sv:Harr', info: 'Stor, segelliknande ryggfena; lever i rinnande, kallt och rent vatten.' },
+    { n: 'Röding', w: 'sv:Röding', info: 'Laxfisk med orangeröd buk; lever i kalla, djupa fjällsjöar.' },
+    { n: 'Karp', w: 'sv:Karp', info: 'Kraftig fisk med skäggtömmar vid munnen; lever i varma, lugna vatten.' },
+    { n: 'Ål', w: 'en:European_eel', info: 'Ormliknande fisk som leker i Sargassohavet och växer upp i sjöar och vattendrag.' },
+    { n: 'Lake', w: 'sv:Lake', info: 'Torskfisk i sötvatten med skäggtöm på hakan; lever i kalla sjöar.' },
+    { n: 'Regnbåge', w: 'sv:Regnbåge', info: 'Laxfisk med rödaktigt band längs sidan; inplanterad och odlad.' },
+    { n: 'Sutare', w: 'sv:Sutare', info: 'Tjock, olivgrön karpfisk med små fjäll; lever i lugna, leriga vatten.' },
+    { n: 'Nors', w: 'sv:Nors', info: 'Liten, långsmal fisk som luktar gurka; lever i sjöar och kustvatten.' },
+    { n: 'Elritsa', w: 'sv:Elritsa', info: 'Liten karpfisk som lever i stim i klara bäckar och sjöar.' },
+    { n: 'Stensimpa', w: 'sv:Stensimpa', info: 'Liten bottenfisk med stort huvud; lever under stenar i bäckar.' },
+    { n: 'Gers', w: 'en:Ruffe', info: 'Liten abborrlik fisk med taggig ryggfena; lever på botten i sjöar.' },
+    { n: 'Mal', w: 'en:Wels_catfish', info: 'Europas största sötvattensfisk med långa morrhår; lever i stora floder.' },
+    { n: 'Flodnejonöga', w: 'sv:Flodnejonöga', info: 'Käklös, ålliknande fisk med sugmun; lever i havet och leker i älvar.' },
+  ]);
+  mk('zb-fisk-havsfisk', 'Havsfiskar', '🐠', [
+    { n: 'Torsk', w: 'sv:Torsk', info: 'Skäggtöm på hakan och tre ryggfenor; lever i kalla hav som Nordsjön och Atlanten.' },
+    { n: 'Sill', w: 'sv:Sill', info: 'Silvrig stimfisk; lever i Östersjön och Nordatlanten.' },
+    { n: 'Makrill', w: 'sv:Makrill', info: 'Blågrön rygg med mörka vågiga band; snabb stimfisk i Atlanten.' },
+    { n: 'Rödspotta', w: 'sv:Rödspotta', info: 'Plattfisk med orangeröda fläckar; lever på sandbotten.' },
+    { n: 'Havsabborre', w: 'sv:Havsabborre', info: 'Silvrig rovfisk med taggig ryggfena; lever längs Europas kuster.' },
+    { n: 'Skarpsill', w: 'sv:Skarpsill', info: 'Liten sillfisk med skarp buk; lever i stim i Östersjön och Nordsjön.' },
+    { n: 'Kolja', w: 'sv:Kolja', info: 'Torskfisk med mörk fläck ovanför bröstfenan; lever i Nordatlanten.' },
+    { n: 'Sej', w: 'sv:Sej', info: 'Torskfisk utan tydlig skäggtöm; lever i stim vid norska kusten.' },
+    { n: 'Vitling', w: 'sv:Vitling', info: 'Torskfisk med svart fläck vid bröstfenans bas; lever i Nordsjön.' },
+    { n: 'Skrubbskädda', w: 'sv:Skrubbskädda', info: 'Plattfisk med skarpa knölar längs sidolinjen; lever i Östersjön.' },
+    { n: 'Piggvar', w: 'en:Turbot', info: 'Närmast rund plattfisk med benknölar; lever på sandbotten.' },
+    { n: 'Sjurygg', w: 'en:Lumpsucker', info: 'Knubbig fisk med sugskiva på buken; lever vid klippiga kuster.' },
+    { n: 'Havskatt', w: 'en:Atlantic_wolffish', info: 'Stora, framträdande tänder; lever på djupt kallt vatten.' },
+    { n: 'Rötsimpa', w: 'en:Fourhorn_sculpin', info: 'Bottenfisk med taggar på huvudet; lever i kustvatten.' },
+    { n: 'Sandkrypare', w: 'sv:Sandkrypare', info: 'Smal fisk som gräver ner sig i sandbotten.' },
+    { n: 'Tångsnälla', w: 'sv:Tångsnälla', info: 'Långsmal pipfisk som lever i tång; hanen bär äggen.' },
+    { n: 'Havsöring', w: 'sv:Havsöring', info: 'Öring som vandrar ut i havet; silvrig med små prickar.' },
+    { n: 'Hälleflundra', w: 'sv:Hälleflundra', info: 'Jättelik plattfisk i Nordatlanten, kan väga flera hundra kilo.' },
+    { n: 'Rödtunga', w: 'sv:Rödtunga', info: 'Plattfisk med oval kropp; lever på mjuka bottnar i Nordsjön.' },
+    { n: 'Blåkäxa', w: 'sv:Blåkäxa', info: 'Lång torskfisk med skäggtöm; lever på djupt vatten.' },
+    { n: 'Sandskädda', w: 'sv:Sandskädda', info: 'Liten plattfisk med rak sidolinje; lever på sandbotten.' },
+    { n: 'Tunga', w: 'sv:Tunga', info: 'Avlång plattfisk; lever på sandbotten och är en uppskattad matfisk.' },
+  ]);
+  mk('zb-fisk-korall-tropiska', 'Korall- och tropiska fiskar', '🐡', [
+    { n: 'Clownfisk', w: 'sv:Clownfiskar', info: 'Orange med vita band; lever bland havsanemoner i Indo-Stilla havet.' },
+    { n: 'Sjöhäst', w: 'sv:Sjöhästar', info: 'Hästliknande huvud; hanen föder ungarna. Lever bland sjögräs.' },
+    { n: 'Lejonfisk', w: 'en:Pterois_volitans', info: 'Långa giftiga fenstrålar med ränder; lever vid korallrev.' },
+    { n: 'Fjärilsfisk', w: 'en:Butterflyfish', info: 'Platt, färgglad rev-fisk med smal nos.' },
+    { n: 'Kejsarängelfisk', w: 'en:Emperor_angelfish', info: 'Blå och gula ränder; lever vid korallrev.' },
+    { n: 'Blåsfisk', w: 'en:Pufferfish', info: 'Kan svälla upp som en boll; vissa arter är mycket giftiga.' },
+    { n: 'Koffertfisk', w: 'sv:Koffertfiskar', info: 'Kroppen innesluten i ett hårt, kantigt skal.' },
+    { n: 'Napoleonfisk', w: 'sv:Napoleonfisk', info: 'Stor läppfisk med puckel på pannan; lever vid korallrev.' },
+    { n: 'Papegojfisk', w: 'sv:Papegojfiskar', info: 'Näbbliknande tänder som skrapar alger från korall.' },
+    { n: 'Stenfisk', w: 'en:Stonefish', info: 'Utseende som en sten; världens giftigaste fisk.' },
+    { n: 'Rockfisk', w: 'en:Frogfish', info: 'Kamouflerad rovfisk som lockar byten med en beteslik fenstråle.' },
+    { n: 'Remora', w: 'en:Remora', info: 'Sugskiva på huvudet som den fäster vid hajar och rockor med.' },
+    { n: 'Neonfisk', w: 'en:Neon_tetra', info: 'Liten sötvattensfisk med lysande blått band; från Sydamerika.' },
+    { n: 'Guldfisk', w: 'sv:Guldfisk', info: 'Orange husdjursfisk som härstammar från karp; ursprungligen från Östasien.' },
+    { n: 'Kardinalfisk', w: 'en:Cardinalfish', info: 'Små rödaktiga revfiskar; hanen bär äggen i munnen.' },
+  ]);
+  mk('zb-fisk-hajar-rockor', 'Hajar och rockor', '🦈', [
+    { n: 'Vithaj', w: 'sv:Vithaj', info: 'Stor rovhaj med vit buk och triangelformade tänder; lever i tempererade hav.' },
+    { n: 'Valhaj', w: 'sv:Valhaj', info: 'Världens största fisk; fläckig filtrerare i tropiska hav.' },
+    { n: 'Hammarhaj', w: 'sv:Hammarhajar', info: 'Huvudet formad som en hammare; lever i varma hav.' },
+    { n: 'Tigerhaj', w: 'sv:Tigerhaj', info: 'Mörka ränder på sidorna; lever i tropiska och subtropiska hav.' },
+    { n: 'Håkäring', w: 'sv:Håkäring', info: 'Mycket långsamväxande, kan bli flera hundra år; lever i Arktis.' },
+    { n: 'Pigghaj', w: 'sv:Pigghaj', info: 'Liten haj med taggar framför ryggfenorna; vanlig i Nordsjön.' },
+    { n: 'Blåhaj', w: 'sv:Blåhaj', info: 'Slank haj med djupblå rygg och långa bröstfenor.' },
+    { n: 'Brugd', w: 'sv:Brugd', info: 'Jättelik filtrerande haj med enorm gapande mun; lever i tempererade hav.' },
+    { n: 'Tjurhaj', w: 'sv:Tjurhaj', info: 'Kraftig haj som kan simma upp i floder; lever i varma hav.' },
+    { n: 'Svartspetshaj', w: 'en:Blacktip_reef_shark', info: 'Svarta spetsar på fenorna; lever vid korallrev.' },
+    { n: 'Sandtigerhaj', w: 'sv:Sandtigerhaj', info: 'Spretiga tänder som sticker ut ur munnen; lever vid kuster.' },
+    { n: 'Bandhaj', w: 'en:Zebra_shark', info: 'Haj med fläckar som vuxen och ränder som ung; lever vid rev.' },
+    { n: 'Manta', w: 'en:Manta_ray', info: 'Jättestor filtrerare med vingliknande bröstfenor.' },
+    { n: 'Ätterrocka', w: 'en:Stingray', info: 'Plattad fisk med giftig tagg på svansen; lever på sandbottnar.' },
+    { n: 'Darrocka', w: 'en:Electric_ray', info: 'Kan avge elektriska stötar för att försvara sig och fånga bytte.' },
+    { n: 'Gitarrfisk', w: 'sv:Gitarrfiskar', info: 'Rocka med hajliknande bakkropp.' },
+    { n: 'Djävulsrocka', w: 'sv:Djävulsrockor', info: 'Rockor med hornlika huvudfenor.' },
+    { n: 'Nursehaj', w: 'en:Nurse_shark', info: 'Långsam bottenlevande haj med skäggtömmar vid nosen.' },
+  ]);
+  mk('zb-fisk-ovriga', 'Fler fiskar', '🎣', [
+    { n: 'Piraya', w: 'sv:Pirayor', info: 'Sydamerikansk sötvattensfisk med vassa tänder; lever i stim.' },
+    { n: 'Guppy', w: 'sv:Guppy', info: 'Liten levandefödande akvariefisk från Sydamerika.' },
+    { n: 'Lungfisk', w: 'sv:Lungfiskar', info: 'Kan andas luft med lungor och överleva torka; lever i Afrika, Australien och Sydamerika.' },
+    { n: 'Tonfisk', w: 'sv:Tonfiskar', info: 'Snabb, kraftig havsfisk; röd tonfisk är hotad.' },
+    { n: 'Svärdfisk', w: 'sv:Svärdfisk', info: 'Långt svärdliknande övre käke; snabb havsfisk.' },
+    { n: 'Segelfisk', w: 'sv:Segelfiskar', info: 'Stor segelformad ryggfena; en av havets snabbaste fiskar.' },
+    { n: 'Betafisk', w: 'en:Betta', info: 'Färgglad akvariefisk från Sydostasien; hanarna är aggressiva.' },
+    { n: 'Diskus', w: 'en:Discus_(fish)', info: 'Rund, platt akvariefisk från Amazonas.' },
+    { n: 'Skalar', w: 'en:Freshwater_angelfish', info: 'Högryggad akvariefisk med långa fenor; från Amazonas.' },
+    { n: 'Flygfisk', w: 'en:Flying_fish', info: 'Använder stora bröstfenor för att glida över vattenytan.' },
+    { n: 'Havsål', w: 'sv:Havsål', info: 'Stor ål som lever i havet vid klippor och vrak.' },
+    { n: 'Slätvar', w: 'sv:Slätvar', info: 'Plattfisk i Nordsjön och Atlanten.' },
+    { n: 'Blobfisk', w: 'sv:Blobfisk', info: 'Djuphavsfisk med geléartad kropp.' },
+  ]);
+})();

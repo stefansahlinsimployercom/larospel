@@ -1,0 +1,128 @@
+(function () {
+  const E = (e, y, more) => ({ e, y, more });
+  (window.TRACKS ||= []).push({ id: 'sihist', name: 'Måttenheternas historia: från aln till SI', icon: '📏', type: 'events', categories: [
+    { id: 'si-forntid', name: 'Fornstida mått', icon: '🦶', events: [
+      E('Egyptiska kunglig kubit blir standardmått', -2700, 'Den kungliga kubiten var ungefär en underarms längd, cirka 52 cm, och delades i 7 handbredder à 4 fingrar. Den användes vid pyramidbyggena och är släkt med alnen.'),
+      E('Via Appia anläggs med milstolpar', -312, 'Romarna mätte avstånd i mille passus, tusen dubbelsteg, cirka 1480 meter. Ordet mil kommer därifrån, men den svenska milen blev mycket längre.'),
+      E('Eratosthenes mäter jordens omkrets', -240, 'Eratosthenes jämförde solens vinkel i Syene och Alexandria och räknade ut jordens omkrets i stadier. Mätningen visar hur avstånd och vinklar hänger ihop, en idé som metern senare byggde på.'),
+      E('Magna Carta kräver enhetliga mått', 1215, 'I den engelska stadgan krävs samma mått för vin, öl och spannmål i hela riket. Det är ett tidigt exempel på att makten ville standardisera mått.'),
+      E('Tummen definieras som tre kornkorn', 1324, 'En engelsk stadga från Edvard II:s tid definierade tummen som tre kornkorn i rad. Tolv tum blev en fot och tre fot en yard.'),
+      E('Gunters kedja används vid lantmäteri', 1620, 'Edmund Gunters kedja var 22 yards lång och delad i 100 länkar. Den gjorde att tio kvadratkedjor blev exakt en acre.'),
+      E('Svensk mil om 36 000 fot fastställs', 1649, 'Den svenska milen blev 36 000 fot eller 10 000 famnar, cirka 10,7 km. En famn är tre alnar, alltså sex fot.'),
+      E('Svensk aln och fot enhetliggörs', 1665, 'Alnen blev två fot, cirka 59 cm, och foten indelades i tum. Samma tid reglerades hålmåtten skäppa och tunna, där en tunna rymde cirka 146 liter.')
+    ] },
+    { id: 'si-meter', name: 'Metersystemet och revolutionen', icon: '🇫🇷', events: [
+      E('Mouton föreslår ett decimalt mätsystem', 1670, 'Den franske prästen Gabriel Mouton föreslog ett system där enheterna delas i tiopotenser, med en längdenhet hämtad från jordens storlek.'),
+      E('Metern föreslås av vetenskapsakademin', 1791, 'Den franska vetenskapsakademin föreslog att metern skulle vara en tiomiljondel av avståndet från nordpolen till ekvatorn längs meridianen genom Paris.'),
+      E('Delambre och Méchain mäter meridianbågen', 1792, 'De två astronomerna mätte sträckan Dunkerque till Barcelona med triangelmätning för att räkna fram metern. Arbetet tog flera år och störde av revolutionen och kriget.'),
+      E('Lagen om metersystemet antas i Frankrike', 1795, 'Konventet antog metriska mått som lag. Här kom också prefixen kilo, hekto, deka, deci, centi och milli.'),
+      E('Urmetern och urkilogrammet deponeras', 1799, 'Två platinastandarder, mètre des Archives och kilogramme des Archives, lämnades till de franska arkiven. Kilogrammet skulle motsvara massan av en kubikdecimeter vatten.'),
+      E('Metersystemet blir obligatoriskt i Frankrike', 1840, 'Efter många undantag och återgångar förbjöds de gamla måtten helt i Frankrike den 1 januari 1840.'),
+      E('Sverige inför decimalt måttsystem', 1855, 'Foten delades i tio tum och tummen i tio linjer. Det var ett steg mot det metriska systemet som kom senare.'),
+      E('Meterkonventionen undertecknas i Paris', 1875, 'Sjutton stater, bland dem Sverige, skrev under konventionen om gemensamma mått. Den ledde till att man skapade internationella prototyper och en byrå.'),
+      E('Internationella byrån för mått och vikt inrättas', 1875, 'BIPM placerades i Sèvres utanför Paris och ansvarar för att bevara standarder och samordna mätningar mellan länderna.'),
+      E('Internationella prototyper av meter och kilogram', 1889, 'Vid första allmänna konferensen godkändes en platina-iridium-stav som meter och en platina-iridium-cylinder som kilogram. Kilogramprototypen förvaras fortfarande i Sèvres.'),
+      E('Sverige gör metersystemet obligatoriskt', 1889, 'Sverige hade tillåtit metersystemet redan på 1870-talet. Från 1 januari 1889 blev det obligatoriskt i stället för de gamla svenska måtten.'),
+      E('Metern definieras med krypton-86', 1960, 'Metern blev ett bestämt antal våglängder av ljus från krypton-86. Därmed behövdes ingen prototypstav längre.'),
+      E('Metern definieras via ljusets hastighet', 1983, 'Metern är sträckan ljus färdas i vakuum på 1/299 792 458 sekund. Då hänger meter och sekund direkt ihop.')
+    ] },
+    { id: 'si-mekanik', name: 'Mekanik och energi', icon: '⚙️', events: [
+      E('Torricelli uppfinner barometern', 1643, 'Evangelista Torricelli visade att lufttrycket kan bära en kvicksilverpelare. Millimeter kvicksilver och enheten torr bygger på detta.'),
+      E('Pascal visar att lufttrycket minskar med höjden', 1648, 'Blaise Pascal lät mäta kvicksilverpelaren på Puy de Dôme. Enheten pascal, en newton per kvadratmeter, är uppkallad efter honom.'),
+      E('Newton publicerar Principia', 1687, 'Newtons rörelselagar gav kraften sin definition: kraft är massa gånger acceleration. Det är grunden för enheten newton.'),
+      E('Watt förbättrar ångmaskinen', 1769, 'James Watts separata kondensor gjorde ångmaskinen mycket effektivare. Han införde också begreppet hästkraft för att beskriva effekt.'),
+      E('Joule mäter värmets mekaniska ekvivalent', 1843, 'James Prescott Joule visade att mekaniskt arbete och värme är utbytbara. Enheten joule för energi är uppkallad efter honom.'),
+      E('Helmholtz formulerar energins bevarande', 1847, 'Hermann von Helmholtz lade fram lagen om energins bevarande. Därmed fick värme, rörelse, elektricitet och ljus samma enhet, joule.'),
+      E('Watt föreslås som enhet för effekt', 1882, 'Brittiska vetenskapsförbundet föreslog enheten watt, en joule per sekund, efter James Watt.'),
+      E('Joule och watt fastställs som praktiska enheter', 1889, 'Brittiska vetenskapsförbundet godkände joule för energi och watt för effekt som praktiska enheter i ett sammanhängande system.'),
+      E('Hertz antas som enhet för frekvens', 1930, 'IEC antog hertz, en svängning per sekund, efter Heinrich Hertz som visade radiovågorna på 1880-talet.'),
+      E('Newton antas som SI-enhet för kraft', 1948, 'Vid allmänna konferensen för mått och vikt antogs newton, en kilogram meter per sekund i kvadrat, som kraftenhet.'),
+      E('Watt införs i SI-systemet', 1960, 'När SI fick sitt namn ingick watt som härledd enhet, en joule per sekund eller en newtonmeter per sekund.'),
+      E('Pascal får eget namn i SI', 1971, 'Den härledda enheten newton per kvadratmeter fick särnamnet pascal. Den ersätter äldre tryckenheter som bar och atmosfär.')
+    ] },
+    { id: 'si-el', name: 'Elektricitet och magnetism', icon: '⚡', events: [
+      E('Coulomb formulerar sin lag', 1785, 'Charles-Augustin de Coulomb mätte kraften mellan laddningar med en vridvåg. Enheten coulomb är laddningen som en ampere ger på en sekund.'),
+      E('Volta konstruerar det första batteriet', 1800, 'Alessandro Voltas stapel av metallskivor gav en jämn ström. Enheten volt, en joule per coulomb, är uppkallad efter honom.'),
+      E('Ørsted upptäcker elektromagnetismen', 1820, 'Hans Christian Ørsted såg att en elektrisk ström får en kompassnål att vrida sig. Då hängde elektricitet och magnetism ihop.'),
+      E('Ampère formulerar kraftlagen mellan strömmar', 1826, 'André-Marie Ampère beskrev hur två strömförande ledare påverkar varandra. Det ligger bakom dagens definition av enheten ampere.'),
+      E('Ohm publicerar Ohms lag', 1827, 'Georg Simon Ohm visade att spänning är ström gånger resistans. Enheten ohm är volt per ampere.'),
+      E('Faraday upptäcker elektromagnetisk induktion', 1831, 'Michael Faraday såg att ett föränderligt magnetfält ger ström. Enheten farad för kapacitans är uppkallad efter honom.'),
+      E('Henry upptäcker självinduktion', 1832, 'Joseph Henry studerade induktion i USA, ungefär samtidigt som Faraday. Enheten henry mäter induktans.'),
+      E('Gauss och Weber inför absoluta elektriska mått', 1832, 'Gauss använde millimeter, milligram och sekund i sina magnetiska mätningar. Weber arbetade senare vidare med elektriska enheter.'),
+      E('Elektrikerkongressen i Paris fastställer enheterna', 1881, 'Den första internationella kongressen enades om ohm, volt, ampere, coulomb och farad som praktiska elektriska enheter.'),
+      E('Internationella elektriska enheter fastställs i Chicago', 1893, 'Kongressen definierade den internationella ohmen och ampèren med hjälp av kvicksilver och silverutfällning.'),
+      E('Weber antas som enhet för magnetiskt flöde', 1935, 'Weber är volt gånger sekund och är uppkallad efter Wilhelm Weber. Enheten antogs av elektrotekniska kommissionen.'),
+      E('Ampere definieras via kraften mellan ledare', 1948, 'Ampere blev strömmen som ger en bestämd kraft per meter mellan två parallella ledare. Därmed hängde ampere ihop med newton och meter.'),
+      E('Tesla antas som enhet för magnetisk flödestäthet', 1960, 'Enheten tesla, en weber per kvadratmeter, är uppkallad efter Nikola Tesla och kom med i SI vid allmänna konferensen.'),
+      E('Siemens antas som enhet för konduktans', 1971, 'Siemens, en delad med ohm, är uppkallad efter Werner von Siemens och ersatte enheten mho.')
+    ] },
+    { id: 'si-varme', name: 'Värme och temperatur', icon: '🌡️', events: [
+      E('Fahrenheit inför sin temperaturskala', 1724, 'Daniel Gabriel Fahrenheit hade gjort kvicksilvertermometrar och presenterade skalan med vatten som fryser vid 32 grader och kokar vid 212.'),
+      E('Celsius presenterar sin skala', 1742, 'Anders Celsius i Uppsala beskrev en skala med hundra steg mellan vattnets fryspunkt och kokpunkt. I hans version var kokpunkten noll och fryspunkten hundra.'),
+      E('Black upptäcker latent värme', 1761, 'Joseph Black visade att is som smälter tar upp värme utan att temperaturen ändras. Värme och temperatur blev två skilda begrepp.'),
+      E('Avogadro lägger fram sin hypotes om gaser', 1811, 'Amedeo Avogadro hävdade att lika stora gasvolymer vid samma tryck och temperatur har lika många molekyler. Det ligger bakom enheten mol.'),
+      E('Kelvin föreslår en absolut temperaturskala', 1848, 'William Thomson, senare lord Kelvin, föreslog en skala som börjar vid den lägsta möjliga temperaturen i stället för vid vattnets fryspunkt.'),
+      E('Absoluta nollpunkten beräknas till cirka minus 273 grader', 1848, 'Thomson visade att gasers tryck skulle försvinna vid cirka minus 273 grader Celsius. Där är den lägsta tänkbara temperaturen.'),
+      E('Kamerlingh Onnes kondenserar helium', 1908, 'Heike Kamerlingh Onnes fick helium att bli flytande vid cirka 4 kelvin och upptäckte 1911 supraledning.'),
+      E('Grad Celsius ersätter grad centigrade', 1948, 'Vid allmänna konferensen för mått och vikt blev benämningen grad Celsius officiell.'),
+      E('Kelvin kopplas till vattnets trippelpunkt', 1954, 'Vattnets trippelpunkt, där is, vatten och ånga samexisterar, sattes till exakt 273,16 kelvin. Kelvin blev en av SI:s grundenheter.'),
+      E('Enheten får namnet kelvin', 1967, 'Benämningen grad Kelvin ändrades till bara kelvin med beteckningen K.'),
+      E('ITS-90 införs som temperaturskala', 1990, 'Den internationella temperaturskalan från 1990 bygger på fixpunkter som trippelpunkten för vatten, smältpunkter för metaller och används vid kalibrering.')
+    ] },
+    { id: 'si-ljus', name: 'Ljus och strålning', icon: '☢️', events: [
+      E('Newton delar upp ljuset med prisma', 1666, 'Isaac Newton visade att vitt ljus består av spektrets färger. Det lade grunden för att mäta ljus och våglängder.'),
+      E('Rømer uppskattar ljusets hastighet', 1676, 'Ole Rømer såg att Jupiters månars förmörkelser kom med fördröjning och slöt att ljuset har en ändlig hastighet. Metern bygger i dag på just denna hastighet.'),
+      E('Hefnerljuset blir ljusstyrkestandard', 1884, 'Hefnerljuset, en lampa med amylacetat, användes i Tyskland som enhet för ljusstyrka. Det kom före candelan.'),
+      E('Röntgen upptäcker röntgenstrålning', 1895, 'Wilhelm Conrad Röntgen upptäckte en osynlig strålning som går genom kroppen. Röntgen blev senare namn på en äldre stråldosenhet.'),
+      E('Becquerel upptäcker radioaktivitet', 1896, 'Henri Becquerel såg att uranmineral svärtade fotografiska plåtar utan ljus. Enheten becquerel, ett sönderfall per sekund, är uppkallad efter honom.'),
+      E('Curie upptäcker polonium och radium', 1898, 'Marie och Pierre Curie isolerade nya radioaktiva grundämnen. Enheten curie, 3,7 gånger tio upphöjt till tio sönderfall per sekund, var uppkallad efter dem.'),
+      E('Enheten röntgen antas för stråldos', 1928, 'Den andra internationella radiologikongressen antog röntgen som enhet för joniserande strålning i luft.'),
+      E('Candela och lumen definieras', 1948, 'Candelan blev enheten för ljusstyrka och lumen för ljusflöde. Båda byggde på en svart strålares ljus vid platinas stelningstemperatur.'),
+      E('Becquerel antas som enhet för aktivitet', 1975, 'Becquerel ersatte curie i SI. Samtidigt antogs enheten gray.'),
+      E('Gray antas som enhet för absorberad dos', 1975, 'Gray är en joule energi absorberad per kilogram vävnad och ersatte rad. Enheten är uppkallad efter Louis Harold Gray.'),
+      E('Sievert antas som enhet för stråldos', 1979, 'Sievert mäter biologisk effekt, en joule per kilogram men viktat efter strålslag. Den är uppkallad efter Rolf Sievert i Sverige.'),
+      E('Candela definieras via frekvens och effekt', 1979, 'Candelan är ljusstyrkan hos en källa som sänder ut ljus med frekvensen 540 terahertz och effekten 1/683 watt per steradian.')
+    ] },
+    { id: 'si-tid', name: 'Tid', icon: '⏱️', events: [
+      E('Mesopotamien använder sextiotalssystemet', -2000, 'Sumerer och babylonier räknade i bas 60. Det är därför en timme har 60 minuter och en minut 60 sekunder.'),
+      E('Egyptiska vattenur används', -1400, 'Ett av de äldsta kända vattenurens fynd kommer från Karnak i Egypten. Dygnet delades redan då i tolv timmar dag och tolv natt.'),
+      E('Julianska kalendern införs', -45, 'Julius Caesars kalender hade 365 dagar och skottår vart fjärde år. Den gjorde året till en jämn tidsenhet.'),
+      E('Gregorianska kalendern införs', 1582, 'Påve Gregorius XIII rättade kalendern genom att hoppa över tio dagar och ändra skottårsregeln. Sverige gick över 1753.'),
+      E('Huygens bygger pendelur', 1656, 'Christiaan Huygens konstruerade ett ur med pendel som kunde mäta sekunder med nytt noggrannhet. Pendeln med en sekunds svängning är nästan en meter lång.'),
+      E('Harrison färdigställer sjöuret H4', 1759, 'John Harrisons kronometer höll tiden på havet och gjorde det möjligt att bestämma longitud.'),
+      E('Greenwich blir nollmeridian', 1884, 'En internationell konferens i Washington valde Greenwich som nollmeridian. Den gav världen en gemensam tidsreferens.'),
+      E('Kvartsuret konstrueras', 1927, 'Warren Marrison byggde ett ur där en kvartskristall svänger med exakt frekvens. Kvartsur blev vanliga senare.'),
+      E('Efemeridsekunden definieras', 1956, 'Sekunden definierades som en bråkdel av tropiska året 1900. Definitionen antogs av allmänna konferensen 1960.'),
+      E('Den första cesiumatomklockan tas i drift', 1955, 'Louis Essen och Jack Parry byggde vid National Physical Laboratory en klocka som räknade svängningar i cesiumatomer.'),
+      E('Sekunden definieras via cesium-133', 1967, 'Sekunden blev 9 192 631 770 perioder av strålningen från cesium-133-atomen, en definition som ersatte jordens rotation.'),
+      E('UTC införs med skottsekunder', 1972, 'Koordinerad universell tid, UTC, håller atomtiden i takt med jordens rotation genom att man ibland lägger till en skottsekund.')
+    ] },
+    { id: 'si-system', name: 'SI-systemet', icon: '📐', events: [
+      E('CGS-systemet föreslås av British Association', 1874, 'CGS bygger på centimeter, gram och sekund. Det användes länge i fysik, med enheter som dyn och erg.'),
+      E('Giorgi föreslår MKS-systemet', 1901, 'Giovanni Giorgi visade att meter, kilogram och sekund tillsammans med en elektrisk enhet bildar ett sammanhängande system. Det blev grunden för SI.'),
+      E('MKSA-systemet godkänns', 1946, 'Internationella kommittén för mått och vikt godkände ett system med meter, kilogram, sekund och ampere.'),
+      E('Sex grundenheter fastställs', 1954, 'Meter, kilogram, sekund, ampere, kelvin och candela antogs som grundenheter för ett praktiskt system.'),
+      E('SI-systemet antas och får sitt namn', 1960, 'Allmänna konferensen för mått och vikt gav systemet namnet Système international d unités, SI.'),
+      E('SI får de första prefixen i systemet', 1960, 'Prefixen från pico till tera blev en del av SI, så att enheter kan skrivas som tiopotenser.'),
+      E('Femto och atto läggs till', 1964, 'Två nya prefix för mycket små storheter, 10 upphöjt till minus 15 och minus 18, godkändes.'),
+      E('Mol blir sjunde SI-grundenhet', 1971, 'Mol mäter substansmängd och är antalet atomer i 12 gram kol-12. Det hänger ihop med Avogadros tal.'),
+      E('Kibble bygger sin wattvåg', 1975, 'Bryan Kibble föreslog en vågliknande apparat som kopplar mekanisk effekt till elektrisk. Den blev senare vägen att koppla kilogrammet till Plancks konstant.'),
+      E('Yotta och zetta införs som prefix', 1991, 'De största prefixen, 10 upphöjt till 24 och 21, godkändes för stora mängder som data och massor.'),
+      E('Omdefinition av SI beslutas', 2018, 'Allmänna konferensen röstade i Versailles för att alla grundenheter ska bygga på naturkonstanter. Beslutet trädde i kraft 20 maj 2019.'),
+      E('Kilogram definieras via Plancks konstant', 2019, 'Kilogrammet bygger sedan 2019 på Plancks konstant, och prototypen i Sèvres är inte längre definitionen.'),
+      E('Ampere kelvin och mol får nya definitioner', 2019, 'Ampere bygger på elementarladdningen, kelvin på Boltzmanns konstant och mol på Avogadros tal.'),
+      E('Ronna och quetta blir nya prefix', 2022, 'Prefixen för 10 upphöjt till 27 och 30 antogs, de största hittills.')
+    ] },
+    { id: 'si-milstolpar', name: 'Mättekniska milstolpar och misstag', icon: '🛰️', events: [
+      E('Brittiska imperialsystemet införs', 1824, 'Weights and Measures Act inrättade imperial yard och pound som standarder i hela Storbritannien.'),
+      E('USA tillåter metersystemet', 1866, 'Kongressen gjorde det lagligt att använda metriska mått i USA, men gjorde det inte obligatoriskt.'),
+      E('Mendenhall-ordern binder USA:s mått till metern', 1893, 'USA:s yard och pound definierades i förhållande till internationell meter och kilogram.'),
+      E('Yard och pound definieras exakt', 1959, 'Anglosaxiska länder kom överens om att en yard är 0,9144 meter och ett pund 0,45359237 kilogram.'),
+      E('Storbritannien påbörjar övergång till metersystemet', 1965, 'Den brittiska regeringen stödde att industrin övergick till metriska mått, en process som pågick i årtionden.'),
+      E('USA antar Metric Conversion Act', 1975, 'Lagen gjorde metersystemet till det föredragna systemet men frivilligt, vilket gör att USA fortfarande använder blandade enheter.'),
+      E('Gimli Glider får slut på bränsle', 1983, 'Ett Boeing 767-plan tankades med pund i stället för kilogram och fick slut på bränsle under flygning, men landade tryggt i Gimli.'),
+      E('USA ger metersystemet företräde i handel', 1988, 'Omnibus Trade and Competitiveness Act angav metersystemet som önskat i amerikansk federal upphandling.'),
+      E('Mars Climate Orbiter förloras', 1999, 'Programvara räknade i pundsekunder medan NASA förväntade newtonsekunder. Rymdsonden kom för nära Mars och förstördes.')
+    ] }
+  ] });
+})();

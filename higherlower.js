@@ -7,10 +7,10 @@ const hlNum = (v, unit) => (unit === '' ? (v < 0 ? `${-v} f.Kr.` : String(v)) : 
 // Kategorin "Vad hände senare?" byggs av historiens händelser
 // Bredd för "Allt blandat": epok + vilka händelsespår som är med (sparas i inställningen 'hl-scope')
 const HL_ERAS = [['all', 'Allt', -9999, 9999], ['ant', 'Forntid och antiken', -9999, 499], ['med', 'Medeltiden', 500, 1499], ['n1', '1500–1800', 1500, 1799], ['n2', '1800–1914', 1800, 1913], ['k', '1914–1945', 1914, 1944], ['ef', '1945–idag', 1945, 9999]];
-const hlLayers = () => TRACKS.filter(t => t.type === 'events' && (t.categories || []).some(c => (c.events || []).length));
+const hlLayers = () => TRACKS.filter(t => (t.type === 'events' && (t.categories || []).some(c => (c.events || []).length)) || (t.type === 'story' && (t.stories || []).some(s => Number.isFinite(s.y))));
 function hlAllItems() {
   const sc = Store.getSetting('hl-scope') || {}, off = new Set(sc.off || []), era = HL_ERAS.find(e => e[0] === sc.era) || HL_ERAS[0];
-  const all = hlLayers().filter(t => !off.has(t.id)).flatMap(t => (t._base || t.categories).flatMap(c => (c.events || []).map(e => ({ n: e.e, v: e.y, e: t.icon || '📜', note: `${t.name} · ${c.name}` }))));
+  const all = hlLayers().filter(t => !off.has(t.id)).flatMap(t => t.type === 'story' ? t.stories.filter(s => Number.isFinite(s.y)).map(s => ({ n: s.t, v: s.y, e: t.icon || '📜', note: `${t.name} · ${s.by || ''}` })) : (t._base || t.categories).flatMap(c => (c.events || []).map(e => ({ n: e.e, v: e.y, e: t.icon || '📜', note: `${t.name} · ${c.name}` }))));
   const seen = new Set();
   return shuffle(all.filter(e => e.v >= era[2] && e.v <= era[3])).filter(e => !seen.has(e.v) && seen.add(e.v));
 }
