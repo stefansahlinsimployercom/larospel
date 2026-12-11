@@ -29,6 +29,33 @@
   window.INFO_TRACKS = INFO;
   window.TRACK_PARENT = PARENT;
   window.TRACK_AREAS = AREAS;
+
+  // 🧭 Omplacering (v159): AI samlad i eget huvudämne, datavetenskap under Datorer, spel och verktyg för sig, max två nivåer.
+  // Görs här (efter grundlistorna) så att varje ändring syns på ett ställe; sparade val i "Ordna ämnen" gäller fortfarande ovanpå.
+  const moveArea = (id, to) => { AREAS.forEach(a => { const i = a[2].indexOf(id); if (i >= 0) a[2].splice(i, 1); }); AREAS.find(a => a[0] === to)[2].push(id); };
+  const setPar = (id, p) => { if (p) PARENT[id] = p; else delete PARENT[id]; };
+  AREAS.find(a => a[0] === 'ovrigt')[1] = '🎮 Spel och verktyg';
+  ['ai'].forEach(id => moveArea(id, 'teknik'));
+  ['algoritmer', 'algolab'].forEach(id => moveArea(id, 'teknik'));
+  moveArea('minne', 'vardag');
+  ['hogrelagre', 'bluff'].forEach(id => moveArea(id, 'ovrigt'));
+  moveArea('svenskkanon', 'kultur');
+  ['personer', 'spelhist'].forEach(id => moveArea(id, 'samhalle'));
+  // AI: underämnen under AI och maskininlärning (AI-historia hör till AI, Promptlabbet är också kvar bland verktygen överst)
+  ['aimodeller', 'aihist', 'ailab', 'promptlab'].forEach(id => setPar(id, 'ai'));
+  // Datorer: webb, binärt, nätverk och algoritmer
+  setPar('algoritmer', 'datorerai'); setPar('algolab', 'datorerai'); setPar('natverk', 'datorerai');
+  // Kedjor och Bygg är interaktiva spel, inte ekonomi
+  setPar('kedjor', ''); setPar('bygg', '');
+  // Svensk kanon är kultur; Demokrati hör till Samhälle
+  setPar('svenskkanon', 'kultur'); setPar('demokrati', 'samhalle');
+  // Platta ut: högst två nivåer
+  setPar('ekolab', 'ekonomi');
+  setPar('zoologi', ''); setPar('zoobilder', 'zoologi');
+  setPar('filosofi', ''); setPar('filosofitid', 'filosofi');
+  setPar('vilketverk', 'kultur');
+  // Historia av X ligger under X
+  setPar('kemihist', 'kemi');
   const T = id => (window.TRACKS || []).find(x => x.id === id);
   const kids = id => Object.keys(PARENT).filter(k => PARENT[k] === id && T(k));
   const areaOf = id => (AREAS.find(a => a[2].includes(id)) || AREAS[AREAS.length - 1])[0];
@@ -42,8 +69,9 @@
     { id: 'binarlab', v: 157, txt: '6 labb: bitar, bitoperatorer, grindar, adderare' },
     { id: 'binarsort', v: 157, txt: 'Läs och sortera bitoperatorer och kretsar' },
     { id: 'binarquiz', v: 157, txt: 'Räkna binärt och hex, 144 frågor' },
+    { id: 'ai', v: 159, txt: 'All AI på ett ställe: begrepp, modeller, historia och labb' },
     { id: 'aimodeller', v: 157, txt: '+20 set: tidsserier, regression, rekommendation m.m.' },
-    { id: 'datorerai', v: 157, txt: 'Hur AI funkar på teknikernivå' },
+    { id: 'datorerai', v: 159, txt: 'Nu även algoritmer och nätverk' },
     { id: 'zoobilder', v: 156, txt: 'Känn igen 496 djur på bild' },
     { id: 'sienheter', v: 156, txt: 'SI-enheterna och hur de hänger ihop' },
     { id: 'sihist', v: 156, txt: 'Måttens historia' },

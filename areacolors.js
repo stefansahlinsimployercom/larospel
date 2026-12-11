@@ -5,6 +5,7 @@
   const AREA = { sprak: '#3f7fd8', natur: '#43a047', matte: '#f57c00', samhalle: '#a1744f', astro: '#6a3fb5', vardag: '#d9534f', teknik: '#00897b', kultur: '#d6408a', ovrigt: '#8a8f98' };
   // [färg] eller [från, till] (gradient uppifrån och ner)
   const C = {
+    ai: ['#00897b', '#8e5bd0'], aimodeller: ['#8e5bd0', '#3f7fd8'], aihist: ['#8e5bd0', '#8d6e63'], ailab: ['#8e5bd0', '#f57c00'],
     // Språk: blå – grannar mot varandra i nyanser
     sprak: ['#3f7fd8'], grammatik: ['#2f6fc4', '#5b9be8'], grannsprak: ['#3f7fd8', '#26a6c8'], meningar: ['#5b9be8', '#8fc0f5'],
     // Natur: grönt (biologi mörkt, zoologi ljust), kemi/fysik går mot blått, kroppen mot rött

@@ -870,7 +870,8 @@ button.chip:hover { background: #dfe4ec; }
 /* Statistikrad på ämnessidan, Juju-ingång, tydlig instruktion i ordquiz */
 .teaser { font-size: .9em; margin: -4px 0 10px; opacity: .9; }
 .teaser .link { font-size: inherit; }
-.jujulink { display: block; text-align: right; opacity: .18; text-decoration: none; font-size: 14px; margin-top: 24px; }
+.jujulink { display: block; text-align: center; opacity: .18; text-decoration: none; font-size: 18px; margin: 40px auto 70px; padding: 14px 0; width: 120px; }
+@media (hover: none) { .jujulink { opacity: .35; } }   /* telefon: ingen hover, så lite tydligare och en större träffyta */
 .jujulink:hover { opacity: .8; }
 .qprompt { background: #fff7d6; border: 1px solid #f1c40f; border-radius: 10px; padding: 8px 12px; }
 
