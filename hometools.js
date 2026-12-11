@@ -37,6 +37,26 @@
   const set = (k, v) => { try { localStorage.setItem('home-' + k, v); } catch {} };
   let page = 0;
 
+  // ✨ Nytt: vilka ämnen som tillkommit eller vuxit, och i vilken version (höj v när du lägger till mer). Visas tills spelaren trycker Dölj.
+  const NYTT = [
+    { id: 'binarlab', v: 157, txt: '6 labb: bitar, bitoperatorer, grindar, adderare' },
+    { id: 'binarsort', v: 157, txt: 'Läs och sortera bitoperatorer och kretsar' },
+    { id: 'binarquiz', v: 157, txt: 'Räkna binärt och hex, 144 frågor' },
+    { id: 'aimodeller', v: 157, txt: '+20 set: tidsserier, regression, rekommendation m.m.' },
+    { id: 'datorerai', v: 157, txt: 'Hur AI funkar på teknikernivå' },
+    { id: 'zoobilder', v: 156, txt: 'Känn igen 496 djur på bild' },
+    { id: 'sienheter', v: 156, txt: 'SI-enheterna och hur de hänger ihop' },
+    { id: 'sihist', v: 156, txt: 'Måttens historia' },
+    { id: 'svenskkanon', v: 156, txt: 'Den officiella kulturkanonen' },
+    { id: 'hogrelagre', v: 156, txt: 'Fler kategorier, byggda på spelets egen data' },
+    { id: 'arkeologi', v: 154, txt: '100 fynd på karta och tidslinje' },
+    { id: 'ailab', v: 154, txt: '5 labb om hur AI lär sig' },
+  ];
+  const curV = () => (window.LAROSPEL_VERSION && window.LAROSPEL_VERSION.n) || 0;
+  const seenV = () => { const s = parseInt(get('seenv', ''), 10); return Number.isFinite(s) ? s : curV() - 4; };
+  const newOf = () => NYTT.filter(n => n.v > seenV() && T(n.id));
+  const isNew = id => newOf().some(n => n.id === id);
+
   function stats() {
     const d = Store.load(), plays = {}, last = {}, known = {};
     (d.attempts || []).forEach(a => { const id = String(a.quiz || '').split('/')[0]; plays[id] = (plays[id] || 0) + 1; if (!last[id] || a.at > last[id]) last[id] = a.at; });
@@ -87,11 +107,24 @@
     cards.forEach(c => {
       const ks = kids(c.dataset.tid); if (!ks.length) return;
       const box = document.createElement('div'); box.className = 'htsubs';
-      box.innerHTML = '📂 ' + ks.map(k => `<span class="htsub" role="link" tabindex="0" data-k="${k}">${T(k).icon} ${esc(T(k).name)}${INFO.includes(k) ? ' <span title="Informationsspår: mycket att läsa och lära">📖</span>' : ''}</span>`).join(' ');
+      box.innerHTML = '📂 ' + ks.map(k => `<span class="htsub" role="link" tabindex="0" data-k="${k}">${T(k).icon} ${esc(T(k).name)}${INFO.includes(k) ? ' <span title="Informationsspår: mycket att läsa och lära">📖</span>' : ''}${isNew(k) ? ' <span class="htnew" title="Nytt sedan sist">✨</span>' : ''}</span>`).join(' ');
       box.querySelectorAll('.htsub').forEach(b => b.onclick = e => { e.stopPropagation(); showTrack(T(b.dataset.k)); });
       c.appendChild(box);
     });
     cards.forEach(c => { if (INFO.includes(c.dataset.tid)) { const s = c.querySelector('strong'); if (s) s.insertAdjacentHTML('beforeend', ' <span title="Informationsspår: mycket att läsa och lära">📖</span>'); } });
+    // ✨ på kort som själva är nya eller har nya underämnen, och en rad högst upp med vad som är nytt
+    try {
+      const nw = newOf(), nset = new Set(nw.map(n => n.id));
+      cards.forEach(c => { const id = c.dataset.tid; if (nset.has(id) || kids(id).some(k => nset.has(k))) { const s = c.querySelector('strong'); if (s) s.insertAdjacentHTML('beforeend', ' <span class="htnew" title="Nytt sedan sist">✨</span>'); } });
+      if (nw.length && !app.querySelector('#htnytt')) {
+        const box = document.createElement('div'); box.id = 'htnytt'; box.className = 'htnytt';
+        box.innerHTML = '<div class="htnyttHead"><strong>✨ Nytt sedan sist</strong><button class="htchip" id="htnyttHide" title="Dölj tills det kommer något nytt">Dölj</button></div><div class="htnyttRow">'
+          + nw.map(n => '<div class="kmentry kmmini htnyttCard" role="button" tabindex="0" data-k="' + n.id + '"><div class="kmicon">' + T(n.id).icon + '</div><div><strong>' + esc(T(n.id).name) + '</strong><br><span class="small">' + esc(n.txt) + '</span></div></div>').join('') + '</div>';
+        box.querySelectorAll('.htnyttCard').forEach(b => { const go = () => showTrack(T(b.dataset.k)); b.onclick = go; b.onkeydown = e => { if (e.key === 'Enter') go(); }; });
+        box.querySelector('#htnyttHide').onclick = () => { set('seenv', String(curV())); box.remove(); cards.forEach(c => c.querySelectorAll('.htnew').forEach(x => x.remove())); };
+        app.querySelector('#hometools').insertAdjacentElement('beforebegin', box);
+      }
+    } catch (e) { console.warn('nytt', e); }
     const name = c => (c.querySelector('strong')?.textContent || '').replace(/^\S+\s/, '');
     const t = c => c.dataset.tid;
     function render() {

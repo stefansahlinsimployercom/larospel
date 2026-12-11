@@ -1178,3 +1178,9 @@ body.scene-pause #scene svg * { animation-play-state: paused !important; }
 /* ⌨️ Tydlig fokusmarkering för tangentbordsnavigering */
 .tracks .card:focus-visible, .kmentry:focus-visible, .htchip:focus-visible { outline: 3px solid #2b3a55; outline-offset: 2px; box-shadow: 0 0 0 5px #ffd84d; transform: translateY(-1px); }
 .kmentry:focus-visible { background: #f7f9fd; }
+/* ✨ Nytt sedan sist (startsidan) */
+.htnytt { background: #fffbea; border: 2px solid #e6c84a; border-radius: 12px; padding: 10px 12px; margin: 0 0 14px; }
+.htnyttHead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.htnyttRow { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scroll-snap-type: x proximity; }
+.htnyttCard { flex: 0 0 240px; margin: 0; scroll-snap-align: start; }
+.htnew { font-size: .85em; }
