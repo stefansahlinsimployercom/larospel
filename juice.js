@@ -3,7 +3,7 @@
 // Spel kan anropa juice(ok, element, svit) direkt. Dessutom lyssnar en observatör längst ner på alla spel:
 // när ett svar markeras rätt/fel (klasserna ok/right/good resp. bad/wrong) eller en resultatskärm dyker upp.
 const SOUND_KEY = 'larospel-sound';
-const soundOn = () => { try { return localStorage.getItem(SOUND_KEY) !== 'off'; } catch { return true; } };
+const soundOn = () => { try { return localStorage.getItem(SOUND_KEY) === 'on'; } catch { return false; } };   // ljud är av tills man slår på det
 let juiceCtx = null;
 function sfx(ok, big) {
   if (!soundOn()) return;

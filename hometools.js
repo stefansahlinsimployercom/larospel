@@ -59,6 +59,7 @@
   // v162: nya ämnen
   moveArea('multiklick', 'ovrigt'); moveArea('aialgo', 'teknik'); moveArea('aialgosort', 'teknik'); setPar('aialgo', 'ai'); setPar('aialgosort', 'ai');
   moveArea('uppf21', 'teknik'); moveArea('uppf21sort', 'teknik'); setPar('uppf21sort', 'uppf21');
+  moveArea('devval', 'teknik');
   moveArea('etymologi', 'sprak'); moveArea('kulturbredd', 'kultur'); setPar('kulturbredd', 'kultur');
   const T = id => (window.TRACKS || []).find(x => x.id === id);
   const kids = id => Object.keys(PARENT).filter(k => PARENT[k] === id && T(k));
@@ -70,6 +71,7 @@
 
   // ✨ Nytt: vilka ämnen som tillkommit eller vuxit, och i vilken version (höj v när du lägger till mer). Visas tills spelaren trycker Dölj.
   const NYTT = [
+    { id: 'devval', v: 169, txt: 'Vilket verktyg? Avvägningar för utvecklare och intervjuer' },
     { id: 'multiklick', v: 162, txt: 'Sporcle-stil: klicka många saker till rätt kategori på en gång' },
     { id: 'aialgo', v: 162, txt: 'Algoritmerna bakom dagens AI, med kopplingar' },
     { id: 'uppf21', v: 162, txt: 'Uppfinningarna som format 2000-, 2010- och 2020-talen' },

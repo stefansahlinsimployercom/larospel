@@ -14,6 +14,7 @@
     ['events.koppling', 'Orsak & verkan', '🔗', 0, 'Para ihop orsak och verkan mellan händelser (kräver links i spåret). Läge i events.'],
     ['events.karta', 'Tidslinjekarta', '🗺️', 0, 'Alla händelser på en tidslinje med kopplingar som bågar. Vy i events.'],
     ['sort', 'Sorteringsspel', '🧺', ['sort'], 'Kort faller ner och dras till rätt korg (max 6). Lugnt läge, latinläge, förklaring (why) efter varje svar. Samma set kan även spelas som multi.'],
+    ['tradeoff', 'Avvägningar', '🧭', ['tradeoff'], 'Scenario med 3–4 alternativ som bedöms bäst/funkar men/dåligt med förklaring av avvägningen och en tumregel (innehåll i window.DEVVAL, quizzes/devval-*.js). Valfritt antal set.'],
     ['multi', 'Multiklick (rutnät)', '🔲', ['multi'], 'Sporcle-stil: välj kategori i en palett och klicka på alla rutor som hör dit, rätta allt på en gång. Byggs av sort-set (REFS i multiklick.js).'],
     ['words', 'Ordträning', '🌍', ['(words)', '(vocab)'], 'Ordlistor på flera språk: skriv/flerval/flashcards m.m., uttal, etymologi (ⓘ).'],
     ['quizzes', 'Skriv-quiz (Sporcle)', '⌨️', ['(quizzes)'], 'Skriv så många svar som möjligt på tid; flera godkända stavningar.'],
