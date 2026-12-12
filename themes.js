@@ -46,7 +46,7 @@ function setScene(name, force) {
   const L = lookSettings(), target = L.all || name || '';
   let bg = document.getElementById('scene');
   if (!bg) { bg = Object.assign(document.createElement('div'), { id: 'scene' }); bg.setAttribute('aria-hidden', 'true'); document.body.prepend(bg); }
-  const key = `${target}|${L.motion}`;
+  const key = `${target}|${L.motion}${target === 'hem' && typeof vaultP === 'function' ? '|v' + Math.round(vaultP() * 20) : ''}`;
   document.body.classList.toggle('no-motion', !L.motion);
   if (bg.dataset.name === key && !force) return;
   bg.dataset.name = key;

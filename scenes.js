@@ -2,6 +2,21 @@
 // Inga bildfiler: allt är text. setScene('hem' | ämnets id | null) anropas från showHome/showTrack.
 // Rörelse bara som långsamma CSS-animationer, och aldrig för den som valt "minska rörelse".
 
+// 🔓 Valvet på startsidan öppnas mer ju mer av spelet man kan (0–1). Riktig andel är liten i ett så stort spel, så kurvan är en kvadratrot: 1 % kunskap ≈ 16 % öppet.
+// Testa utseendet: lägg till #vault25 (25 %), #vault0, #vault100 i adressen (eller ?vault=60). #vault utan siffra går tillbaka till riktig andel.
+const vaultFrom = h => { const m = String(h || '').match(/vault=?(\d*)/); return m ? (m[1] === '' ? 'real' : Math.min(100, +m[1]) / 100) : undefined; };
+window.vaultOverride = (() => { try { const nav = new URL(performance.getEntriesByType('navigation')[0].name); const v = vaultFrom(nav.hash || nav.search); return v === 'real' ? null : v; } catch { return null; } })();
+let vaultCache = { t: 0, p: 0.06 };
+function vaultP() {
+  if (window.vaultOverride != null) return window.vaultOverride;
+  try {
+    if (typeof Profiles === 'undefined' || !Profiles.active() || typeof kmTotals !== 'function') return 0.06;
+    if (Date.now() - vaultCache.t < 10000) return vaultCache.p;
+    const t = kmTotals(), p = Math.min(1, Math.sqrt(t.known / Math.max(1, t.total)) * 1.6);
+    vaultCache = { t: Date.now(), p: Math.max(0.04, p) }; return vaultCache.p;
+  } catch { return 0.06; }
+}
+window.addEventListener('hashchange', e => { const v = vaultFrom(new URL(e.newURL).hash); if (v === undefined) return; window.vaultOverride = v === 'real' ? null : v; if (typeof setScene === 'function') setScene('hem', true); });
 const SCENES = (() => {
   const W = 1200, H = 800;
   const rnd = (a, b) => a + Math.random() * (b - a);
@@ -11,33 +26,36 @@ const SCENES = (() => {
 
   // Startsidan: skattkammarens valvdörr står på glänt – guld, ädelstenar och gnistor glimmar i springan
   function hem() {
-    const cx = rnd(980, 1040), cy = rnd(360, 420), R = 220, open = rnd(22, 34);
+    const p = vaultP(), cx = rnd(980, 1040), cy = rnd(360, 420), R = 220, open = Math.round(8 + p * 165 + rnd(0, 6));
     const bricks = scatter(14, i => scatter(11, j => `<rect x="${j * 120 - (i % 2) * 60}" y="${i * 60}" width="116" height="56" rx="6" fill="${pick(['#8a5a2b', '#93622f', '#7d5126', '#9a6833'])}" opacity=".55"/>`));
-    const coins = scatter(60, () => { const x = rnd(10, W - 10), y = rnd(H - 150, H - 50);
+    const coins = scatter(Math.round(12 + p * 100), () => { const x = rnd(10, W - 10), y = rnd(H - 150, H - 50);
       return `<ellipse cx="${x}" cy="${y}" rx="${rnd(14, 22)}" ry="${rnd(6, 9)}" fill="${pick(['#ffd23f', '#f7b801', '#ffe066'])}" stroke="#c98a00" stroke-width="2"/>`; });
-    const gems = scatter(16, () => { const x = rnd(10, W - 10), y = rnd(H - 160, H - 60), r = rnd(10, 18), c = pick(['#e63946', '#2ec4b6', '#7b2cbf', '#3a86ff', '#06d6a0']);
+    const gems = scatter(Math.round(4 + p * 26), () => { const x = rnd(10, W - 10), y = rnd(H - 160, H - 60), r = rnd(10, 18), c = pick(['#e63946', '#2ec4b6', '#7b2cbf', '#3a86ff', '#06d6a0']);
       return `<polygon points="${x},${y - r} ${x + r},${y} ${x},${y + r} ${x - r},${y}" fill="${c}" stroke="#fff" stroke-width="2" class="sc-twinkle" style="animation-delay:${rnd(0, 5)}s"/>`; });
     const bolts = scatter(16, i => { const v = (i / 16) * Math.PI * 2; return `<circle cx="${cx + Math.cos(v) * (R - 22)}" cy="${cy + Math.sin(v) * (R - 22)}" r="9" fill="#ffe066" stroke="#a86b00" stroke-width="2"/>`; });
+    const treasure = scatter(Math.round(p * 9), () => `<text x="${cx - R * 0.7 + rnd(0, R * 1.2)}" y="${cy + 40 + rnd(0, R * 0.7)}" font-size="${rnd(40, 70)}">${pick(['💎', '👑', '🏆', '🪙', '💰', '📿'])}</text>`);
     const spokes = scatter(3, i => `<rect x="${cx - 7}" y="${cy - 80}" width="14" height="160" rx="7" fill="#a86b00" transform="rotate(${i * 60} ${cx} ${cy})"/>`);
-    const sparks = scatter(50, () => `<path d="M0 -8 L2 -2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2 -2 Z" fill="#fff4b0" transform="translate(${rnd(0, W)} ${rnd(0, H)}) scale(${rnd(.6, 1.8)})" class="sc-twinkle" style="animation-delay:${rnd(0, 6)}s"/>`);
+    const sparks = scatter(Math.round(18 + p * 60), () => `<path d="M0 -8 L2 -2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2 -2 Z" fill="#fff4b0" transform="translate(${rnd(0, W)} ${rnd(0, H)}) scale(${rnd(.6, 1.8)})" class="sc-twinkle" style="animation-delay:${rnd(0, 6)}s"/>`);
     const torch = x => `<g transform="translate(${x} ${cy - 200})"><rect x="-8" y="0" width="16" height="70" rx="4" fill="#5b3a1a"/><ellipse cx="0" cy="-12" rx="22" ry="34" fill="url(#flame)" class="sc-float"/></g>`;
     return svg(`
       <rect width="${W}" height="${H}" fill="url(#cave)"/>${bricks}
       <rect width="${W}" height="${H}" fill="url(#vign)"/>
       ${torch(rnd(150, 260))}${torch(cx + R + 90)}
-      <path d="M${cx - 20} ${cy - R} L${cx - 20} ${cy + R} L${cx - 760} ${cy + 560} L${cx - 760} ${cy - 560} Z" fill="url(#glow)" opacity=".7"/>
+      <path d="M${cx - 20} ${cy - R} L${cx - 20} ${cy + R} L${cx - 760} ${cy + 560} L${cx - 760} ${cy - 560} Z" fill="url(#glow)" opacity="${(0.22 + 0.4 * p).toFixed(2)}"/>
       <text x="${rnd(20, 90)}" y="${rnd(300, 420)}" font-size="96" data-hit="kista">🧰</text><text x="${rnd(30, 110)}" y="${rnd(520, 600)}" font-size="70" data-hit="kruka">⚱️</text>
       ${coins}${gems}
       <text x="${rnd(30, 120)}" y="${rnd(160, 240)}" font-size="70" data-hit="kronan">👑</text><text x="${cx - 60}" y="${H - 90}" font-size="60" data-hit="juvel">💎</text><text x="${rnd(150, 400)}" y="${H - 90}" font-size="60" data-hit="pokal">🏆</text><text x="${rnd(500, 750)}" y="${H - 80}" font-size="56" data-hit="mynt">🪙</text>
       <circle cx="${cx}" cy="${cy}" r="${R + 34}" fill="none" stroke="#6b4a1f" stroke-width="26"/>
-      <g transform="translate(${open} 0) skewY(${-open / 6})" transform-origin="${cx + R} ${cy}">
+      <circle cx="${cx}" cy="${cy}" r="${R + 8}" fill="url(#inner)" opacity="${(0.12 + 0.88 * p).toFixed(2)}"/>${treasure}
+      <g transform="translate(${open} 0) skewY(${-Math.min(open / 6, 16)})" transform-origin="${cx + R} ${cy}">
         <circle cx="${cx}" cy="${cy}" r="${R}" fill="url(#door)" stroke="#8a5a00" stroke-width="8"/>
         <circle cx="${cx}" cy="${cy}" r="${R - 60}" fill="none" stroke="#c98a00" stroke-width="5"/>
         ${bolts}
         <g class="sc-spin" style="transform-origin:${cx}px ${cy}px">${spokes}<circle cx="${cx}" cy="${cy}" r="30" fill="#ffd23f" stroke="#8a5a00" stroke-width="4"/></g>
       </g>
       ${sparks}`,
-      `<linearGradient id="glow" x1="1" x2="0"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></linearGradient>
+      `<radialGradient id="inner"><stop offset="0" stop-color="#fff7c2"/><stop offset=".6" stop-color="#ffd23f"/><stop offset="1" stop-color="#8a5a00"/></radialGradient>
+       <linearGradient id="glow" x1="1" x2="0"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></linearGradient>
        <linearGradient id="cave" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d9a4"/><stop offset="1" stop-color="#e0b56a"/></linearGradient>
        <radialGradient id="vign" r=".8"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#4a2c0a" stop-opacity=".45"/></radialGradient>
        <radialGradient id="door" cx=".4" cy=".35"><stop offset="0" stop-color="#ffe9a0"/><stop offset=".6" stop-color="#e9b949"/><stop offset="1" stop-color="#b8860b"/></radialGradient>
