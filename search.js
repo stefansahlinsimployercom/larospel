@@ -7,9 +7,10 @@
   function build() {
     const list = [];
     (window.TRACKS || []).forEach(t => {
-      if (t.secret) return;
+      if (t.secret && t.id !== 'juju') return;   // Juju går att söka fram (bara själva ämnet, inte innehållet)
       const path = `${t.icon || ''} ${t.name}`.trim();
       add(list, { text: `${t.name} ${window.trackTags ? window.trackTags(t).map(g => g.n).join(' ') : ''}`, type: 0, label: `${t.icon || ''} ${t.name}`, sub: 'Ämne', t });
+      if (t.secret) return;
       (t.categories || []).forEach(c => {
         const route = `${t.id}/${c.id}`;
         add(list, { text: c.name, type: 1, label: `${c.icon || ''} ${c.name}`, sub: path, t, route });

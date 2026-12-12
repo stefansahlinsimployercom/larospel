@@ -90,6 +90,7 @@ function playTimelineAxis(track, cat, onlyUnknown, onBack) {
       const frac = Math.abs(g - ev.y) / span, lv = AXIS_LV.find(l => frac <= l.max / ZN), d = Math.abs(g - ev.y);
       const bonus = d === 0 ? AXIS_BONUS : 0;   // ⭐ exakt rätt år
       res.push({ ev, g, d, lv, bonus });
+      if (bonus && window.eggExact) window.eggExact(ev);
       const m = stage.querySelector('#axmarks');
       m.innerHTML = `<span class="axguess" style="left:${pos(Math.min(hi, Math.max(lo, g)))}%" title="Din gissning">▼</span><span class="axright ${lv.c}" style="left:${pos(ev.y)}%" title="Rätt år">●</span>`;
       app.querySelector('#axsc').textContent = `${pts()} p`;

@@ -26,9 +26,9 @@ const SCENES = (() => {
       <rect width="${W}" height="${H}" fill="url(#vign)"/>
       ${torch(rnd(150, 260))}${torch(cx + R + 90)}
       <path d="M${cx - 20} ${cy - R} L${cx - 20} ${cy + R} L${cx - 760} ${cy + 560} L${cx - 760} ${cy - 560} Z" fill="url(#glow)" opacity=".7"/>
-      <text x="${rnd(20, 90)}" y="${rnd(300, 420)}" font-size="96">🧰</text><text x="${rnd(30, 110)}" y="${rnd(520, 600)}" font-size="70">⚱️</text>
+      <text x="${rnd(20, 90)}" y="${rnd(300, 420)}" font-size="96" data-hit="kista">🧰</text><text x="${rnd(30, 110)}" y="${rnd(520, 600)}" font-size="70" data-hit="kruka">⚱️</text>
       ${coins}${gems}
-      <text x="${rnd(30, 120)}" y="${rnd(160, 240)}" font-size="70">👑</text><text x="${cx - 60}" y="${H - 90}" font-size="60">💎</text><text x="${rnd(150, 400)}" y="${H - 90}" font-size="60">🏆</text><text x="${rnd(500, 750)}" y="${H - 80}" font-size="56">🪙</text>
+      <text x="${rnd(30, 120)}" y="${rnd(160, 240)}" font-size="70" data-hit="kronan">👑</text><text x="${cx - 60}" y="${H - 90}" font-size="60" data-hit="juvel">💎</text><text x="${rnd(150, 400)}" y="${H - 90}" font-size="60" data-hit="pokal">🏆</text><text x="${rnd(500, 750)}" y="${H - 80}" font-size="56" data-hit="mynt">🪙</text>
       <circle cx="${cx}" cy="${cy}" r="${R + 34}" fill="none" stroke="#6b4a1f" stroke-width="26"/>
       <g transform="translate(${open} 0) skewY(${-open / 6})" transform-origin="${cx + R} ${cy}">
         <circle cx="${cx}" cy="${cy}" r="${R}" fill="url(#door)" stroke="#8a5a00" stroke-width="8"/>

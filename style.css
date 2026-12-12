@@ -1222,3 +1222,11 @@ body.scene-pause #scene svg * { animation-play-state: paused !important; }
 .moid { background: #eef1fb; border-radius: 6px; padding: 2px 6px; cursor: pointer; font-size: .9em; }
 .moid.copied { background: #bfeccd; }
 .motable .mox { font-size: .85em; color: #556; }
+
+/* Påskägg 2 (eggs2.js) */
+body.kronhover { cursor: pointer; }
+.eggpop { position: fixed; inset: 0; background: #0008; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.eggbox { background: #fffdf5; border: 3px solid #e0b84a; border-radius: 16px; padding: 18px 22px; max-width: 420px; box-shadow: 0 8px 30px #0006; text-align: center; }
+.mrarea { position: relative; height: 340px; overflow: hidden; border: 2px solid #c9a850; border-radius: 12px; background: linear-gradient(#fff8e1, #ffe9a8); margin: 10px 0; }
+.mrcoin { position: absolute; top: -50px; font-size: 38px; background: none; border: 0; cursor: pointer; animation: mrfall linear forwards; padding: 4px; }
+@keyframes mrfall { to { top: 340px; } }
