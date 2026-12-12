@@ -101,7 +101,8 @@
     const el = hitAt(e.clientX, e.clientY); if (!el) return;
     const k = el.dataset.hit;
     if (k === 'kronan') { findEgg('kronan'); const j = TRACKS.find(t => t.id === 'juju'); if (j) showTrack(j); return; }
-    if (k === 'kista') { findEgg('skattkista'); return myntregn(); }
+    if (k === 'kista') { findEgg('skattkista'); return (window.playMyntregn || myntregn)(); }
+    if (window.bonusHit && window.bonusHit(k)) return;
     seenHits.add(k); if (seenHits.size >= 3) findEgg('skattjagare');
     pop(`<h3>${esc(el.textContent)} Skatt!</h3><p>${esc(trivia())}</p>`);
   });

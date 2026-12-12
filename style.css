@@ -1230,3 +1230,21 @@ body.kronhover { cursor: pointer; }
 .mrarea { position: relative; height: 340px; overflow: hidden; border: 2px solid #c9a850; border-radius: 12px; background: linear-gradient(#fff8e1, #ffe9a8); margin: 10px 0; }
 .mrcoin { position: absolute; top: -50px; font-size: 38px; background: none; border: 0; cursor: pointer; animation: mrfall linear forwards; padding: 4px; }
 @keyframes mrfall { to { top: 340px; } }
+
+/* Bonusspel (bonus.js) */
+.armlane { position: relative; height: 380px; overflow: hidden; border: 2px solid #8a6d3b; border-radius: 12px; background: linear-gradient(#cfe8ff, #e8f5d0 70%, #b7d98a); margin: 10px 0; }
+.armq { position: absolute; top: 6px; left: 0; right: 0; text-align: center; z-index: 3; background: #fffffff0; margin: 0 12px; padding: 6px 10px; border-radius: 10px; font-size: 1.1em; }
+.armgates { position: absolute; inset: 0; }
+.armgate { position: absolute; top: 70px; width: 44%; min-height: 54px; border: 3px solid #3b82f6; background: #dbeafe; color: #123; border-radius: 12px; font: inherit; font-weight: 700; cursor: pointer; padding: 8px; }
+.armgate:nth-child(1) { left: 3%; } .armgate:nth-child(2) { right: 3%; border-color: #ef4444; background: #fee2e2; }
+.armgate.armok { border-color: #1a9a50 !important; background: #bff0cf !important; } .armgate.armbad { opacity: .55; }
+@keyframes armfall { from { top: 70px; } to { top: 250px; } }
+.armarmy { position: absolute; bottom: 8px; left: 0; right: 0; text-align: center; font-size: 22px; }
+.armarmy b { display: block; font-size: 16px; }
+.armfight { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-around; font-size: 64px; text-align: center; }
+.armfight small { font-size: 14px; }
+.gclues { margin: 6px 0; padding-left: 20px; } .gclues li.gdone { text-decoration: line-through; color: #1a9a50; }
+.gboard { position: relative; height: 380px; border: 2px solid #c9a850; border-radius: 12px; background: #fff6df; overflow: hidden; }
+.gobj { position: absolute; background: none; border: 0; cursor: pointer; padding: 0; line-height: 1; }
+.gobj.gfound { outline: 3px solid #1a9a50; border-radius: 50%; } .gobj.gshow { outline: 3px dashed #e0b84a; border-radius: 50%; }
+.gobj.gwrong { animation: gshake .3s; } @keyframes gshake { 25% { translate: -4px 0; } 75% { translate: 4px 0; } }
