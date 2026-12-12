@@ -218,6 +218,32 @@
   ];
   const FILL2 = ['🎈', '🧸', '🍕', '🎲', '🪁', '🧦', '🥨', '🎁', '🍩', '🧁', '🪀', '🧵', '🎒', '☂️', '👓', '🎩', '🥾', '🪑', '🛋️', '🧴', '🍔', '🍟', '🧃', '🍿', '🎧', '📷', '🎸', '🛹', '⚽', '🏀', '🎯', '🧩', '🪆', '🔔', '🕯️', '🧳', '🛒', '🧺', '🪣', '🧹', '🚲', '🚪', '🪞', '📎', '✂️', '🖍️', '🥁', '🎺', '🍎', '🍌', '🌵', '🍄', '🌻'];
   const decorPool = ['🌿', '🍂', '🪨', '🕸️', '🧱', '🪵', '💨', '🌫️', '✨', '🪶', '🐚', '🍃'];
+  // Tecknade bakgrunder (SVG) i klara spelfärger – en per bana. Används som bräde i Gömda saker.
+  const SVGS = {
+    djur: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" preserveAspectRatio="none"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4aa8ff"/><stop offset="1" stop-color="#c4ecff"/></linearGradient>
+      <pattern id="c" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#d98324"/><rect width="20" height="20" fill="#bf6a14"/><rect x="20" y="20" width="20" height="20" fill="#bf6a14"/></pattern></defs>
+      <rect width="600" height="400" fill="url(#s)"/><circle cx="520" cy="70" r="38" fill="#ffd23f"/><circle cx="520" cy="70" r="50" fill="#ffd23f" opacity=".25"/>
+      <g fill="#fff"><ellipse cx="90" cy="70" rx="48" ry="20"/><ellipse cx="125" cy="62" rx="34" ry="18"/><ellipse cx="300" cy="110" rx="56" ry="20"/><ellipse cx="335" cy="100" rx="36" ry="17"/></g>
+      <ellipse cx="130" cy="330" rx="190" ry="110" fill="#2fb34a"/><ellipse cx="470" cy="340" rx="230" ry="120" fill="#46c95a"/><ellipse cx="330" cy="350" rx="170" ry="80" fill="#2a9d3c"/>
+      <rect y="350" width="600" height="50" fill="url(#c)"/><rect y="344" width="600" height="12" fill="#3fbf3f"/>
+      <g fill="#ff4d4d"><circle cx="60" cy="300" r="7"/><circle cx="420" cy="296" r="7"/><circle cx="560" cy="310" r="7"/></g><g fill="#ffe14d"><circle cx="200" cy="318" r="6"/><circle cx="500" cy="285" r="6"/></g></svg>`,
+    lab: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" preserveAspectRatio="none"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26c6da"/><stop offset="1" stop-color="#b2f0f7"/></linearGradient>
+      <pattern id="c" width="48" height="48" patternUnits="userSpaceOnUse"><rect width="48" height="48" fill="#ffffff"/><rect width="24" height="24" fill="#8fe3ee"/><rect x="24" y="24" width="24" height="24" fill="#8fe3ee"/></pattern></defs>
+      <rect width="600" height="400" fill="url(#s)"/><g fill="#fff" opacity=".6"><circle cx="70" cy="90" r="26"/><circle cx="110" cy="150" r="14"/><circle cx="480" cy="80" r="32"/><circle cx="530" cy="150" r="16"/><circle cx="300" cy="60" r="18"/><circle cx="360" cy="120" r="10"/></g>
+      <g fill="#ffd23f"><circle cx="40" cy="220" r="12"/><circle cx="560" cy="230" r="12"/></g><g fill="#ff5c8a"><circle cx="150" cy="240" r="9"/><circle cx="450" cy="210" r="9"/></g><g fill="#7c4dff"><circle cx="250" cy="200" r="8"/><circle cx="340" cy="250" r="8"/></g>
+      <rect y="320" width="600" height="80" fill="url(#c)"/><rect y="312" width="600" height="10" fill="#0097a7"/></svg>`,
+    hist: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" preserveAspectRatio="none"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a3c"/><stop offset="1" stop-color="#ffe9a0"/></linearGradient></defs>
+      <rect width="600" height="400" fill="url(#s)"/><circle cx="300" cy="190" r="80" fill="#ffe14d"/><circle cx="300" cy="190" r="110" fill="#ffe14d" opacity=".3"/>
+      <polygon points="60,330 150,190 240,330" fill="#e0a040"/><polygon points="150,190 240,330 190,330" fill="#c98a2c"/><polygon points="380,330 490,160 600,330" fill="#e0a040"/><polygon points="490,160 600,330 540,330" fill="#c98a2c"/>
+      <ellipse cx="150" cy="380" rx="240" ry="70" fill="#f2c45e"/><ellipse cx="470" cy="390" rx="260" ry="70" fill="#e8b24a"/><rect y="350" width="600" height="50" fill="#f6d27a" opacity=".7"/>
+      <g fill="#fff" opacity=".7"><ellipse cx="90" cy="70" rx="44" ry="14"/><ellipse cx="500" cy="60" rx="50" ry="15"/></g></svg>`,
+    rymd: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" preserveAspectRatio="none"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1060"/><stop offset="1" stop-color="#4a2fb8"/></linearGradient></defs>
+      <rect width="600" height="400" fill="url(#s)"/><g fill="#fff"><circle cx="40" cy="40" r="2.5"/><circle cx="120" cy="90" r="2"/><circle cx="210" cy="30" r="2.5"/><circle cx="300" cy="70" r="2"/><circle cx="380" cy="30" r="2.5"/><circle cx="470" cy="100" r="2"/><circle cx="560" cy="45" r="2.5"/><circle cx="80" cy="200" r="2"/><circle cx="250" cy="170" r="2"/><circle cx="430" cy="210" r="2.5"/><circle cx="540" cy="260" r="2"/><circle cx="150" cy="320" r="2"/><circle cx="330" cy="300" r="2.5"/><circle cx="480" cy="360" r="2"/></g>
+      <g fill="#ffe14d"><polygon points="170,60 176,76 192,76 179,86 184,102 170,92 156,102 161,86 148,76 164,76"/><polygon points="420,150 424,160 435,160 426,167 430,178 420,171 410,178 414,167 405,160 416,160"/></g>
+      <circle cx="480" cy="300" r="70" fill="#ff7a3c"/><ellipse cx="480" cy="300" rx="115" ry="22" fill="none" stroke="#ffd23f" stroke-width="10" transform="rotate(-18 480 300)"/><circle cx="460" cy="285" r="12" fill="#ff9a60"/>
+      <circle cx="90" cy="300" r="42" fill="#3de0b4"/><circle cx="78" cy="290" r="9" fill="#7ff0d0"/><path d="M290 330a38 38 0 1 0 38 38a30 30 0 1 1-38-38z" fill="#fff3b0"/></svg>`,
+  };
+  const sceneBg = sc => SVGS[sc.id] ? `url('data:image/svg+xml;utf8,${encodeURIComponent(SVGS[sc.id]).replace(/\x27/g,"%27")}') center/100% 100% no-repeat, ${sc.bg}` : sc.bg;
   const gkey = e => [...e].map(c => c.codePointAt(0)).join('-');
 
   function playGomt(sceneId) {
@@ -242,7 +268,7 @@
         <button class="htchip ${diff === 'latt' ? 'on' : ''}" data-d="latt">Lätt</button> <button class="htchip ${diff === 'svar' ? 'on' : ''}" data-d="svar">Svår (fler föremål)</button> <button class="htchip ${diff === 'kaos' ? 'on' : ''}" data-d="kaos" title="Bakgrundsbild med massor av dämpade föremål, mindre saker">🌫️ Kaos (bakgrundsbild)</button></p>
       <div class="bar"><span class="stat" id="gt">60 s</span> <span class="stat" id="gf">0/${sc.t.length}</span> <span class="stat" id="gs">0 p</span></div>
       <ul class="gclues">${sc.t.map(x => `<li id="gc-${gkey(x[0])}">${esc(x[1])}</li>`).join('')}</ul>
-      <div class="gboard ${diff === 'kaos' ? 'kaos' : ''}" id="gb" style="background:${sc.bg}">${diff === 'kaos' ? '<div class="gdecor">' + Array.from({ length: 150 }, () => `<i style="left:${rr(0, 96)}%;top:${rr(0, 92)}%;font-size:${rr(18, 56)}px;transform:rotate(${rr(-60, 60)}deg)">${pickR(FILL2.concat(decorPool))}</i>`).join('') + '</div>' : ''}${items.map((o, i) => `<button class="gobj" data-i="${i}" style="left:${rr(2, 92)}%;top:${rr(2, 86)}%;font-size:${diff === 'kaos' ? rr(20, 32) : rr(24, 42)}px;transform:rotate(${rr(-35, 35)}deg)">${o.e}</button>`).join('')}</div>
+      <div class="gboard ${diff === 'kaos' ? 'kaos' : ''}" id="gb" style="background:${sceneBg(sc)}">${diff === 'kaos' ? '<div class="gdecor">' + Array.from({ length: 150 }, () => `<i style="left:${rr(0, 96)}%;top:${rr(0, 92)}%;font-size:${rr(18, 56)}px;transform:rotate(${rr(-60, 60)}deg)">${pickR(FILL2.concat(decorPool))}</i>`).join('') + '</div>' : ''}${items.map((o, i) => `<button class="gobj" data-i="${i}" style="left:${rr(2, 92)}%;top:${rr(2, 86)}%;font-size:${diff === 'kaos' ? rr(20, 32) : rr(24, 42)}px;transform:rotate(${rr(-35, 35)}deg)">${o.e}</button>`).join('')}</div>
       <div class="ginfo" id="gi">💡 Klicka på en sak – du får lära dig något om den.</div><div id="gres"></div>`;
     app.querySelector('.back').onclick = () => playGomt();
     app.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { Store.setSetting('gomt-diff', b.dataset.d); playGomt(sc.id); });

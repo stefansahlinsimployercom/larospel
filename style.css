@@ -1305,5 +1305,5 @@ body.kronhover { cursor: pointer; }
 
 /* Gömda saker: Kaos-läget (bakgrundslager) */
 .gdecor { position: absolute; inset: 0; pointer-events: none; }
-.gdecor i { position: absolute; font-style: normal; opacity: .42; filter: grayscale(.65) saturate(.8); line-height: 1; }
-.gboard.kaos .gobj { filter: saturate(.85); }
+.gdecor i { position: absolute; font-style: normal; opacity: .6; filter: saturate(.95); line-height: 1; }
+.gboard.kaos .gobj { filter: none; }
