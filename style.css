@@ -1232,19 +1232,52 @@ body.kronhover { cursor: pointer; }
 @keyframes mrfall { to { top: 340px; } }
 
 /* Bonusspel (bonus.js) */
-.armlane { position: relative; height: 380px; overflow: hidden; border: 2px solid #8a6d3b; border-radius: 12px; background: linear-gradient(#cfe8ff, #e8f5d0 70%, #b7d98a); margin: 10px 0; }
-.armq { position: absolute; top: 6px; left: 0; right: 0; text-align: center; z-index: 3; background: #fffffff0; margin: 0 12px; padding: 6px 10px; border-radius: 10px; font-size: 1.1em; }
-.armgates { position: absolute; inset: 0; }
-.armgate { position: absolute; top: 70px; width: 44%; min-height: 54px; border: 3px solid #3b82f6; background: #dbeafe; color: #123; border-radius: 12px; font: inherit; font-weight: 700; cursor: pointer; padding: 8px; }
-.armgate:nth-child(1) { left: 3%; } .armgate:nth-child(2) { right: 3%; border-color: #ef4444; background: #fee2e2; }
-.armgate.armok { border-color: #1a9a50 !important; background: #bff0cf !important; } .armgate.armbad { opacity: .55; }
-@keyframes armfall { from { top: 70px; } to { top: 250px; } }
-.armarmy { position: absolute; bottom: 8px; left: 0; right: 0; text-align: center; font-size: 22px; }
-.armarmy b { display: block; font-size: 16px; }
-.armfight { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-around; font-size: 64px; text-align: center; }
-.armfight small { font-size: 14px; }
 .gclues { margin: 6px 0; padding-left: 20px; } .gclues li.gdone { text-decoration: line-through; color: #1a9a50; }
 .gboard { position: relative; height: 380px; border: 2px solid #c9a850; border-radius: 12px; background: #fff6df; overflow: hidden; }
 .gobj { position: absolute; background: none; border: 0; cursor: pointer; padding: 0; line-height: 1; }
 .gobj.gfound { outline: 3px solid #1a9a50; border-radius: 50%; } .gobj.gshow { outline: 3px dashed #e0b84a; border-radius: 50%; }
 .gobj.gwrong { animation: gshake .3s; } @keyframes gshake { 25% { translate: -4px 0; } 75% { translate: 4px 0; } }
+
+/* Kunskapsarmén v2 (bonus.js) */
+.armlane { position: relative; height: 400px; overflow: hidden; border: 2px solid #4a3b22; border-radius: 14px; background: linear-gradient(#9ad0ff, #d6efff 45%, #7cc46a 46%); margin: 8px 0; box-shadow: inset 0 -30px 60px #0002; }
+.armroad { position: absolute; left: 0; right: 0; bottom: 0; top: 40%; background: repeating-linear-gradient(0deg, #6b7079 0 36px, #7b808a 36px 72px); clip-path: polygon(34% 0, 66% 0, 100% 100%, 0 100%); animation: armscroll .7s linear infinite; }
+.armroad::after { content: ''; position: absolute; left: 49.4%; top: 0; bottom: 0; width: 1.2%; background: repeating-linear-gradient(0deg, #fff 0 18px, transparent 18px 36px); opacity: .7; }
+@keyframes armscroll { to { background-position: 0 72px; } }
+.armq { position: absolute; top: 6px; left: 8px; right: 8px; text-align: center; z-index: 5; background: #fffffff2; padding: 6px 10px; border-radius: 12px; font-size: 1.1em; border: 3px solid #cbd5e1; box-shadow: 0 3px 10px #0003; }
+.armq.st-green { border-color: #22c55e; background: #f0fdf4; } .armq.st-yellow { border-color: #eab308; background: #fefce8; } .armq.st-red { border-color: #ef4444; background: #fef2f2; }
+.armbadge { font-size: .78em; font-weight: 700; }
+.armgates { position: absolute; inset: 0; z-index: 3; }
+.armgate { position: absolute; top: 110px; min-height: 58px; border: 3px solid #3b82f6; background: linear-gradient(#e0efff, #b9d8ff); color: #0f2a4a; border-radius: 14px 14px 6px 6px; font: inherit; font-weight: 700; cursor: pointer; padding: 8px 4px; box-shadow: 0 0 14px #3b82f688, 0 4px 0 #1d4ed8; transform-origin: 50% 100%; }
+.armgate.ag1 { border-color: #ef4444; background: linear-gradient(#ffe4e4, #ffb9b9); color: #4a0f0f; box-shadow: 0 0 14px #ef444488, 0 4px 0 #b91c1c; }
+.armgate.ag2 { border-color: #f59e0b; background: linear-gradient(#fff3d0, #ffd98a); color: #4a300a; box-shadow: 0 0 14px #f59e0b88, 0 4px 0 #b45309; }
+.armgate.ag3 { border-color: #8b5cf6; background: linear-gradient(#efe6ff, #d3c0ff); color: #2a0f4a; box-shadow: 0 0 14px #8b5cf688, 0 4px 0 #6d28d9; }
+.armkey { position: absolute; top: -12px; left: -6px; background: #223; color: #fff; border-radius: 50%; width: 22px; height: 22px; font-size: 12px; line-height: 22px; }
+@keyframes armfall { from { top: 100px; transform: scale(.65); } to { top: 262px; transform: scale(1.04); } }
+.armgate.armok { border-color: #16a34a !important; background: linear-gradient(#d3f9df, #8be0a8) !important; box-shadow: 0 0 22px #22c55e, 0 4px 0 #15803d !important; }
+.armgate.armbad { opacity: .45; filter: grayscale(.6); }
+.armtime { position: absolute; left: 0; bottom: 0; height: 6px; width: 100%; background: #ffcf4a; z-index: 6; transform-origin: left; }
+@keyframes armtimer { from { transform: scaleX(1); background: #4ade80; } 60% { background: #facc15; } to { transform: scaleX(0); background: #ef4444; } }
+.armarmy { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); text-align: center; z-index: 4; transition: left .5s ease; width: 190px; }
+.armtroops { display: flex; flex-wrap: wrap; justify-content: center; gap: 0; line-height: 1; }
+.armtroops i { font-style: normal; font-size: 18px; display: inline-block; animation: armrun .5s ease-in-out infinite alternate; }
+@keyframes armrun { from { transform: translateY(0); } to { transform: translateY(-5px); } }
+.armarmy b { display: inline-block; margin-top: 2px; background: #223; color: #ffe066; border-radius: 10px; padding: 1px 10px; font-size: 15px; }
+.armfx { position: absolute; inset: 0; pointer-events: none; z-index: 7; }
+.armfloat { position: absolute; bottom: 70px; transform: translateX(-50%); font-weight: 800; font-size: 26px; text-shadow: 0 2px 0 #fff, 0 0 8px #fff; animation: armrise 1.3s ease-out forwards; white-space: nowrap; }
+.armgood { color: #15803d; } .armbadfx { color: #b91c1c; } .armstreak { color: #c2410c; bottom: 150px; font-size: 22px; } .armbig { font-size: 52px; bottom: 200px; }
+@keyframes armrise { to { transform: translate(-50%, -90px); opacity: 0; } }
+.armshake { animation: armshk .45s; } @keyframes armshk { 20% { transform: translateX(-8px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(5px); } }
+.armpulse { animation: armpls .45s; } @keyframes armpls { 50% { box-shadow: inset 0 0 60px #22c55e99; } }
+.armgoal { height: 10px; background: #e5e7eb; border-radius: 6px; overflow: hidden; margin: 4px 0; } .armgoal span { display: block; height: 100%; width: 0; background: #3b82f6; transition: width .5s, background .3s; } .armgoal .armgoalok { background: #22c55e; }
+.armdots { display: flex; gap: 6px; margin: 4px 0; } .armdot { width: 14px; height: 14px; border-radius: 50%; background: #d1d5db; } .armdot.ok { background: #22c55e; } .armdot.bad { background: #ef4444; } .armdot.cur { background: #facc15; animation: armpls2 .8s infinite alternate; }
+@keyframes armpls2 { to { transform: scale(1.35); } }
+.armfb { min-height: 2.6em; }
+.armbossbox { position: absolute; top: 16px; left: 50%; transform: translateX(-50%); text-align: center; z-index: 4; transition: transform .6s, opacity .6s; }
+.armboss { font-size: 96px; line-height: 1; animation: armidle 1s ease-in-out infinite alternate; } @keyframes armidle { to { transform: scale(1.08) rotate(3deg); } }
+.armhp { width: 180px; height: 14px; background: #7f1d1d; border-radius: 7px; margin: 4px auto; overflow: hidden; } .armhp span { display: block; height: 100%; width: 100%; background: #ef4444; transition: width 1.6s ease-out; }
+.armcharge { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); text-align: center; font-size: 26px; z-index: 4; transition: bottom 1.6s ease-in, transform 1.6s; }
+.armcharge b { display: block; font-size: 16px; background: #223; color: #ffe066; border-radius: 10px; padding: 1px 10px; width: fit-content; margin: 0 auto; }
+.armgo .armcharge { bottom: 175px; } .armgo .armbossbox { animation: armshk 1.6s; }
+.armwin .armbossbox { transform: translateX(-50%) rotate(540deg) scale(0); opacity: 0; } .armlose .armcharge { opacity: .15; transform: translateX(-50%) scale(.5); } .armlose .armboss { font-size: 130px; }
+.armtroops i, .armboss { will-change: transform; }
+@media (prefers-reduced-motion: reduce) { .armroad, .armtroops i, .armboss { animation: none; } }
