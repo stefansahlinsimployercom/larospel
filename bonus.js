@@ -217,6 +217,7 @@
       h: [['🛸', 'Något som flyger i rymden', 'Flygande tefat är inget som finns bekräftat – satelliter ser inte alls ut så.'], ['🌍', 'En planet, men har den ringar?', 'Jorden har inga ringar.'], ['⭐', 'Stjärna!', 'Det här är en symbol. Solen är en verklig stjärna – 150 miljoner km från oss.'], ['☄️', 'Rymdobjekt med svans', 'En komet är smutsig is som får en svans nära solen – inte en planet.']] },
   ];
   const FILL2 = ['🎈', '🧸', '🍕', '🎲', '🪁', '🧦', '🥨', '🎁', '🍩', '🧁', '🪀', '🧵', '🎒', '☂️', '👓', '🎩', '🥾', '🪑', '🛋️', '🧴', '🍔', '🍟', '🧃', '🍿', '🎧', '📷', '🎸', '🛹', '⚽', '🏀', '🎯', '🧩', '🪆', '🔔', '🕯️', '🧳', '🛒', '🧺', '🪣', '🧹', '🚲', '🚪', '🪞', '📎', '✂️', '🖍️', '🥁', '🎺', '🍎', '🍌', '🌵', '🍄', '🌻'];
+  const decorPool = ['🌿', '🍂', '🪨', '🕸️', '🧱', '🪵', '💨', '🌫️', '✨', '🪶', '🐚', '🍃'];
   const gkey = e => [...e].map(c => c.codePointAt(0)).join('-');
 
   function playGomt(sceneId) {
@@ -230,7 +231,7 @@
       SCENES.forEach(s => box.appendChild(card(`<strong>${s.icon} ${s.name}</strong><small>${s.t.length} saker att hitta · ${s.h.length} vilseledande${R[s.id] ? ` · Rekord ${R[s.id]}` : ''}</small>`, () => playGomt(s.id))));
       return;
     }
-    const diff = Store.getSetting('gomt-diff') === 'svar' ? 'svar' : 'latt', nClutter = diff === 'svar' ? 90 : 50;
+    const gd = Store.getSetting('gomt-diff'), diff = gd === 'svar' || gd === 'kaos' ? gd : 'latt', nClutter = diff === 'kaos' ? 100 : diff === 'svar' ? 90 : 50;
     const used = new Set([...sc.t, ...sc.h].map(x => x[0])), others = SCENES.filter(s => s !== sc).flatMap(s => s.t.map(x => x[0]));
     // Rekvisita från andra banor får inte ligga bland sakerna om den kan förväxlas med en ledtråd – så bara neutrala saker används
     const clutter = shuffle(FILL2.filter(e => !used.has(e) && !others.includes(e))).slice(0, nClutter);
@@ -238,10 +239,10 @@
     let left = 60, score = 0, done = false; const found = new Set(), hitH = new Set();
     app.innerHTML = `<button class="back">← Banor</button><h2>${sc.icon} ${sc.name}</h2>
       <p class="small">Hitta de ${sc.t.length} sakerna. <b>🪤 Vilseledande saker</b> kostar 5 poäng och 5 sekunder, andra fel kostar 2 poäng och 3 sekunder. Svårighet:
-        <button class="htchip ${diff === 'latt' ? 'on' : ''}" data-d="latt">Lätt</button> <button class="htchip ${diff === 'svar' ? 'on' : ''}" data-d="svar">Svår (fler föremål)</button></p>
+        <button class="htchip ${diff === 'latt' ? 'on' : ''}" data-d="latt">Lätt</button> <button class="htchip ${diff === 'svar' ? 'on' : ''}" data-d="svar">Svår (fler föremål)</button> <button class="htchip ${diff === 'kaos' ? 'on' : ''}" data-d="kaos" title="Bakgrundsbild med massor av dämpade föremål, mindre saker">🌫️ Kaos (bakgrundsbild)</button></p>
       <div class="bar"><span class="stat" id="gt">60 s</span> <span class="stat" id="gf">0/${sc.t.length}</span> <span class="stat" id="gs">0 p</span></div>
       <ul class="gclues">${sc.t.map(x => `<li id="gc-${gkey(x[0])}">${esc(x[1])}</li>`).join('')}</ul>
-      <div class="gboard" id="gb" style="background:${sc.bg}">${items.map((o, i) => `<button class="gobj" data-i="${i}" style="left:${rr(2, 92)}%;top:${rr(2, 86)}%;font-size:${rr(24, 42)}px;transform:rotate(${rr(-35, 35)}deg)">${o.e}</button>`).join('')}</div>
+      <div class="gboard ${diff === 'kaos' ? 'kaos' : ''}" id="gb" style="background:${sc.bg}">${diff === 'kaos' ? '<div class="gdecor">' + Array.from({ length: 150 }, () => `<i style="left:${rr(0, 96)}%;top:${rr(0, 92)}%;font-size:${rr(18, 56)}px;transform:rotate(${rr(-60, 60)}deg)">${pickR(FILL2.concat(decorPool))}</i>`).join('') + '</div>' : ''}${items.map((o, i) => `<button class="gobj" data-i="${i}" style="left:${rr(2, 92)}%;top:${rr(2, 86)}%;font-size:${diff === 'kaos' ? rr(20, 32) : rr(24, 42)}px;transform:rotate(${rr(-35, 35)}deg)">${o.e}</button>`).join('')}</div>
       <div class="ginfo" id="gi">💡 Klicka på en sak – du får lära dig något om den.</div><div id="gres"></div>`;
     app.querySelector('.back').onclick = () => playGomt();
     app.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { Store.setSetting('gomt-diff', b.dataset.d); playGomt(sc.id); });
@@ -275,6 +276,7 @@
         info('gmiss', `❌ ${o.e} är inget vi letar efter. <b>(−2 p, −3 s)</b>`); upd(); if (!left) end(false);
       }
     });
+    app.querySelector('#gb').onclick = e => { if (done || diff !== 'kaos' || e.target.id !== 'gb') return; score -= 1; left = Math.max(0, left - 1); info('gmiss', '🌫️ Bara bakgrund. <b>(−1 p, −1 s)</b>'); upd(); if (!left) end(false); };
     timerId = setInterval(() => { left--; upd(); if (left <= 0) end(false); }, 1000);
   }
   window.playGomt = playGomt;
