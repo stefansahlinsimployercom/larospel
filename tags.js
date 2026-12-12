@@ -6,7 +6,7 @@
 // Taggarna syns på ämnessidan, kan klickas för att filtrera startsidan (skriv #tagg i sökrutan) och hittas av sökningen. Laddas efter hometools.js och search.js.
 (() => {
   const TR = id => (window.TRACKS || []).find(t => t.id === id);
-  const TYPE = { events: 'Tidslinje', sort: 'Sorteringsspel', map: 'Karta', pictures: 'Bilder', higherlower: 'Högre eller lägre', story: 'Var och när', latlon: 'Koordinater',
+  const TYPE = { events: 'Tidslinje', sort: 'Sorteringsspel', multi: 'Multiklick', map: 'Karta', pictures: 'Bilder', higherlower: 'Högre eller lägre', story: 'Var och när', latlon: 'Koordinater',
     howknow: 'Detektivfall', estimate: 'Uppskatta', contour: 'Bilder', civics: 'Samhälle', recipe: 'Recept', draw: 'Rita', chain: 'Orsakskedjor', words: 'Ordträning', namnquiz: 'Namn', tree: 'Stegväg', sentence: 'Meningsbygge', evotree: 'Släktträd', tagger: 'Taggspel', smalltalk: 'Småprat', mtpl: 'Mattemallar', diag: 'Felsökning', build: 'Bygg', bluff: 'Bluffkollen', memory: 'Minne' };
   const MANUAL = {
     'Sverige': ['svenskkanon', 'svenskpolitik', 'storstader', 'vapen', 'landnamn'],
@@ -65,6 +65,7 @@
   const FORMAT_INFO = {
     'Tidslinje': 'Placera händelser på rätt årtal – flera lägen (fritext, högen, ungefär, tidslinje).',
     'Sorteringsspel': 'Kort faller ner – dra dem till rätt korg. Förklaring visas efter varje svar.',
+    'Multiklick': 'Rutnät i Sporcle-stil: välj kategori och klicka på alla rutor som hör dit, rätta allt på en gång.',
     'Karta': 'Hitta platser på kartan.',
     'Bilder': 'Känn igen bilden (fåglar, konst, vapen, konturer …).',
     'Högre eller lägre': 'Är värdet högre eller lägre än det förra?',
@@ -94,6 +95,7 @@
     box = document.createElement('div'); box.id = 'htformats'; box.className = 'htformats';
     box.innerHTML = '<p class="small">Speltyper (format). Klicka på en rad för att filtrera, eller skriv <b>#Namn</b> i sökrutan. Vill du ha ett nytt spel, säg bara t.ex. "ett <b>Sorteringsspel</b> om …".</p>'
       + rows.map(([n, ts]) => `<div class="htfrow"><button class="htchip" data-t="${esc(n)}">#${esc(n)} <small>(${ts.length})</small></button> <span>${esc(FORMAT_INFO[n] || '')}</span> <small class="muted">${ts.slice(0, 4).map(t => esc(t.name)).join(' · ')}${ts.length > 4 ? ' …' : ''}</small></div>`).join('');
+    box.insertAdjacentHTML('beforeend', '<p class="small"><a href="#/motorer">⚙️ Detaljerad motorlista med id (alla lägen)</a></p>');
     host.after(box);
     box.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { const q = app.querySelector('#htq'); q.value = '#' + b.dataset.t; q.dispatchEvent(new Event('input')); box.remove(); q.scrollIntoView({ block: 'center' }); });
   }

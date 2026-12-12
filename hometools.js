@@ -56,6 +56,10 @@
   setPar('vilketverk', 'kultur');
   // Historia av X ligger under X
   setPar('kemihist', 'kemi');
+  // v162: nya ämnen
+  moveArea('multiklick', 'ovrigt'); moveArea('aialgo', 'teknik'); moveArea('aialgosort', 'teknik'); setPar('aialgo', 'ai'); setPar('aialgosort', 'ai');
+  moveArea('uppf21', 'teknik'); moveArea('uppf21sort', 'teknik'); setPar('uppf21sort', 'uppf21');
+  moveArea('etymologi', 'sprak'); moveArea('kulturbredd', 'kultur'); setPar('kulturbredd', 'kultur');
   const T = id => (window.TRACKS || []).find(x => x.id === id);
   const kids = id => Object.keys(PARENT).filter(k => PARENT[k] === id && T(k));
   const areaOf = id => (AREAS.find(a => a[2].includes(id)) || AREAS[AREAS.length - 1])[0];
@@ -66,6 +70,11 @@
 
   // ✨ Nytt: vilka ämnen som tillkommit eller vuxit, och i vilken version (höj v när du lägger till mer). Visas tills spelaren trycker Dölj.
   const NYTT = [
+    { id: 'multiklick', v: 162, txt: 'Sporcle-stil: klicka många saker till rätt kategori på en gång' },
+    { id: 'aialgo', v: 162, txt: 'Algoritmerna bakom dagens AI, med kopplingar' },
+    { id: 'uppf21', v: 162, txt: 'Uppfinningarna som format 2000-, 2010- och 2020-talen' },
+    { id: 'etymologi', v: 162, txt: 'Ord med spännande bakgrund' },
+    { id: 'kulturbredd', v: 162, txt: 'Musik, dans, scen, serier och mer' },
     { id: 'binarlab', v: 157, txt: '6 labb: bitar, bitoperatorer, grindar, adderare' },
     { id: 'binarsort', v: 157, txt: 'Läs och sortera bitoperatorer och kretsar' },
     { id: 'binarquiz', v: 157, txt: 'Räkna binärt och hex, 144 frågor' },

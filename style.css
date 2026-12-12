@@ -1195,3 +1195,30 @@ body.scene-pause #scene svg * { animation-play-state: paused !important; }
 .axstats { margin: 8px 0 4px; }
 .axstats p { margin: 4px 0; }
 .fdot.fstar { box-shadow: 0 0 0 3px #ffd84d; }
+
+/* Multiklick (multiklick.js) */
+.mkbar { position: sticky; top: 0; z-index: 5; background: #fffffff0; padding: 8px 0; border-bottom: 1px solid #e3e6f0; }
+.mkpal { display: flex; flex-wrap: wrap; gap: 6px; }
+.mkcat { border: 2px solid var(--c); background: #fff; color: #223; border-radius: 10px; padding: 6px 10px; font: inherit; cursor: pointer; }
+.mkcat.on { background: var(--c); color: #fff; box-shadow: 0 2px 6px #0003; }
+.mkcat .mkkey { opacity: .6; font-size: .75em; margin-right: 2px; }
+.mkcat .mkn { margin-left: 4px; font-weight: 700; }
+.mkinfo { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.mkgrid { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+.mkcell { border: 2px solid #d5d9e6; background: #fff; border-radius: 10px; padding: 7px 11px; font: inherit; cursor: pointer; color: #223; }
+.mkcell:hover:not(:disabled) { border-color: #99a; }
+.mkcell.set { border-color: var(--c); background: color-mix(in srgb, var(--c) 18%, #fff); }
+.mkcell.mkok { border-color: #1a9a50; background: #dff6e7; }
+.mkcell.mkbad { border-color: #d33; background: #fde3e3; }
+.mkcell:disabled { cursor: default; opacity: 1; }
+
+/* Motorlistan (motorer.js) */
+.motlink { position: fixed; right: 10px; bottom: 6px; opacity: .15; text-decoration: none; font-size: 14px; padding: 10px; }
+@media (hover: none) { .motlink { opacity: .3; } }
+.motlink:hover { opacity: .8; }
+.mowrap { overflow-x: auto; }
+.motable td, .motable th { vertical-align: top; text-align: left; padding: 6px 8px; }
+.motable .mosub td:first-child { padding-left: 22px; }
+.moid { background: #eef1fb; border-radius: 6px; padding: 2px 6px; cursor: pointer; font-size: .9em; }
+.moid.copied { background: #bfeccd; }
+.motable .mox { font-size: .85em; color: #556; }
