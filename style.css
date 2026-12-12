@@ -1281,3 +1281,8 @@ body.kronhover { cursor: pointer; }
 .armwin .armbossbox { transform: translateX(-50%) rotate(540deg) scale(0); opacity: 0; } .armlose .armcharge { opacity: .15; transform: translateX(-50%) scale(.5); } .armlose .armboss { font-size: 130px; }
 .armtroops i, .armboss { will-change: transform; }
 @media (prefers-reduced-motion: reduce) { .armroad, .armtroops i, .armboss { animation: none; } }
+
+/* Gömda saker v2 */
+.ginfo { margin: 8px 0; padding: 8px 12px; border-radius: 10px; background: #eef2ff; min-height: 3.2em; border-left: 4px solid #c7d2fe; }
+.ginfo.gok { background: #dcfce7; border-left-color: #22c55e; } .ginfo.gbad { background: #fef3c7; border-left-color: #f59e0b; } .ginfo.gmiss { background: #fee2e2; border-left-color: #ef4444; }
+.gobj.gtrap { outline: 3px solid #f59e0b; border-radius: 50%; opacity: .6; }

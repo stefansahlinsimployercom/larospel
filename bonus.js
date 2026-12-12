@@ -192,43 +192,90 @@
   window.playArmen = playArmen;
 
   // ---------- 🔍 Gömda saker ----------
-  const OBJ = [['🐘', 'Djuret med snabel'], ['🦒', 'Världens högsta landdjur'], ['🐧', 'Flygudugliga fågeln som lever på Antarktis'], ['🦘', 'Pungdjuret som hoppar omkring i Australien'], ['🐢', 'Reptilen med skal som kan bli över 150 år'],
-    ['🦉', 'Nattfågeln som är symbol för visdom'], ['🐝', 'Insekten som gör honung'], ['🕷️', 'Åttabent djur som spinner nät'], ['🦈', 'Havets topprovdjur med många rader tänder'], ['🐙', 'Har åtta armar och tre hjärtan'],
-    ['🧲', 'Drar till sig järn'], ['🔭', 'Används för att titta på stjärnor'], ['🔬', 'Används för att se bakterier'], ['⏳', 'Mäter tid med sand'], ['🧭', 'Visar åt vilket håll norr är'], ['🔑', 'Öppnar ett lås'],
-    ['🎻', 'Stråkinstrument med fyra strängar'], ['🥁', 'Slagverk du slår på'], ['🎺', 'Blåsinstrument av bleck'], ['🗽', 'Staty som hälsar välkommen till New York'], ['🌋', 'Berg som kan spy lava'], ['🌵', 'Växt som klarar öknen'],
-    ['🍄', 'Svamp med hatt'], ['🌻', 'Blomman som följer solen'], ['🍎', 'Frukten som sägs ha fått Newton att fundera över gravitationen'], ['🍌', 'Gul böjd frukt som botaniskt är ett bär'], ['🧊', 'Fruset vatten'], ['⚓', 'Håller fartyget på plats'],
-    ['✈️', 'Färdmedel som bröderna Wright först flög 1903'], ['🚀', 'Tar oss ut i rymden'], ['🛰️', 'Cirkulerar runt jorden och skickar signaler'], ['🧬', 'Bär arvsmassan: DNA'], ['🦴', 'Det finns 206 av dem i en vuxen människa'],
-    ['🫀', 'Pumpar blodet runt i kroppen'], ['🧠', 'Där tankarna bildas'], ['🦷', 'Kroppens hårdaste vävnad'], ['🏺', 'Gammal lerkruka som arkeologer gräver upp'], ['📜', 'Skriftrulle från antiken'], ['🗿', 'Stor stenstaty på Påskön'],
-    ['⚖️', 'Symbol för rättvisa'], ['🏰', 'Medeltida borg'], ['🎭', 'Teaterns masker'], ['📐', 'Linjal för att rita räta vinklar'], ['🧮', 'Gammal räknehjälp med kulor på pinnar'], ['🔋', 'Lagrar energi i din mobil'],
-    ['🧪', 'Provrör för experiment'], ['🧯', 'Släcker bränder'], ['🪐', 'Planeten med ringar'], ['🌙', 'Jordens följeslagare på natthimlen'], ['☀️', 'Vår närmaste stjärna'], ['🌈', 'Uppstår när solljus bryts i regndroppar'],
-    ['❄️', 'Har alltid sex armar'], ['🌊', 'Havsvåg som kan bli enorm efter en jordbävning'], ['🦖', 'Tyrannosaurus rex'], ['💡', 'Lyser när det finns ström'], ['🎹', 'Instrument med svarta och vita tangenter']];
-  const FILL = ['🎈', '🧸', '🍕', '🎲', '🪁', '🧦', '🥨', '🎁', '🍩', '🧁', '🪀', '🧵', '🎒', '☂️', '👓', '🎩', '🥾', '🪑', '🛋️', '🧴'];
-  function playGomt() {
+  // Teman (banor): t = rätt saker [emoji, ledtråd, info], h = vilseledande saker ("red herrings") [emoji, varför det ser rätt ut men är fel, info].
+  // Lägg till en bana genom att lägga till ett objekt i SCENES. Rätt klick: +10 och inforuta. Fel klick: −2 poäng/−3 s. Vilseledande klick: −5 poäng/−5 s och en förklaring.
+  const SCENES = [
+    { id: 'lab', name: 'Laboratoriet', icon: '🔬', bg: '#e8f4ff',
+      t: [['🔬', 'Används för att se bakterier', 'Antonie van Leeuwenhoek såg bakterier i ett mikroskop på 1670-talet.'], ['🌡️', 'Mäter temperatur', 'Termometern mäter hur varmt eller kallt det är, i till exempel grader Celsius.'],
+        ['🧲', 'Drar till sig järn', 'Magneter påverkar järn, nickel och kobolt. De flesta andra metaller, som aluminium och koppar, drar de inte till sig.'], ['🧪', 'Rakt glaskärl för små vätskemängder', 'Provrör är lätta att värma och blanda i och används överallt i kemi och biologi.'],
+        ['🧬', 'Bär arvsmassan (DNA)', 'DNA är en dubbelspiral, upptäckt i sin form av Watson och Crick 1953 – med stor hjälp av Rosalind Franklins bilder.']],
+      h: [['🔭', 'Ser ut som ett mikroskop, men…', 'Teleskopet är för det stora och avlägsna – stjärnor och planeter – inte för bakterier.'], ['⏲️', 'Visar siffror och mäter något', 'Timern mäter tid, inte temperatur.'],
+        ['🔩', 'Är av järn – dras till magneten', 'Skruven är av järn och dras till en magnet, men den är inte själva magneten.'], ['⚗️', 'Glasvara för vätskor', 'Det här är en destillationskolv (alembik) med böjd hals – inte ett rakt provrör.'], ['🌀', 'Spiral, som DNA', 'Spiralen här är en virvel/cyklon, ingen dubbelspiral med arvsmassa.']] },
+    { id: 'djur', name: 'Djungeln och savannen', icon: '🐘', bg: '#eaf7d8',
+      t: [['🐘', 'Djuret med snabel', 'Elefantens snabel är en sammanvuxen näsa och överläpp som den kan både andas, dricka och gripa med.'], ['🦒', 'Världens högsta landdjur', 'Giraffer kan bli upp till cirka 5,5 meter höga.'],
+        ['🐧', 'Fågeln som inte kan flyga och som lever på Antarktis', 'Kejsarpingvinen är den största pingvinen och häckar mitt i den antarktiska vintern.'], ['🦘', 'Pungdjuret som hoppar omkring', 'Kängurur hoppar på bakbenen och bär ungen i pungen. Stora arter kan hoppa över 50 km/h.'],
+        ['🐙', 'Åtta armar och tre hjärtan', 'Bläckfiskar har tre hjärtan och blått blod.']],
+      h: [['🐨', 'Pungdjur från Australien, precis som kängurun', 'Koalan är också ett pungdjur, men den klättrar i träd i stället för att hoppa.'], ['🦑', 'Havsdjur med armar, som bläckfisken', 'Bläckfisken har åtta armar. Det här är en kalmar: åtta armar plus två extra långa fångstarmar.'],
+        ['🦆', 'Fågel, vit och svart som en pingvin?', 'Anden kan flyga och lever inte på Antarktis.'], ['🦓', 'Randig och hög som en giraff?', 'Zebran är betydligt lägre än giraffen – cirka 1,4 m i mankhöjd.']] },
+    { id: 'hist', name: 'Historiska skatter', icon: '🏛️', bg: '#fbefd5',
+      t: [['🗿', 'Stor stenstaty på Påskön', 'Moai-statyerna gjordes av Rapa Nui-folket och är upp till runt 10 meter höga.'], ['📜', 'Skriftrulle från antiken', 'Böcker var länge rullar av papyrus, och senare pergament.'],
+        ['🏺', 'Gammal lerkruka som arkeologer gräver upp', 'Keramik överlever tusentals år, så skärvor hjälper arkeologer att datera platser.'], ['⚖️', 'Symbol för rättvisa', 'Vågen hålls av Justitia, rättvisans gudinna, ofta med ögonbindel.'], ['🏰', 'Europeisk medeltida borg', 'Borgar byggdes för att försvara mark och makt, ofta med torn, mur och vallgrav.']],
+      h: [['🗽', 'Stor staty, precis som på Påskön?', 'Frihetsgudinnan står i New York och invigdes 1886 – en gåva från Frankrike.'], ['🏯', 'Borg, men…', 'Det här är ett japanskt slott, inte en europeisk medeltida borg.'], ['⚱️', 'Gammal kruka, nästan som lerkrukan', 'Urnor som den här användes ofta för aska efter kremering – ingen vanlig lerkruka.'], ['📃', 'Rullat papper, som en skriftrulle?', 'Det är ett modernt pappersark, ingen antik skriftrulle av papyrus.']] },
+    { id: 'rymd', name: 'Rymden', icon: '🚀', bg: '#e6e6fa',
+      t: [['🛰️', 'Cirkulerar runt jorden och skickar signaler', 'Sputnik 1 blev den första satelliten i omloppsbana 1957.'], ['🚀', 'Tar oss ut i rymden', 'Raketer måste upp i minst cirka 7,8 km/s för att hålla sig i bana runt jorden.'],
+        ['🔭', 'Används för att titta på stjärnor', 'Teleskop samlar ljus. Galileo använde ett 1609–1610 för att se Jupiters månar.'], ['🪐', 'Planeten med de tydligaste ringarna', 'Saturnus ringar består mest av isbitar. Även Jupiter, Uranus och Neptunus har svaga ringar.'], ['☀️', 'Vår närmaste stjärna', 'Solen står cirka 150 miljoner km bort. Ljuset därifrån tar drygt åtta minuter.']],
+      h: [['🛸', 'Något som flyger i rymden', 'Flygande tefat är inget som finns bekräftat – satelliter ser inte alls ut så.'], ['🌍', 'En planet, men har den ringar?', 'Jorden har inga ringar.'], ['⭐', 'Stjärna!', 'Det här är en symbol. Solen är en verklig stjärna – 150 miljoner km från oss.'], ['☄️', 'Rymdobjekt med svans', 'En komet är smutsig is som får en svans nära solen – inte en planet.']] },
+  ];
+  const FILL2 = ['🎈', '🧸', '🍕', '🎲', '🪁', '🧦', '🥨', '🎁', '🍩', '🧁', '🪀', '🧵', '🎒', '☂️', '👓', '🎩', '🥾', '🪑', '🛋️', '🧴', '🍔', '🍟', '🧃', '🍿', '🎧', '📷', '🎸', '🛹', '⚽', '🏀', '🎯', '🧩', '🪆', '🔔', '🕯️', '🧳', '🛒', '🧺', '🪣', '🧹', '🚲', '🚪', '🪞', '📎', '✂️', '🖍️', '🥁', '🎺', '🍎', '🍌', '🌵', '🍄', '🌻'];
+  const gkey = e => [...e].map(c => c.codePointAt(0)).join('-');
+
+  function playGomt(sceneId) {
     stopTimer();
-    const targets = shuffle(OBJ.slice()).slice(0, 6), tset = new Set(targets.map(t => t[0]));
-    const clutter = shuffle(OBJ.filter(o => !tset.has(o[0])).map(o => o[0]).concat(FILL)).slice(0, 62);
-    const items = shuffle(targets.map(t => t[0]).concat(clutter));
-    let left = 60, found = new Set(), done = false;
-    app.innerHTML = `<button class="back">← Startsidan</button><h2>🔍 Gömda saker</h2><p class="small">Hitta föremålen som ledtrådarna beskriver. Fel klick kostar 3 sekunder.</p>
-      <div class="bar"><span class="stat" id="gt">60 s</span> <span class="stat" id="gf">0/6</span></div>
-      <ul class="gclues">${targets.map(t => `<li id="gc-${[...t[0]].map(c => c.codePointAt(0)).join('-')}">${esc(t[1])}</li>`).join('')}</ul>
-      <div class="gboard" id="gb">${items.map(e => `<button class="gobj" data-e="${e}" style="left:${rr(2, 92)}%;top:${rr(2, 86)}%;font-size:${rr(24, 42)}px;transform:rotate(${rr(-35, 35)}deg)">${e}</button>`).join('')}</div><div id="gres"></div>`;
-    app.querySelector('.back').onclick = leave;
+    const sc = SCENES.find(s => s.id === sceneId);
+    if (!sc) {
+      const recs = Store.getSetting('gomtrekord'), R = recs && typeof recs === 'object' ? recs : {};
+      app.innerHTML = '<button class="back">← Startsidan</button><h2>🔍 Gömda saker</h2><p>Hitta de rätta sakerna efter ledtrådarna. Men se upp för <b>vilseledande saker</b> som ser rätta ut! Fel klick ger minuspoäng.</p><div class="quizzes"></div>';
+      app.querySelector('.back').onclick = leave;
+      const box = app.querySelector('.quizzes');
+      SCENES.forEach(s => box.appendChild(card(`<strong>${s.icon} ${s.name}</strong><small>${s.t.length} saker att hitta · ${s.h.length} vilseledande${R[s.id] ? ` · Rekord ${R[s.id]}` : ''}</small>`, () => playGomt(s.id))));
+      return;
+    }
+    const diff = Store.getSetting('gomt-diff') === 'svar' ? 'svar' : 'latt', nClutter = diff === 'svar' ? 90 : 50;
+    const used = new Set([...sc.t, ...sc.h].map(x => x[0])), others = SCENES.filter(s => s !== sc).flatMap(s => s.t.map(x => x[0]));
+    // Rekvisita från andra banor får inte ligga bland sakerna om den kan förväxlas med en ledtråd – så bara neutrala saker används
+    const clutter = shuffle(FILL2.filter(e => !used.has(e) && !others.includes(e))).slice(0, nClutter);
+    const items = shuffle([...sc.t.map(x => ({ e: x[0], k: 't', x })), ...sc.h.map(x => ({ e: x[0], k: 'h', x })), ...clutter.map(e => ({ e, k: 'f' }))]);
+    let left = 60, score = 0, done = false; const found = new Set(), hitH = new Set();
+    app.innerHTML = `<button class="back">← Banor</button><h2>${sc.icon} ${sc.name}</h2>
+      <p class="small">Hitta de ${sc.t.length} sakerna. <b>🪤 Vilseledande saker</b> kostar 5 poäng och 5 sekunder, andra fel kostar 2 poäng och 3 sekunder. Svårighet:
+        <button class="htchip ${diff === 'latt' ? 'on' : ''}" data-d="latt">Lätt</button> <button class="htchip ${diff === 'svar' ? 'on' : ''}" data-d="svar">Svår (fler föremål)</button></p>
+      <div class="bar"><span class="stat" id="gt">60 s</span> <span class="stat" id="gf">0/${sc.t.length}</span> <span class="stat" id="gs">0 p</span></div>
+      <ul class="gclues">${sc.t.map(x => `<li id="gc-${gkey(x[0])}">${esc(x[1])}</li>`).join('')}</ul>
+      <div class="gboard" id="gb" style="background:${sc.bg}">${items.map((o, i) => `<button class="gobj" data-i="${i}" style="left:${rr(2, 92)}%;top:${rr(2, 86)}%;font-size:${rr(24, 42)}px;transform:rotate(${rr(-35, 35)}deg)">${o.e}</button>`).join('')}</div>
+      <div class="ginfo" id="gi">💡 Klicka på en sak – du får lära dig något om den.</div><div id="gres"></div>`;
+    app.querySelector('.back').onclick = () => playGomt();
+    app.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { Store.setSetting('gomt-diff', b.dataset.d); playGomt(sc.id); });
+    const info = (cls, html) => { const g = app.querySelector('#gi'); g.className = 'ginfo ' + cls; g.innerHTML = html; };
+    const upd = () => { app.querySelector('#gt').textContent = left + ' s'; app.querySelector('#gs').textContent = Math.max(0, score) + ' p'; app.querySelector('#gf').textContent = `${found.size}/${sc.t.length}`; };
     const end = ok => {
       if (done) return; done = true; stopTimer();
-      const score = found.size * 10 + (found.size === 6 ? left : 0), recs = Store.getSetting('gomtrekord') || 0, nyrek = score > recs; if (nyrek) Store.setSetting('gomtrekord', score);
-      Store.addAttempt({ quiz: 'bonus/gomt', title: '🔍 Gömda saker', at: new Date().toISOString(), score: found.size, total: 6, secs: 60 - left, missed: targets.filter(t => !found.has(t[0])).map(t => ({ q: t[1], a: t[0] })) });
-      app.querySelector('#gres').innerHTML = `<div class="result"><strong>${ok ? '🎉 Allt hittat!' : '⏱️ Tiden är ute'}</strong> ${found.size} av 6 – ${score} poäng${nyrek && score ? ' 🏆 Nytt rekord!' : ''}.
-        <p><button class="btn" id="gagain">Spela igen</button></p></div>`; app.querySelector('#gagain').onclick = playGomt;
-      app.querySelectorAll('.gobj').forEach(b => { if (tset.has(b.dataset.e)) b.classList.add('gshow'); b.disabled = true; });
+      if (ok) score += left; score = Math.max(0, score);
+      const recs = Store.getSetting('gomtrekord'), R = recs && typeof recs === 'object' ? { ...recs } : {}, nyrek = score > (R[sc.id] || 0); if (nyrek) { R[sc.id] = score; Store.setSetting('gomtrekord', R); }
+      Store.addAttempt({ quiz: 'bonus/gomt/' + sc.id, title: '🔍 Gömda saker: ' + sc.name, at: new Date().toISOString(), score: found.size, total: sc.t.length, secs: 60 - left, missed: sc.t.filter(x => !found.has(x[0])).map(x => ({ q: x[1], a: x[0] })) });
+      app.querySelectorAll('.gobj').forEach(b => { const o = items[+b.dataset.i]; if (o.k === 't') b.classList.add('gshow'); b.disabled = true; });
+      app.querySelector('#gres').innerHTML = `<div class="result"><strong>${ok ? '🎉 Allt hittat!' : '⏱️ Tiden är ute'}</strong> ${found.size} av ${sc.t.length} – <b>${score} poäng</b>${nyrek && score ? ' 🏆 Nytt rekord!' : ''}.${hitH.size ? ` Du gick på ${hitH.size} vilseledande.` : ''}
+        <h4>De rätta sakerna</h4><ul class="misslist">${sc.t.map(x => `<li>${found.has(x[0]) ? '✅' : '❌'} ${x[0]} <b>${esc(x[1])}</b> <span class="small">– ${esc(x[2])}</span></li>`).join('')}</ul>
+        <h4>De vilseledande</h4><ul class="misslist">${sc.h.map(x => `<li>${hitH.has(x[0]) ? '🪤' : '👀'} ${x[0]} <span class="small">${esc(x[2])}</span></li>`).join('')}</ul>
+        <p><button class="btn" id="gagain">Spela igen</button> <button class="link" id="gother">Andra banor</button></p></div>`;
+      app.querySelector('#gagain').onclick = () => playGomt(sc.id); app.querySelector('#gother').onclick = () => playGomt();
+      app.querySelector('#gres').scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
     app.querySelectorAll('.gobj').forEach(b => b.onclick = () => {
-      if (done) return; const e = b.dataset.e;
-      if (tset.has(e)) { if (found.has(e)) return; found.add(e); b.classList.add('gfound'); document.getElementById('gc-' + [...e].map(c => c.codePointAt(0)).join('-'))?.classList.add('gdone');
-        app.querySelector('#gf').textContent = found.size + '/6'; if (found.size === 6) end(true); }
-      else { left = Math.max(0, left - 3); b.classList.add('gwrong'); setTimeout(() => b.classList.remove('gwrong'), 400); app.querySelector('#gt').textContent = left + ' s'; if (!left) end(false); }
+      if (done) return; const o = items[+b.dataset.i];
+      if (o.k === 't') {
+        if (found.has(o.e)) return; found.add(o.e); score += 10; b.classList.add('gfound'); document.getElementById('gc-' + gkey(o.e))?.classList.add('gdone');
+        info('gok', `✅ <b>${o.e} ${esc(o.x[1])}</b><br>${esc(o.x[2])}`); try { sfx(true); } catch {}
+        upd(); if (found.size === sc.t.length) end(true);
+      } else if (o.k === 'h') {
+        if (b.classList.contains('gtrap')) return; hitH.add(o.e); score -= 5; left = Math.max(0, left - 5); b.classList.add('gtrap');
+        info('gbad', `🪤 <b>Vilseledande!</b> ${o.e} – ${esc(o.x[1])}<br>${esc(o.x[2])}  <b>(−5 p, −5 s)</b>`); try { sfx(false); } catch {}
+        upd(); if (!left) end(false);
+      } else {
+        score -= 2; left = Math.max(0, left - 3); b.classList.add('gwrong'); setTimeout(() => b.classList.remove('gwrong'), 400);
+        info('gmiss', `❌ ${o.e} är inget vi letar efter. <b>(−2 p, −3 s)</b>`); upd(); if (!left) end(false);
+      }
     });
-    timerId = setInterval(() => { left--; const el = app.querySelector('#gt'); if (el) el.textContent = left + ' s'; if (left <= 0) end(false); }, 1000);
+    timerId = setInterval(() => { left--; upd(); if (left <= 0) end(false); }, 1000);
   }
   window.playGomt = playGomt;
 
