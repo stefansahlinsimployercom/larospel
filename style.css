@@ -1315,3 +1315,15 @@ body.kronhover { cursor: pointer; }
 #reporthdr { padding-left: 10px; padding-right: 10px; }
 .reportpanel { left: auto; right: 16px; bottom: 16px; }
 @media (max-width: 600px) { .reportpanel { left: 8px; right: 8px; bottom: 8px; width: auto; } }
+
+/* Fyll i rutorna (boxes.js) och stavningstolerans (fuzzy.js) */
+.fbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.fgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; margin: 10px 0; }
+.fbox { display: flex; flex-direction: column; gap: 2px; background: #fff; border: 2px solid #d5d9e6; border-radius: 10px; padding: 6px 10px 8px; }
+.fbox .fq { font-weight: 700; font-size: .95em; }
+.fbox input { font: inherit; font-size: 16px; padding: 6px 8px; border: 1px solid #b9c0d4; border-radius: 6px; width: 100%; box-sizing: border-box; }
+.fbox .fres { min-height: 1.2em; font-size: .95em; }
+.fbox .fres u { color: #b45309; text-decoration-thickness: 2px; }
+.fbox.fok { border-color: #22c55e; background: #f0fdf4; } .fbox.fnear { border-color: #eab308; background: #fefce8; } .fbox.fbad { border-color: #ef4444; background: #fef2f2; }
+.fuzzpick select { font: inherit; }
+.cell.near { background: #fefce8; box-shadow: inset 0 0 0 2px #eab308; }

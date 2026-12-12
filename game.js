@@ -260,8 +260,8 @@ function showHome() {
   TRACKS.forEach(t => {
     if (typeof contribHideTrack === 'function' && contribHideTrack(t)) return;
     if (t.secret && !secretOpen(t)) return;
-    const n = t.home ? 1 : (t.categories || t.branches || t.sets || t.recipes || t.cases || t.chains || t.builds || t.claims || t.questions || t.sentences || t.templates || (t.tree ? t.picks : null) || (t.type === 'tagger' ? t.items : null) || t.scenes || t.quizzes || t.stories || t.labs || t.grids || t.packs || []).length;
-    const sub = t.home ? t.home : n ? `${n} ${t.categories ? 'kategorier' : t.branches ? 'grenar' : t.sets ? 'sorteringsspel' : t.recipes ? 'recept' : t.cases ? 'fall' : t.chains ? (n === 1 ? 'kedja' : 'kedjor') : t.grids ? 'rutnät' : t.packs ? 'avvägningsset' : t.labs ? (n === 1 ? 'labb' : 'labb') : t.builds ? 'konstruktioner' : t.claims ? 'påståenden' : t.questions ? 'frågor' : t.sentences ? 'meningar' : t.templates ? 'figurer' : t.tree ? 'släktskapsfrågor + livets träd' : t.type === 'tagger' ? (t.id === 'skamt' ? 'skämt' : 'saker') : t.scenes ? 'situationer + ämnen' : t.stories ? 'berättelser' : 'quiz'}` : 'Kommer snart';
+    const n = t.home ? 1 : (t.categories || t.branches || t.sets || t.recipes || t.cases || t.chains || t.builds || t.claims || t.questions || t.sentences || t.templates || (t.tree ? t.picks : null) || (t.type === 'tagger' ? t.items : null) || t.scenes || t.quizzes || t.stories || t.labs || t.grids || t.packs || t.fills || []).length;
+    const sub = t.home ? t.home : n ? `${n} ${t.categories ? 'kategorier' : t.branches ? 'grenar' : t.sets ? 'sorteringsspel' : t.recipes ? 'recept' : t.cases ? 'fall' : t.chains ? (n === 1 ? 'kedja' : 'kedjor') : t.grids ? 'rutnät' : t.packs ? 'avvägningsset' : t.fills ? 'övningar' : t.labs ? (n === 1 ? 'labb' : 'labb') : t.builds ? 'konstruktioner' : t.claims ? 'påståenden' : t.questions ? 'frågor' : t.sentences ? 'meningar' : t.templates ? 'figurer' : t.tree ? 'släktskapsfrågor + livets träd' : t.type === 'tagger' ? (t.id === 'skamt' ? 'skämt' : 'saker') : t.scenes ? 'situationer + ämnen' : t.stories ? 'berättelser' : 'quiz'}` : 'Kommer snart';
     // Ämnen med group: 'ovrigt' samlas i en egen sektion längst ner
     let target = box;
     if (t.group === 'ovrigt') { target = app.querySelector('#ovrigt'); if (!target) { box.insertAdjacentHTML('afterend', '<h2>Övrigt</h2><div class="tracks" id="ovrigt"></div>'); target = app.querySelector('#ovrigt'); } }
@@ -488,6 +488,7 @@ function playQuiz(quiz, onBack, onFlip) {
       <span class="stat" id="score">0/${quiz.items.length}</span>
       <span class="stat" id="clock" title="${INF ? 'Ingen tidsgräns – klockan visar hur länge du hållit på' : ''}">${INF ? '♾️ 0:00' : fmt(timeLeft)}</span>
       <label class="check" title="Ingen tidsgräns: spela tills du hittat allt eller ger upp"><input type="checkbox" id="qinf" ${INF ? 'checked' : ''}> ♾️ Ingen tidsgräns</label>
+      ${window.Fuzzy ? Fuzzy.picker() : ''}
       ${typeof talkSupported === 'function' && talkSupported() ? '<button class="btn secondary" id="qtalk" title="Säg orden högt i stället för att skriva">🎤 Prata</button>' : ''}
       ${quiz.rebuild ? `<label class="check qonly"><input type="checkbox" id="qonly" ${quiz.only ? 'checked' : ''}> Bara ord jag inte kan</label>` : ''}
       ${onFlip ? '<button class="btn secondary" id="flip" title="Vänd håll">⇄ Vänd</button>' : ''}
@@ -560,6 +561,16 @@ function playQuiz(quiz, onBack, onFlip) {
     input.classList.add('hit'); setTimeout(() => input.classList.remove('hit'), 200);
     app.querySelector('#score').textContent = `${found.size}/${quiz.items.length}`;
     if (found.size === quiz.items.length) finish(true);
+  });
+
+  // Snäll stavning: Enter provar närmaste svar i hela listan (bara om det finns en tydlig vinnare)
+  if (window.Fuzzy) Fuzzy.wire(app);
+  input.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || !window.Fuzzy || !input.value.trim()) return;
+    const m = Fuzzy.nearest(input.value, [...lookup.keys()], Fuzzy.level(), nk); if (!m) return;
+    const fresh = (lookup.get(m.key) || []).filter(i => !found.has(i)); if (!fresh.length) return;
+    input.value = m.key; input.dispatchEvent(new Event('input'));
+    fresh.forEach(i => app.querySelector('#c' + i)?.classList.add('near'));
   });
 
   function finish(all) {

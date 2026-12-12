@@ -6,7 +6,7 @@
 // Taggarna syns på ämnessidan, kan klickas för att filtrera startsidan (skriv #tagg i sökrutan) och hittas av sökningen. Laddas efter hometools.js och search.js.
 (() => {
   const TR = id => (window.TRACKS || []).find(t => t.id === id);
-  const TYPE = { events: 'Tidslinje', sort: 'Sorteringsspel', multi: 'Multiklick', tradeoff: 'Avvägningar', map: 'Karta', pictures: 'Bilder', higherlower: 'Högre eller lägre', story: 'Var och när', latlon: 'Koordinater',
+  const TYPE = { events: 'Tidslinje', sort: 'Sorteringsspel', multi: 'Multiklick', tradeoff: 'Avvägningar', boxes: 'Fyll i rutorna', map: 'Karta', pictures: 'Bilder', higherlower: 'Högre eller lägre', story: 'Var och när', latlon: 'Koordinater',
     howknow: 'Detektivfall', estimate: 'Uppskatta', contour: 'Bilder', civics: 'Samhälle', recipe: 'Recept', draw: 'Rita', chain: 'Orsakskedjor', words: 'Ordträning', namnquiz: 'Namn', tree: 'Stegväg', sentence: 'Meningsbygge', evotree: 'Släktträd', tagger: 'Taggspel', smalltalk: 'Småprat', mtpl: 'Mattemallar', diag: 'Felsökning', build: 'Bygg', bluff: 'Bluffkollen', memory: 'Minne' };
   const MANUAL = {
     'Sverige': ['svenskkanon', 'svenskpolitik', 'storstader', 'vapen', 'landnamn'],
@@ -65,6 +65,7 @@
   const FORMAT_INFO = {
     'Tidslinje': 'Placera händelser på rätt årtal – flera lägen (fritext, högen, ungefär, tidslinje).',
     'Sorteringsspel': 'Kort faller ner – dra dem till rätt korg. Förklaring visas efter varje svar.',
+    'Fyll i rutorna': 'Skriv svaret i varje ruta. Stavningen bedöms mot just det ordet, med valfri tolerans för felstavningar.',
     'Avvägningar': 'Vilket verktyg eller upplägg passar i det här scenariot? Alla alternativ förklaras med för- och nackdelar.',
     'Multiklick': 'Rutnät i Sporcle-stil: välj kategori och klicka på alla rutor som hör dit, rätta allt på en gång.',
     'Karta': 'Hitta platser på kartan.',

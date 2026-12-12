@@ -60,6 +60,7 @@
   moveArea('multiklick', 'ovrigt'); moveArea('aialgo', 'teknik'); moveArea('aialgosort', 'teknik'); setPar('aialgo', 'ai'); setPar('aialgosort', 'ai');
   moveArea('uppf21', 'teknik'); moveArea('uppf21sort', 'teknik'); setPar('uppf21sort', 'uppf21');
   moveArea('devval', 'teknik');
+  moveArea('fyllirutor', 'sprak');
   moveArea('etymologi', 'sprak'); moveArea('kulturbredd', 'kultur'); setPar('kulturbredd', 'kultur');
   const T = id => (window.TRACKS || []).find(x => x.id === id);
   const kids = id => Object.keys(PARENT).filter(k => PARENT[k] === id && T(k));
@@ -71,6 +72,7 @@
 
   // ✨ Nytt: vilka ämnen som tillkommit eller vuxit, och i vilken version (höj v när du lägger till mer). Visas tills spelaren trycker Dölj.
   const NYTT = [
+    { id: 'fyllirutor', v: 173, txt: 'Fyll i rutorna + stavningstolerans (snäll och mycket snäll) i skrivlistorna' },
     { id: 'devval', v: 169, txt: 'Vilket verktyg? Avvägningar för utvecklare och intervjuer' },
     { id: 'multiklick', v: 162, txt: 'Sporcle-stil: klicka många saker till rätt kategori på en gång' },
     { id: 'aialgo', v: 162, txt: 'Algoritmerna bakom dagens AI, med kopplingar' },
