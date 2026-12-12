@@ -201,4 +201,21 @@
     const eg = app.querySelector('.eggs'); eg ? eg.before(sec) : app.appendChild(sec);
     return r;
   };
+
+  // ---------- 🔗 Hemliga länkar: #/bonus (lista) och #/bonus/armen, #/bonus/gomt, #/bonus/myntregn (startar direkt, kräver inget upplåst) ----------
+  function showBonusList() {
+    stopTimer();
+    app.innerHTML = '<button class="back">← Startsidan</button><h2>🎁 Bonusspel</h2><p class="small">Hemlig sida – här kommer du åt bonusspelen direkt, utan att ha hittat dem. Direktlänkar: <code>#/bonus/armen</code>, <code>#/bonus/gomt</code>, <code>#/bonus/myntregn</code>.</p><div class="quizzes"></div>';
+    app.querySelector('.back').onclick = () => { history.replaceState(null, '', location.pathname + location.search); showHome(); };
+    const box = app.querySelector('.quizzes');
+    Object.entries(GAMES).forEach(([id, g]) => box.appendChild(card('<strong>' + g.icon + ' ' + g.name + '</strong><small>' + g.desc + '</small>', () => { history.replaceState(null, '', '#/bonus/' + id); g.play(); })));
+  }
+  const bonusAt = h => String(h || '').match(/^#\/bonus(?:\/(\w+))?/);
+  function followBonus(h) {
+    const m = bonusAt(h); if (!m) return;   // adressen läses direkt – links.js skriver om den till startsidan
+    if (!Profiles.active()) return setTimeout(() => followBonus(h), 300);
+    const g = GAMES[m[1]]; g ? g.play() : showBonusList();
+  }
+  window.addEventListener('hashchange', e => { const h = new URL(e.newURL).hash; setTimeout(() => followBonus(h), 80); });
+  { const h0 = (() => { try { return new URL(performance.getEntriesByType('navigation')[0].name).hash; } catch { return location.hash; } })(); setTimeout(() => followBonus(h0), 700); }
 })();
