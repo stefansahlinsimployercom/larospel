@@ -1307,3 +1307,11 @@ body.kronhover { cursor: pointer; }
 .gdecor { position: absolute; inset: 0; pointer-events: none; }
 .gdecor i { position: absolute; font-style: normal; opacity: .6; filter: saturate(.95); line-height: 1; }
 .gboard.kaos .gobj { filter: none; }
+
+/* Skatträd (eggs2.js): gömda föremål som en liten fast rad när bakgrunden inte syns (telefon) */
+.skattrad { position: fixed; left: 8px; bottom: 8px; z-index: 40; display: flex; gap: 2px; background: rgba(255,255,255,.6); border-radius: 22px; padding: 2px 6px; opacity: .55; }
+.skattrad button { background: none; border: 0; font-size: 22px; line-height: 1; padding: 8px 6px; min-width: 40px; min-height: 40px; cursor: pointer; }
+.skattrad:hover, .skattrad:active { opacity: .95; }
+#reporthdr { padding-left: 10px; padding-right: 10px; }
+.reportpanel { left: auto; right: 16px; bottom: 16px; }
+@media (max-width: 600px) { .reportpanel { left: 8px; right: 8px; bottom: 8px; width: auto; } }

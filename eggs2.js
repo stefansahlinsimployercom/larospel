@@ -99,18 +99,36 @@
   document.addEventListener('click', e => {
     if (interactive(e.target) || !Profiles.active()) return;
     const el = hitAt(e.clientX, e.clientY); if (!el) return;
-    const k = el.dataset.hit;
+    act(el.dataset.hit, el.textContent);
+  });
+  const act = (k, txt) => {
     if (k === 'kronan') { findEgg('kronan'); const j = TRACKS.find(t => t.id === 'juju'); if (j) showTrack(j); return; }
     if (k === 'kista') { findEgg('skattkista'); return (window.playMyntregn || myntregn)(); }
     if (window.bonusHit && window.bonusHit(k)) return;
     seenHits.add(k); if (seenHits.size >= 3) findEgg('skattjagare');
-    pop(`<h3>${esc(el.textContent)} Skatt!</h3><p>${esc(trivia())}</p>`);
-  });
+    pop(`<h3>${esc(txt)} Skatt!</h3><p>${esc(trivia())}</p>`);
+  };
   let mv = 0;
   document.addEventListener('mousemove', e => {
     const n = Date.now(); if (n - mv < 80) return; mv = n;
     document.body.classList.toggle('kronhover', !!hitAt(e.clientX, e.clientY) && !interactive(e.target));
   });
+
+  // Skatträd: på telefon (och smala fönster) syns inte föremålen i bakgrunden, så de finns som en liten fast rad nere i hörnet på startsidan.
+  const ORDER = ['kronan', 'kista', 'kruka', 'pokal', 'juvel', 'mynt'];
+  function strip() {
+    app.querySelector('.skattrad')?.remove();
+    if (!Profiles.active() || !app.querySelector('.tracks') || document.body.classList.contains('playing')) return;
+    const touch = matchMedia('(hover: none)').matches, seen = {};
+    document.querySelectorAll('#scene [data-hit]').forEach(el => { const k = el.dataset.hit; if (seen[k]) return;
+      const b = el.getBoundingClientRect(); seen[k] = { t: el.textContent, ok: !touch && b.width > 0 && b.left >= 0 && b.right <= innerWidth && b.top >= 0 && b.bottom <= innerHeight }; });
+    const list = ORDER.filter(k => seen[k] && !seen[k].ok); if (!list.length) return;
+    const d = Object.assign(document.createElement('div'), { className: 'skattrad', title: 'Gömda skatter – tryck!' });
+    d.innerHTML = list.map(k => `<button type="button" data-k="${k}" aria-label="Skatt">${esc(seen[k].t)}</button>`).join('');
+    d.onclick = e => { const b = e.target.closest('button'); if (b) act(b.dataset.k, seen[b.dataset.k].t); };
+    app.appendChild(d);
+  }
+  let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(strip, 300); });
 
   // Är kronan synlig bredvid innehållet på den här skärmen? Annars behålls den diskreta 🌟-länken (t.ex. på telefon, där bakgrunden beskärs)
   const base = window.showHome;
@@ -122,6 +140,7 @@
       const b = c.getBoundingClientRect(), ok = b.width > 0 && b.left >= 0 && b.right <= innerWidth && b.top >= 0 && b.bottom <= innerHeight && !(matchMedia('(hover: none)').matches);
       a.style.display = ok ? 'none' : '';
     }, 60);
+    setTimeout(strip, 120); setTimeout(strip, 900);
     return r;
   };
 })();
