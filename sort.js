@@ -46,6 +46,9 @@ function sortName(track, it) {
   const l = track.latin[it.n]; return l ? `${esc(it.n)} <span class="latin">· ${esc(l)}</span>` : esc(it.n);
 }
 
+// Ikoner på de fallande korten: dolda som standard (en 🌙 eller 🌊 avslöjar ofta korgen). Inställning 'sortIcons' = visa.
+const sortIconsHidden = () => !Store.getSetting('sortIcons');
+
 function showSortTrack(track) {
   stopTimer();
   app.innerHTML = `
@@ -53,6 +56,7 @@ function showSortTrack(track) {
     <h2>${track.icon} ${track.name}</h2>
     <div class="langbar">
       <label class="check"><input type="checkbox" id="only" ${Store.getSetting('onlyUnknown') !== false ? 'checked' : ''}> Träna mest på det jag inte kan</label>
+      <label class="check"><input type="checkbox" id="icons" ${sortIconsHidden() ? '' : 'checked'}> 🎨 Visa ikoner på korten (lättare – ikonen kan avslöja svaret)</label>
       <label class="check"><input type="checkbox" id="calm" ${sortCalm() ? 'checked' : ''}> 🐢 Lugnt läge – korten faller inte (bra på mobil)</label>
       ${track.latin || track.latinFromName ? `<label class="check"><input type="checkbox" id="latin" ${sortLatinOn(track) ? 'checked' : ''}> 🏛️ Latinläge – ${track.latinFromName ? 'latinet först, svenskan i parentes' : 'visa de vetenskapliga namnen'}</label>` : ''}
     </div>
@@ -62,6 +66,7 @@ function showSortTrack(track) {
   const onlySel = app.querySelector('#only');
   onlySel.onchange = () => Store.setSetting('onlyUnknown', onlySel.checked);
   app.querySelector('#calm').onchange = e => Store.setSetting('sortCalm', e.target.checked);
+  app.querySelector('#icons').onchange = e => Store.setSetting('sortIcons', e.target.checked);
   app.querySelector('#latin')?.addEventListener('change', e => Store.setSetting('latin-' + track.id, e.target.checked));
   const box = app.querySelector('.quizzes');
   const useLf = track.id === 'grammatik' && typeof lfGet === 'function';
@@ -99,6 +104,7 @@ function playSort(track, set, onlyUnknown, onBack) {
     <button class="back">← ${track.name}</button>
     <h2>${set.icon} ${set.name}</h2>
     <p>${esc(set.desc)}</p>
+    <label class="check small"><input type="checkbox" id="iconsin" ${sortIconsHidden() ? '' : 'checked'}> 🎨 Visa ikoner på korten (lättare)</label>
     <label class="check small"><input type="checkbox" id="onlyin" ${onlyUnknown ? 'checked' : ''}> Hoppa över det jag redan kan (${set.items.filter(it => (m[it.n] || 0) < KNOWN_AT).length} av ${set.items.length} återstår)</label>
     ${set.baskets.some(b => b.def) ? `<details class="defbox" ${set.defOpen ? 'open' : ''}><summary>ⓘ ${esc(set.defTitle || 'Vad betyder korgarna?')}</summary>
       <dl>${set.baskets.map(b => `<dt>${b.icon} ${esc(b.name)}</dt><dd>${esc(b.def || '')}${b.where ? `<br><span class="small">📍 Vanligt i: ${esc(b.where)}</span>` : ''}</dd>`).join('')}</dl></details>` : ''}
@@ -123,6 +129,7 @@ function playSort(track, set, onlyUnknown, onBack) {
   app.querySelector('.back').onclick = () => { document.removeEventListener('keydown', onKey); onBack(); };
   const area = app.querySelector('#area'), faller = app.querySelector('#faller'), toast = app.querySelector('#toast');
   const startBtn = app.querySelector('#start');
+  app.querySelector('#iconsin').onchange = e => { Store.setSetting('sortIcons', e.target.checked); playSort(track, set, onlyUnknown, onBack); };
   app.querySelector('#onlyin').onchange = e => { Store.setSetting('onlyUnknown', e.target.checked); playSort(track, set, e.target.checked, onBack); };
   const basketEls = [...app.querySelectorAll('.basket')];
 
@@ -131,7 +138,7 @@ function playSort(track, set, onlyUnknown, onBack) {
     if (gone()) return;
     if (idx >= items.length) return finish();
     cur = items[idx++];
-    faller.innerHTML = `<span class="emo">${cur.e || set.icon || '🐾'}</span> ${sortName(track, cur)}`;
+    faller.innerHTML = `${sortIconsHidden() ? '' : `<span class="emo">${cur.e || set.icon || '🐾'}</span> `}${sortName(track, cur)}`;   // ikonen avslöjar ofta svaret – dold som standard
     faller.hidden = false;
     const long = cur.n.length > 40; faller.classList.toggle('long', long);   // långa meningar: bred ruta i mitten
     faller.style.left = long || calm ? '50%' : (25 + Math.random() * 50) + '%';
@@ -209,7 +216,7 @@ function playSort(track, set, onlyUnknown, onBack) {
     toast.textContent = '';
     app.querySelector('#result').innerHTML = `<div class="result">
       <strong>${score === results.length && results.length ? '🎉 Alla rätt!' : 'Klart!'}</strong> ${score} av ${results.length} rätt.
-      ${fresh ? `<br>📚 ${fresh === 1 ? '1 nytt djur' : fresh + ' nya djur'} som du nu kan!` : ''}
+      ${fresh ? `<br>📚 ${fresh === 1 ? '1 ny sak' : fresh + ' nya saker'} som du nu kan!` : ''}
       ${wrong.length ? `<ul class="misslist">${wrong.map(r => `<li><strong>${r.it.e || ''} ${sortName(track, r.it)}</strong> → ${esc(basketById[r.it.b].name)}
         <span class="small">(${r.chosen ? 'du valde ' + esc(basketById[r.chosen].name) : 'för sent'}) – ${esc(r.it.why || '')}</span></li>`).join('')}</ul>` : ''}
       <p class="small">Alla i rundan – klicka på ⓘ för att läsa mer:</p>
