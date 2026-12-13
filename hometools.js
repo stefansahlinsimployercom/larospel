@@ -218,7 +218,7 @@
     q.oninput = () => { set('q', q.value); page = 0; render(); };
     gr.onchange = () => { set('group', gr.value); page = 0; render(); };
     so.onchange = () => { set('sort', so.value); page = 0; render(); };
-    app.querySelectorAll('.htchip[data-a]').forEach(b => { b.onclick = () => { set('area', b.dataset.a); page = 0; render(); }; });
+    app.querySelectorAll('.htchip[data-a]').forEach(b => { b.onclick = () => { set('area', b.classList.contains('on') ? '' : b.dataset.a); page = 0; render(); }; });   // klick på det valda området igen = släpp filtret
     render();
   }
 
