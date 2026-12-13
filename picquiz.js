@@ -93,12 +93,15 @@ async function playPic(track, set, onBack) {
     const { it, pic } = round[i];
     const uniq = [...new Map(set.items.map(x => [x.n, x])).values()].filter(x => x.n !== it.n);
     const opts = set.opts === 'all' ? [it, ...uniq].sort((a, b) => a.n.localeCompare(b.n, 'sv')) : shuffle([it, ...shuffle(uniq).slice(0, 3)]);
-    stage.innerHTML = `<div class="picbox"><img src="${pic.src}" alt="Vad är det här?"><div class="small picc" id="picc">…</div></div>${it.t ? `<p class="pict"><strong>${esc(it.t)}</strong></p>` : ''}
+    stage.innerHTML = `<div class="picbox"><img src="${pic.src}" alt="Vad är det här?"><div class="small picc"><button type="button" class="linkbtn" id="piccbtn" title="Bildkällan kan avslöja svaret, därför visas den efter att du svarat">ⓘ Bildkälla</button><span id="picc" hidden>…</span></div></div>${it.t ? `<p class="pict"><strong>${esc(it.t)}</strong></p>` : ''}
       <div class="vopts col picopts${set.opts === 'all' ? ' picall' : ''}">${opts.map(o => `<button class="vopt" data-o="${esc(o.n)}">${esc(picName(o))}</button>`).join('')}</div><div id="pmsg"></div>`;
     picCredit(pic).then(c => { const el = stage.querySelector('#picc'); if (el) el.innerHTML = `${c} · <a href="${pic.page}" target="_blank" rel="noopener">Wikimedia Commons ↗</a>`; });
+    // Bildkällan (upphovsperson) kan avslöja svaret – den visas efter svaret eller när man klickar på knappen.
+    const showCredit = () => { const el = stage.querySelector('#picc'), bt = stage.querySelector('#piccbtn'); if (el) el.hidden = false; if (bt) bt.remove(); };
+    stage.querySelector('#piccbtn').onclick = showCredit;
     stage.querySelectorAll('.vopt').forEach(b => b.onclick = () => {
       const ok = b.dataset.o === it.n;
-      results.push(ok);
+      results.push(ok); showCredit();
       stage.querySelectorAll('.vopt').forEach(x => { x.disabled = true; if (x.dataset.o === it.n) x.classList.add('ok'); else if (x === b) x.classList.add('bad'); });
       app.querySelector('#pscore').textContent = `${results.filter(Boolean).length}/${round.length}`;
       stage.querySelector('#pmsg').innerHTML = `<div class="rnote ${ok ? 'ok' : 'bad'}"><strong>${ok ? '✅ Rätt!' : `❌ ${uiLang?.() === 'en' ? 'It is' : 'Det är'} ${esc(picName(it))}.`}</strong>

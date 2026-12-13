@@ -184,6 +184,9 @@ function norm(s) {
     .replace(/[\u0001\u0002\u0003]/g, c => ({ '\u0001': 'å', '\u0002': 'ä', '\u0003': 'ö' }[c]))
     .replace(/\s+/g, ' ');
 }
+// Jämförelsenyckel för inskrivna svar: som norm(), men å/ä/ö kan också skrivas aa/ae/oe (æ/ø likaså), och mellanslag,
+// apostrofer, bindestreck och punkter spelar ingen roll. Godkänns som riktiga svar (inte som snäll stavning).
+const ansKey = s => norm(String(s)).replace(/å/g, 'aa').replace(/[äæ]/g, 'ae').replace(/[öø]/g, 'oe').replace(/[\s'’`´]/g, '').replace(/(?<=\p{L})[.\-]/gu, '');   // bindestreck/punkt bara efter bokstav (så -5 och 3.14 behålls)
 const alts = v => String(v).split('/').map(s => s.trim());
 const fmt = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -260,8 +263,8 @@ function showHome() {
   TRACKS.forEach(t => {
     if (typeof contribHideTrack === 'function' && contribHideTrack(t)) return;
     if (t.secret && !secretOpen(t)) return;
-    const n = t.home ? 1 : (t.categories || t.branches || t.sets || t.recipes || t.cases || t.chains || t.builds || t.claims || t.questions || t.sentences || t.templates || (t.tree ? t.picks : null) || (t.type === 'tagger' ? t.items : null) || t.scenes || t.quizzes || t.stories || t.labs || t.grids || t.packs || t.fills || []).length;
-    const sub = t.home ? t.home : n ? `${n} ${t.categories ? 'kategorier' : t.branches ? 'grenar' : t.sets ? 'sorteringsspel' : t.recipes ? 'recept' : t.cases ? 'fall' : t.chains ? (n === 1 ? 'kedja' : 'kedjor') : t.grids ? 'rutnät' : t.packs ? 'avvägningsset' : t.fills ? 'övningar' : t.labs ? (n === 1 ? 'labb' : 'labb') : t.builds ? 'konstruktioner' : t.claims ? 'påståenden' : t.questions ? 'frågor' : t.sentences ? 'meningar' : t.templates ? 'figurer' : t.tree ? 'släktskapsfrågor + livets träd' : t.type === 'tagger' ? (t.id === 'skamt' ? 'skämt' : 'saker') : t.scenes ? 'situationer + ämnen' : t.stories ? 'berättelser' : 'quiz'}` : 'Kommer snart';
+    const n = t.home ? 1 : (t.categories || t.branches || t.sets || t.recipes || t.cases || t.chains || t.builds || t.claims || t.questions || t.sentences || t.templates || (t.tree ? t.picks : null) || (t.type === 'tagger' ? t.items : null) || t.scenes || t.quizzes || t.stories || t.labs || t.grids || t.packs || t.langsets || t.fills || []).length;
+    const sub = t.home ? t.home : n ? `${n} ${t.categories ? 'kategorier' : t.branches ? 'grenar' : t.sets ? 'sorteringsspel' : t.recipes ? 'recept' : t.cases ? 'fall' : t.chains ? (n === 1 ? 'kedja' : 'kedjor') : t.grids ? 'rutnät' : t.packs ? 'avvägningsset' : t.langsets ? 'set' : t.fills ? 'övningar' : t.labs ? (n === 1 ? 'labb' : 'labb') : t.builds ? 'konstruktioner' : t.claims ? 'påståenden' : t.questions ? 'frågor' : t.sentences ? 'meningar' : t.templates ? 'figurer' : t.tree ? 'släktskapsfrågor + livets träd' : t.type === 'tagger' ? (t.id === 'skamt' ? 'skämt' : 'saker') : t.scenes ? 'situationer + ämnen' : t.stories ? 'berättelser' : 'quiz'}` : 'Kommer snart';
     // Ämnen med group: 'ovrigt' samlas i en egen sektion längst ner
     let target = box;
     if (t.group === 'ovrigt') { target = app.querySelector('#ovrigt'); if (!target) { box.insertAdjacentHTML('afterend', '<h2>Övrigt</h2><div class="tracks" id="ovrigt"></div>'); target = app.querySelector('#ovrigt'); } }
@@ -464,7 +467,7 @@ function showVocabTrack(track) {
 // onFlip (valfri): returnerar samma quiz åt andra hållet.
 function playQuiz(quiz, onBack, onFlip) {
   stopTimer();
-  const nk = s => quiz.fold ? quiz.fold(norm(s)) : norm(s);   // t.ex. grannspråk: aa/ae/oe = å/æ/ø
+  const nk = s => ansKey(quiz.fold ? quiz.fold(norm(s)) : norm(s));   // t.ex. grannspråk: aa/ae/oe = å/æ/ø
   const lookup = new Map(); // normaliserat svar -> index
   quiz.items.forEach((it, i) => [].concat(it.a).forEach(ans => {
     const k = nk(ans);
@@ -565,10 +568,12 @@ function playQuiz(quiz, onBack, onFlip) {
 
   // Snäll stavning: Enter provar närmaste svar i hela listan (bara om det finns en tydlig vinnare)
   if (window.Fuzzy) Fuzzy.wire(app);
+  const nearIdx = new Set();
   input.addEventListener('keydown', e => {
     if (e.key !== 'Enter' || !window.Fuzzy || !input.value.trim()) return;
     const m = Fuzzy.nearest(input.value, [...lookup.keys()], Fuzzy.level(), nk); if (!m) return;
     const fresh = (lookup.get(m.key) || []).filter(i => !found.has(i)); if (!fresh.length) return;
+    fresh.forEach(i => nearIdx.add(i));   // hittat med snäll stavning: räknas i rundan men inte som kunnat ord
     input.value = m.key; input.dispatchEvent(new Event('input'));
     fresh.forEach(i => app.querySelector('#c' + i)?.classList.add('near'));
   });
@@ -595,8 +600,9 @@ function playQuiz(quiz, onBack, onFlip) {
     });
     let record = prevBest == null || found.size > prevBest ? ' 🏆 Nytt rekord!' : ` (Bästa: ${prevBest})`;
     if (quiz.pairKey) {
-      const fresh = Store.updateWords(quiz.pairKey, quiz.items.map((it, i) => ({ key: it.key, ok: found.has(i) })));
+      const fresh = Store.updateWords(quiz.pairKey, quiz.items.map((it, i) => ({ key: it.key, ok: found.has(i) && !nearIdx.has(i) })));
       record = fresh ? `<br>📚 ${fresh === 1 ? '1 nytt ord' : fresh + ' nya ord'} som du nu kan!` : '';
+      if (nearIdx.size) record += `<br><span class="small muted">🟡 ${nearIdx.size} ord hittades med snäll stavning och räknas inte som kunnade förrän du skrivit dem exakt.</span>`;
     }
     app.querySelector('#result').innerHTML = `<div class="result">
       <strong>${all ? '🎉 Alla rätt!' : 'Slut!'}</strong> Du fick ${found.size} av ${quiz.items.length} på ${fmt(secs)}.${record}

@@ -26,7 +26,7 @@ window.Fuzzy = (() => {
   }
   const exactOnly = s => /\d/.test(s) || [...s].length <= 3;
   // Bedöm ett svar mot ett antal godkända svar (en ruta). Returnerar { tier: 'exact' | 'near' | 'wrong', ans, d }
-  function grade(input, answers, lvl = level(), fold = norm) {
+  function grade(input, answers, lvl = level(), fold = (typeof ansKey === 'function' ? ansKey : norm)) {
     const a = fold(String(input)); if (!a) return { tier: 'wrong', ans: null, d: 99 };
     let best = { tier: 'wrong', ans: null, d: 99 };
     for (const ans of [].concat(answers)) {
