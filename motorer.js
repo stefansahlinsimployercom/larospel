@@ -15,6 +15,7 @@
     ['events.karta', 'Tidslinjekarta', '🗺️', 0, 'Alla händelser på en tidslinje med kopplingar som bågar. Vy i events.'],
     ['sort', 'Sorteringsspel', '🧺', ['sort'], 'Kort faller ner och dras till rätt korg (max 6). Lugnt läge, latinläge, förklaring (why) efter varje svar. Samma set kan även spelas som multi.'],
     ['tradeoff', 'Avvägningar', '🧭', ['tradeoff'], 'Scenario med 3–4 alternativ som bedöms bäst/funkar men/dåligt med förklaring av avvägningen och en tumregel (innehåll i window.DEVVAL, quizzes/devval-*.js). Valfritt antal set.'],
+    ['langid', 'Känn igen språket', '🔎', ['langid'], 'Textprov i stor stil, gissa språk eller skrift (4 alternativ, helst liknande). Efter svaret: översättning, romanisering och ledtrådar. Fusklapp och blandade set byggs automatiskt. Innehåll i window.LANGID (quizzes/kanna-*.js).'],
     ['boxes', 'Fyll i rutorna', '🔤', ['boxes'], 'Varje ord har sin egen ruta och bedöms mot just sitt svar, med stavningstolerans (fuzzy.js: strikt/snäll/mycket snäll; 🟡 nära). Källor: ordlistorna och frågesporter med listor. Stavningstoleransen finns också i skrivlistan (type quizzes, Enter provar närmaste svar).'],
     ['multi', 'Multiklick (rutnät)', '🔲', ['multi'], 'Sporcle-stil: välj kategori i en palett och klicka på alla rutor som hör dit, rätta allt på en gång. Byggs av sort-set (REFS i multiklick.js).'],
     ['words', 'Ordträning', '🌍', ['(words)', '(vocab)'], 'Ordlistor på flera språk: skriv/flerval/flashcards m.m., uttal, etymologi (ⓘ).'],
