@@ -1347,3 +1347,13 @@ body.kronhover { cursor: pointer; }
 .kpat { margin: 4px 0; padding: 6px 10px; background: #eef1ff; border-radius: 6px; }
 .kpanel { margin: 14px 0; padding: 10px 12px; border: 1px solid #d8dde8; border-radius: 10px; background: #fff; }
 .kpanel textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: .85rem; }
+
+/* 🧭 Gränsar till */
+.gchip { display: inline-block; padding: 3px 10px; margin: 2px 0; border-radius: 12px; background: #eceef3; color: #333; font-size: .95rem; }
+.gchip.ok { background: #d4f3df; color: #1d7a42; font-weight: 600; }
+.gchip.bad { background: #fde2e0; color: #a8322a; text-decoration: line-through; }
+.gchip.miss { background: #fff; color: #a8322a; border: 2px dashed #c0392b; }
+.gchips { margin: 8px 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.gopt.sel { border-color: #2b3a55; background: #e3e9f7; font-weight: 600; }
+.gopt.miss { border: 2px dashed #c0392b; color: #a8322a; background: #fff; }
+.btn.ghost { background: #fff; color: #2b3a55; border: 2px solid #c9cfdd; }

@@ -69,6 +69,7 @@
   moveArea('geo-siffror', 'samhalle'); setPar('geo-siffror', 'geografi');
   moveArea('fyllirutor', 'sprak'); moveArea('kannigen', 'sprak'); moveArea('karnan', 'kultur');
   moveArea('historiska-namn', 'samhalle'); setPar('historiska-namn', 'geografi');
+  moveArea('grannar', 'samhalle'); setPar('grannar', 'geografi');
   moveArea('etymologi', 'sprak'); moveArea('kulturbredd', 'kultur'); setPar('kulturbredd', 'kultur');
   const T = id => (window.TRACKS || []).find(x => x.id === id);
   const kids = id => Object.keys(PARENT).filter(k => PARENT[k] === id && T(k));
@@ -83,6 +84,8 @@
     { id: 'teknik-hl', v: 181, txt: 'Högre eller lägre i fler områden: teknik, mat, sport, fysik, ekonomi och musik' },
     { id: 'natur-rekord', v: 181, txt: 'Rekord i naturen: fler saker och nya kategorier (vikt, höjd, väder m.m.)' },
     { id: 'material', v: 177, txt: 'Material: sortera efter familj, egenskap och bindning (kemi) + Vilket material? Avvägningar' },
+    { id: 'grannar', v: 183, txt: 'Gränsar till: ange alla grannländer till ett land – 156 länder, skriv eller klicka' },
+    { id: 'koordinater', v: 183, txt: 'Koordinatspelen syns nu under Geografi även via länk, och visar hur många städer/platser de slumpar ur' },
     { id: 'nationalepos', v: 177, txt: 'Nationalepos: vilket land, vilket epos, vilken hjälte' },
     { id: 'namnquiz', v: 177, txt: 'Träna bara det jag inte kan finns nu även i namnquizzarna' },
     { id: 'karnan', v: 176, txt: 'Kärnan: vad är något egentligen när kultur och utseende skalas bort? Med egen prompt för fler' },

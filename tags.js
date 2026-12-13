@@ -6,17 +6,17 @@
 // Taggarna syns på ämnessidan, kan klickas för att filtrera startsidan (skriv #tagg i sökrutan) och hittas av sökningen. Laddas efter hometools.js och search.js.
 (() => {
   const TR = id => (window.TRACKS || []).find(t => t.id === id);
-  const TYPE = { events: 'Tidslinje', sort: 'Sorteringsspel', multi: 'Multiklick', tradeoff: 'Avvägningar', langid: 'Känn igen språk', core: 'Kärnan', boxes: 'Fyll i rutorna', map: 'Karta', pictures: 'Bilder', higherlower: 'Högre eller lägre', story: 'Var och när', latlon: 'Koordinater',
+  const TYPE = { events: 'Tidslinje', sort: 'Sorteringsspel', multi: 'Multiklick', tradeoff: 'Avvägningar', langid: 'Känn igen språk', core: 'Kärnan', borders: 'Gränsar till', boxes: 'Fyll i rutorna', map: 'Karta', pictures: 'Bilder', higherlower: 'Högre eller lägre', story: 'Var och när', latlon: 'Koordinater',
     howknow: 'Detektivfall', estimate: 'Uppskatta', contour: 'Bilder', civics: 'Samhälle', recipe: 'Recept', draw: 'Rita', chain: 'Orsakskedjor', words: 'Ordträning', namnquiz: 'Namn', tree: 'Stegväg', sentence: 'Meningsbygge', evotree: 'Släktträd', tagger: 'Taggspel', smalltalk: 'Småprat', mtpl: 'Mattemallar', diag: 'Felsökning', build: 'Bygg', bluff: 'Bluffkollen', memory: 'Minne' };
   const MANUAL = {
     'Sverige': ['svenskkanon', 'svenskpolitik', 'storstader', 'vapen', 'landnamn'],
-    'Geografi': ['nationalepos', 'historiska-namn', 'geografi', 'konturer', 'vapen', 'landnamn', 'storstader', 'koordinater', 'koordinater-platser', 'jordklotet', 'hogrelagre', 'berattelser', 'ogonblick'],
+    'Geografi': ['grannar', 'nationalepos', 'historiska-namn', 'geografi', 'konturer', 'vapen', 'landnamn', 'storstader', 'koordinater', 'koordinater-platser', 'jordklotet', 'hogrelagre', 'berattelser', 'ogonblick'],
     'Historia': ['historia', 'svenskpolitik', 'ogonblick', 'vadvisste', 'kulturtid', 'berattelser', 'hurvetvi', 'mytologi'],
     'Kultur och konst': ['kultur', 'kulturtid', 'bilder', 'berattelser', 'mytologi', 'svenskkanon'],
     'Naturvetenskap': ['fysik', 'kemi', 'biologi', 'zoologi', 'astronomi', 'meteorologi', 'flygplan', 'hurvetvi', 'kroppen', 'celler', 'mekanik'],
     'Siffror och uppskattning': ['uppskatta', 'hogrelagre', 'matte', 'vardagsmatte', 'rymdskala', 'rymduppskatta', 'ekonomi'],
     'Samhälle och medborgarskap': ['samhalle', 'svenskkanon', 'svenskpolitik', 'ekonomi', 'storstader'],
-    'Kartspel': ['geografi', 'konturer', 'vapen', 'koordinater', 'koordinater-platser', 'berattelser', 'ogonblick', 'jordklotet'],
+    'Kartspel': ['grannar', 'geografi', 'konturer', 'vapen', 'koordinater', 'koordinater-platser', 'berattelser', 'ogonblick', 'jordklotet'],
     'Webb och teknik': ['webb', 'systemdesign', 'kodarkitektur', 'drift', 'algoritmer', 'felsokning', 'kedjor', 'bygg'],
     'Språk': ['kannigen', 'sprak', 'grammatik', 'grannsprak', 'meningar', 'landnamn', 'juju'],
   };
@@ -66,6 +66,7 @@
     'Tidslinje': 'Placera händelser på rätt årtal – flera lägen (fritext, högen, ungefär, tidslinje).',
     'Sorteringsspel': 'Kort faller ner – dra dem till rätt korg. Förklaring visas efter varje svar.',
     'Kärnan': 'Gissa vad något är i sin kärna – funktion och struktur utan namn och kultur. Ledtrådar avslöjas vid fel, och du ser vilka andra saker som delar mönstret.',
+    'Gränsar till': 'Ange alla länder som ett land har landgräns mot – skriv eller klicka. Hela världen.',
     'Känn igen språk': 'Se ett textprov, gissa språk eller skrift och lär dig ledtrådarna som avslöjar det. Med fusklapp.',
     'Fyll i rutorna': 'Skriv svaret i varje ruta. Stavningen bedöms mot just det ordet, med valfri tolerans för felstavningar.',
     'Avvägningar': 'Vilket verktyg eller upplägg passar i det här scenariot? Alla alternativ förklaras med för- och nackdelar.',
