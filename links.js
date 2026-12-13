@@ -91,7 +91,7 @@ function followLink() {
   }
 }
 window.addEventListener('hashchange', followLink);
-followLink();
+setTimeout(followLink, 0);   // efter att alla skript laddats, så att t.ex. hometools (underämnesraden) hinner linda in showTrack
 
 // "Vem spelar?": knapp för att spela direkt som gäst
 (() => {

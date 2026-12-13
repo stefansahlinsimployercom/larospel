@@ -35,7 +35,7 @@ function showLatLon(track) {
     <div class="rnote"><strong>📏 Tumregler</strong><br>Latitud: 0° = ekvatorn, 90° N = nordpolen, 90° S = sydpolen. Stockholm ligger på ca 59° N, Kairo på 30° N, Sydney på 34° S.
       <br>Longitud: 0° = Greenwich (London), plus österut och minus västerut. Stockholm ca 18° Ö, New York ca 74° V.
       <br>Skriv till exempel <em>59,3</em> och <em>18,1</em> – eller <em>34 S</em> och <em>151 Ö</em>. Ett grad latitud är ca 111 km.</div>
-    <p><button class="btn" id="llgo">▶ Starta (${LL_ROUND} ${track.units || 'städer'})</button></p>`;
+    <p><button class="btn" id="llgo">▶ Starta (${LL_ROUND} ${track.units || 'städer'})</button> <span class="small">slumpas ur ${track.cities.length} ${track.units || 'städer'}</span></p>`;
   app.querySelector('.back').onclick = showHome;
   app.querySelector('#llgo').onclick = () => playLatLon(track);
 }
