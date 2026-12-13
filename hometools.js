@@ -63,7 +63,7 @@
   // v174: tre spår för webbutveckling (systemdesign, kodarkitektur, drift och grunder) + länder i siffror
   ['systemdesign', 'kodarkitektur', 'drift'].forEach(id => moveArea(id, 'teknik'));
   moveArea('geo-siffror', 'samhalle'); setPar('geo-siffror', 'geografi');
-  moveArea('fyllirutor', 'sprak'); moveArea('kannigen', 'sprak');
+  moveArea('fyllirutor', 'sprak'); moveArea('kannigen', 'sprak'); moveArea('karnan', 'kultur');
   moveArea('historiska-namn', 'samhalle'); setPar('historiska-namn', 'geografi');
   moveArea('etymologi', 'sprak'); moveArea('kulturbredd', 'kultur'); setPar('kulturbredd', 'kultur');
   const T = id => (window.TRACKS || []).find(x => x.id === id);
@@ -76,6 +76,7 @@
 
   // ✨ Nytt: vilka ämnen som tillkommit eller vuxit, och i vilken version (höj v när du lägger till mer). Visas tills spelaren trycker Dölj.
   const NYTT = [
+    { id: 'karnan', v: 176, txt: 'Kärnan: vad är något egentligen när kultur och utseende skalas bort? Med egen prompt för fler' },
     { id: 'kannigen', v: 175, txt: 'Känn igen språket och skriften: textprov, översättning och ledtrådar' },
     { id: 'historiska-namn', v: 175, txt: 'Historiska namn: Tenochtitlan, Konstantinopel, Siam … vad heter det nu?' },
     { id: 'systemdesign', v: 174, txt: 'Systemdesign: varje låda i diagrammet finns för att något gick sönder' },
