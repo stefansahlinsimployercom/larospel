@@ -17,7 +17,7 @@
     'Siffror och uppskattning': ['uppskatta', 'hogrelagre', 'matte', 'vardagsmatte', 'rymdskala', 'rymduppskatta', 'ekonomi'],
     'Samhälle och medborgarskap': ['samhalle', 'svenskkanon', 'svenskpolitik', 'ekonomi', 'storstader'],
     'Kartspel': ['geografi', 'konturer', 'vapen', 'koordinater', 'koordinater-platser', 'berattelser', 'ogonblick', 'jordklotet'],
-    'Webb och teknik': ['webb', 'algoritmer', 'felsokning', 'kedjor', 'bygg'],
+    'Webb och teknik': ['webb', 'systemdesign', 'kodarkitektur', 'drift', 'algoritmer', 'felsokning', 'kedjor', 'bygg'],
     'Språk': ['sprak', 'grammatik', 'grannsprak', 'meningar', 'landnamn', 'juju'],
   };
   const KEY = 'userTags';

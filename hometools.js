@@ -60,6 +60,9 @@
   moveArea('multiklick', 'ovrigt'); moveArea('aialgo', 'teknik'); moveArea('aialgosort', 'teknik'); setPar('aialgo', 'ai'); setPar('aialgosort', 'ai');
   moveArea('uppf21', 'teknik'); moveArea('uppf21sort', 'teknik'); setPar('uppf21sort', 'uppf21');
   moveArea('devval', 'teknik');
+  // v174: tre spår för webbutveckling (systemdesign, kodarkitektur, drift och grunder) + länder i siffror
+  ['systemdesign', 'kodarkitektur', 'drift'].forEach(id => moveArea(id, 'teknik'));
+  moveArea('geo-siffror', 'samhalle'); setPar('geo-siffror', 'geografi');
   moveArea('fyllirutor', 'sprak');
   moveArea('etymologi', 'sprak'); moveArea('kulturbredd', 'kultur'); setPar('kulturbredd', 'kultur');
   const T = id => (window.TRACKS || []).find(x => x.id === id);
@@ -72,6 +75,11 @@
 
   // ✨ Nytt: vilka ämnen som tillkommit eller vuxit, och i vilken version (höj v när du lägger till mer). Visas tills spelaren trycker Dölj.
   const NYTT = [
+    { id: 'systemdesign', v: 174, txt: 'Systemdesign: varje låda i diagrammet finns för att något gick sönder' },
+    { id: 'kodarkitektur', v: 174, txt: 'Kodarkitektur: kodlukter, principer, mönster och arkitekturstilar' },
+    { id: 'drift', v: 174, txt: 'Drift och grunder: driftsättning, databaser och tester' },
+    { id: 'geo-siffror', v: 174, txt: 'Högre eller lägre: alla länders yta och befolkning, även territorier' },
+    { id: 'fulknep', v: 174, txt: 'Nytt fulknep: ideal mot nidbild (och andra orättvisa jämförelser)' },
     { id: 'fyllirutor', v: 173, txt: 'Fyll i rutorna + stavningstolerans (snäll och mycket snäll) i skrivlistorna' },
     { id: 'devval', v: 169, txt: 'Vilket verktyg? Avvägningar för utvecklare och intervjuer' },
     { id: 'multiklick', v: 162, txt: 'Sporcle-stil: klicka många saker till rätt kategori på en gång' },
