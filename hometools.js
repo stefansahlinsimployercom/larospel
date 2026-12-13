@@ -58,6 +58,8 @@
   setPar('kemihist', 'kemi');
   moveArea('material', 'natur'); setPar('material', 'kemi'); moveArea('matval', 'natur'); setPar('matval', 'kemi');
   moveArea('nationalepos', 'kultur'); setPar('nationalepos', 'kultur');
+  // v181: Högre eller lägre i fler områden
+  moveArea('teknik-hl', 'teknik'); moveArea('mat-hl', 'vardag'); moveArea('sport-hl', 'vardag'); moveArea('fysik-hl', 'natur'); setPar('fysik-hl', 'fysik'); moveArea('ekonomi-hl', 'samhalle'); moveArea('musik-hl', 'kultur');
   // v162: nya ämnen
   moveArea('multiklick', 'ovrigt'); moveArea('aialgo', 'teknik'); moveArea('aialgosort', 'teknik'); setPar('aialgo', 'ai'); setPar('aialgosort', 'ai');
   moveArea('uppf21', 'teknik'); moveArea('uppf21sort', 'teknik'); setPar('uppf21sort', 'uppf21');
@@ -78,6 +80,8 @@
 
   // ✨ Nytt: vilka ämnen som tillkommit eller vuxit, och i vilken version (höj v när du lägger till mer). Visas tills spelaren trycker Dölj.
   const NYTT = [
+    { id: 'teknik-hl', v: 181, txt: 'Högre eller lägre i fler områden: teknik, mat, sport, fysik, ekonomi och musik' },
+    { id: 'natur-rekord', v: 181, txt: 'Rekord i naturen: fler saker och nya kategorier (vikt, höjd, väder m.m.)' },
     { id: 'material', v: 177, txt: 'Material: sortera efter familj, egenskap och bindning (kemi) + Vilket material? Avvägningar' },
     { id: 'nationalepos', v: 177, txt: 'Nationalepos: vilket land, vilket epos, vilken hjälte' },
     { id: 'namnquiz', v: 177, txt: 'Träna bara det jag inte kan finns nu även i namnquizzarna' },
