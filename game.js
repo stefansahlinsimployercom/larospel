@@ -599,7 +599,12 @@ function playQuiz(quiz, onBack, onFlip) {
       score: found.size, total: quiz.items.length, secs, missed,
     });
     let record = prevBest == null || found.size > prevBest ? ' 🏆 Nytt rekord!' : ` (Bästa: ${prevBest})`;
-    if (quiz.pairKey) {
+    if (quiz.pairKey && quiz.manualSave) {
+      // Skrivlistor där man kan gissa fritt (t.ex. länder) sparar inget automatiskt – man väljer själv vad som räknas som kunnat.
+      const okIdx = [...found].filter(i => !nearIdx.has(i));
+      record = okIdx.length ? '<br><button class="btn" id="savek">📚 Spara de ' + okIdx.length + ' jag kunde som "kan"</button> <span class="small muted" id="savekm">Inget sparas av sig självt här, så kunskapslistan fylls inte på av gissningar.</span>' : '';
+      setTimeout(() => { const b = app.querySelector('#savek'); if (b) b.onclick = () => { const f = Store.updateWords(quiz.pairKey, okIdx.map(i => ({ key: quiz.items[i].key, ok: true }))); b.remove(); app.querySelector('#savekm').textContent = f ? '✅ Sparat: ' + f + ' nya som du kan.' : '✅ Sparat.'; }; });
+    } else if (quiz.pairKey) {
       const fresh = Store.updateWords(quiz.pairKey, quiz.items.map((it, i) => ({ key: it.key, ok: found.has(i) && !nearIdx.has(i) })));
       record = fresh ? `<br>📚 ${fresh === 1 ? '1 nytt ord' : fresh + ' nya ord'} som du nu kan!` : '';
       if (nearIdx.size) record += `<br><span class="small muted">🟡 ${nearIdx.size} ord hittades med snäll stavning och räknas inte som kunnade förrän du skrivit dem exakt.</span>`;

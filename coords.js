@@ -99,7 +99,7 @@ function nameTracked(q) {
     const u = items.filter(it => (m[it.key] || 0) < KNOWN_AT);
     if (u.length && u.length < items.length) { use = u; note = `Bara de ${u.length} av ${items.length} du inte kan än. (Avmarkera "Träna bara det jag inte kan" för hela listan.)`; }
   }
-  return { ...q, items: use, pairKey: nk, prompt: note || q.prompt };
+  return { ...q, items: use, pairKey: nk, manualSave: true, prompt: note || q.prompt };
 }
 function showNameQuiz(track) {
   stopTimer();
