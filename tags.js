@@ -10,7 +10,7 @@
     howknow: 'Detektivfall', estimate: 'Uppskatta', contour: 'Bilder', civics: 'Samhälle', recipe: 'Recept', draw: 'Rita', chain: 'Orsakskedjor', words: 'Ordträning', namnquiz: 'Namn', tree: 'Stegväg', sentence: 'Meningsbygge', evotree: 'Släktträd', tagger: 'Taggspel', smalltalk: 'Småprat', mtpl: 'Mattemallar', diag: 'Felsökning', build: 'Bygg', bluff: 'Bluffkollen', memory: 'Minne' };
   const MANUAL = {
     'Sverige': ['svenskkanon', 'svenskpolitik', 'storstader', 'vapen', 'landnamn'],
-    'Geografi': ['historiska-namn', 'geografi', 'konturer', 'vapen', 'landnamn', 'storstader', 'koordinater', 'koordinater-platser', 'jordklotet', 'hogrelagre', 'berattelser', 'ogonblick'],
+    'Geografi': ['nationalepos', 'historiska-namn', 'geografi', 'konturer', 'vapen', 'landnamn', 'storstader', 'koordinater', 'koordinater-platser', 'jordklotet', 'hogrelagre', 'berattelser', 'ogonblick'],
     'Historia': ['historia', 'svenskpolitik', 'ogonblick', 'vadvisste', 'kulturtid', 'berattelser', 'hurvetvi', 'mytologi'],
     'Kultur och konst': ['kultur', 'kulturtid', 'bilder', 'berattelser', 'mytologi', 'svenskkanon'],
     'Naturvetenskap': ['fysik', 'kemi', 'biologi', 'zoologi', 'astronomi', 'meteorologi', 'flygplan', 'hurvetvi', 'kroppen', 'celler', 'mekanik'],

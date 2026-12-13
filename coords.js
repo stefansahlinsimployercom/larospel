@@ -90,13 +90,25 @@ function playLatLon(track) {
 }
 
 // ---------- 🔘 Namnquiz: Sporcle eller fyra alternativ ----------
+// Framsteg per fråga (nyckel = frågetexten) så att "Träna bara det jag inte kan" fungerar även här.
+const nameKey = q => 'namn/' + q.id;
+function nameTracked(q) {
+  const nk = nameKey(q), m = Store.known(nk), items = q.items.map(it => ({ ...it, key: it.q }));
+  let use = items, note = '';
+  if (Store.getSetting('onlyUnknown') !== false) {
+    const u = items.filter(it => (m[it.key] || 0) < KNOWN_AT);
+    if (u.length && u.length < items.length) { use = u; note = `Bara de ${u.length} av ${items.length} du inte kan än. (Avmarkera "Träna bara det jag inte kan" för hela listan.)`; }
+  }
+  return { ...q, items: use, pairKey: nk, prompt: note || q.prompt };
+}
 function showNameQuiz(track) {
   stopTimer();
-  app.innerHTML = `<button class="back">← Alla ämnen</button><h2>${track.icon} ${track.name}</h2><div class="quizzes"></div>`;
+  app.innerHTML = `<button class="back">← Alla ämnen</button><h2>${track.icon} ${track.name}</h2><label class="check"><input type="checkbox" id="nqonly" ${Store.getSetting('onlyUnknown') !== false ? 'checked' : ''}> Träna bara det jag inte kan</label><div class="quizzes"></div>`;
   app.querySelector('.back').onclick = showHome;
+  app.querySelector('#nqonly').onchange = e => Store.setSetting('onlyUnknown', e.target.checked);
   const box = app.querySelector('.quizzes'), back = () => showNameQuiz(track);
   track.quizzes.forEach(q => {
-    box.appendChild(card(`<strong>✍️ ${esc(q.title)}</strong><small>Skriv svaren (Sporcle-läge) · ${q.items.length} svar</small>`, () => playQuiz(q, back)));
+    box.appendChild(card(`<strong>✍️ ${esc(q.title)}</strong><small>Skriv svaren (Sporcle-läge) · ${q.items.length} svar</small>`, () => playQuiz(nameTracked(q), back)));
     box.appendChild(card(`<strong>🔘 ${esc(q.title)}</strong><small>Välj bland fyra alternativ</small>`, () => playNameChoice(track, q, back)));
   });
 }
@@ -104,7 +116,9 @@ function showNameQuiz(track) {
 function playNameChoice(track, quiz, onBack) {
   stopTimer();
   const ROUND = Math.min(10, quiz.items.length), answerOf = it => [].concat(it.a)[0];
-  const round = shuffle([...quiz.items]).slice(0, ROUND), res = [];
+  const nm = Store.known(nameKey(quiz)), onlyU = Store.getSetting('onlyUnknown') !== false;
+  const unkI = shuffle(quiz.items.filter(it => (nm[it.q] || 0) < KNOWN_AT)), knI = shuffle(quiz.items.filter(it => (nm[it.q] || 0) >= KNOWN_AT));
+  const round = shuffle((onlyU ? unkI.concat(knI) : shuffle([...quiz.items])).slice(0, ROUND)), res = [];
   let i = 0;
   app.innerHTML = `<button class="back">← ${track.name}</button><h2>🔘 ${esc(quiz.title)} <small class="lvl" id="ncsc">0/${ROUND}</small></h2>
     <div class="dots" id="dots"></div><div id="ncstage"></div>`;
@@ -131,6 +145,7 @@ function playNameChoice(track, quiz, onBack) {
   function finish() {
     dots();
     const score = res.filter(Boolean).length;
+    Store.updateWords(nameKey(quiz), round.map((it, k) => ({ key: it.q, ok: res[k] })));
     Store.addAttempt({ quiz: `${quiz.id}/val`, title: `🔘 ${quiz.title}`, at: new Date().toISOString(), score, total: ROUND, secs: 0, missed: [] });
     stage.innerHTML = `<div class="result"><strong>${score === ROUND ? '🎉 Alla rätt!' : 'Klart!'}</strong> ${score} av ${ROUND} rätt.<br><button class="btn" id="ncagain">Kör igen</button></div>`;
     stage.querySelector('#ncagain').onclick = () => playNameChoice(track, quiz, onBack);

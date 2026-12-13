@@ -5,15 +5,18 @@
 (() => {
   const packs = window.DEVVAL || [];
   (window.TRACKS ||= []).push({ id: 'devval', name: 'Vilket verktyg? Avvägningar för utvecklare', icon: '🧭', type: 'tradeoff', packs });
+  // Material: samma motor, eget spår (innehåll i quizzes/matval-*.js, window.MATVAL)
+  const matpacks = (window.MATVAL || []).map(p => Object.assign(p, { ns: 'matval' }));
+  if (matpacks.length) (window.TRACKS ||= []).push({ id: 'matval', name: 'Vilket material? Avvägningar', icon: '🧱', type: 'tradeoff', packs: matpacks, legend: 'Ett krav – vilket material är bäst just här? Det finns sällan ett material som är bäst på allt, så varje alternativ förklaras: vad du vinner och vad du betalar (vikt, pris, hållfasthet, korrosion, värme).' });
   const ROUND = 8;
   const LV = { best: ['✅', 'Bäst här', 'tobest'], ok: ['🟡', 'Funkar, men …', 'took'], bad: ['❌', 'Dåligt här', 'tobad'] };
-  const pk = p => 'devval/' + p.id;
+  const pk = p => (p.ns || 'devval') + '/' + p.id;
   const prog = p => { const m = Store.known(pk(p)); return { known: p.cases.filter(c => (m[c.q] || 0) >= KNOWN_AT).length, total: p.cases.length }; };
 
   function showPacks(track) {
     stopTimer();
     app.innerHTML = `<button class="back">← Alla ämnen</button><h2>${track.icon} ${track.name}</h2>
-      <p class="legend">Ett scenario – vilket verktyg eller upplägg är bäst <b>just här</b>? Det finns sällan ett rätt svar för alla lägen, så varje alternativ förklaras: vad du vinner och vad du betalar. Bra som uppvärmning inför intervjuer eller som repetition i jobbet.</p><div class="quizzes"></div>`;
+      <p class="legend">${track.legend || 'Ett scenario – vilket verktyg eller upplägg är bäst <b>just här</b>? Det finns sällan ett rätt svar för alla lägen, så varje alternativ förklaras: vad du vinner och vad du betalar. Bra som uppvärmning inför intervjuer eller som repetition i jobbet.'}</p><div class="quizzes"></div>`;
     app.querySelector('.back').onclick = showHome;
     const box = app.querySelector('.quizzes');
     track.packs.forEach(p => { const g = prog(p);

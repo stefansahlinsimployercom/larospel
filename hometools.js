@@ -56,6 +56,8 @@
   setPar('vilketverk', 'kultur');
   // Historia av X ligger under X
   setPar('kemihist', 'kemi');
+  moveArea('material', 'natur'); setPar('material', 'kemi'); moveArea('matval', 'natur'); setPar('matval', 'kemi');
+  moveArea('nationalepos', 'kultur'); setPar('nationalepos', 'kultur');
   // v162: nya ämnen
   moveArea('multiklick', 'ovrigt'); moveArea('aialgo', 'teknik'); moveArea('aialgosort', 'teknik'); setPar('aialgo', 'ai'); setPar('aialgosort', 'ai');
   moveArea('uppf21', 'teknik'); moveArea('uppf21sort', 'teknik'); setPar('uppf21sort', 'uppf21');
@@ -76,6 +78,9 @@
 
   // ✨ Nytt: vilka ämnen som tillkommit eller vuxit, och i vilken version (höj v när du lägger till mer). Visas tills spelaren trycker Dölj.
   const NYTT = [
+    { id: 'material', v: 177, txt: 'Material: sortera efter familj, egenskap och bindning (kemi) + Vilket material? Avvägningar' },
+    { id: 'nationalepos', v: 177, txt: 'Nationalepos: vilket land, vilket epos, vilken hjälte' },
+    { id: 'namnquiz', v: 177, txt: 'Träna bara det jag inte kan finns nu även i namnquizzarna' },
     { id: 'karnan', v: 176, txt: 'Kärnan: vad är något egentligen när kultur och utseende skalas bort? Med egen prompt för fler' },
     { id: 'kannigen', v: 175, txt: 'Känn igen språket och skriften: textprov, översättning och ledtrådar' },
     { id: 'historiska-namn', v: 175, txt: 'Historiska namn: Tenochtitlan, Konstantinopel, Siam … vad heter det nu?' },
