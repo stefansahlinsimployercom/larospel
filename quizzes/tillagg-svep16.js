@@ -174,7 +174,7 @@
         ['Fosfor (P) – ingår i DNA och i gödsel', '🧬', 'liv', 'Behövs för DNA, cellernas energi (ATP) och skelettet.'],
         ['Kalcium (Ca) – skelett och tänder', '🥛', 'liv', 'Behövs också för muskler och nerver.'],
         ['Kalium (K) – nerver, muskler och gödsel', '🍌', 'liv', 'Kalium styr nervsignaler och finns i gödselmedlet NPK.'],
-      ].map(o) },
+      ].map(([n, e, b, why]) => { const [name, ...use] = n.split(" – "); return [name, e, b, use.length ? "Används till: " + use.join(" – ") + ". " + why : why]; }).map(o) },   // kortet visar bara grundämnet – användningen (som annars avslöjar svaret) visas efter svaret
   ]);
 
   // ---------- 🦁 Zoologi: geologiska eror ----------

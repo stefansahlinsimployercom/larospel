@@ -99,6 +99,7 @@ function playSort(track, set, onlyUnknown, onBack) {
     <button class="back">← ${track.name}</button>
     <h2>${set.icon} ${set.name}</h2>
     <p>${esc(set.desc)}</p>
+    <label class="check small"><input type="checkbox" id="onlyin" ${onlyUnknown ? 'checked' : ''}> Hoppa över det jag redan kan (${set.items.filter(it => (m[it.n] || 0) < KNOWN_AT).length} av ${set.items.length} återstår)</label>
     ${set.baskets.some(b => b.def) ? `<details class="defbox" ${set.defOpen ? 'open' : ''}><summary>ⓘ ${esc(set.defTitle || 'Vad betyder korgarna?')}</summary>
       <dl>${set.baskets.map(b => `<dt>${b.icon} ${esc(b.name)}</dt><dd>${esc(b.def || '')}${b.where ? `<br><span class="small">📍 Vanligt i: ${esc(b.where)}</span>` : ''}</dd>`).join('')}</dl></details>` : ''}
     <div class="bar">
@@ -122,6 +123,7 @@ function playSort(track, set, onlyUnknown, onBack) {
   app.querySelector('.back').onclick = () => { document.removeEventListener('keydown', onKey); onBack(); };
   const area = app.querySelector('#area'), faller = app.querySelector('#faller'), toast = app.querySelector('#toast');
   const startBtn = app.querySelector('#start');
+  app.querySelector('#onlyin').onchange = e => { Store.setSetting('onlyUnknown', e.target.checked); playSort(track, set, e.target.checked, onBack); };
   const basketEls = [...app.querySelectorAll('.basket')];
 
   const gone = () => { if (faller.isConnected) return false; document.removeEventListener('keydown', onKey); return true; };
