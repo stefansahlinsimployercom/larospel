@@ -353,15 +353,16 @@ const pairKey = (track, from, to) => `${track.id}/${from}-${to}`;
 
 function catProgress(track, cat, from, to) {
   const m = Store.known(pairKey(track, from, to));
-  const known = cat.words.filter(w => (m[wordKey(track, cat, w)] || 0) >= KNOWN_AT).length;
-  return { known, total: cat.words.length };
+  const ws = window.diffWords ? diffWords(track, cat, from, to) : cat.words;   // 🔀 filtret "bara ord som skiljer sig" (skiljer.js)
+  const known = ws.filter(w => (m[wordKey(track, cat, w)] || 0) >= KNOWN_AT).length;
+  return { known, total: ws.length };
 }
 
 function buildVocabQuiz(track, cat, from, to, onlyUnknown) {
   const L = track.languages;
   const pk = pairKey(track, from, to);
   const m = Store.known(pk);
-  let words = cat.words;
+  let words = window.diffWords ? diffWords(track, cat, from, to) : cat.words;
   let note = '';
   if (onlyUnknown) {
     const left = words.filter(w => (m[wordKey(track, cat, w)] || 0) < KNOWN_AT);
@@ -407,6 +408,7 @@ function showVocabTrack(track) {
       <button class="btn secondary" id="flip" title="Vänd håll">⇄</button>
       <label>Till <select id="to">${opts(to)}</select></label>
       <label class="check"><input type="checkbox" id="only" ${Store.getSetting('onlyUnknown') !== false ? 'checked' : ''}> Träna bara ord jag inte kan</label>
+      ${window.diffUI ? diffUI() : ''}
     </div>
     <div class="quizzes"></div>`;
   app.querySelector('.back').onclick = showHome;
@@ -428,6 +430,7 @@ function showVocabTrack(track) {
   app.querySelector('#flip').onclick = () => { [fromSel.value, toSel.value] = [to, from]; update(); };
   const onlySel = app.querySelector('#only');
   onlySel.onchange = () => { Store.setSetting('onlyUnknown', onlySel.checked); renderCats(); };
+  if (window.diffWire) diffWire(app, () => renderCats());
 
   function renderCats() {
     const box = app.querySelector('.quizzes');
@@ -443,6 +446,7 @@ function showVocabTrack(track) {
         const c = card(`<strong>${cat.icon} ${cat.name}</strong><small>Finns bara på ${has}</small>${byTag(cat)}`, null);
         c.classList.add('dim'); box.appendChild(c); return;
       }
+      if (window.diffOn && diffOn() && !diffWords(track, cat, cf, ct).length) return;   // inget kvar i kategorin som skiljer sig
       const p = catProgress(track, cat, cf, ct);
       const pct = Math.round(100 * p.known / p.total);
       const status = p.known === p.total ? '✅ Du kan alla' : `${p.known}/${p.total} ord kan du`;
@@ -456,6 +460,7 @@ function showVocabTrack(track) {
         }));
       if (onlySel.checked && p.known === p.total) done.push(c); else box.appendChild(c);
     });
+    if (window.diffNote) diffNote(track, from, to, box);
     if (typeof freqCards === 'function') freqCards(track, box, from, to);
     contribAddCard(track, box, () => showTrack(track));
     doneSection(box, done, 'alla ord');

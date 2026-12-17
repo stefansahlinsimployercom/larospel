@@ -85,6 +85,7 @@
     { id: 'teknik-hl', v: 181, txt: 'Högre eller lägre i fler områden: teknik, mat, sport, fysik, ekonomi och musik' },
     { id: 'natur-rekord', v: 181, txt: 'Rekord i naturen: fler saker och nya kategorier (vikt, höjd, väder m.m.)' },
     { id: 'material', v: 177, txt: 'Material: sortera efter familj, egenskap och bindning (kemi) + Vilket material? Avvägningar' },
+    { id: 'sprak', v: 187, txt: 'Ordträning: filtret Bara ord som skiljer sig – hoppa över de ord som liknar varandra (svenska/danska/norska, spanska/portugisiska m.fl.)' },
     { id: 'bang8020', v: 185, txt: 'Mest nytta per minut (80/20): 14 sorteringsspel med det som ger mest i vardagen' },
     { id: 'sprakskillnader', v: 185, txt: 'Språken emellan: nordiska och romanska språk – ord som bara finns i ett språk' },
     { id: 'uppskatta', v: 185, txt: 'Uppskatta!: Matteknep och tumregler – capture–recapture, 72-regeln, födelsedagsparadoxen m.fl.' },
