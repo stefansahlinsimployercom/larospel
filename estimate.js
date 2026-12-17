@@ -5,7 +5,8 @@
 const EST_ROUND = 6;
 const estAnswer = q => (typeof q.answer === 'function' ? q.answer() : q.answer);
 const estSteps = q => q.steps.map(s => (typeof s === 'function' ? s() : s));
-const estReady = q => q.refs.map(bluffRef).filter(r => r.ok).length;
+const estReady = q => (q.refs || []).map(bluffRef).filter(r => r.ok).length;
+const estRatio = q => (q.refs && q.refs.length) ? estReady(q) / q.refs.length : 1;   // frågor utan refs (matteknep) räknas som färdiga
 const nice = v => {
   const a = Math.abs(v);
   // Stora tal: tre värdesiffror (en uppskattning ska inte låtsas vara exakt)
@@ -41,11 +42,12 @@ const EST_AREAS = [
   { id: 'tid', icon: '⏳', name: 'Tid och historia', desc: 'Hur långt det är mellan händelser – och hur länge sedan' },
   { id: 'fysik', icon: '⚡', name: 'Fysik och energi', desc: 'Energi, fart, tryck och el i vardagen' },
   { id: 'matte', icon: '📐', name: 'Matte i vardagen', desc: 'Ytor, procent och sannolikheter' },
+  { id: 'trix', icon: '🧠', name: 'Matteknep och tumregler', desc: 'Capture–recapture, 72-regeln, födelsedagsparadoxen, Fermi och andra knep som ger bra svar snabbt' },
   { id: 'natur', icon: '🌍', name: 'Jorden och djuren', desc: 'Platser, djur och naturens mått' },
 ];
 function estArea(q) {
   if (q.area) return q.area;
-  const fam = new Set(q.refs.map(r => r.t === 'node' ? (String(r.id).startsWith('fy') ? 'fysik' : 'matte') : r.t === 'hist' ? 'tid' : 'natur'));
+  const fam = new Set((q.refs || []).map(r => r.t === 'node' ? (String(r.id).startsWith('fy') ? 'fysik' : 'matte') : r.t === 'hist' ? 'tid' : 'natur'));
   return fam.size >= 2 ? 'mix' : [...fam][0] || 'matte';
 }
 
@@ -53,7 +55,7 @@ function showEstimateTrack(track) {
   stopTimer();
   const m = Store.known('uppskatta');
   const kn = track.questions.filter(q => (m[q.id] || 0) >= KNOWN_AT).length;
-  const ready = track.questions.filter(q => estReady(q) === q.refs.length).length;
+  const ready = track.questions.filter(q => estReady(q) === (q.refs || []).length).length;
   app.innerHTML = `
     <button class="back">← Alla ämnen</button>
     <h2>${track.icon} ${track.name}</h2>
@@ -82,7 +84,7 @@ function playEstimate(track, onBack, area) {
   const m = Store.known('uppskatta');
   const pool = [...track.questions, ...(window.genEstimates ? genEstimates(8) : [])].filter(q => !isFlagged(q.id) && (!area || estArea(q) === area));
   const round = shuffle(pool).sort((a, b) =>
-    ((m[a.id] || 0) >= KNOWN_AT) - ((m[b.id] || 0) >= KNOWN_AT) || estReady(b) / b.refs.length - estReady(a) / a.refs.length).slice(0, EST_ROUND);
+    ((m[a.id] || 0) >= KNOWN_AT) - ((m[b.id] || 0) >= KNOWN_AT) || estRatio(b) - estRatio(a)).slice(0, EST_ROUND);
   const results = [];
   let i = 0, points = 0;
   app.innerHTML = `
@@ -95,7 +97,7 @@ function playEstimate(track, onBack, area) {
     `<span class="fdot ${k < results.length ? (results[k] ? 'ok' : 'bad') : k === i ? 'cur' : ''}"></span>`).join('');
 
   function show() {
-    const q = round[i], refs = q.refs.map(bluffRef), ready = refs.every(r => r.ok);
+    const q = round[i], refs = (q.refs || []).map(bluffRef), ready = refs.every(r => r.ok);
     let hinted = false;
     dots();
     const stage = app.querySelector('#stage'), msg = app.querySelector('#msg');

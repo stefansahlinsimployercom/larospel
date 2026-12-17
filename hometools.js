@@ -70,6 +70,7 @@
   moveArea('fyllirutor', 'sprak'); moveArea('kannigen', 'sprak'); moveArea('karnan', 'kultur');
   moveArea('historiska-namn', 'samhalle'); setPar('historiska-namn', 'geografi');
   moveArea('grannar', 'samhalle'); setPar('grannar', 'geografi');
+  moveArea('bang8020', 'vardag');
   moveArea('etymologi', 'sprak'); moveArea('kulturbredd', 'kultur'); setPar('kulturbredd', 'kultur');
   const T = id => (window.TRACKS || []).find(x => x.id === id);
   const kids = id => Object.keys(PARENT).filter(k => PARENT[k] === id && T(k));
@@ -84,6 +85,10 @@
     { id: 'teknik-hl', v: 181, txt: 'Högre eller lägre i fler områden: teknik, mat, sport, fysik, ekonomi och musik' },
     { id: 'natur-rekord', v: 181, txt: 'Rekord i naturen: fler saker och nya kategorier (vikt, höjd, väder m.m.)' },
     { id: 'material', v: 177, txt: 'Material: sortera efter familj, egenskap och bindning (kemi) + Vilket material? Avvägningar' },
+    { id: 'bang8020', v: 185, txt: 'Mest nytta per minut (80/20): 14 sorteringsspel med det som ger mest i vardagen' },
+    { id: 'sprakskillnader', v: 185, txt: 'Språken emellan: nordiska och romanska språk – ord som bara finns i ett språk' },
+    { id: 'uppskatta', v: 185, txt: 'Uppskatta!: Matteknep och tumregler – capture–recapture, 72-regeln, födelsedagsparadoxen m.fl.' },
+    { id: 'grannsprak', v: 185, txt: 'Grannspråk: ca 200 nya ord som skiljer mellan svenska, danska och norska' },
     { id: 'grannar', v: 183, txt: 'Gränsar till: ange alla grannländer till ett land – 156 länder, skriv eller klicka' },
     { id: 'koordinater', v: 183, txt: 'Koordinatspelen syns nu under Geografi även via länk, och visar hur många städer/platser de slumpar ur' },
     { id: 'nationalepos', v: 177, txt: 'Nationalepos: vilket land, vilket epos, vilken hjälte' },

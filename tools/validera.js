@@ -61,7 +61,7 @@ function checkEstimate(q, where = `uppskatta:${q.id}`) {
   if (!(typeof a === 'number' && isFinite(a) && a > 0)) err(where, `ogiltigt svar ${a}`);
   if (!q.unit) err(where, 'saknar enhet');
   if (!q.steps || q.steps.length < 1) err(where, 'saknar uträkning');
-  checkRefs(where, q.refs);
+  if (q.area !== 'trix') checkRefs(where, q.refs);
 }
 T('uppskatta').questions.forEach(q => checkEstimate(q));
 
