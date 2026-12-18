@@ -491,7 +491,7 @@ function playQuiz(quiz, onBack, onFlip) {
     <h2>${quiz.title}</h2>
     <p class="${quiz.promptBox ? 'qprompt' : ''}">${quiz.prompt || ''}</p>
     ${quiz.pairKey ? knownRuleHtml() : ''}
-    <div class="bar">
+    <div class="bar qbar">
       <input id="guess" placeholder="Skriv ett svar…" autocomplete="off" disabled>
       <span class="stat" id="score">0/${quiz.items.length}</span>
       <span class="stat" id="clock" title="${INF ? 'Ingen tidsgräns – klockan visar hur länge du hållit på' : ''}">${INF ? '♾️ 0:00' : fmt(timeLeft)}</span>

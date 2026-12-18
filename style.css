@@ -272,6 +272,8 @@ h2 { margin-top: 0; }
 
 .bar { display: flex; gap: 12px; align-items: center; margin-bottom: 14px; flex-wrap: wrap; }
 .bar input { flex: 1; min-width: 200px; font-size: 1.2rem; padding: 10px; border: 2px solid #bbc; border-radius: 8px; }
+/* Skrivfältet följer med när man rullar i långa ordlistor */
+.qbar { position: sticky; top: 0; z-index: 5; background: #f7f8fcf2; padding: 8px 10px; margin: 0 -10px 14px; border-bottom: 1px solid #d9deea; border-radius: 0 0 10px 10px; backdrop-filter: blur(3px); }
 .bar input.hit { border-color: #2a9d55; background: #eafbf0; }
 .stat { font-size: 1.2rem; font-weight: 600; min-width: 70px; }
 button.btn { font: inherit; padding: 10px 16px; border-radius: 8px; border: none; background: #2b3a55; color: #fff; cursor: pointer; }
