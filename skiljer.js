@@ -31,7 +31,7 @@
     if (!cache.has(key)) cache.set(key, cat.words.filter(w => !(w[from] && w[to]) || distance(w[from], w[to]) >= LEVELS[lv][1]));
     return cache.get(key);
   };
-  window.diffUI = () => `<label class="check" title="Hoppa över ord som liknar varandra på de två språken – träna bara det som verkligen skiljer sig">🔀 <select id="difflvl">${Object.entries(LEVELS).map(([k, v]) => `<option value="${k}" ${k === level() ? 'selected' : ''}>${v[0]}</option>`).join('')}</select></label>`;
+  window.diffUI = () => `<label class="check" title="Hoppa över ord som liknar varandra på de två språken – träna bara det som verkligen skiljer sig">🔀 Ord som skiljer sig: <select id="difflvl">${Object.entries(LEVELS).map(([k, v]) => `<option value="${k}" ${k === level() ? 'selected' : ''}>${v[0]}</option>`).join('')}</select></label>`;
   window.diffWire = (root, rerender) => { const s = root.querySelector('#difflvl'); if (s) s.onchange = () => { Store.setSetting('diffLevel', s.value); rerender(); }; };
   window.diffNote = (track, from, to, box) => {
     if (!diffOn()) return;
