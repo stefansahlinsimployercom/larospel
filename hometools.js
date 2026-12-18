@@ -70,7 +70,7 @@
   moveArea('fyllirutor', 'sprak'); moveArea('kannigen', 'sprak'); moveArea('karnan', 'kultur');
   moveArea('historiska-namn', 'samhalle'); setPar('historiska-namn', 'geografi');
   moveArea('grannar', 'samhalle'); setPar('grannar', 'geografi');
-  moveArea('bang8020', 'vardag'); moveArea('lokalord', 'sprak');
+  moveArea('bang8020', 'vardag'); moveArea('lokalord', 'sprak'); setPar('lokalord', 'sprak');
   moveArea('etymologi', 'sprak'); moveArea('kulturbredd', 'kultur'); setPar('kulturbredd', 'kultur');
   const T = id => (window.TRACKS || []).find(x => x.id === id);
   const kids = id => Object.keys(PARENT).filter(k => PARENT[k] === id && T(k));
