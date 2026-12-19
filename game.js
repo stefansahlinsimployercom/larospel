@@ -354,8 +354,9 @@ const pairKey = (track, from, to) => `${track.id}/${from}-${to}`;
 function catProgress(track, cat, from, to) {
   const m = Store.known(pairKey(track, from, to));
   const ws = window.diffWords ? diffWords(track, cat, from, to) : cat.words;   // 🔀 filtret "bara ord som skiljer sig" (skiljer.js)
-  const known = ws.filter(w => (m[wordKey(track, cat, w)] || 0) >= KNOWN_AT).length;
-  return { known, total: ws.length };
+  const ws2 = ws.filter(w => w[from] && w[to]);   // egna listor kan sakna ett språk för vissa ord
+  const known = ws2.filter(w => (m[wordKey(track, cat, w)] || 0) >= KNOWN_AT).length;
+  return { known, total: ws2.length };
 }
 
 function buildVocabQuiz(track, cat, from, to, onlyUnknown) {
@@ -443,7 +444,7 @@ function showVocabTrack(track) {
       // track.catPair (valfri): en kategori kan spelas med ett annat språkpar, t.ex. Juju-fraser alltid svenska ↔ engelska
       const pair = (f, t) => track.catPair ? track.catPair(cat, f, t) : [f, t];
       const [cf, ct] = pair(from, to);
-      if (!cat.words.every(w => w[cf] && w[ct])) {   // egen ordlista som inte finns på de valda språken
+      if (!(track.partialWords ? cat.words.some(w => w[cf] && w[ct]) : cat.words.every(w => w[cf] && w[ct]))) {   // egen ordlista som inte finns på de valda språken
         const has = Object.keys(L).filter(c => cat.words.every(w => w[c])).map(c => L[c]).join(', ');
         const c = card(`<strong>${cat.icon} ${cat.name}</strong><small>Finns bara på ${has}</small>${byTag(cat)}`, null);
         c.classList.add('dim'); box.appendChild(c); return;

@@ -40,6 +40,19 @@
     counts[lang] = n;
     return rows.length;
   };
-  window.LokalOrd = { add, load };
+  // LokalOrd.setEn(karta): engelska som ursprungsspråk. karta = { sv: {svenskt ord: engelskt}, es: {spanskt ord: engelskt}, … } (_lokalt/ord/en-map.js).
+  // Orden får fältet "en" när de hittas via det svenska eller det främmande ordet; ord utan engelsk motsvarighet hoppas över i par med engelska.
+  const normW = x => String(x).trim().toLowerCase().replace(/ё/g, 'е');
+  const setEn = map => {
+    const t = ensure(); let n = 0;
+    t.categories.forEach(c => c.words.forEach(w => {
+      const lang = Object.keys(w).find(k => k !== 'sv' && k !== 'en');
+      const en = (map.sv || {})[normW(w.sv)] || String(w[lang] || '').split('/').map(x => (map[lang] || {})[normW(x)]).find(Boolean);
+      if (en) { w.en = en; n++; }
+    }));
+    if (n) { t.languages.en = 'Engelska'; t.partialWords = true; }
+    return n;
+  };
+  window.LokalOrd = { add, load, setEn };
   load('_lokalt/lokal.js');
 })();
