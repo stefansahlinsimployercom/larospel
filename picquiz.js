@@ -63,8 +63,10 @@ function picName(it) {
 function showPicTrack(track) {
   stopTimer();
   app.innerHTML = `<button class="back">← Alla ämnen</button><h2>${track.icon} ${track.name}</h2>
-    <p class="legend">Fria bilder från Wikimedia Commons – visas direkt därifrån, med fotograf eller konstnär och licens. Vad är det på bilden?</p><div class="quizzes"></div>`;
+    <p class="legend">Fria bilder från Wikimedia Commons – visas direkt därifrån, med fotograf eller konstnär och licens. Vad är det på bilden?</p>
+    <p class="small"><label class="check"><input type="checkbox" id="only" ${Store.getSetting('onlyUnknown') !== false ? 'checked' : ''}> Träna bara det jag inte kan</label></p><div class="quizzes"></div>`;
   app.querySelector('.back').onclick = showHome;
+  app.querySelector('#only').onchange = e => Store.setSetting('onlyUnknown', e.target.checked);
   const m = k => Store.known(`${track.id}/${k}`);
   track.sets.forEach(s => {
     const kn = s.items.filter(it => (m(s.id)[picKey(it)] || 0) >= KNOWN_AT).length;
@@ -79,7 +81,9 @@ async function playPic(track, set, onBack) {
     ${set.warn ? `<p class="rnote bad small">⚠️ ${esc(set.warn)}</p>` : ''}<div class="dots" id="dots"></div><div id="pstage"><p>Hämtar bilder från Wikimedia Commons …</p></div>`;
   app.querySelector('.back').onclick = onBack;
   const m = Store.known(`${track.id}/${set.id}`);
-  const cand = shuffle([...set.items]).sort((a, b) => ((m[picKey(a)] || 0) >= KNOWN_AT) - ((m[picKey(b)] || 0) >= KNOWN_AT));
+  let cand = shuffle([...set.items]).sort((a, b) => ((m[picKey(a)] || 0) >= KNOWN_AT) - ((m[picKey(b)] || 0) >= KNOWN_AT));
+  // "Träna bara det jag inte kan": kända bilder tas bara med när allt i serien redan är känt
+  if (Store.getSetting('onlyUnknown') !== false) { const unk = cand.filter(it => (m[picKey(it)] || 0) < KNOWN_AT); if (unk.length) cand = unk; }
   const [pics] = await Promise.all([Promise.all(cand.map(picFor)), picEnNames(set.items)]);
   const round = cand.map((it, k) => ({ it, pic: pics[k] })).filter(x => x.pic).slice(0, PIC_ROUND);
   const stage = app.querySelector('#pstage');
@@ -91,7 +95,8 @@ async function playPic(track, set, onBack) {
   function show() {
     dots();
     const { it, pic } = round[i];
-    const uniq = [...new Map(set.items.map(x => [x.n, x])).values()].filter(x => x.n !== it.n);
+    // set.groups: bara flaggor som ser likadana ut (samma grupp g) blir felaktiga alternativ
+    const uniq = [...new Map(set.items.map(x => [x.n, x])).values()].filter(x => x.n !== it.n && (!set.groups || x.g === it.g));
     const opts = set.opts === 'all' ? [it, ...uniq].sort((a, b) => a.n.localeCompare(b.n, 'sv')) : shuffle([it, ...shuffle(uniq).slice(0, 3)]);
     stage.innerHTML = `<div class="picbox"><img src="${pic.src}" alt="Vad är det här?"><div class="small picc"><button type="button" class="linkbtn" id="piccbtn" title="Bildkällan kan avslöja svaret, därför visas den efter att du svarat">ⓘ Bildkälla</button><span id="picc" hidden>…</span></div></div>${it.t ? `<p class="pict"><strong>${esc(it.t)}</strong></p>` : ''}
       <div class="vopts col picopts${set.opts === 'all' ? ' picall' : ''}">${opts.map(o => `<button class="vopt" data-o="${esc(o.n)}">${esc(picName(o))}</button>`).join('')}</div><div id="pmsg"></div>`;
