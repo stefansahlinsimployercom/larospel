@@ -24,17 +24,51 @@ function keyPoints(s) {
 // avståndet graderas (≤ 2 enheter av 100 = fullt, sedan linjärt ned till 0 vid 5) och poängen = täckning × √precision:
 // ett enda rätt placerat streck ger hög precision men liten täckning – alltså lågt. Klotter överallt ger låg precision.
 // Saknas hela former (masten, ett hjul …) dras poängen ned ytterligare.
-function drawScore(tpl, strokes) {
-  const T = tpl.shapes.flatMap(s => shapePoints(s));
+function drawScore(tpl, strokes, tf) {   // tf = { s, dx, dy }: mallen skalas kring mitten (50,50) och flyttas innan den jämförs (läge 3)
+  const mv = tf ? (p => [50 + (p[0] - 50) * tf.s + tf.dx, 50 + (p[1] - 50) * tf.s + tf.dy]) : (p => p);
+  const shapeP = sh => shapePoints(sh).map(mv);
+  const T = tpl.shapes.flatMap(shapeP);
   const D = strokes.flatMap(st => { const out = []; st.forEach((p, i) => { if (!i) return out.push(p); const q = st[i - 1], d = Math.hypot(p[0] - q[0], p[1] - q[1]), n = Math.max(1, Math.ceil(d / 1.5)); for (let k = 1; k <= n; k++) out.push([q[0] + (p[0] - q[0]) * k / n, q[1] + (p[1] - q[1]) * k / n]); }); return out; });
   if (D.length < 5) return { score: 0, cover: 0, prec: 0 };
   const dist = (p, set) => Math.sqrt(set.reduce((m, q) => Math.min(m, (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2), Infinity));
   const w = d => (d <= 2 ? 1 : d >= 5 ? 0 : (5 - d) / 3);
   const cover = T.reduce((s, p) => s + w(dist(p, D)), 0) / T.length, prec = D.reduce((s, p) => s + w(dist(p, T)), 0) / D.length;
   // Varje form ska finnas med: andelen former som är minst hälften täckta drar ned poängen om något saknas
-  const hit = tpl.shapes.filter(sh => { const P = shapePoints(sh); return P.reduce((s, p) => s + w(dist(p, D)), 0) / P.length >= 0.5; }).length / tpl.shapes.length;
+  const hit = tpl.shapes.filter(sh => { const P = shapeP(sh); return P.reduce((s, p) => s + w(dist(p, D)), 0) / P.length >= 0.5; }).length / tpl.shapes.length;
   const score = cover * Math.sqrt(prec) * (0.4 + 0.6 * hit);
   return { score: Math.round(100 * score), cover: Math.round(100 * cover), prec: Math.round(100 * prec) };
+}
+
+// Läge 3 (fritt): man vet inte exakt var på pappret mallen ligger, så mallen flyttas och skalas (lika i x och y – proportionerna räknas fortfarande)
+// till det läge som passar teckningen bäst, och poängen räknas där. Snabbt eftersom avstånden slås upp i färdigräknade avståndskartor
+// (avstånd till teckningen respektive till mallen) i stället för att mätas punkt för punkt för varje prövat läge.
+function drawFit(tpl, strokes) {
+  const dense = (pts, step) => pts.flatMap((p, i) => { if (!i) return [p]; const q = pts[i - 1], d = Math.hypot(p[0] - q[0], p[1] - q[1]), n = Math.max(1, Math.ceil(d / step)); return [...Array(n)].map((_, k) => [q[0] + (p[0] - q[0]) * (k + 1) / n, q[1] + (p[1] - q[1]) * (k + 1) / n]); });
+  const T = tpl.shapes.flatMap(sh => shapePoints(sh, 2));
+  const D = strokes.flatMap(st => dense(st, 2));
+  if (D.length < 5) return null;
+  const R = 1, LO = -60, N = 221;   // avståndskarta över -60…160 i steg om 1
+  const field = pts => {
+    const f = new Float32Array(N * N);
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { let m = Infinity; const px = LO + x * R, py = LO + y * R; for (let i = 0; i < pts.length; i++) { const d = (px - pts[i][0]) ** 2 + (py - pts[i][1]) ** 2; if (d < m) m = d; } f[y * N + x] = Math.sqrt(m); }
+    return f;
+  };
+  const FD = field(D), FT = field(T);
+  const at = (f, x, y) => { const gx = Math.round((x - LO) / R), gy = Math.round((y - LO) / R); return gx < 0 || gy < 0 || gx >= N || gy >= N ? 99 : f[gy * N + gx]; };
+  const w = d => (d <= 2 ? 1 : d >= 5 ? 0 : (5 - d) / 3);
+  const Ts = T.filter((_, i) => i % 2 === 0), Ds = D.filter((_, i) => i % 2 === 0);
+  const val = (s, dx, dy) => {
+    let c = 0, pr = 0;
+    for (const p of Ts) c += w(at(FD, 50 + (p[0] - 50) * s + dx, 50 + (p[1] - 50) * s + dy));
+    for (const q of Ds) pr += w(s * at(FT, 50 + (q[0] - dx - 50) / s, 50 + (q[1] - dy - 50) / s));   // avstånd till den flyttade mallen = s × avstånd till originalet från motsvarande punkt
+    return (c / Ts.length) * Math.sqrt(pr / Ds.length);
+  };
+  let best = { v: val(1, 0, 0), s: 1, dx: 0, dy: 0 };
+  const tryit = (s, dx, dy) => { const v = val(s, dx, dy); if (v > best.v) best = { v, s, dx, dy }; };
+  for (let s = 0.5; s <= 1.81; s += 0.05) for (let dx = -36; dx <= 36; dx += 2) for (let dy = -36; dy <= 36; dy += 2) tryit(s, dx, dy);
+  const c = { ...best };
+  for (let s = c.s - 0.05; s <= c.s + 0.051; s += 0.01) for (let dx = c.dx - 2; dx <= c.dx + 2.01; dx += 0.5) for (let dy = c.dy - 2; dy <= c.dy + 2.01; dy += 0.5) tryit(s, dx, dy);
+  return { s: best.s, dx: best.dx, dy: best.dy };
 }
 
 function showDrawTrack(track) {
@@ -72,7 +106,8 @@ function playDraw(track, tpl, mode, onBack) {
   const undo = () => { if (done || !past.length) return; future.push(strokes.slice()); strokes = past.pop(); cur = null; paint(); };
   const redo = () => { if (done || !future.length) return; past.push(strokes.slice()); strokes = future.pop(); cur = null; paint(); };
   const pathOf = s => shapePoints(s, 1);
-  const paintTemplate = (color, w) => { g.strokeStyle = color; g.lineWidth = w; tpl.shapes.forEach(s => { const p = pathOf(s); g.beginPath(); p.forEach(([x, y], i) => (i ? g.lineTo(x * S, y * S) : g.moveTo(x * S, y * S))); g.stroke(); }); };
+  let fitTf = null;   // läge 3: mallens placering efter anpassning
+  const paintTemplate = (color, w) => { g.strokeStyle = color; g.lineWidth = w; tpl.shapes.forEach(s => { const p = pathOf(s).map(q => fitTf ? [50 + (q[0] - 50) * fitTf.s + fitTf.dx, 50 + (q[1] - 50) * fitTf.s + fitTf.dy] : q); g.beginPath(); p.forEach(([x, y], i) => (i ? g.lineTo(x * S, y * S) : g.moveTo(x * S, y * S))); g.stroke(); }); };
   function paint() {
     g.clearRect(0, 0, cv.width, cv.height);
     g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height);
@@ -100,15 +135,17 @@ function playDraw(track, tpl, mode, onBack) {
   document.addEventListener('keydown', onKey);
   app.querySelector('#ddone').onclick = () => {
     if (done) return playDraw(track, tpl, mode, onBack);
-    done = true; paint();
-    const r = drawScore(tpl, strokes), best = Store.getSetting('draw-best') || {};
+    done = true;
+    if (mode === 'fritt') fitTf = drawFit(tpl, strokes);
+    paint();
+    const r = drawScore(tpl, strokes, fitTf), best = Store.getSetting('draw-best') || {};
     const rec = (best[tpl.id] || {})[mode] == null || r.score > best[tpl.id][mode];
     if (rec) { best[tpl.id] = { ...(best[tpl.id] || {}), [mode]: r.score }; Store.setSetting('draw-best', best); }
     Store.updateWords(`rita/${mode}`, [{ key: tpl.id, ok: r.score >= 70 }]);
     Store.addAttempt({ quiz: `rita/${mode}`, title: `${tpl.icon} ${tpl.name} (${DRAW_MODES[mode]})`, at: new Date().toISOString(), score: r.score, total: 100, secs: 0, missed: [] });
     const nextMode = mode === 'spara' ? 'punkter' : mode === 'punkter' ? 'fritt' : null;
     app.querySelector('#dmsg').innerHTML = `<div class="result"><strong>${r.score >= 85 ? '🎨 Snyggt!' : r.score >= 70 ? '👍 Bra!' : '✏️ Övning ger färdighet'}</strong> ${r.score} %
-      <br><span class="small">Mallen i rött ligger ovanpå. Du täckte ${r.cover} % av mallen och ${r.prec} % av dina streck låg rätt.${rec ? ' 🏆 Nytt rekord i det här läget!' : ''}</span>
+      <br><span class="small">Mallen i rött ligger ovanpå${fitTf && (Math.abs(fitTf.dx) > 1 || Math.abs(fitTf.dy) > 1 || Math.abs(fitTf.s - 1) > 0.03) ? ' – flyttad och storleksanpassad till din teckning, så att det bara är formen och proportionerna som räknas, inte exakt var på rutan du ritade' : ''}. Du täckte ${r.cover} % av mallen och ${r.prec} % av dina streck låg rätt.${rec ? ' 🏆 Nytt rekord i det här läget!' : ''}</span>
       <br><button class="btn" id="dagain">🔁 Rita igen</button>${nextMode && r.score >= 70 ? ` <button class="btn" id="dnext">Nästa steg: ${DRAW_MODES[nextMode]} →</button>` : ''}</div>`;
     app.querySelector('#dagain').onclick = () => playDraw(track, tpl, mode, onBack);
     const nb = app.querySelector('#dnext'); if (nb) nb.onclick = () => playDraw(track, tpl, nextMode, onBack);
