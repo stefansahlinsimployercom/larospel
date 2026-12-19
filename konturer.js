@@ -3,6 +3,8 @@
 // Använder Store, KNOWN_AT, esc, card, shuffle, stopTimer, juice.
 const CONTOUR_URL = 'https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json';
 const CONTOUR_ROUND = 8;
+// Hur många former per runda (inställning): 8, 20, 50 eller alla i vald världsdel/hela världen
+const ctCount = () => { const n = localStorage.getItem('ct-n'); return n === 'alla' ? Infinity : Math.max(1, parseInt(n, 10) || CONTOUR_ROUND); };
 let contourTopo = null;
 function contourData() { return contourTopo ||= fetch(CONTOUR_URL).then(r => r.json()); }
 
@@ -49,10 +51,12 @@ function showContourTrack(track) {
       <label><input type="radio" name="ctmode" value="val" ${ctPref('mode') !== 'skriv' ? 'checked' : ''}> 🔘 Fyra alternativ</label>
       <label><input type="radio" name="ctmode" value="skriv" ${ctPref('mode') === 'skriv' ? 'checked' : ''}> ✍️ Skriv namnet (Sporcle-läge)</label>
       <label><input type="radio" name="ctmode" value="alla" ${ctPref('mode') === 'alla' ? 'checked' : ''}> 🧩 Allt på en gång (matcha åtta former)</label>
+      <label>🔢 Antal per runda: <select id="ctn">${[['8', '8'], ['20', '20'], ['50', '50'], ['alla', 'Alla i valt område']].map(([v, t]) => `<option value="${v}" ${(ctPref('n') || '8') === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
       <label><input type="checkbox" id="ctrot" ${ctPref('rot') === '1' ? 'checked' : ''}> 🔄 Roterade former</label>
       <label><input type="checkbox" id="ctscale" ${ctPref('scale') === '1' ? 'checked' : ''}> 📏 Skalstock (visar hur stort landet är)</label></div>
     <div class="quizzes"></div>`;
   app.querySelectorAll('input[name=ctmode]').forEach(r => r.onchange = () => ctPref('mode', r.value));
+  app.querySelector('#ctn').onchange = e => ctPref('n', e.target.value);
   app.querySelector('#ctrot').onchange = e => ctPref('rot', e.target.checked ? '1' : '0');
   app.querySelector('#ctscale').onchange = e => ctPref('scale', e.target.checked ? '1' : '0');
   app.querySelector('.back').onclick = showHome;
@@ -76,10 +80,11 @@ async function playContour(track, cont) {
   const m = Store.known('konturer/varlden');
   const scope = cont ? track.countries.filter(([en]) => track.contOf[en] === cont) : track.countries;
   const pool = shuffle(scope.filter(([en]) => contourShape(topo, en)));
-  const qs = [...pool.filter(([, sv]) => (m[sv] || 0) < KNOWN_AT), ...pool.filter(([, sv]) => (m[sv] || 0) >= KNOWN_AT)].slice(0, CONTOUR_ROUND);
+  const qs = [...pool.filter(([, sv]) => (m[sv] || 0) < KNOWN_AT), ...pool.filter(([, sv]) => (m[sv] || 0) >= KNOWN_AT)].slice(0, ctPref('mode') === 'alla' ? Math.min(ctCount(), 8) : ctCount());
   if (ctPref('mode') === 'alla') return playContourAll(track, cont, topo, qs);
   const results = [];
-  let i = 0;
+  let i = 0, ended = false;
+  if (qs.length > 20) { const w = document.createElement('p'); w.innerHTML = `<button class="btn secondary" id="ctstop">⏹ Avsluta och spara (${qs.length} former i rundan)</button>`; app.querySelector('#dots').after(w); w.querySelector('#ctstop').onclick = () => { if (results.length) finish(); else showContourTrack(track); }; }
   const dots = () => app.querySelector('#dots').innerHTML = qs.map((_, k) => `<span class="fdot ${k < results.length ? (results[k] ? 'ok' : 'bad') : k === i ? 'cur' : ''}"></span>`).join('');
   function show() {
     dots();
@@ -127,11 +132,14 @@ async function playContour(track, cont) {
     });
   }
   function finish() {
+    if (ended) return; ended = true;
+    const done = qs.slice(0, results.length);   // Avslutas rundan i förtid sparas bara det man hunnit svara på
     dots();
+    const stop = app.querySelector('#ctstop'); if (stop) stop.parentNode.remove();
     const score = results.filter(Boolean).length;
-    Store.updateWords('konturer/varlden', qs.map((q, k) => ({ key: q[1], ok: results[k] })));
-    Store.addAttempt({ quiz: 'konturer/varlden', title: '🌍 Konturer', at: new Date().toISOString(), score, total: qs.length, secs: 0, missed: qs.filter((_, k) => !results[k]).map(q => q[1]) });
-    st.innerHTML = `<div class="result"><strong>${score === qs.length ? '🎉 Alla rätt!' : 'Klart!'}</strong> ${score} av ${qs.length} rätt<br><button class="btn" id="again">Kör igen</button></div>`;
+    Store.updateWords('konturer/varlden', done.map((q, k) => ({ key: q[1], ok: results[k] })));
+    Store.addAttempt({ quiz: 'konturer/varlden', title: '🌍 Konturer', at: new Date().toISOString(), score, total: done.length, secs: 0, missed: done.filter((_, k) => !results[k]).map(q => q[1]) });
+    st.innerHTML = `<div class="result"><strong>${score === done.length ? '🎉 Alla rätt!' : 'Klart!'}</strong> ${score} av ${done.length} rätt<br><button class="btn" id="again">Kör igen</button></div>`;
     st.querySelector('#again').onclick = () => playContour(track, cont);
   }
   show();
