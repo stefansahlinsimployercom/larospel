@@ -215,9 +215,36 @@
   groups.forEach(g => g.forEach(n => { const k = key(n); (byKey.get(k) || byKey.set(k, new Set()).get(k)).add(g); }));
   // Alla kända namn för samma land (även det givna). Tom lista om landet inte finns i tabellen.
   // Ett namn som finns i flera grupper (t.ex. "Georgia") ger ingenting – det är tvetydigt.
+  // Generella regler: Saint/St/St./Sankt/S:t och Republic/Rep/Rep. fungerar alltid utbytbart, och Natural Earth-förkortningar skrivs ut
+  const WORDSETS = [['Saint', 'St', 'St.', 'Sankt', 'S:t'], ['Republic', 'Rep', 'Rep.', 'Republiken', 'Republik'], ['Democratic', 'Dem', 'Dem.', 'Demokratiska'], ['and', '&', 'och']];
+  const ABBR = { 'Is.': 'Islands', 'Rep.': 'Republic', 'Dem.': 'Democratic', 'Barb.': 'Barbuda', 'Herz.': 'Herzegovina', 'Gren.': 'Grenadines', 'Vin.': 'Vincent', 'Eq.': 'Equatorial', 'Cent.': 'Central', 'Afr.': 'African', 'Fr.': 'French', 'Is': 'Islands', 'N.': 'North', 'S.': 'South', 'W.': 'Western' };
+  const escRe = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const tokenVariants = name => {
+    let set = new Set([name]);
+    WORDSETS.forEach(ws => {
+      const re = new RegExp('(^|\\s)(' + [...ws].sort((x, y) => y.length - x.length).map(escRe).join('|') + ')(?=\\s|$)', 'i');
+      [...set].forEach(n => { const m = re.exec(n); if (m) ws.forEach(w => set.add(n.replace(re, (_, pre) => pre + w))); });
+    });
+    return [...set];
+  };
+  const expandAbbr = name => name.split(' ').map(t => ABBR[t] || t).join(' ');
+  // Engelskt ↔ svenskt namn från Konturer-listan (Natural Earth), byggs vid första användningen
+  let pairs = null;
+  const pairMap = () => {
+    if (pairs) return pairs;
+    pairs = new Map();
+    const k = (window.TRACKS || []).find(t => t.id === 'konturer');
+    ((k && k.countries) || []).forEach(([en, sv]) => { const all = [...new Set([en, expandAbbr(en), sv])]; all.forEach(n => { const kk = key(n); if (!pairs.has(kk)) pairs.set(kk, all); }); });
+    return pairs;
+  };
   window.landVariants = name => {
+    name = String(name);
     const gs = [...(byKey.get(key(name)) || [])];
-    return gs.length === 1 ? gs[0] : [];
+    const base = new Set(gs.length === 1 ? gs[0] : [name]);
+    [...base].forEach(n => (pairMap().get(key(n)) || []).forEach(x => base.add(x)));
+    if (gs.length === 1) [...base].forEach(n => (pairMap().get(key(n)) || []).forEach(x => base.add(x)));
+    const out = [...new Set([...base].flatMap(tokenVariants))];
+    return out.length > 1 && gs.length < 2 ? out : [];
   };
   window.LAND_GROUPS = G;
 })();
