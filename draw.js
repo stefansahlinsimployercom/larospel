@@ -60,12 +60,17 @@ function playDraw(track, tpl, mode, onBack) {
     <div class="modes">${Object.entries(DRAW_MODES).map(([k, n]) => `<button data-dm="${k}" class="${k === mode ? 'active' : ''}">${n}</button>`).join('')}</div>
     <p class="rnote small">📏 ${esc(tpl.tip)}</p>
     <div class="drawwrap"><canvas id="dcv" width="600" height="600"></canvas></div>
-    <p><button class="btn" id="ddone">✅ Klar – jämför med mallen</button> <button class="btn secondary" id="dclear">🧽 Sudda</button> <button class="btn secondary" id="dundo">↩ Ångra streck</button></p>
+    <p><button class="btn" id="ddone">✅ Klar – jämför med mallen</button> <button class="btn secondary" id="dclear">🧽 Sudda</button> <button class="btn secondary" id="dundo" title="Ctrl+Z">↩ Ångra</button> <button class="btn secondary" id="dredo" title="Ctrl+Y">↪ Gör om</button></p>
     <div id="dmsg"></div>`;
   app.querySelector('.back').onclick = onBack;
   app.querySelectorAll('[data-dm]').forEach(b => b.onclick = () => playDraw(track, tpl, b.dataset.dm, onBack));
   const cv = app.querySelector('#dcv'), g = cv.getContext('2d'), S = cv.width / 100;
   let strokes = [], cur = null, done = false;
+  // Ångra/gör om: varje ändring (nytt streck, ångra, sudda) sparar en ögonblicksbild. Ctrl+Z ångrar, Ctrl+Y (eller Ctrl+Skift+Z) gör om.
+  let past = [], future = [];
+  const snap = () => { past.push(strokes.slice()); if (past.length > 200) past.shift(); future = []; };
+  const undo = () => { if (done || !past.length) return; future.push(strokes.slice()); strokes = past.pop(); cur = null; paint(); };
+  const redo = () => { if (done || !future.length) return; past.push(strokes.slice()); strokes = future.pop(); cur = null; paint(); };
   const pathOf = s => shapePoints(s, 1);
   const paintTemplate = (color, w) => { g.strokeStyle = color; g.lineWidth = w; tpl.shapes.forEach(s => { const p = pathOf(s); g.beginPath(); p.forEach(([x, y], i) => (i ? g.lineTo(x * S, y * S) : g.moveTo(x * S, y * S))); g.stroke(); }); };
   function paint() {
@@ -79,12 +84,20 @@ function playDraw(track, tpl, mode, onBack) {
     if (done) paintTemplate('rgba(220,60,60,.75)', 4);
   }
   const pos = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 100, (e.clientY - r.top) / r.height * 100]; };
-  cv.addEventListener('pointerdown', e => { if (done) return; cv.setPointerCapture(e.pointerId); cur = [pos(e)]; strokes.push(cur); paint(); e.preventDefault(); });
+  cv.addEventListener('pointerdown', e => { if (done) return; cv.setPointerCapture(e.pointerId); snap(); cur = [pos(e)]; strokes.push(cur); paint(); e.preventDefault(); });
   cv.addEventListener('pointermove', e => { if (!cur) return; cur.push(pos(e)); paint(); e.preventDefault(); });
   const end = () => { cur = null; };
   cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
-  app.querySelector('#dclear').onclick = () => { if (done) return; strokes = []; paint(); };
-  app.querySelector('#dundo').onclick = () => { if (done) return; strokes.pop(); paint(); };
+  app.querySelector('#dclear').onclick = () => { if (done || !strokes.length) return; snap(); strokes = []; paint(); };
+  app.querySelector('#dundo').onclick = undo;
+  app.querySelector('#dredo').onclick = redo;
+  const onKey = e => {
+    if (!document.body.contains(cv)) return document.removeEventListener('keydown', onKey);   // spelet är stängt
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName) || !(e.ctrlKey || e.metaKey) || e.altKey) return;
+    const k = e.key.toLowerCase();
+    if (k === 'z' && !e.shiftKey) { e.preventDefault(); undo(); } else if (k === 'y' || (k === 'z' && e.shiftKey)) { e.preventDefault(); redo(); }
+  };
+  document.addEventListener('keydown', onKey);
   app.querySelector('#ddone').onclick = () => {
     if (done) return playDraw(track, tpl, mode, onBack);
     done = true; paint();
