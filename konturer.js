@@ -53,11 +53,13 @@ function showContourTrack(track) {
       <label><input type="radio" name="ctmode" value="skriv" ${ctPref('mode') === 'skriv' ? 'checked' : ''}> ✍️ Skriv namnet (Sporcle-läge)</label>
       <label><input type="radio" name="ctmode" value="alla" ${ctPref('mode') === 'alla' ? 'checked' : ''}> 🧩 Allt på en gång (matcha åtta former)</label>
       <label>🔢 Antal per runda: <select id="ctn">${[['8', '8'], ['20', '20'], ['50', '50'], ['alla', 'Alla i valt område']].map(([v, t]) => `<option value="${v}" ${(ctPref('n') || '8') === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+      <label><input type="checkbox" id="ctonly" ${ctPref('only') !== '0' ? 'checked' : ''}> 🎯 Träna bara länder jag inte kan</label>
       <label><input type="checkbox" id="ctrot" ${ctPref('rot') === '1' ? 'checked' : ''}> 🔄 Roterade former</label>
       <label><input type="checkbox" id="ctscale" ${ctPref('scale') === '1' ? 'checked' : ''}> 📏 Skalstock (visar hur stort landet är)</label></div>
     <div class="quizzes"></div>`;
   app.querySelectorAll('input[name=ctmode]').forEach(r => r.onchange = () => ctPref('mode', r.value));
   app.querySelector('#ctn').onchange = e => ctPref('n', e.target.value);
+  app.querySelector('#ctonly').onchange = e => ctPref('only', e.target.checked ? '1' : '0');
   app.querySelector('#ctrot').onchange = e => ctPref('rot', e.target.checked ? '1' : '0');
   app.querySelector('#ctscale').onchange = e => ctPref('scale', e.target.checked ? '1' : '0');
   app.querySelector('.back').onclick = showHome;
@@ -81,7 +83,9 @@ async function playContour(track, cont) {
   const m = Store.known('konturer/varlden');
   const scope = cont ? track.countries.filter(([en]) => track.contOf[en] === cont) : track.countries;
   const pool = shuffle(scope.filter(([en]) => contourShape(topo, en)));
-  const qs = [...pool.filter(([, sv]) => (m[sv] || 0) < KNOWN_AT), ...pool.filter(([, sv]) => (m[sv] || 0) >= KNOWN_AT)].slice(0, ctPref('mode') === 'alla' ? Math.min(ctCount(), 8) : ctCount());
+  const unk = pool.filter(([, sv]) => (m[sv] || 0) < KNOWN_AT), kn = pool.filter(([, sv]) => (m[sv] || 0) >= KNOWN_AT);
+  // "Träna bara länder jag inte kan" (på som standard): kända länder tas bara med när alla redan är kända
+  const qs = [...unk, ...(ctPref('only') !== '0' && unk.length ? [] : kn)].slice(0, ctPref('mode') === 'alla' ? Math.min(ctCount(), 8) : ctCount());
   if (ctPref('mode') === 'alla') return playContourAll(track, cont, topo, qs);
   const results = [];
   let i = 0, ended = false;
