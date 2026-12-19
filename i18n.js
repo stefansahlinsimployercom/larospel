@@ -49,7 +49,7 @@ const EN_RE = [
   [/^(\d+) XP till nivå (\d+)/, '$1 XP to level $2'], [/^Kommer snart$/, 'Coming soon'],
 ];
 // Sorteringsspelens startruta och tempoval
-Object.assign(EN, { 'Tempo': 'Speed', '▶ Tryck på': '▶ Press', '(eller här) – korten börjar falla.': '(or here) – the cards start falling.',
+Object.assign(EN, { '↩ Ångra': '↩ Undo', '↪ Gör om': '↪ Redo', 'Tempo': 'Speed', '▶ Tryck på': '▶ Press', '(eller här) – korten börjar falla.': '(or here) – the cards start falling.',
   'Berömda konstverk': 'Famous artworks', 'Fler konstverk': 'More artworks',
   '💾 Spara ner resultatet': '💾 Save your result', 'Laddar ner en bild med ditt resultat – spara den som minne eller skicka den till någon': 'Downloads a picture of your score – keep it or send it to someone',
   'Skriv ett svar…': 'Type an answer…', 'Bara ord jag inte kan': "Only words I don't know", 'Finns bara på': 'Only available in', 'Vänd håll': 'Flip direction',
