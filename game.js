@@ -474,7 +474,9 @@ function playQuiz(quiz, onBack, onFlip) {
   stopTimer();
   const nk = s => ansKey(quiz.fold ? quiz.fold(norm(s)) : norm(s));   // t.ex. grannspråk: aa/ae/oe = å/æ/ø
   const lookup = new Map(); // normaliserat svar -> index
-  quiz.items.forEach((it, i) => [].concat(it.a).forEach(ans => {
+  // Länder och storstäder: ta emot vanliga alternativa stavningar och förkortningar (landalias.js) – inte i språkquiz
+  const withVariants = a => { const base = [].concat(a); return quiz.pairKey || quiz.fold || !window.landVariants ? base : [...new Set([...base, ...base.flatMap(x => landVariants(String(x)))])]; };
+  quiz.items.forEach((it, i) => withVariants(it.a).forEach(ans => {
     const k = nk(ans);
     if (!lookup.has(k)) lookup.set(k, []);
     lookup.get(k).push(i);

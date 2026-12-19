@@ -127,11 +127,92 @@
     ['Australien', 'Australia'],
     ['Grönland', 'Greenland'],
     ['Costa Rica', 'Costarica'],
+    ['Kongo-Kinshasa', 'Congo (Kinshasa)', 'Congo (DRC)', 'Kongo (Kinshasa)'],
+    ['Kongo-Brazzaville', 'Congo (Brazzaville)', 'Kongo (Brazzaville)', 'Rep. Congo'],
+    ['Sydkorea', 'Korea (South)'],
+    ['Nordkorea', 'Korea (North)'],
+    // ----- Städer (svenska och engelska namn, tidigare namn) -----
+    ['Peking', 'Beijing', 'Peiping'],
+    ['Moskva', 'Moscow', 'Moskau'],
+    ['Köpenhamn', 'Copenhagen', 'København', 'Kobenhavn'],
+    ['Helsingfors', 'Helsinki'],
+    ['Aten', 'Athens', 'Athína', 'Athen'],
+    ['Rom', 'Rome', 'Roma'],
+    ['Wien', 'Vienna', 'Vienne'],
+    ['Prag', 'Prague', 'Praha'],
+    ['Warszawa', 'Warsaw', 'Warschau', 'Varsovie'],
+    ['Lissabon', 'Lisbon', 'Lisboa'],
+    ['Bryssel', 'Brussels', 'Bruxelles', 'Brussel'],
+    ['Genève', 'Geneva', 'Genf', 'Geneve'],
+    ['Kairo', 'Cairo', 'Al-Qahira'],
+    ['Bombay', 'Mumbai'],
+    ['Kalkutta', 'Calcutta', 'Kolkata'],
+    ['Madras', 'Chennai'],
+    ['Saigon', 'Ho Chi Minh City', 'Ho Chi Minh-staden', 'Ho Chi Minh', 'Ho Chi Minh Stad'],
+    ['Rangoon', 'Yangon'],
+    ['Konstantinopel', 'Istanbul', 'Constantinople', 'Bysans'],
+    ['Sankt Petersburg', 'Saint Petersburg', 'St Petersburg', 'St. Petersburg', 'Leningrad', 'Petrograd', 'S:t Petersburg'],
+    ['Kiev', 'Kyiv', 'Kiyv'],
+    ['Nanking', 'Nanjing'],
+    ['Kanton', 'Guangzhou', 'Canton'],
+    ['Mekka', 'Mecka', 'Mecca', 'Makkah'],
+    ['Neapel', 'Naples', 'Napoli'],
+    ['Florens', 'Florence', 'Firenze'],
+    ['Venedig', 'Venice', 'Venezia'],
+    ['Turin', 'Torino'],
+    ['Milano', 'Milan'],
+    ['Köln', 'Cologne', 'Koln'],
+    ['München', 'Munich', 'Munchen'],
+    ['Nürnberg', 'Nuremberg', 'Nurnberg'],
+    ['Göteborg', 'Gothenburg', 'Goteborg'],
+    ['Åbo', 'Turku'],
+    ['Tallinn', 'Reval'],
+    ['Belgrad', 'Belgrade', 'Beograd'],
+    ['Bukarest', 'Bucharest', 'București', 'Bucuresti'],
+    ['Nicosia', 'Nikosia', 'Lefkosia'],
+    ['Damaskus', 'Damascus'],
+    ['Bagdad', 'Baghdad'],
+    ['Teheran', 'Tehran'],
+    ['Delhi', 'New Delhi', 'Nya Delhi'],
+    ['Dhaka', 'Dacca', 'Dakha'],
+    ['Katmandu', 'Kathmandu'],
+    ['Jakarta', 'Batavia', 'Djakarta'],
+    ['Hongkong', 'Hong Kong'],
+    ['New York', 'New York City', 'NYC', 'New York stad'],
+    ['Washington', 'Washington DC', 'Washington D.C.', 'Washington, D.C.'],
+    ['Los Angeles', 'LA', 'L.A.'],
+    ['San Francisco', 'Frisco'],
+    ['Mexico City', 'Mexiko City', 'Ciudad de México', 'Mexico stad', 'Mexico-City'],
+    ['Havanna', 'Havana', 'La Habana'],
+    ['Rio de Janeiro', 'Rio'],
+    ['Kapstaden', 'Cape Town', 'Kapstad'],
+    ['Addis Abeba', 'Addis Ababa'],
+    ['Kinshasa', 'Léopoldville', 'Leopoldville'],
+    ['Alger', 'Algiers', 'Algier'],
+    ['Marrakech', 'Marrakesh'],
+    ['Khartum', 'Khartoum'],
+    ['Pjöngjang', 'Pyongyang'],
+    ['Taipei', 'Taibei'],
+    ['Hanoi', 'Ha Noi'],
+    ['Bangkok', 'Krung Thep'],
+    ['Quito', 'San Francisco de Quito'],
+    ['Lima', 'Ciudad de los Reyes'],
+    ['Sevilla', 'Seville'],
+    ['Uppsala', 'Upsala'],
   ];
   // Slå upp med en normaliserad nyckel (samma regler som ansKey: gemener, utan mellanslag/punkter/bindestreck, å→aa osv.)
   const key = s => (typeof ansKey === 'function' ? ansKey(s) : String(s).toLowerCase().replace(/[^a-z0-9åäö]/g, ''));
+  // Grupper som delar något namn slås ihop (så att samma land kan listas på flera rader)
+  const merged = [];
+  G.filter(g => g.length > 1).forEach(g => {
+    const ks = new Set(g.map(key)), hit = merged.filter(m => m.ks.some(k => ks.has(k)));
+    const into = hit[0] || (merged.push({ names: [], ks: [] }), merged[merged.length - 1]);
+    hit.slice(1).forEach(h => { into.names.push(...h.names); merged.splice(merged.indexOf(h), 1); });
+    into.names.push(...g); into.ks = [...new Set(into.names.map(key))];
+  });
+  const groups = merged.map(m => [...new Set(m.names)]);
   const byKey = new Map();
-  G.filter(g => g.length > 1).forEach(g => g.forEach(n => { const k = key(n); (byKey.get(k) || byKey.set(k, new Set()).get(k)).add(g); }));
+  groups.forEach(g => g.forEach(n => { const k = key(n); (byKey.get(k) || byKey.set(k, new Set()).get(k)).add(g); }));
   // Alla kända namn för samma land (även det givna). Tom lista om landet inte finns i tabellen.
   // Ett namn som finns i flera grupper (t.ex. "Georgia") ger ingenting – det är tvetydigt.
   window.landVariants = name => {
