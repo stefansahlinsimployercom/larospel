@@ -623,6 +623,12 @@ function playQuiz(quiz, onBack, onFlip) {
     startBtn.textContent = 'Spela igen';
     startBtn.className = 'btn';
     startBtn.onclick = () => playQuiz(quiz, onBack, onFlip);
+    // Ordlistor: filterrutan kommer tillbaka efter rundan, så nästa runda kan bestå av bara de ord man inte kan än
+    if (quiz.rebuild) {
+      startBtn.insertAdjacentHTML('beforebegin', `<label class="check qonly"><input type="checkbox" id="qonly2" ${Store.getSetting('onlyUnknown') !== false ? 'checked' : ''}> Bara ord jag inte kan</label> `);
+      const cb = app.querySelector('#qonly2');
+      startBtn.onclick = () => { Store.setSetting('onlyUnknown', cb.checked); startVocab(quiz.rebuild(cb.checked), onBack, onFlip); };
+    }
   }
 
   startBtn.onclick = start;
