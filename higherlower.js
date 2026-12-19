@@ -18,14 +18,14 @@ function hlItems(cat) {
   if (cat.fromAll) return hlAllItems();
   if (!cat.fromHistory) return cat.items;
   const h = TRACKS.find(t => t.id === 'historia'); if (!h) return [];
-  const seen = new Set();
-  return (h._base || h.categories).flatMap(c => c.events).filter(e => !seen.has(e.y) && seen.add(e.y)).map(e => ({ n: e.e, v: e.y, e: '📜' }));
+  const seen = new Set(), era = (HL_ERAS.find(x => x[0] === (Store.getSetting('hl-scope') || {}).era) || HL_ERAS[0]);   // epokvalet gäller även här
+  return (h._base || h.categories).flatMap(c => c.events).filter(e => e.y >= era[2] && e.y <= era[3]).filter(e => !seen.has(e.y) && seen.add(e.y)).map(e => ({ n: e.e, v: e.y, e: '📜' }));
 }
 const hlPk = (track, cat) => `${track.id}/${cat.id}`;
 
 function hlScopeHtml() {
   const sc = Store.getSetting('hl-scope') || {}, off = new Set(sc.off || []), era = sc.era || 'all';
-  return `<details class="rnote" open><summary><strong>🎚️ Välj bredd för "Allt blandat"</strong> – epok och vilka tidslinjer som blandas</summary>
+  return `<details class="rnote" open><summary><strong>🎚️ Välj bredd för "Vad hände senare?"</strong> – epoken gäller båda korten med historia, tidslinjerna bara "Allt blandat"</summary>
     <p>${HL_ERAS.map(e => `<button class="btn ${e[0] === era ? '' : 'secondary'}" data-hlera="${e[0]}">${e[1]}</button>`).join(' ')}</p>
     <p class="small"><button class="btn secondary" data-hlall="all">Alla tidslinjer</button> <button class="btn secondary" data-hlall="none">Ingen</button></p>
     <div style="display:flex;flex-wrap:wrap;gap:6px 14px">${hlLayers().map(t => `<label class="small"><input type="checkbox" data-hllay="${t.id}" ${off.has(t.id) ? '' : 'checked'}> ${t.icon || ''} ${esc(t.name)}</label>`).join('')}</div></details>`;
