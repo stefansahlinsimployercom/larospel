@@ -30,6 +30,7 @@ function contourShape(topo, name) {
 
 // Lägen (sparas i webbläsaren): svar med fyra alternativ eller ✍️ skriv namnet (Sporcle-läge), och 🔄 roterade former.
 const ctPref = (k, v) => { try { if (v === undefined) return localStorage.getItem('ct-' + k); localStorage.setItem('ct-' + k, v); } catch {} };
+const landVariants = n => (window.landVariants ? window.landVariants(n) : []);
 const ctKey = s => norm(String(s)).replace(/[^a-z0-9åäöæøü]/g, '');
 function ctClose(a, b) {   // högst ett skrivfel (för namn på minst 6 bokstäver)
   if (a === b) return true; if (b.length < 6 || Math.abs(a.length - b.length) > 1) return false;
@@ -108,7 +109,7 @@ async function playContour(track, cont) {
       nb.onclick = () => { i++; i < qs.length ? show() : finish(); };
     };
     if (typing) {
-      const ok = [sv, en, ...alts(sv), ...alts(en)].map(ctKey);
+      const ok = [sv, en, ...alts(sv), ...alts(en), ...landVariants(sv), ...landVariants(en)].map(ctKey);
       st.innerHTML = `${svg}<form class="estform" id="ctf"><input id="ctin" autocomplete="off" placeholder="Landets namn (svenska eller engelska)"> <button class="btn" type="submit">Svara</button> <button class="btn secondary" type="button" id="ctgive">🤷 Vet inte</button></form><div id="ctmsg"></div>`;
       const inp = st.querySelector('#ctin'); inp.focus();
       const lock = () => st.querySelectorAll('#ctf input, #ctf button').forEach(x => x.disabled = true);
@@ -117,7 +118,7 @@ async function playContour(track, cont) {
         e.preventDefault();
         const v = ctKey(inp.value); if (!v) return;
         // Exakt rätt, eller ett skrivfel – men bara om inget annat land också ligger ett skrivfel bort (Irland/Island)
-        const other = track.countries.filter(c => c[1] !== sv).flatMap(c => [...alts(c[0]), ...alts(c[1])]).map(ctKey);
+        const other = track.countries.filter(c => c[1] !== sv).flatMap(c => [...alts(c[0]), ...alts(c[1]), ...landVariants(c[0]), ...landVariants(c[1])]).map(ctKey);
         const hit = ok.includes(v) || (!other.includes(v) && ok.some(k => ctClose(v, k)) && !other.some(k => ctClose(v, k)));
         lock(); answer(hit, hit ? '' : inp.value.trim());
       };

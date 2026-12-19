@@ -9,7 +9,7 @@
   const all = Object.keys(adj);
   // Alla namn man kan skriva → rätt land
   const lookup = new Map();
-  all.forEach(n => { lookup.set(ansKey(n), n); (G.alias[n] || []).forEach(a => { const k = ansKey(a); if (!lookup.has(k)) lookup.set(k, n); }); });
+  all.forEach(n => { lookup.set(ansKey(n), n); [...(G.alias[n] || []), ...(window.landVariants ? landVariants(n) : [])].forEach(a => { const k = ansKey(a); if (!lookup.has(k)) lookup.set(k, n); }); });
   // Länder som bara förekommer som grannar (borde inte finnas) läggs till för säkerhets skull
   const packs = [
     ...Object.entries(REG).map(([r, [id, name, icon]]) => ({ id, name: 'Länder i ' + name.replace('Nord- och Sydamerika', 'Nord- och Sydamerika'), icon, items: all.filter(n => reg[n] === r) })),
