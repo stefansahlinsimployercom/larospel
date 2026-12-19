@@ -105,10 +105,24 @@ const Store = {
   logAdd(d, f) { const day = (d.log ||= {})[this.dayKey()] ||= {}; Object.entries(f).forEach(([k, v]) => { if (v) day[k] = (day[k] || 0) + v; }); },
   // Vad spelaren kan just nu: saker som är "dags att repetera" räknas tillfälligt som inte kunna
   // (ett rätt svar räcker för att de ska räknas som kunna igen).
+  // Språkpar: ett ord räknas som kunnat på målspråket oavsett vilket utgångsspråk man tränat det från. 'sprak/sv-pt' och 'sprak/en-pt' delar
+  // alltså kunskap: syskon = alla sparade par i samma spår med samma målspråk. Gammal data ändras inte, den läses bara ihop (högsta värdet gäller).
+  siblings(d, pk) {
+    const m = /^([^/]+)\/([a-z]{2,3})-([a-z]{2,3})$/.exec(pk);
+    if (!m || typeof TRACKS === 'undefined' || !(TRACKS.find(t => t.id === m[1]) || {}).languages) return [pk];
+    const re = new RegExp('^' + m[1] + '/[a-z]{2,3}-' + m[3] + '$');
+    return [...new Set([pk, ...Object.keys(d.known).filter(k => re.test(k))])];
+  },
   known(pk) {
-    const d = this.load(), m = { ...(d.known[pk] || {}) }, r = d.review[pk] || {}, t = this.now();
-    Object.entries(r).forEach(([k, s]) => { if (s.due <= t && (m[k] || 0) >= KNOWN_AT) m[k] = KNOWN_AT - 1; });
-    return m;
+    const d = this.load(), t = this.now(), out = {};
+    this.siblings(d, pk).forEach(sp => {
+      const m = d.known[sp] || {}, r = d.review[sp] || {};
+      Object.entries(m).forEach(([k, v]) => {
+        const due = r[k] && r[k].due <= t && v >= KNOWN_AT;
+        out[k] = Math.max(out[k] || 0, due ? KNOWN_AT - 1 : v);
+      });
+    });
+    return out;
   },
   // Allt som är dags att repetera: [{ pk, key }]
   dueList() {
@@ -126,6 +140,7 @@ const Store = {
   //   waste = rätt svar på något man redan kunde när det inte var dags att repetera (svinn)
   updateWords(pk, results) {
     const d = this.load();
+    const sib = this.siblings(d, pk);   // språkpar med samma målspråk delar kunskap (se siblings)
     const m = d.known[pk] ||= {};
     const rv = d.review[pk] ||= {};
     const st = (d.stats ||= {})[pk] ||= {};
@@ -133,34 +148,37 @@ const Store = {
     const xpBefore = typeof xpOf === 'function' ? xpOf(d) : 0;
     let fresh = 0;
     results.forEach(({ key, ok }) => {
-      const before = Math.max(0, m[key] || 0);   // äldre data kan ha −1 (tidigare regel)
-      const firstTime = !st[key] && before === 0 && !rv[key];
+      const before = Math.max(0, ...sib.map(sp => (d.known[sp] || {})[key] || 0));   // äldre data kan ha −1 (tidigare regel)
+      const firstTime = !sib.some(sp => ((d.stats || {})[sp] || {})[key]) && before === 0 && !sib.some(sp => (d.review[sp] || {})[key]);
       const s = st[key] ||= { first: t, tries: 0, wrong: 0, ever: before >= KNOWN_AT };
       s.tries++;
       if (!ok) s.wrong++;
-      const wasDue = rv[key] && rv[key].due <= t;
+      const wasDue = sib.some(sp => { const x = (d.review[sp] || {})[key]; return x && x.due <= t; });
       this.logAdd(d, { a: 1, c: ok ? 1 : 0, x: ok ? 1 : 0 });
       if (ok && wasDue && before >= KNOWN_AT) this.logAdd(d, { r: 1, x: 3 });
       if (ok && before >= KNOWN_AT && !wasDue) s.waste = (s.waste || 0) + 1;
       if (ok) m[key] = firstTime ? Math.max(KNOWN_AT, before + 1) : before + 1;
-      else m[key] = 0;   // ett fel nollställer – sedan krävs KNOWN_AT rätt i rad
-      if (!ok) delete rv[key];
+      else sib.forEach(sp => { if (d.known[sp]) d.known[sp][key] = 0; });   // ett fel nollställer – sedan krävs KNOWN_AT rätt i rad (i alla språkpar med samma målspråk)
+      if (!ok) sib.forEach(sp => { if (d.review[sp]) delete d.review[sp][key]; });
       else if (before < KNOWN_AT && m[key] >= KNOWN_AT) {
         fresh++;
         if (!s.ever) { s.ever = true; s.knownAt = t; s.triesToKnow = s.tries; s.direct = firstTime; this.logAdd(d, { l: 1, x: 10 }); }
         else { s.relearnedAt = t; this.logAdd(d, { rl: 1, x: 5 }); }
         rv[key] = { step: 0, due: t + DAY * this.REVIEW_DAYS[0] };
       }
-      else if (wasDue) { const n = Math.min(rv[key].step + 1, last); rv[key] = { step: n, due: t + DAY * this.REVIEW_DAYS[n] }; }
+      else if (wasDue) { const cur = rv[key] || sib.map(sp => (d.review[sp] || {})[key]).find(x => x && x.due <= t) || { step: 0 }; const n = Math.min(cur.step + 1, last); sib.forEach(sp => { if ((d.review[sp] || {})[key]) d.review[sp][key] = { step: n, due: t + DAY * this.REVIEW_DAYS[n] }; }); rv[key] = { step: n, due: t + DAY * this.REVIEW_DAYS[n] }; }
     });
     this.save(d);
     if (typeof gameAfterSave === 'function') gameAfterSave(xpBefore, d);
     return fresh;
   },
   resetKnown(pk, catId) {
-    const d = this.load(), m = d.known[pk] || {};
-    if (!catId) delete d.known[pk]; // tom kategori = nollställ hela
-    else Object.keys(m).forEach(k => { if (k.startsWith(catId + '/')) delete m[k]; });
+    const d = this.load();
+    this.siblings(d, pk).forEach(sp => {   // språkpar med samma målspråk delar kunskap, så de nollställs ihop
+      const m = d.known[sp] || {};
+      if (!catId) delete d.known[sp]; // tom kategori = nollställ hela
+      else Object.keys(m).forEach(k => { if (k.startsWith(catId + '/')) delete m[k]; });
+    });
     this.save(d);
   },
   save(d) { this._memo = null; if (!this.KEY) return; try { localStorage.setItem(this.KEY, JSON.stringify(d)); } catch {} },
