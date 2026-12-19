@@ -520,12 +520,12 @@ function playQuiz(quiz, onBack, onFlip) {
   wireQuizFilter(quiz, onBack, onFlip, startBtn);
   if (flipBtn) flipBtn.onclick = () => startVocab(onFlip(), onBack, onFlip);
   if (quiz.cyr) wireCyrKeyboard(app, input);
-  app.querySelector('#qinf').onchange = e => { Store.setSetting('infinite', e.target.checked); if (window.paintSpeed) paintSpeed(); if (startBtn.textContent === 'Starta') playQuiz(quiz, onBack, onFlip); };
+  app.querySelector('#qinf').onchange = e => { Store.setSetting('infinite', e.target.checked); if (window.paintSpeed) paintSpeed(); if (startBtn.onclick === start) playQuiz(quiz, onBack, onFlip); };
   let talk = null;
   const talkBtn = app.querySelector('#qtalk');
   if (talkBtn) talkBtn.onclick = () => {
     if (talk) { talk.stop(); talk = null; talkBtn.textContent = '🎤 Prata'; talkBtn.classList.remove('on'); return; }
-    if (startBtn.textContent === 'Starta') start();
+    if (startBtn.onclick === start) start();
     const msgEl = () => app.querySelector('#talkmsg');
     const langSel = app.querySelector('#talklang');
     talk = startTalk(quiz, heard => {

@@ -228,7 +228,7 @@ function playSort(track, set, onlyUnknown, onBack) {
   }
   startBtn.onclick = start;
   // Rutan i spelplanen startar också spelet – många trycker där först
-  toast.onclick = () => { if (!started && startBtn.textContent === 'Starta') start(); };
+  toast.onclick = () => { if (!started) start(); /* inte via knapptexten: den översätts (Start) i engelskt gränssnitt */ };
   // Tempo direkt i spelet: ändrar fallfarten på en gång och sparas som sidans speltempo
   const spSel = app.querySelector('#sortspeed');
   if (spSel) spSel.onchange = () => {
