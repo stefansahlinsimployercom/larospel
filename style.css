@@ -5,7 +5,7 @@ header { display: flex; justify-content: space-between; align-items: center; }
 header h1 { margin: 0; font-size: 1.4rem; cursor: pointer; }
 header button { background: none; border: 1px solid #fff6; color: #fff; border-radius: 6px; padding: 6px 12px; font: inherit; cursor: pointer; }
 
-.langbar { display: flex; gap: 10px; align-items: center; margin-bottom: 16px; flex-wrap: wrap; }
+.langbar { display: flex; gap: 10px; align-items: center; margin-bottom: 16px; flex-wrap: wrap; position: sticky; top: 0; z-index: 6; background: #f4f5f7f2; padding: 8px 10px; margin-left: -10px; margin-right: -10px; border-bottom: 1px solid #d9deea; backdrop-filter: blur(3px); }   /* fast i toppen när man scrollar */
 .langbar select { font: inherit; padding: 8px; border-radius: 8px; border: 2px solid #bbc; margin-left: 4px; }
 
 table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; margin-bottom: 18px; }

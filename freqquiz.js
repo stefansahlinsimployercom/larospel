@@ -35,7 +35,7 @@
     return rows.map(r => existing.get(low(r[base])) || `freq-${base}/${strip(r[base])}`);
   }
 
-  function buildFreqQuiz(track, from, to, base, rows, keys, idx, title) {
+  function buildFreqQuiz(track, from, to, base, rows, keys, idx, title, full, onlyU) {
     const L = track.languages;
     const q = buildVocabQuiz(track, { id: 'freq-' + base, name: title, icon: '🔢', words: [rows[idx[0]]] }, from, to, false);
     // Samma fråga kan ha flera rätta svar ("är" → é, está, sou …): godkänn alla ord i listan med samma fråga
@@ -51,7 +51,12 @@
     q.title = q.baseTitle = `🔢 ${title}: ${L[from]} → ${L[to]}`;
     q.id = `${track.id}/freq-${base}/${from}-${to}`;
     q.time = Math.max(30, q.items.length * 6);
-    q.rebuild = null;
+    // Rutan "Bara ord jag inte kan" i quizet: bygg om med eller utan de ord man redan kan (full = hela blocket)
+    q.only = !!onlyU;
+    q.rebuild = o => {
+      const mm = Store.known(pairKey(track, from, to)), all = full || idx, left = all.filter(i => (mm[keys[i]] || 0) < KNOWN_AT);
+      return buildFreqQuiz(track, from, to, base, rows, keys, o && left.length ? left : all, title, all, o);
+    };
     return q;
   }
 
@@ -65,24 +70,27 @@
     const kan = i => (m[keys[i]] || 0) >= KNOWN_AT;
     const nKan = rows.filter((_, i) => kan(i)).length, shared = keys.filter(k => !k.startsWith('freq-')).length;
     const blocks = []; for (let s = 0; s < rows.length; s += BLOCK) blocks.push([s, Math.min(rows.length, s + BLOCK)]);
-    const play = (idx, title) => startVocab(buildFreqQuiz(track, from, to, base, rows, keys, idx, title), () => showFreqQuiz(track, base));
+    const onlyU = Store.getSetting('onlyUnknown') !== false;
+    const play = (idx, title, full) => startVocab(buildFreqQuiz(track, from, to, base, rows, keys, idx, title, full || idx, onlyU && full && full.length !== idx.length), () => showFreqQuiz(track, base));
     app.innerHTML = `<button class="back">← ${esc(track.name)}</button><h2>🔢 De ${rows.length} vanligaste orden på ${esc(L[base].toLowerCase())}</h2>
       <p class="legend">Börja med de ord som används mest – de första 100 orden täcker ungefär hälften av allt vi säger. Spela ett block i taget.
       ${shared} av orden finns också i spelets andra ordlistor – kan du dem där räknas de redan här, och tvärtom.</p>
       <p><label>Riktning: <select id="fqdir">${fl.langs.filter(c => c !== base).flatMap(c => [[c, base], [base, c]]).map(([f, t]) => `<option value="${f}-${t}" ${f === from && t === to ? 'selected' : ''}>${esc(L[f])} → ${esc(L[t])}</option>`).join('')}</select></label>
         <span class="small">Progressen räknas per riktning, precis som i de andra ordlistorna.</span></p>
       ${knownRuleHtml()}
+      <p><label class="check"><input type="checkbox" id="fqonly" ${onlyU ? 'checked' : ''}> Träna bara ord jag inte kan</label></p>
       <div class="gstats"><div class="gstat"><span>🧠</span><strong>${nKan} / ${rows.length}</strong><small>av de vanligaste orden kan du</small></div></div>
       <p><button class="btn" id="fqnext">🎯 Nästa 20 vanliga ord jag inte kan</button></p>
       <div class="quizzes" id="fqblocks"></div>
       <p class="small">Ordningen kommer från <a href="https://github.com/hermitdave/FrequencyWords" target="_blank" rel="noopener">FrequencyWords</a> (Hermit Dave, filmundertexter, CC BY-SA 4.0) – därför mycket talspråk. Ord i (parentes) i frågan är ledtrådar och behöver inte skrivas i svaret.</p>`;
     app.querySelector('.back').onclick = () => showTrack(track);
+    app.querySelector('#fqonly').onchange = e => { Store.setSetting('onlyUnknown', e.target.checked); showFreqQuiz(track, base); };
     app.querySelector('#fqdir').onchange = e => { const [f, t] = e.target.value.split('-'); Store.setSetting(`freqdir-${track.id}-${base}`, { from: f, to: t }); showFreqQuiz(track, base); };
     const box = app.querySelector('#fqblocks');
     blocks.forEach(([a, b]) => {
       const idx = Array.from({ length: b - a }, (_, k) => a + k), k = idx.filter(kan).length, pct = Math.round(100 * k / idx.length);
       box.appendChild(card(`<strong>${a + 1}–${b}</strong><small>${k}/${idx.length} ord kan du${k === idx.length ? ' ✅' : ''}</small><div class="progress"><div style="width:${pct}%"></div></div>`,
-        () => { const left = idx.filter(i => !kan(i)); play(left.length ? left : idx, `De vanligaste orden ${a + 1}–${b}`); }));
+        () => { const left = idx.filter(i => !kan(i)); play(onlyU && left.length ? left : idx, `De vanligaste orden ${a + 1}–${b}`, idx); }));
     });
     app.querySelector('#fqnext').onclick = () => {
       const left = rows.map((_, i) => i).filter(i => !kan(i)).slice(0, 20);
