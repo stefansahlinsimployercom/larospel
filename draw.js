@@ -150,6 +150,43 @@ function playDraw(track, tpl, mode, onBack) {
     app.querySelector('#dagain').onclick = () => playDraw(track, tpl, mode, onBack);
     const nb = app.querySelector('#dnext'); if (nb) nb.onclick = () => playDraw(track, tpl, nextMode, onBack);
     app.querySelector('#ddone').textContent = '🔁 Rita igen';
+    aiBlock(r.score);
   };
+
+  // 🤖 Bedömning av Claude (eller annan AI): bild med teckning + mall sida vid sida och en färdig fråga att klistra in i en chatt.
+  // Betyget skrivs in här (eller hela svaret klistras in – raden "BETYG: 75" hittas av sig själv) och ersätter den programmatiska poängen om det är högre.
+  function aiBlock(progScore) {
+    const box = app.querySelector('#dmsg'); if (!box) return;
+    const W = 600, H = 600, out = document.createElement('canvas'); out.width = W * 2 + 30; out.height = H + 40;
+    const o = out.getContext('2d'); o.fillStyle = '#fff'; o.fillRect(0, 0, out.width, out.height);
+    o.fillStyle = '#333'; o.font = 'bold 22px sans-serif'; o.fillText('Min teckning', 10, 28); o.fillText('Mall: ' + tpl.name, W + 40, 28);
+    o.strokeStyle = '#999'; o.strokeRect(0, 40, W, H);
+    o.save(); o.beginPath(); o.rect(0, 40, W, H); o.clip(); o.strokeStyle = '#2b3a55'; o.lineWidth = 5; o.lineCap = o.lineJoin = 'round';   // bara mina streck, utan mallen ovanpå
+    strokes.forEach(st => { o.beginPath(); st.forEach(([x, y], i) => (i ? o.lineTo(x * S, 40 + y * S) : o.moveTo(x * S, 40 + y * S))); o.stroke(); }); o.restore();
+    o.fillStyle = '#fff'; o.fillRect(W + 30, 40, W, H); o.strokeRect(W + 30, 40, W, H);
+    o.strokeStyle = '#2b3a55'; o.lineWidth = 5; o.lineCap = o.lineJoin = 'round';
+    tpl.shapes.forEach(sh => { const p = pathOf(sh); o.beginPath(); p.forEach(([x, y], i) => (i ? o.lineTo(W + 30 + x * S, 40 + y * S) : o.moveTo(W + 30 + x * S, 40 + y * S))); o.stroke(); });
+    const place = mode === 'fritt' ? 'Placering och storlek på pappret ska INTE räknas – bara formen och proportionerna.' : 'Placeringen ska följa mallen.';
+    const prompt = `Bedöm min teckning av "${tpl.name}" (ritspel, läge: ${DRAW_MODES[mode]}). Bilden visar min teckning till vänster och mallen till höger. ${place}
+Ge en poäng 0–100 i steg om 5: form och proportioner 50 %, att alla delar finns med 30 %, igenkännbarhet 20 %. Var konsekvent och rättvis: 70 betyder godkänt, 90+ nästan perfekt.
+Svara med högst två meningar om vad som är bra och vad som kan bli bättre, och avsluta med en sista rad exakt i formen: BETYG: <heltal>`;
+    box.insertAdjacentHTML('beforeend', `<div class="rnote small" id="aibox"><strong>🤖 Be en AI bedöma</strong> – 1) kopiera bilden, 2) kopiera frågan, 3) klistra in båda i en chatt med Claude, 4) skriv in betyget här.
+      <br><button class="btn secondary" id="aiimg">📋 Kopiera bilden</button> <button class="btn secondary" id="aidl">⬇️ Ladda ner bilden</button> <button class="btn secondary" id="aitxt">📝 Kopiera frågan</button>
+      <br><input id="aigrade" placeholder="Betyg 0–100 (eller klistra in hela svaret)" size="34"> <button class="btn" id="aisave">Spara betyget</button> <span id="aimsg" class="muted"></span></div>`);
+    const msg = t => { const e = app.querySelector('#aimsg'); if (e) e.textContent = t; };
+    app.querySelector('#aiimg').onclick = () => out.toBlob(async b => { try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': b })]); msg('✅ Bilden är kopierad – klistra in den i chatten.'); } catch { msg('Kunde inte kopiera – använd Ladda ner bilden i stället.'); } });
+    app.querySelector('#aidl').onclick = () => out.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `rita-${tpl.id}.png`; a.click(); });
+    app.querySelector('#aitxt').onclick = async () => { try { await navigator.clipboard.writeText(prompt); msg('✅ Frågan är kopierad.'); } catch { msg('Kunde inte kopiera frågan.'); } };
+    app.querySelector('#aisave').onclick = () => {
+      const txt = app.querySelector('#aigrade').value, m = /BETYG\s*:?\s*(\d{1,3})/i.exec(txt) || /(\d{1,3})\s*%?\s*$/.exec(txt.trim()) || /(\d{1,3})/.exec(txt);
+      const sc = m ? Math.min(100, parseInt(m[1], 10)) : NaN; if (!Number.isFinite(sc)) return msg('Skriv ett tal mellan 0 och 100.');
+      const best = Store.getSetting('draw-best') || {}, cur = (best[tpl.id] || {})[mode];
+      if (cur == null || sc > cur) { best[tpl.id] = { ...(best[tpl.id] || {}), [mode]: sc }; Store.setSetting('draw-best', best); }
+      Store.updateWords(`rita/${mode}`, [{ key: tpl.id, ok: sc >= 70 }]);
+      Store.addAttempt({ quiz: `rita/${mode}`, title: `${tpl.icon} ${tpl.name} (${DRAW_MODES[mode]}, AI-bedömd)`, at: new Date().toISOString(), score: sc, total: 100, secs: 0, missed: [] });
+      app.querySelector('#aisave').disabled = true;
+      msg(sc >= 70 ? `🎉 Sparat: ${sc} % – godkänt (kod: ${progScore} %).` : `Sparat: ${sc} % – inte godkänt än (kod: ${progScore} %). Rita igen!`);
+    };
+  }
   paint();
 }
