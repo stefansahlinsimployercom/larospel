@@ -364,6 +364,8 @@ function buildVocabQuiz(track, cat, from, to, onlyUnknown) {
   const m = Store.known(pk);
   let words = window.diffWords ? diffWords(track, cat, from, to) : cat.words;
   let note = '';
+  // Egna ordlistor finns ofta bara på ett par språk: ord som saknar frågespråket eller svarsspråket tas inte med (annars blir svaret "undefined")
+  words = words.filter(w => w[from] && w[to]);
   if (onlyUnknown) {
     const left = words.filter(w => (m[wordKey(track, cat, w)] || 0) < KNOWN_AT);
     if (left.length) { if (left.length < words.length) note = ` (${left.length} ord kvar att lära)`; words = left; }

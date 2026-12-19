@@ -30,7 +30,10 @@ function answersFor(lang, v) {
   return list;
 }
 // Startar rätt sorts spel för ett ordquiz
-function startVocab(quiz, onBack, onFlip) { (quiz.tiles ? playTiles : playQuiz)(quiz, onBack, onFlip); }
+function startVocab(quiz, onBack, onFlip) {
+  if (!quiz.items.length) { app.innerHTML = `<button class="back">← Tillbaka</button><h2>${esc(quiz.baseTitle || quiz.title)}</h2><p>Den här ordlistan har inga ord på det valda språkparet. Byt språk i listan ovanför kategorierna (för spanska listor: från svenska eller spanska, till spanska eller svenska).</p>`; app.querySelector('.back').onclick = onBack; return; }
+  (quiz.tiles ? playTiles : playQuiz)(quiz, onBack, onFlip);
+}
 
 // ---------- Kyrilliskt tangentbord ----------
 const CYR_KEYS = 'йцукенгшщзхъ фывапролджэ ячсмитьбю ё';
