@@ -208,15 +208,36 @@
           const n = r(2, 12);
           return coin() ? { text: `∛${G(n ** 3)}`, answer: n } : { text: `∛(−${G((n % 7 + 2) ** 3)})`, answer: -(n % 7 + 2) };
         }),
-      T('rx-lagar', 'Exponentlagar', ['ar-pot'],
+      Object.assign(T('rx-lagar', 'Exponentlagar', ['ar-pot'],
         'Samma bas: aᵐ · aⁿ = aᵐ⁺ⁿ (exponenterna adderas), aᵐ / aⁿ = aᵐ⁻ⁿ (de subtraheras) och (aᵐ)ⁿ = aᵐⁿ (de multipliceras). Exempel: 2⁵ · 2³ = 2⁸ = 256. Lagarna gäller bara när basen är densamma.',
         () => {
+          const GS = (q, answer, h) => ({ q, answer, h });
+          const ex = (L, a, R) => `<div class="eqline">${L} = ${a}<sup class="qm">?</sup></div><div class="small">Vilket tal ska stå som exponent, alltså uppe till höger där frågetecknet är?</div>`;
           const t = r(0, 3), a = pick([2, 3, 5, 7, 10]);
-          if (t === 0) { const p = r(2, 9), q = r(2, 9); return { text: `${a}${sup(p)} · ${a}${sup(q)} = ${a}^□. □ = ?`, answer: p + q }; }
-          if (t === 1) { const q = r(2, 6), p = q + r(1, 7); return { text: `${a}${sup(p)} / ${a}${sup(q)} = ${a}^□. □ = ?`, answer: p - q }; }
-          if (t === 2) { const p = r(2, 5), q = r(2, 5); return { text: `(${a}${sup(p)})${sup(q)} = ${a}^□. □ = ?`, answer: p * q }; }
-          const b = pick([2, 3]); for (;;) { const k = r(2, 5), p = r(2, 5), q = r(2, 4); if (p + q - k >= 0) return { text: `(${b}${sup(p)} · ${b}${sup(q)}) / ${b}${sup(k)} = ?`, answer: b ** (p + q - k) }; }
-        }),
+          if (t === 0) {
+            const p = r(2, 9), q = r(2, 9), L = `${a}<sup>${p}</sup> · ${a}<sup>${q}</sup>`;
+            return { text: `${a}${sup(p)} · ${a}${sup(q)} = ${a}^? (exponenten ?)`, html: ex(L, a), answer: p + q, guided: [
+              GS(`${a}${sup(p)} betyder att ${a} står ${p} gånger i en multiplikation. ${a}${sup(q)} betyder ${q} gånger. När vi multiplicerar dem med varandra står ${a} totalt hur många gånger?`, p + q, [`Räkna alla ${a}:n: ${p} stycken från första och ${q} stycken från andra.`, `${p} + ${q}. Regeln: samma bas, <strong>lägg ihop</strong> exponenterna.`]),
+            ] };
+          }
+          if (t === 1) {
+            const q = r(2, 6), p = q + r(1, 7), L = `${a}<sup>${p}</sup> / ${a}<sup>${q}</sup>`;
+            return { text: `${a}${sup(p)} / ${a}${sup(q)} = ${a}^? (exponenten ?)`, html: ex(L, a), answer: p - q, guided: [
+              GS(`${a}${sup(p)} är ${p} stycken ${a} gånger varandra, och ${a}${sup(q)} är ${q} stycken. När vi delar förkortas lika många ${a}:n bort uppe och nere. Hur många ${a}:n blir kvar uppe?`, p - q, [`Ta bort ${q} stycken från de ${p}.`, `${p} − ${q}. Regeln: samma bas vid division, <strong>dra ifrån</strong> exponenterna.`]),
+            ] };
+          }
+          if (t === 2) {
+            const p = r(2, 5), q = r(2, 5), L = `(${a}<sup>${p}</sup>)<sup>${q}</sup>`;
+            return { text: `(${a}${sup(p)})${sup(q)} = ${a}^? (exponenten ?)`, html: ex(L, a), answer: p * q, guided: [
+              GS(`(${a}${sup(p)})${sup(q)} betyder att vi tar ${a}${sup(p)} och multiplicerar det med sig självt ${q} gånger. Varje ${a}${sup(p)} innehåller ${p} stycken ${a}. Hur många ${a}:n totalt med ${q} sådana grupper?`, p * q, [`${q} grupper med ${p} i varje.`, `${q} · ${p}. Regeln: en potens upphöjd till en potens, <strong>multiplicera</strong> exponenterna.`]),
+            ] };
+          }
+          const b = pick([2, 3]); for (;;) { const k = r(2, 5), p = r(2, 5), q = r(2, 4); if (p + q - k >= 0) return { text: `(${b}${sup(p)} · ${b}${sup(q)}) / ${b}${sup(k)} = ?`, answer: b ** (p + q - k), guided: [
+            GS(`Börja med parentesen: ${b}${sup(p)} · ${b}${sup(q)} = ${b}^?. Exponenterna adderas. Vad blir exponenten?`, p + q, `${p} + ${q}.`),
+            GS(`Nu står det ${b}${sup(p + q)} / ${b}${sup(k)}. Vid division dras exponenterna ifrån varandra: ${p + q} − ${k} = ?`, p + q - k, `Dra ifrån ${k}.`),
+            GS(`Nu återstår ${b}${sup(p + q - k)}. Räkna ut det talet: ${b} multiplicerat med sig självt ${p + q - k} gånger = ?`, b ** (p + q - k), p + q - k === 0 ? 'Upphöjt till noll blir 1.' : `Multiplicera steg för steg: ${b} · ${b}${p + q - k > 2 ? ' · …' : ''}.`),
+          ] }; }
+        }), { use: { idea: 'En potens är en förkortning: 2⁴ betyder 2 · 2 · 2 · 2 (fyra tvåor). Lagarna handlar bara om att räkna hur många gånger basen står i multiplikationen.', gives: 'Du kan förenkla stora tal utan att skriva ut dem och förstår hur datorminne (2¹⁰ = 1 024), tiopotenser och räntor på ränta fungerar.', when: 'Du har samma bas på flera ställen: gånger = lägg ihop exponenterna, delat = dra ifrån, potens av potens = multiplicera.' } }),
       T('rx-neg', 'Nollte och negativa exponenter', ['rx-lagar'],
         'a⁰ = 1 för alla a ≠ 0 (aⁿ / aⁿ = 1). Negativ exponent betyder "ett genom": a⁻ⁿ = 1 / aⁿ, alltså 2⁻³ = 1/8 och 10⁻² = 0,01. Exponentlagarna gäller fortfarande: 3⁻² · 3⁴ = 3² = 9.',
         () => {
