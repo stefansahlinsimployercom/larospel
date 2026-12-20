@@ -35,7 +35,7 @@
   }
   function sync() {
     place();
-    btn.hidden = !active.size || !document.body.classList.contains('playing');
+    btn.hidden = paused || !active.size || !document.body.classList.contains('playing');   // under pausen finns bara en Fortsätt-knapp (i rutan)
     btn.textContent = paused ? T('▶ Fortsätt', '▶ Resume') : T('⏸ Paus', '⏸ Pause');
     btn.title = T('Pausa spelet – klockan stannar', 'Pause the game – the clock stops');
   }
@@ -43,9 +43,7 @@
     paused = v && active.size > 0;
     ov.hidden = !paused;
     if (paused) {
-      ov.innerHTML = `<div class="pausecard"><div class="pausebig">⏸</div><strong>${T('Pausat', 'Paused')}</strong>
-        <p class="small">${T('Klockan står still. Frågan är dold så länge spelet är pausat.', 'The clock is stopped. The question is hidden while the game is paused.')}</p>
-        <button class="btn" id="pausego">${T('▶ Fortsätt spela', '▶ Keep playing')}</button></div>`;
+      ov.innerHTML = `<div class="pausecard"><button class="btn" id="pausego">${T('▶ Fortsätt', '▶ Resume')}</button></div>`;
       ov.querySelector('#pausego').onclick = () => setPaused(false);
       ov.querySelector('#pausego').focus();
     }

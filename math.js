@@ -151,7 +151,7 @@ function nodeName(track, id) { return (allNodes(track).find(n => n.id === id) ||
 const reqMet = node => node.req.every(r => mathState(r).done);
 // I admin-läge (admin.js) är alla byggda steg upplåsta
 function isUnlocked(node) { return !node.soon && (reqMet(node) || (typeof isAdmin === 'function' && isAdmin())); }
-const nodeHasSteps = node => { if (!node.gen) return false; const t = node.gen(); return !!(t.eq || t.geo || t.phys); };
+const nodeHasSteps = node => { if (!node.gen) return false; const t = node.gen(); return !!(t.eq || t.geo || t.phys || t.guided); };
 // Nästa steg att gå till: nästa ej klara i samma gren, annars första öppna ej klara i hela trädet.
 function nextNodeFor(track, node) {
   const br = track.branches.find(b => b.nodes.includes(node));
@@ -274,6 +274,7 @@ function streakHtml(node, key = node.id) {
 function playSteps(track, node, onBack) {
   stopTimer();
   const task = node.gen();
+  if (task.guided) return playGuided(track, node, onBack, task);
   if (task.geo) return playGeo(track, node, onBack, task);
   if (task.phys) return playPhys(track, node, onBack, task);
   const start = { L: side(task.eq.L), R: side(task.eq.R) };
@@ -366,6 +367,59 @@ function playSteps(track, node, onBack) {
     done();
   };
 
+  render();
+}
+
+// ---------- Steg för steg: delfrågor (för uppgifter som inte är ekvationer, t.ex. kvadreringsreglerna) ----------
+// task.guided = [{ q: 'delfråga (HTML)', answer: tal, h: 'ledtråd' }, …]; sista delfrågans svar är uppgiftens svar.
+// Lenient som ekvationsläget: fel svar på ett delsteg straffas inte (man får försöka igen). Ledtråd → "räknas inte", Visa lösning → nollställer.
+function playGuided(track, node, onBack, task) {
+  stopTimer();
+  const S = task.guided, done = []; let helped = null, finished = false, tries = 0;
+  const parse = s => { const t = String(s).replace(/[−–]/g, '-').replace(',', '.').replace(/\s/g, ''); return t === '' || isNaN(+t) ? null : +t; };
+  const num = v => (Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(v)) : String(Math.round(v * 100) / 100).replace('.', ',')).replace('-', '−');
+  app.innerHTML = `
+    <button class="back">← Trädet</button>
+    <h2>${esc(node.name)}</h2>
+    <p>${esc(node.desc)} Lös det i små steg – ett delsvar i taget.</p>
+    <div class="bar"><span class="stat small" id="streak">${streakHtml(node)}</span></div>
+    <div id="nextbar">${nextHtml(track, node)}</div>
+    <div class="eqwork"><div class="eqrow current">${task.text}</div></div>
+    <div id="gsteps"></div>
+    <div class="tools"><button class="btn secondary" id="ghint">💡 Ledtråd</button> <button class="btn secondary" id="gshow">Visa lösning</button></div>
+    <div id="msg"></div>`;
+  app.querySelector('.back').onclick = onBack;
+  wireNext(app.querySelector('#nextbar'), track, onBack);
+  const box = app.querySelector('#gsteps'), msg = app.querySelector('#msg');
+  function render() {
+    const i = done.length;
+    box.innerHTML = S.map((s, k) => k < i ? `<div class="gstep ok">✅ ${s.q} <strong>= ${num(s.answer)}</strong></div>`
+      : k === i && !finished ? `<div class="gstep cur"><div>${s.q}</div><input id="ginp" class="mathin" inputmode="decimal" autocomplete="off" placeholder="svar"> <button class="btn" id="gok">OK</button> <span class="small" id="gnote"></span></div>`
+      : `<div class="gstep todo">⬜ Steg ${k + 1}</div>`).join('');
+    const inp = box.querySelector('#ginp');
+    if (inp) { inp.focus(); inp.onkeydown = e => { if (e.key === 'Enter') check(); }; box.querySelector('#gok').onclick = check; }
+  }
+  function check() {
+    const inp = box.querySelector('#ginp'), v = parse(inp.value), s = S[done.length];
+    if (v === null) return;
+    if (Math.abs(v - s.answer) < 1e-9) { done.push(s); msg.innerHTML = ''; if (done.length === S.length) finish(); else render(); }
+    else { tries++; box.querySelector('#gnote').textContent = 'Inte riktigt – försök igen (eller tryck på ledtråd).'; inp.select(); }
+  }
+  function finish() {
+    finished = true; render();
+    const result = helped === 'solution' ? 'fail' : helped === 'hint' ? 'help' : 'ok';
+    const { justDone } = mathRecord(node.id, result);
+    const head = result === 'ok' ? `✅ Rätt${tries ? ' (efter några försök)' : ''}! Svaret är <strong>${num(S[S.length - 1].answer)}</strong>.` : result === 'help' ? '✅ Löst med ledtråd – räknas inte till "i rad", men nollställer inte heller.' : 'Här är lösningen. Prova en ny uppgift av samma typ!';
+    const nh = nextHtml(track, node);
+    app.querySelector('#nextbar').innerHTML = '';
+    msg.innerHTML = `<div class="result">${head}${justDone ? doneMsg(track, node) : ''}<br><button class="btn ${nh ? 'secondary' : ''}" id="next">Nästa uppgift ↵</button></div>${nh}`;
+    wireNext(msg, track, onBack);
+    app.querySelector('#streak').innerHTML = streakHtml(node);
+    app.querySelectorAll('.tools button').forEach(b => b.disabled = true);
+    const next = app.querySelector('#next'); next.onclick = () => playSteps(track, node, onBack); (justDone && msg.querySelector('[data-go]') || next).focus();
+  }
+  app.querySelector('#ghint').onclick = () => { if (finished) return; helped ||= 'hint'; msg.innerHTML = `<p class="note">💡 ${S[done.length].h || 'Dela upp det: gör en sak i taget.'}</p>`; };
+  app.querySelector('#gshow').onclick = () => { if (finished) return; helped = 'solution'; while (done.length < S.length) done.push(S[done.length]); finish(); };
   render();
 }
 

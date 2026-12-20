@@ -11,6 +11,8 @@
   const co = (n, v, first) => (n === 0 ? '' : (n < 0 ? (first ? '−' : ' − ') : first ? '' : ' + ') + (Math.abs(n) === 1 ? '' : Math.abs(n)) + v);
   const poly2 = (p, q) => `x²${co(p, 'x')}${q ? sg(q) : ''}`;
   const SUP3 = '³';
+  const G = (q, answer, h) => ({ q, answer, h });   // delfråga i steg-för-steg-läget (math.js › playGuided)
+  const SQ = '²';
 
   al.nodes.push(
     {
@@ -19,9 +21,10 @@
       gen: () => {
         const a = r(2, 9), plus = coin(), k = r(0, 2);
         const lhs = `(x ${plus ? '+' : '−'} ${a})²`;
-        if (k === 0) return { text: `${lhs} = x² ${plus ? '+' : '−'} □x + ${a * a}. □ = ?`, answer: 2 * a };
-        if (k === 1) return { text: `${lhs} = x² ${plus ? '+' : '−'} ${2 * a}x + □. □ = ?`, answer: a * a };
-        const x = r(1, 6); return { text: `${lhs} när x = ${x}?`, answer: (plus ? x + a : x - a) ** 2 };
+        if (k === 0) return { text: `${lhs} = x² ${plus ? '+' : '−'} □x + ${a * a}. □ = ?`, answer: 2 * a, guided: [G(`Talet i parentesen är b. Vad är b?`, a, `Titta på ${lhs}: det är talet efter ${plus ? '+' : '−'}.`), G(`Mittentermen är 2 · b · x. Vad är 2 · ${a}?`, 2 * a, `Dubbla produkten: 2 · b.`)] };
+        if (k === 1) return { text: `${lhs} = x² ${plus ? '+' : '−'} ${2 * a}x + □. □ = ?`, answer: a * a, guided: [G(`Talet i parentesen är b. Vad är b?`, a, `Titta på ${lhs}: det är talet efter ${plus ? '+' : '−'}.`), G(`Sista termen är b². Vad är ${a}²?`, a * a, `${a} · ${a}.`)] };
+        const x = r(1, 6), v = plus ? x + a : x - a;
+        return { text: `${lhs} när x = ${x}?`, answer: v * v, guided: [G(`Räkna först ut parentesen: ${x} ${plus ? '+' : '−'} ${a} = ?`, v, `Sätt in x = ${x} i x ${plus ? '+' : '−'} ${a}.`), G(`Kvadrera: (${v < 0 ? '−' + -v : v})² = ?`, v * v, `${v < 0 ? -v : v} · ${v < 0 ? -v : v} (minus gånger minus blir plus).`)] };
       },
     },
     {
@@ -29,10 +32,10 @@
       desc: '(a + b)(a − b) = a² − b². Knep i huvudräkning: 51 · 49 = (50 + 1)(50 − 1) = 2500 − 1 = 2499.',
       gen: () => {
         const k = r(0, 2);
-        if (k === 0) { const a = r(2, 12); return { text: `(x + ${a})(x − ${a}) = x² − □. □ = ?`, answer: a * a }; }
-        if (k === 1) { const a = r(2, 12); return { text: `x² − ${a * a} = (x + □)(x − □). □ = ?`, answer: a }; }
+        if (k === 0) { const a = r(2, 12); return { text: `(x + ${a})(x − ${a}) = x² − □. □ = ?`, answer: a * a, guided: [G(`Konjugatregeln: (x + b)(x − b) = x² − b². Vad är b?`, a, `b är talet i parenteserna.`), G(`Då är □ = b². ${a}² = ?`, a * a, `${a} · ${a}.`)] }; }
+        if (k === 1) { const a = r(2, 12); return { text: `x² − ${a * a} = (x + □)(x − □). □ = ?`, answer: a, guided: [G(`Skriv ${a * a} som ett kvadrattal b². Vilket tal b ger b · b = ${a * a}?`, a, `Roten ur ${a * a}.`)] }; }
         const base = pick([20, 30, 40, 50, 60, 70, 80, 90, 100]), d = r(1, 4);
-        return { text: `${base + d} · ${base - d} = ? (använd konjugatregeln)`, answer: base * base - d * d };
+        return { text: `${base + d} · ${base - d} = ? (använd konjugatregeln)`, answer: base * base - d * d, guided: [G(`Talen ligger lika långt från ett runt tal m. Vad är m?`, base, `Mitt emellan ${base - d} och ${base + d}.`), G(`Avståndet d från m till ${base + d} är?`, d, `${base + d} − ${base}.`), G(`m² = ${base}² = ?`, base * base, `${base} · ${base}.`), G(`d² = ${d}² = ?`, d * d, `${d} · ${d}.`), G(`Konjugatregeln: m² − d² = ${base * base} − ${d * d} = ?`, base * base - d * d, `Subtrahera de två kvadraterna.`)] };
       },
     },
     {
@@ -40,7 +43,7 @@
       desc: 'x² + px + q = (x + a)(x + b) där a + b = p och a · b = q. Leta två tal som ger rätt summa och produkt.',
       gen: () => {
         let a = r(-7, 7), b = r(1, 8); if (!a) a = 2; if (coin()) b = -b;
-        return { text: `${poly2(a + b, a * b)} = (x${sg(a)})(x ${b < 0 ? '−' : '+'} □). □ = ?`, answer: Math.abs(b) };
+        return { text: `${poly2(a + b, a * b)} = (x${sg(a)})(x ${b < 0 ? '−' : '+'} □). □ = ?`, answer: Math.abs(b), guided: [G(`Parenteserna innehåller a = ${a} och b. Produkten a · b måste vara konstanttermen ${a * b}. Vad är b?`, b, `${a * b} ÷ ${a < 0 ? '(' + a + ')' : a}.`), G(`Kontroll: summan a + b måste vara talet framför x, ${a + b}. a + b = ?`, a + b, `${a} + (${b}).`), G(`Talet i den andra parentesen (utan tecken) är |b| = ?`, Math.abs(b), `Avståndet från 0.`)] };
       },
     },
     {
@@ -48,9 +51,9 @@
       desc: 'x² = 49 har två lösningar: x = 7 och x = −7. Ta roten ur – och glöm inte minuslösningen.',
       gen: () => {
         const x = r(2, 12), k = r(0, 2);
-        if (k === 0) return { text: `x² = ${x * x}. Den positiva lösningen?`, answer: x };
-        if (k === 1) return { text: `x² = ${x * x}. Den negativa lösningen?`, answer: -x };
-        const c = r(2, 5); return { text: `${c}x² = ${c * x * x}. Den positiva lösningen?`, answer: x };
+        if (k === 0) return { text: `x² = ${x * x}. Den positiva lösningen?`, answer: x, guided: [G(`Ta roten ur båda sidor: √${x * x} = ?`, x, `Vilket tal gånger sig självt blir ${x * x}?`)] };
+        if (k === 1) return { text: `x² = ${x * x}. Den negativa lösningen?`, answer: -x, guided: [G(`Ta roten ur: √${x * x} = ? (den positiva roten)`, x, `Vilket tal gånger sig självt blir ${x * x}?`), G(`Det finns också en negativ lösning – motsatta talet. Den är?`, -x, `Samma tal med minustecken.`)] };
+        const c = r(2, 5); return { text: `${c}x² = ${c * x * x}. Den positiva lösningen?`, answer: x, guided: [G(`Dela båda sidor med ${c}: x² = ${c * x * x} ÷ ${c} = ?`, x * x, `${c * x * x} ÷ ${c}.`), G(`Ta roten ur: √${x * x} = ?`, x, `Vilket tal gånger sig självt?`)] };
       },
     },
     {
@@ -61,10 +64,10 @@
         if (k === 0) {
           const a = r(-9, 9) || 4; let b = r(-9, 9) || -2; if (b === a) b = a + 3;
           const big = coin();
-          return { text: `(x${sg(-a)})(x${sg(-b)}) = 0. Den ${big ? 'största' : 'minsta'} lösningen?`, answer: big ? Math.max(a, b) : Math.min(a, b) };
+          return { text: `(x${sg(-a)})(x${sg(-b)}) = 0. Den ${big ? 'största' : 'minsta'} lösningen?`, answer: big ? Math.max(a, b) : Math.min(a, b), guided: [G(`Första faktorn x${sg(-a)} = 0 ger x = ?`, a, `Flytta över talet: x = ${a}.`), G(`Andra faktorn x${sg(-b)} = 0 ger x = ?`, b, `Flytta över talet.`), G(`Den ${big ? 'största' : 'minsta'} av ${a} och ${b} är?`, big ? Math.max(a, b) : Math.min(a, b), `Jämför de två lösningarna.`)] };
         }
         const a = (r(2, 9)) * (coin() ? 1 : -1);
-        return { text: `x²${co(-a, 'x')} = 0. Den lösning som inte är 0?`, answer: a };
+        return { text: `x²${co(-a, 'x')} = 0. Den lösning som inte är 0?`, answer: a, guided: [G(`Bryt ut x: x²${co(-a, 'x')} = x(x${sg(-a)}). Första faktorn x = 0 ger x = ?`, 0, `Om x är en av faktorerna och produkten är 0…`), G(`Andra faktorn x${sg(-a)} = 0 ger x = ?`, a, `Flytta över talet.`)] };
       },
     },
     {
@@ -73,11 +76,12 @@
       gen: () => {
         let a = r(-8, 8), b = r(-8, 8); if (a === b) b = a + 2;
         const k = r(0, 2), p = -(a + b), q = a * b;
-        if (k === 0) return { text: `${poly2(p, q)} = 0. Den största lösningen?`, answer: Math.max(a, b) };
-        if (k === 1) return { text: `${poly2(p, q)} = 0. Den minsta lösningen?`, answer: Math.min(a, b) };
+        const pq = (big, first) => [...first, G(`pq-formeln: x = −p/2 ± √((p/2)² − q). Först −p/2 = −(${p})/2 = ?`, -p / 2, `p är talet framför x: ${p}.`), G(`(p/2)² − q = (${p / 2})² − (${q}) = ?`, (p / 2) ** 2 - q, `Kvadrera p/2 och dra ifrån q.`), G(`Roten ur det: √${(p / 2) ** 2 - q} = ?`, Math.abs(a - b) / 2, `Vilket tal gånger sig självt?`), G(`x = −p/2 ± roten. Den ${big ? 'största' : 'minsta'} lösningen = ?`, big ? Math.max(a, b) : Math.min(a, b), big ? 'Plus-tecknet ger den största.' : 'Minus-tecknet ger den minsta.')];
+        if (k === 0) return { text: `${poly2(p, q)} = 0. Den största lösningen?`, answer: Math.max(a, b), guided: pq(true, []) };
+        if (k === 1) return { text: `${poly2(p, q)} = 0. Den minsta lösningen?`, answer: Math.min(a, b), guided: pq(false, []) };
         // med en koefficient framför x² – dela först
         const c = r(2, 3);
-        return { text: `${c}x²${co(c * p, 'x')}${q ? sg(c * q) : ''} = 0. Den största lösningen? (dela först med ${c})`, answer: Math.max(a, b) };
+        return { text: `${c}x²${co(c * p, 'x')}${q ? sg(c * q) : ''} = 0. Den största lösningen? (dela först med ${c})`, answer: Math.max(a, b), guided: pq(true, [G(`Dela hela ekvationen med ${c}. Då är p (talet framför x) = ${c * p} ÷ ${c} = ?`, p, `Dela varje term med ${c}.`)]) };
       },
     },
     {
@@ -85,14 +89,14 @@
       desc: 'x³ = 27 ger x = 3 (tredjeroten – bara en reell lösning). Saknas konstantterm: bryt ut x och lös andragradsekvationen som blir kvar. En faktor (x − a) betyder lösningen x = a.',
       gen: () => {
         const k = r(0, 3);
-        if (k === 0) { const x = r(-5, 5) || 2; return { text: `x${SUP3} = ${sg(x ** 3, true)}. x = ?`, answer: x }; }
-        if (k === 1) { const x = r(2, 9); return { text: `x${SUP3} − ${x * x}x = 0. Den största lösningen?`, answer: x }; }
+        if (k === 0) { const x = r(-5, 5) || 2; return { text: `x${SUP3} = ${sg(x ** 3, true)}. x = ?`, answer: x, guided: [G(`Ta tredjeroten: vilket tal upphöjt till 3 ger ${sg(x ** 3, true)}?`, x, `Pröva ${x < 0 ? '−' : ''}2, ${x < 0 ? '−' : ''}3 … (tredjeroten behåller tecknet).`)] }; }
+        if (k === 1) { const x = r(2, 9); return { text: `x${SUP3} − ${x * x}x = 0. Den största lösningen?`, answer: x, guided: [G(`Bryt ut x: x(x² − ${x * x}) = 0. Faktorn x = 0 ger x = ?`, 0, `En av faktorerna är x.`), G(`x² − ${x * x} = 0 ger x² = ${x * x}. Den positiva roten är?`, x, `√${x * x}.`)] }; }
         if (k === 2) {
           let a = r(-6, 6), b = r(-6, 6); if (a === b) b = a + 1; if (!a) a = 3; if (!b) b = -2;
-          return { text: `x(${poly2(-(a + b), a * b)}) = 0. Den största lösningen?`, answer: Math.max(a, b, 0) };
+          return { text: `x(${poly2(-(a + b), a * b)}) = 0. Den största lösningen?`, answer: Math.max(a, b, 0), guided: [G(`Första faktorn x = 0 ger x = ?`, 0, `Om en faktor är 0 är hela produkten 0.`), G(`Andragradsfaktorn har lösningarna ${a} och b. Produkten av lösningarna är konstanttermen ${a * b}. b = ?`, b, `${a * b} ÷ ${a < 0 ? '(' + a + ')' : a}.`), G(`Den största av 0, ${a} och ${b} är?`, Math.max(a, b, 0), `Jämför tre tal.`)] };
         }
         const a = r(1, 6) * (coin() ? 1 : -1), b = r(2, 7);
-        return { text: `(x${sg(-a)})(x² − ${b * b}) = 0. Den minsta lösningen?`, answer: Math.min(a, -b) };
+        return { text: `(x${sg(-a)})(x² − ${b * b}) = 0. Den minsta lösningen?`, answer: Math.min(a, -b), guided: [G(`Första faktorn x${sg(-a)} = 0 ger x = ?`, a, `Flytta över talet.`), G(`x² − ${b * b} = 0 ger x = ±□. Den positiva roten □ = ?`, b, `√${b * b}.`), G(`Lösningarna är ${a}, ${b} och −${b}. Den minsta är?`, Math.min(a, -b), `Jämför tre tal.`)] };
       },
     },
   );
