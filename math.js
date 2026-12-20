@@ -245,7 +245,7 @@ function showMathTree(track) {
         if (!isOrd && ordDone) status += ' · 📖✅';
         if (unlocked && !reqMet(node)) status += ' · 🔓 admin';
         const pct = st.done ? 100 : Math.round(100 * Math.min(st.streak, MATH_GOAL) / MATH_GOAL);
-        const el = card(`<strong>${esc(node.name)}${node.desc && !node.unlocks ? infoBtn(node.name, `<p>${esc(node.desc)}</p>${(typeof crossLinksHtml === 'function' ? crossLinksHtml({ t: 'node', id: node.id }) : '')}`) : ''}</strong><small>${status}</small>
+        const el = card(`<strong>${esc(node.name)}${node.desc && !node.unlocks ? infoBtn(node.name, `<p>${esc(node.desc)}</p>${useHtml(node)}${(typeof crossLinksHtml === 'function' ? crossLinksHtml({ t: 'node', id: node.id }) : '')}`) : ''}</strong><small>${status}</small>
           ${node.unlocks && !node.soon ? `<small class="unl">${unlockLink(node, st.done)}</small>` : ''}
           ${open ? `<div class="progress"><div style="width:${pct}%"></div></div>` : ''}`,
           open ? () => {
@@ -263,6 +263,8 @@ function showMathTree(track) {
   render();
 }
 
+// "När är det här användbart?" – node.use = { gives: vad regeln tillför, when: när man använder den }
+const useHtml = node => node.use ? `<details class="howcalc" open><summary>💡 Varför och när använder man det här?</summary><p><strong>Vad det ger dig:</strong> ${esc(node.use.gives)}</p><p><strong>Använd det när:</strong> ${esc(node.use.when)}</p></details>` : '';
 function streakHtml(node, key = node.id) {
   const st = mathState(key);
   if (st.done) return `✅ ${key.endsWith(':ord') ? 'Ordproblemen klara' : 'Steget klart'} · 🔥 ${st.streak} i rad`;
@@ -287,7 +289,7 @@ function playSteps(track, node, onBack) {
   app.innerHTML = `
     <button class="back">← Trädet</button>
     <h2>${esc(node.name)}</h2>
-    <p>${esc(node.desc)} Dra ett kort till ekvationen (eller klicka på det). Målet är <strong>x = …</strong></p>
+    <p>${esc(node.desc)} Dra ett kort till ekvationen (eller klicka på det). Målet är <strong>x = …</strong></p>${useHtml(node)}
     <div class="bar"><span class="stat small" id="streak">${streakHtml(node)}</span></div>
     <div id="nextbar">${nextHtml(track, node)}</div>
     <div class="eqwork" id="work"></div>
@@ -381,7 +383,7 @@ function playGuided(track, node, onBack, task) {
   app.innerHTML = `
     <button class="back">← Trädet</button>
     <h2>${esc(node.name)}</h2>
-    <p>${esc(node.desc)} Lös det i små steg – ett delsvar i taget.</p>
+    <p>${esc(node.desc)} Lös det i små steg – ett delsvar i taget.</p>${useHtml(node)}
     <div class="bar"><span class="stat small" id="streak">${streakHtml(node)}</span></div>
     <div id="nextbar">${nextHtml(track, node)}</div>
     <div class="eqwork"><div class="eqrow current">${task.text}</div></div>
@@ -826,7 +828,7 @@ function playQuick(track, node, onBack) {
   app.innerHTML = `
     <button class="back">← Trädet</button>
     <h2>⚡ ${esc(node.name)}</h2>
-    <p>${esc(node.desc)} ${INF ? 'Ingen tidsgräns – öva i din takt och tryck Avsluta när du vill.' : `Så många du hinner på ${TIME} sekunder.`} Rätt svar godkänns direkt, Enter hoppar över (räknas som fel).</p>
+    <p>${esc(node.desc)} ${INF ? 'Ingen tidsgräns – öva i din takt och tryck Avsluta när du vill.' : `Så många du hinner på ${TIME} sekunder.`} Rätt svar godkänns direkt, Enter hoppar över (räknas som fel).</p>${useHtml(node)}
     <div class="bar">
       <span class="stat" id="score">0 rätt</span>
       <span class="stat" id="clock">${INF ? '♾️ 0:00' : fmt(TIME)}</span>

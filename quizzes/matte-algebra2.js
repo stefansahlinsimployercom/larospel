@@ -17,6 +17,7 @@
   al.nodes.push(
     {
       id: 'al6', name: 'Kvadreringsreglerna', req: ['al5'],
+      use: { gives: 'Du slipper den klassiska missen (a + b)² = a² + b². Mittentermen 2ab hänger alltid med. Med regeln kan du multiplicera ut en kvadrat direkt, räkna kvadrater i huvudet (31² = 900 + 60 + 1 = 961) och känna igen uttryck som kan skrivas kortare – den är också grunden för pq-formeln.', when: 'du ser en parentes som är upphöjd till 2, till exempel (x + 3)². Eller baklänges: när ett uttryck ser ut som a² + 2ab + b² och du vill skriva det som (a + b)².' },
       desc: '(a + b)² = a² + 2ab + b² och (a − b)² = a² − 2ab + b². Mittentermen är dubbla produkten – den glöms ofta!',
       gen: () => {
         const a = r(2, 9), plus = coin(), k = r(0, 2);
@@ -29,6 +30,7 @@
     },
     {
       id: 'al7', name: 'Konjugatregeln', req: ['al6'],
+      use: { gives: 'Mittentermerna tar ut varandra, så produkten blir bara \'kvadrat minus kvadrat\'. Det ger snabb huvudräkning (51 · 49 = 50² − 1² = 2499) och gör det enkelt att faktorisera uttryck som x² − 9 = (x + 3)(x − 3).', when: 'du har två parenteser med samma tal men olika tecken, (a + b)(a − b), eller ett uttryck som är en kvadrat minus en kvadrat. Också när två tal ligger lika långt från ett runt tal och du ska multiplicera dem.' },
       desc: '(a + b)(a − b) = a² − b². Knep i huvudräkning: 51 · 49 = (50 + 1)(50 − 1) = 2500 − 1 = 2499.',
       gen: () => {
         const k = r(0, 2);
@@ -40,6 +42,7 @@
     },
     {
       id: 'al8', name: 'Faktorisera', req: ['al7'],
+      use: { gives: 'Ett andragradsuttryck blir en produkt av två enkla parenteser. Då kan du lösa ekvationen (med nollproduktmetoden), förkorta bråk och se var en kurva skär x-axeln.', when: 'du har x² + px + q och kan hitta två heltal vars produkt är q och vars summa är p. Gå inte ner i långa uträkningar – hittar du inte talen snabbt är pq-formeln säkrare.' },
       desc: 'Att faktorisera är att skriva ett uttryck som två parenteser. Hemligheten: leta två tal som multiplicerade ger det sista talet och adderade ger talet framför x. Exempel: x² + 5x + 6 = (x + 2)(x + 3), eftersom 2 · 3 = 6 och 2 + 3 = 5.',
       gen: () => {
         let a = r(-7, 7), b = r(1, 8); if (!a) a = 2; if (coin()) b = -b;
@@ -48,6 +51,7 @@
     },
     {
       id: 'al9', name: 'x² = a', req: ['al4'],
+      use: { gives: 'Det enklaste sättet att lösa en andragradsekvation: ta roten ur. Du hittar båda lösningarna, och minuslösningen som är lätt att glömma. Det används för areor (sidan i en kvadrat med arean 49), Pythagoras sats och många fysikformler.', when: 'x² står ensamt på ena sidan (ingen x-term). Samla först x² på en sida och dela bort ev. tal framför. Svaret är alltid ± roten.' },
       desc: 'x² = 49 har två lösningar: x = 7 och x = −7. Ta roten ur – och glöm inte minuslösningen.',
       gen: () => {
         const x = r(2, 12), k = r(0, 2);
@@ -58,6 +62,7 @@
     },
     {
       id: 'al10', name: 'Nollproduktmetoden', req: ['al8', 'al9'],
+      use: { gives: 'Om en produkt är 0 måste en faktor vara 0. Det förvandlar en svår ekvation till flera enkla, och du hittar alla lösningarna. Bryter du ut x (x² − 6x = 0 → x(x − 6) = 0) får du dem direkt.', when: 'ena sidan är exakt 0 och den andra är en produkt (eller går att göra till en produkt genom att bryta ut eller faktorisera). Fungerar inte om högersidan inte är 0 – flytta då över först.' },
       desc: 'Om A · B = 0 måste A = 0 eller B = 0. (x − 3)(x + 5) = 0 ger x = 3 eller x = −5. Bryt ut x: x² − 6x = 0 → x(x − 6) = 0.',
       gen: () => {
         const k = r(0, 1);
@@ -72,6 +77,7 @@
     },
     {
       id: 'al11', name: 'Andragradsekvationer (pq-formeln)', req: ['al10'],
+      use: { gives: 'Löser vilken andragradsekvation som helst, även när du inte ser faktorerna. Talet under rottecknet visar dessutom hur många lösningar det finns (negativt = inga). Används för kastbanor, vinstoptimering och areaproblem.', when: 'du har x² + px + q = 0 och faktorisering är för svår. Står det ett tal framför x² – dela hela ekvationen med det först, så att x² står ensamt.' },
       desc: 'x² + px + q = 0 ger x = −p/2 ± √((p/2)² − q). Är talet under roten negativt finns inga reella lösningar. Kolla gärna: summan av lösningarna = −p, produkten = q.',
       gen: () => {
         let a = r(-8, 8), b = r(-8, 8); if (a === b) b = a + 2;
@@ -86,6 +92,7 @@
     },
     {
       id: 'al12', name: 'Tredjegradsekvationer', req: ['al11', 'ar-pot'],
+      use: { gives: 'Samma idé som för andragrad: gör ekvationen enklare. Tredjeroten ger lösningen när x³ står ensamt, och genom att bryta ut x eller använda nollprodukt får du en ekvation av lägre grad. Dyker upp vid volymer (kuber och lådor) och i fysikformler.', when: 'x³ står ensamt (ta tredjeroten), det saknas en konstantterm (bryt ut x) eller uttrycket redan är en produkt av faktorer (nollproduktmetoden).' },
       desc: 'x³ = 27 ger x = 3 (tredjeroten – bara en reell lösning). Saknas konstantterm: bryt ut x och lös andragradsekvationen som blir kvar. En faktor (x − a) betyder lösningen x = a.',
       gen: () => {
         const k = r(0, 3);
