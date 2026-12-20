@@ -342,6 +342,7 @@ function showTrackPage(track) {
   if (track.type === 'civics') return showCivics(track);
   if (track.type === 'contour') return showContourTrack(track);
   if (track.type === 'mtpl') return showMtplTrack(track);
+  if (track.type === 'kalender') return showCalTrack(track);
   if (track.type === 'latlon') return showLatLon(track);
   if (track.type === 'namnquiz') return showNameQuiz(track);
   if (track.categories) return showVocabTrack(track);
