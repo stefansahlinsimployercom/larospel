@@ -58,7 +58,7 @@
         const test = [G(`Testa talet ${x}: ${x} · ${x} = ?`, x * x, `Multiplicera talet med sig självt. Blir det ${x * x}? Då klarar ${x} testet.`), G(`Testa nu −${x}: (−${x}) · (−${x}) = ? (minus gånger minus är plus)`, x * x, `Samma tal, men två minus tar ut varandra.`)];
         if (k === 0) return { text: `x² = ${x * x}. Den positiva lösningen?`, answer: x, guided: [...test, G(`Båda talen klarar testet, så ekvationen har två lösningar. Vilken är den positiva?`, x, `Den utan minustecken.`)] };
         if (k === 1) return { text: `x² = ${x * x}. Den negativa lösningen?`, answer: -x, guided: [...test, G(`Båda talen klarar testet, så ekvationen har två lösningar. Vilken är den negativa? (Skriv med minustecken.)`, -x, `Den med minustecken.`)] };
-        const c = r(2, 5); return { text: `${c}x² = ${c * x * x}. Den positiva lösningen?`, answer: x, guided: [G(`Dela båda sidor med ${c}: x² = ${c * x * x} ÷ ${c} = ?`, x * x, `${c * x * x} ÷ ${c}.`), G(`Ta roten ur: √${x * x} = ?`, x, `Vilket tal gånger sig självt?`)] };
+        const c = r(2, 5); return { text: `${c}x² = ${c * x * x}. Den positiva lösningen?`, answer: x, guided: [G(`${c}x² betyder ${c} · x². Vi vill ha x² ensamt på vänster sida, så vi delar <strong>båda sidor</strong> med ${c}. Högersidan blir ${c * x * x} ÷ ${c} = ?`, x * x, `${c * x * x} ÷ ${c}. (Vänstersidan blir då bara x².)`), G(`Nu står det x² = ${x * x}. Vilket tal gånger sig självt blir ${x * x}? (Svara med den positiva lösningen.)`, x, `Roten ur ${x * x}.`)] };
       },
     },
     {
@@ -88,7 +88,7 @@
         if (k === 1) return { text: `${poly2(p, q)} = 0. Den minsta lösningen?`, answer: Math.min(a, b), guided: pq(false, []) };
         // med en koefficient framför x² – dela först
         const c = r(2, 3);
-        return { text: `${c}x²${co(c * p, 'x')}${q ? sg(c * q) : ''} = 0. Den största lösningen? (dela först med ${c})`, answer: Math.max(a, b), guided: pq(true, [G(`Dela hela ekvationen med ${c}. Då är p (talet framför x) = ${c * p} ÷ ${c} = ?`, p, `Dela varje term med ${c}.`)]) };
+        return { text: `${c}x²${co(c * p, 'x')}${q ? sg(c * q) : ''} = 0. Den största lösningen? (dela först med ${c})`, answer: Math.max(a, b), guided: pq(true, [G(`Vi vill ha x² ensamt (inget tal framför), så vi delar <strong>alla termer</strong> i ekvationen med ${c}. Talet framför x, ${c * p}, blir då ${c * p} ÷ ${c} = ?`, p, `${c * p} ÷ ${c}. (Samma sak görs med de andra termerna.)`)]) };
       },
     },
     {
