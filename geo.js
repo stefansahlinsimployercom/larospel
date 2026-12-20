@@ -103,7 +103,7 @@ function showMapTrack(track) {
 
   function render() {
     app.querySelectorAll('[data-level]').forEach(b => b.classList.toggle('active', b.dataset.level === level));
-    app.querySelector('#levelhelp').textContent = `Du måste klicka inom ${GEO_LEVELS[level].km} km från platsen (stora öknar, floder och skogar räknas som träff var som helst i dem; i tätt packade områden som öar är träffradien mindre). Varje nivå har sin egen progress.`;
+    app.querySelector('#levelhelp').textContent = `Du måste klicka inom ${GEO_LEVELS[level].km} km från platsen (stora öknar, floder och skogar räknas som träff var som helst i dem; i quiz över ett mindre område, t.ex. Europa, eller med tätt liggande platser som öar är träffradien mindre – den visas när du startar). Varje nivå har sin egen progress.`;
     const box = app.querySelector('.quizzes');
     box.innerHTML = '';
     track.categories.forEach(cat => {
@@ -118,11 +118,23 @@ function showMapTrack(track) {
 }
 
 // ---------- Spelet ----------
+// Träffradien anpassas efter hur utspridda målen är: ett Europa-quiz kan inte ha samma radie (1000 km) som ett världsquiz.
+// Skalan = kategoriens största avstånd / 14 000 km, och radien får inte vara större än 2,5 × typiskt avstånd till närmaste granne.
+function geoAutoScale(cat, baseKm) {
+  if (cat._auto && cat._auto.n === cat.places.length) return cat._auto;
+  const R = Math.PI / 180, P = cat.places;
+  const d = (a, b) => { const h = Math.sin((b.lat - a.lat) * R / 2) ** 2 + Math.cos(a.lat * R) * Math.cos(b.lat * R) * Math.sin((b.lon - a.lon) * R / 2) ** 2; return 12742 * Math.asin(Math.sqrt(h)); };
+  let ext = 0; const nn = P.map((p, i) => { let m = 1e9; P.forEach((q, j) => { if (i === j) return; const x = d(p, q); if (x > ext) ext = x; if (x < m) m = x; }); return m; }).sort((a, b) => a - b);
+  return (cat._auto = { n: P.length, scale: Math.min(1, Math.max(0.1, ext / 14000)), nn: nn[nn.length >> 1] || 1e9 });
+}
 function playMap(track, cat, level, onlyUnknown, onBack) {
   stopTimer();
   // Kategorier med tätt liggande mål (öar) får en mindre träffradie: cat.scale, annars en femtedel för öar
-  const scale = cat.scale || (cat.islands ? 0.2 : 1);
-  const L = { ...GEO_LEVELS[level], km: Math.max(25, Math.round(GEO_LEVELS[level].km * scale)) };
+  const auto = geoAutoScale(cat);
+  const scale = cat.scale || (cat.islands ? 0.2 : auto.scale);
+  let kmLim = GEO_LEVELS[level].km * scale;
+  if (!cat.scale) kmLim = Math.min(kmLim, Math.max(25, auto.nn * 2.5));
+  const L = { ...GEO_LEVELS[level], km: Math.max(25, Math.round(kmLim)) };
   const capR = p => (cat.islands ? Math.min(p.r, L.km) : p.r);
   const pk = geoPair(track, level);
   const m = Store.known(pk);
