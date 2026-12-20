@@ -895,6 +895,11 @@ button.chip:hover { background: #dfe4ec; }
 .pauseov[hidden] { display: none; }
 .pausecard { text-align: center; }
 .pausecard .btn { font-size: 1.15rem; padding: 14px 30px; box-shadow: 0 6px 24px rgba(0,0,0,.2); }
+.prereq { margin: 6px 0 10px; }
+.prebtn.chip { cursor: pointer; border: 1px solid #c9d1de; background: #fff; border-radius: 14px; padding: 2px 10px; font: inherit; font-size: .9rem; }
+.prebtn.chip:hover { background: #eef4fc; }
+.stuck { margin: 10px 0; padding: 12px 14px; border-radius: 10px; background: #fff7e6; border: 1px solid #f0d9a8; }
+.stuck .btn { margin: 6px 6px 0 0; }
 .gstep { margin: 6px 0; padding: 8px 12px; border-radius: 8px; background: #fff; border: 1px solid #dde; }
 .gstep.ok { background: #eaf7ee; border-color: #b6e0c0; }
 .gstep.cur { border-color: #4f6bed; box-shadow: 0 0 0 2px #4f6bed33; }
