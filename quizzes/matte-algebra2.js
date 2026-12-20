@@ -21,8 +21,8 @@
       gen: () => {
         const a = r(2, 9), plus = coin(), k = r(0, 2);
         const lhs = `(x ${plus ? '+' : '−'} ${a})²`;
-        if (k === 0) return { text: `${lhs} = x² ${plus ? '+' : '−'} □x + ${a * a}. □ = ?`, answer: 2 * a, guided: [G(`Talet i parentesen är b. Vad är b?`, a, `Titta på ${lhs}: det är talet efter ${plus ? '+' : '−'}.`), G(`Mittentermen är 2 · b · x. Vad är 2 · ${a}?`, 2 * a, `Dubbla produkten: 2 · b.`)] };
-        if (k === 1) return { text: `${lhs} = x² ${plus ? '+' : '−'} ${2 * a}x + □. □ = ?`, answer: a * a, guided: [G(`Talet i parentesen är b. Vad är b?`, a, `Titta på ${lhs}: det är talet efter ${plus ? '+' : '−'}.`), G(`Sista termen är b². Vad är ${a}²?`, a * a, `${a} · ${a}.`)] };
+        if (k === 0) return { text: `${lhs} = x² ${plus ? '+' : '−'} □x + ${a * a}. □ = ?`, answer: 2 * a, guided: [G(`Vilket tal står tillsammans med x i parentesen ${lhs}?`, a, `Det är talet efter ${plus ? '+' : '−'}.`), G(`Mittentermen är alltid 2 · (det talet) · x. Alltså 2 · ${a} = ?`, 2 * a, `Dubbla talet.`)] };
+        if (k === 1) return { text: `${lhs} = x² ${plus ? '+' : '−'} ${2 * a}x + □. □ = ?`, answer: a * a, guided: [G(`Vilket tal står tillsammans med x i parentesen ${lhs}?`, a, `Det är talet efter ${plus ? '+' : '−'}.`), G(`Sista termen är alltid det talet i kvadrat: ${a}² = ?`, a * a, `${a} · ${a}.`)] };
         const x = r(1, 6), v = plus ? x + a : x - a;
         return { text: `${lhs} när x = ${x}?`, answer: v * v, guided: [G(`Räkna först ut parentesen: ${x} ${plus ? '+' : '−'} ${a} = ?`, v, `Sätt in x = ${x} i x ${plus ? '+' : '−'} ${a}.`), G(`Kvadrera: (${v < 0 ? '−' + -v : v})² = ?`, v * v, `${v < 0 ? -v : v} · ${v < 0 ? -v : v} (minus gånger minus blir plus).`)] };
       },
@@ -32,18 +32,18 @@
       desc: '(a + b)(a − b) = a² − b². Knep i huvudräkning: 51 · 49 = (50 + 1)(50 − 1) = 2500 − 1 = 2499.',
       gen: () => {
         const k = r(0, 2);
-        if (k === 0) { const a = r(2, 12); return { text: `(x + ${a})(x − ${a}) = x² − □. □ = ?`, answer: a * a, guided: [G(`Konjugatregeln: (x + b)(x − b) = x² − b². Vad är b?`, a, `b är talet i parenteserna.`), G(`Då är □ = b². ${a}² = ?`, a * a, `${a} · ${a}.`)] }; }
-        if (k === 1) { const a = r(2, 12); return { text: `x² − ${a * a} = (x + □)(x − □). □ = ?`, answer: a, guided: [G(`Skriv ${a * a} som ett kvadrattal b². Vilket tal b ger b · b = ${a * a}?`, a, `Roten ur ${a * a}.`)] }; }
+        if (k === 0) { const a = r(2, 12); return { text: `(x + ${a})(x − ${a}) = x² − □. □ = ?`, answer: a * a, guided: [G(`Regeln: (x + tal)(x − tal) = x² − tal². Vilket tal är det i (x + ${a})(x − ${a})?`, a, `Det är talet som står i båda parenteserna.`), G(`Då är □ = talet i kvadrat: ${a}² = ?`, a * a, `${a} · ${a}.`)] }; }
+        if (k === 1) { const a = r(2, 12); return { text: `x² − ${a * a} = (x + □)(x − □). □ = ?`, answer: a, guided: [G(`Regeln baklänges: x² − (tal)² = (x + tal)(x − tal). ${a * a} är ett tal i kvadrat – vilket tal gånger sig självt blir ${a * a}?`, a, `Roten ur ${a * a}.`)] }; }
         const base = pick([20, 30, 40, 50, 60, 70, 80, 90, 100]), d = r(1, 4);
-        return { text: `${base + d} · ${base - d} = ? (använd konjugatregeln)`, answer: base * base - d * d, guided: [G(`Talen ligger lika långt från ett runt tal m. Vad är m?`, base, `Mitt emellan ${base - d} och ${base + d}.`), G(`Avståndet d från m till ${base + d} är?`, d, `${base + d} − ${base}.`), G(`m² = ${base}² = ?`, base * base, `${base} · ${base}.`), G(`d² = ${d}² = ?`, d * d, `${d} · ${d}.`), G(`Konjugatregeln: m² − d² = ${base * base} − ${d * d} = ?`, base * base - d * d, `Subtrahera de två kvadraterna.`)] };
+        return { text: `${base + d} · ${base - d} = ? (använd konjugatregeln)`, answer: base * base - d * d, guided: [G(`Talen ${base + d} och ${base - d} ligger lika långt från ett runt tal. Vilket runt tal ligger mitt emellan dem?`, base, `Mitt emellan ${base - d} och ${base + d}.`), G(`Hur långt från ${base} ligger de båda talen?`, d, `${base + d} − ${base}.`), G(`Regeln: (runda talet)² − (avståndet)². Först runda talet i kvadrat: ${base}² = ?`, base * base, `${base} · ${base}.`), G(`Avståndet i kvadrat: ${d}² = ?`, d * d, `${d} · ${d}.`), G(`Dra ifrån: ${base * base} − ${d * d} = ?`, base * base - d * d, `Det är svaret på ${base + d} · ${base - d}.`)] };
       },
     },
     {
       id: 'al8', name: 'Faktorisera', req: ['al7'],
-      desc: 'x² + px + q = (x + a)(x + b) där a + b = p och a · b = q. Leta två tal som ger rätt summa och produkt.',
+      desc: 'Att faktorisera är att skriva ett uttryck som två parenteser. Hemligheten: leta två tal som multiplicerade ger det sista talet och adderade ger talet framför x. Exempel: x² + 5x + 6 = (x + 2)(x + 3), eftersom 2 · 3 = 6 och 2 + 3 = 5.',
       gen: () => {
         let a = r(-7, 7), b = r(1, 8); if (!a) a = 2; if (coin()) b = -b;
-        return { text: `${poly2(a + b, a * b)} = (x${sg(a)})(x ${b < 0 ? '−' : '+'} □). □ = ?`, answer: Math.abs(b), guided: [G(`Parenteserna innehåller a = ${a} och b. Produkten a · b måste vara konstanttermen ${a * b}. Vad är b?`, b, `${a * b} ÷ ${a < 0 ? '(' + a + ')' : a}.`), G(`Kontroll: summan a + b måste vara talet framför x, ${a + b}. a + b = ?`, a + b, `${a} + (${b}).`), G(`Talet i den andra parentesen (utan tecken) är |b| = ?`, Math.abs(b), `Avståndet från 0.`)] };
+        return { text: `${poly2(a + b, a * b)} = (x${sg(a)})(x ${b < 0 ? '−' : '+'} □). □ = ?`, answer: Math.abs(b), guided: [G(`Vi letar efter två tal. Det ena är redan givet: <strong>${a}</strong> (det står i första parentesen). Tillsammans ska de ge <strong>${a * b}</strong> när man multiplicerar dem. Vilket tal gånger ${a} blir ${a * b}?`, b, `Dela ${a * b} med ${a < 0 ? '(' + a + ')' : a}.`), G(`Kontroll: de två talen ${a} och ${b} ska också ge <strong>${a + b}</strong> (talet framför x) när man adderar dem. ${a} + ${b < 0 ? '(' + b + ')' : b} = ?`, a + b, `Lägg ihop dem – stämmer det med ${a + b}?`), G(`Då blir den andra parentesen (x ${b < 0 ? '−' : '+'} □). Vilket tal ska stå i □? (Bara talet, utan tecken.)`, Math.abs(b), `Det är ${b} utan minustecknet.`)] };
       },
     },
     {
