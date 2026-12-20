@@ -11,6 +11,7 @@ function showTagTrack(track) {
     <div class="taglegend">${Object.values(track.tags).map(t => `<div><strong>${t.icon} ${esc(t.n)}</strong> <span class="small">– ${esc(t.desc)}</span>${track.tagInfo && t.more ? ' ' + infoBtn(`${t.icon} ${t.n}`, track.tagInfo(t)) : ''}</div>`).join('')}</div>
     <div class="quizzes"></div>`;
   app.querySelector('.back').onclick = showHome;
+  if (typeof track.onShow === 'function') track.onShow(track);   // t.ex. genvägar till närliggande spår
   app.querySelector('.quizzes').appendChild(card(`<strong>${track.icon} ${esc(track.play)}</strong><small>${track.items.length} st · ${kn} klarade</small>
     <div class="progress"><div style="width:${Math.round(100 * kn / track.items.length)}%"></div></div>`, () => playTag(track, () => showTagTrack(track))));
 }

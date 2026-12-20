@@ -3,7 +3,7 @@
 (() => {
   const AREAS = [
     ['sprak', '🗣️ Språk', ['sprak', 'sprakskillnader', 'grammatik', 'grannsprak', 'meningar', 'lanord', 'falskavanner']],
-    ['natur', '🔬 Natur och vetenskap', ['geologi', 'havet', 'mikrobio', 'fylab', 'zoologi', 'biologi', 'zoobilder', 'kroppen', 'kemi', 'kememer', 'kemihist', 'periodiska', 'kemilab', 'celler', 'fysik', 'fysikomr', 'fysiklagar', 'sienheter', 'sihist', 'fysikvagor', 'fysiktermo', 'fysikkarn', 'fysikrel', 'kvant', 'kvantlab', 'mekanik', 'hurvetvi', 'flygplan', 'meteorologi', 'vaderbilder', 'natur-knep', 'natur-rekord', 'kropp-hl', 'psykologi', 'halsa', 'genetik', 'ekologi']],
+    ['natur', '🔬 Natur och vetenskap', ['geologi', 'havet', 'mikrobio', 'fylab', 'zoologi', 'biologi', 'zoobilder', 'kroppen', 'kemi', 'kememer', 'kemihist', 'periodiska', 'kemilab', 'celler', 'fysik', 'fysikomr', 'fysiklagar', 'sienheter', 'sihist', 'fysikvagor', 'fysiktermo', 'fysikkarn', 'fysikrel', 'kvant', 'kvantlab', 'mekanik', 'mekanismlab', 'mekanismer', 'hurvetvi', 'flygplan', 'meteorologi', 'vaderbilder', 'natur-knep', 'natur-rekord', 'kropp-hl', 'psykologi', 'halsa', 'genetik', 'ekologi']],
     ['matte', '🧮 Matte och logik', ['matte', 'mattelogik', 'geometri', 'matlab', 'mattemer', 'algolab', 'statistik', 'vardagsmatte', 'spelteori', 'algoritmer', 'felsokning', 'uppskatta', 'hogrelagre', 'minne']],
     ['samhalle', '🌍 Historia, samhälle och geografi', ['varldsorg', 'ekolab', 'tidsjamforelse', 'demokrati', 'krigshist', 'kvinnohist', 'arkeologi', 'svenskhist', 'efterkrig', 'katastrofer', 'ekonomitid', 'privatekonomi', 'juridik', 'historia-hl', 'historia', 'landerhist', 'omradehist', 'vetupp', 'ogonblick', 'vadvisste', 'histsort', 'samhalle', 'ekonomi', 'geografi', 'vapen', 'konturer', 'bluff', 'landnamn', 'storstader', 'koordinater', 'koordinater-platser', 'svenskkanon', 'svenskpolitik', 'jordklotet']],
     ['astro', '🔭 Astronomi', ['astronomi', 'rymdfard', 'stjarnliv', 'rymdskala', 'rymduppskatta']],
@@ -14,7 +14,7 @@
   ];
   // Underämnen: barn → huvudämne. I läget "Grupperat" visas bara huvudämnena, med underämnena listade på kortet.
   const PARENT = { grammatik: 'sprak', grannsprak: 'sprak', meningar: 'sprak', kroppen: 'biologi', celler: 'biologi', zoologi: 'biologi',
-    bygg: 'ekonomi', kedjor: 'ekonomi', vardagsmatte: 'matte', konturer: 'geografi', mekanik: 'fysik', flygplan: 'fysik',
+    bygg: 'ekonomi', kedjor: 'ekonomi', vardagsmatte: 'matte', konturer: 'geografi', mekanik: 'fysik', mekanismlab: 'fysik', mekanismer: 'fysik', flygplan: 'fysik',
     kulturtid: 'kultur', berattelser: 'kultur', bilder: 'kultur',
     ogonblick: 'historia', histsort: 'historia', vapen: 'geografi', landnamn: 'geografi', storstader: 'geografi', koordinater: 'geografi', 'koordinater-platser': 'geografi', svenskkanon: 'samhalle', svenskpolitik: 'historia', jordklotet: 'geografi', stjarnliv: 'astronomi', rymdskala: 'astronomi', rymduppskatta: 'astronomi',
     genetik: 'biologi', ekologi: 'biologi', halsa: 'biologi', 'kropp-hl': 'biologi', meteorologi: 'fysik',
