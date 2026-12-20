@@ -51,12 +51,13 @@
     },
     {
       id: 'al9', name: 'x² = a', req: ['al4'],
-      use: { gives: 'Det enklaste sättet att lösa en andragradsekvation: ta roten ur. Du hittar båda lösningarna, och minuslösningen som är lätt att glömma. Det används för areor (sidan i en kvadrat med arean 49), Pythagoras sats och många fysikformler.', when: 'x² står ensamt på ena sidan (ingen x-term). Samla först x² på en sida och dela bort ev. tal framför. Svaret är alltid ± roten.' },
+      use: { idea: 'En ekvation är ett påstående som är sant för vissa tal och falskt för alla andra. x² = 49 frågar: vilka tal blir 49 när man multiplicerar dem med sig själva? Att lösa ekvationen är att sålla bort alla tal som inte fungerar, tills bara de som fungerar finns kvar. Ibland blir det ett tal (x + 3 = 5 → bara 2), ibland två – här 7 och −7, eftersom (−7) · (−7) också är 49 (minus gånger minus är plus) – och ibland inget alls (x² = −4: inget tal i kvadrat blir negativt). Det är därför det kan finnas två svar: inte för att vi hittar två, utan för att två tal klarar testet.', gives: 'Det enklaste sättet att lösa en andragradsekvation: ta roten ur. Du hittar båda lösningarna, och minuslösningen som är lätt att glömma. Det används för areor (sidan i en kvadrat med arean 49), Pythagoras sats och många fysikformler.', when: 'x² står ensamt på ena sidan (ingen x-term). Samla först x² på en sida och dela bort ev. tal framför. Svaret är alltid ± roten.' },
       desc: 'x² = 49 har två lösningar: x = 7 och x = −7. Ta roten ur – och glöm inte minuslösningen.',
       gen: () => {
         const x = r(2, 12), k = r(0, 2);
-        if (k === 0) return { text: `x² = ${x * x}. Den positiva lösningen?`, answer: x, guided: [G(`Ta roten ur båda sidor: √${x * x} = ?`, x, `Vilket tal gånger sig självt blir ${x * x}?`)] };
-        if (k === 1) return { text: `x² = ${x * x}. Den negativa lösningen?`, answer: -x, guided: [G(`Ta roten ur: √${x * x} = ? (den positiva roten)`, x, `Vilket tal gånger sig självt blir ${x * x}?`), G(`Det finns också en negativ lösning – motsatta talet. Den är?`, -x, `Samma tal med minustecken.`)] };
+        const test = [G(`Testa talet ${x}: ${x} · ${x} = ?`, x * x, `Multiplicera talet med sig självt. Blir det ${x * x}? Då klarar ${x} testet.`), G(`Testa nu −${x}: (−${x}) · (−${x}) = ? (minus gånger minus är plus)`, x * x, `Samma tal, men två minus tar ut varandra.`)];
+        if (k === 0) return { text: `x² = ${x * x}. Den positiva lösningen?`, answer: x, guided: [...test, G(`Båda talen klarar testet, så ekvationen har två lösningar. Vilken är den positiva?`, x, `Den utan minustecken.`)] };
+        if (k === 1) return { text: `x² = ${x * x}. Den negativa lösningen?`, answer: -x, guided: [...test, G(`Båda talen klarar testet, så ekvationen har två lösningar. Vilken är den negativa? (Skriv med minustecken.)`, -x, `Den med minustecken.`)] };
         const c = r(2, 5); return { text: `${c}x² = ${c * x * x}. Den positiva lösningen?`, answer: x, guided: [G(`Dela båda sidor med ${c}: x² = ${c * x * x} ÷ ${c} = ?`, x * x, `${c * x * x} ÷ ${c}.`), G(`Ta roten ur: √${x * x} = ?`, x, `Vilket tal gånger sig självt?`)] };
       },
     },
@@ -77,7 +78,7 @@
     },
     {
       id: 'al11', name: 'Andragradsekvationer (pq-formeln)', req: ['al10'],
-      use: { gives: 'Löser vilken andragradsekvation som helst, även när du inte ser faktorerna. Talet under rottecknet visar dessutom hur många lösningar det finns (negativt = inga). Används för kastbanor, vinstoptimering och areaproblem.', when: 'du har x² + px + q = 0 och faktorisering är för svår. Står det ett tal framför x² – dela hela ekvationen med det först, så att x² står ensamt.' },
+      use: { idea: 'Även här handlar det om att sålla bort. Talet under rottecknet avgör hur många tal som klarar testet: positivt ger två lösningar, noll ger en, negativt ger inga alls.', gives: 'Löser vilken andragradsekvation som helst, även när du inte ser faktorerna. Talet under rottecknet visar dessutom hur många lösningar det finns (negativt = inga). Används för kastbanor, vinstoptimering och areaproblem.', when: 'du har x² + px + q = 0 och faktorisering är för svår. Står det ett tal framför x² – dela hela ekvationen med det först, så att x² står ensamt.' },
       desc: 'x² + px + q = 0 ger x = −p/2 ± √((p/2)² − q). Är talet under roten negativt finns inga reella lösningar. Kolla gärna: summan av lösningarna = −p, produkten = q.',
       gen: () => {
         let a = r(-8, 8), b = r(-8, 8); if (a === b) b = a + 2;
