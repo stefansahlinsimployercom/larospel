@@ -427,7 +427,7 @@ function playGuided(track, node, onBack, task) {
     <div class="tools"><button class="btn secondary" id="ghint">💡 Ledtråd</button> <button class="btn secondary" id="gshow">Visa lösning</button></div>
     <div id="stuckbox"></div><div id="msg"></div>`;
   app.querySelector('.back').onclick = onBack; if (onBack.label) app.querySelector('.back').textContent = onBack.label;
-  wirePrereq(app, track, node, onBack); let stepTries = 0;
+  wirePrereq(app, track, node, onBack); let stepTries = 0, hintLvl = 0;
   wireNext(app.querySelector('#nextbar'), track, onBack);
   const box = app.querySelector('#gsteps'), msg = app.querySelector('#msg');
   function render() {
@@ -441,8 +441,8 @@ function playGuided(track, node, onBack, task) {
   function check() {
     const inp = box.querySelector('#ginp'), v = parse(inp.value), s = S[done.length];
     if (v === null) return;
-    if (Math.abs(v - s.answer) < 1e-9) { done.push(s); stepTries = 0; msg.innerHTML = ''; if (done.length === S.length) finish(); else render(); }
-    else { tries++; box.querySelector('#gnote').textContent = 'Inte riktigt – försök igen (eller tryck på ledtråd).'; inp.select(); if (++stepTries >= 3) showStuck(app.querySelector('#stuckbox'), track, node, onBack); }
+    if (Math.abs(v - s.answer) < 1e-9) { done.push(s); stepTries = 0; hintLvl = 0; msg.innerHTML = ''; if (done.length === S.length) finish(); else render(); }
+    else { tries++; box.querySelector('#gnote').textContent = stepTries >= 1 ? 'Inte riktigt – tryck på 💡 Ledtråd, den visar hur du räknar steg för steg.' : 'Inte riktigt – försök igen (eller tryck på ledtråd).'; inp.select(); if (++stepTries >= 3) showStuck(app.querySelector('#stuckbox'), track, node, onBack); }
   }
   function finish() {
     finished = true; render();
@@ -457,7 +457,7 @@ function playGuided(track, node, onBack, task) {
     app.querySelectorAll('.tools button').forEach(b => b.disabled = true);
     const next = app.querySelector('#next'); next.onclick = () => playSteps(track, node, onBack); (justDone && msg.querySelector('[data-go]') || next).focus();
   }
-  app.querySelector('#ghint').onclick = () => { if (finished) return; helped ||= 'hint'; msg.innerHTML = `<p class="note">💡 ${S[done.length].h || 'Dela upp det: gör en sak i taget.'}</p>`; };
+  app.querySelector('#ghint').onclick = () => { if (finished) return; helped ||= 'hint'; const h = S[done.length].h, t = Array.isArray(h) ? h[Math.min(hintLvl, h.length - 1)] : h; hintLvl++; msg.innerHTML = `<p class="note">💡 ${t || 'Dela upp det: gör en sak i taget.'}</p>`; };
   app.querySelector('#gshow').onclick = () => { if (finished) return; helped = 'solution'; showStuck(app.querySelector('#stuckbox'), track, node, onBack); while (done.length < S.length) done.push(S[done.length]); finish(); };
   render();
 }

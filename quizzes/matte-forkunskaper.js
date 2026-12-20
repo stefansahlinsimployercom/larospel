@@ -11,7 +11,7 @@ window.MATH_NEEDS = {
   al8: [{ id: 'ar-neg', why: 'att räkna med negativa tal' }, { id: 'ar-tabell', why: 'multiplikationstabellen (vilka tal ger produkten?)' }],
   al9: [{ id: 'rx-kvrot', why: 'att ta roten ur' }, { id: 'ar-neg', why: 'minus gånger minus blir plus' }, { id: 'al2', why: 'att dela båda sidor' }],
   al10: [{ id: 'ar-neg', why: 'att räkna med negativa tal' }],
-  al11: [{ id: 'rx-kvrot', why: 'att ta roten ur' }, { id: 'ar-neg', why: 'negativa tal' }, { id: 'ar-div', why: 'att halvera och dela' }],
+  al11: [{ id: 'rx-kvrot', why: 'att ta roten ur' }, { id: 'ar-neg', why: 'att dra ifrån och räkna med minustecken' }, { id: 'ar-div', why: 'att halvera och dela' }],
   al12: [{ id: 'rx-kubrot', why: 'att ta tredjeroten' }],
   'al-sys1': [{ id: 'al4', why: 'att lösa en ekvation med x på båda sidor' }],
   ge4: [{ id: 'ar-pot', why: 'kvadrater (a² + b² = c²)' }, { id: 'rx-kvrot', why: 'att ta roten ur' }],
