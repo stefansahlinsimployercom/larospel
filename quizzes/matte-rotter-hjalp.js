@@ -76,15 +76,23 @@
   wrap('rx-prefix', t => {
     let x;
     if ((x = t.text.match(/^(\S+) betyder 10\^□/))) return { ...t, text: `${x[1]} betyder 10 upphöjt till ?. Vilken exponent?`, html: ask(t, `<div class="eqline">${x[1]} = 10<sup class="qm">?</sup></div>`, `Vilken exponent (tiopotens) står prefixet ${x[1]} för? Minus betyder delar, som milli.`), guided: [G(`Prefix är förkortade tiopotenser. Stora: kilo 10³ (tusen), mega 10⁶ (miljon), giga 10⁹ (miljard), tera 10¹². Små: milli 10⁻³, mikro 10⁻⁶, nano 10⁻⁹. Vilken exponent hör till ${x[1]}? (Minustecken om det är en liten del.)`, t.answer, [`Stora prefix har plus: kilo 3, mega 6, giga 9, tera 12.`, `Små prefix har minus: milli −3, mikro −6, nano −9.`])] };
-    if ((x = t.text.match(/^(\d+) (\S)(\S) = □ \S/))) { // x kilo.. → grundenhet
-      const n = +x[1], s = x[2], u = x[3], e = Math.round(Math.log10(t.answer / n));
-      return { ...t, text: `${n} ${s}${u} = ? ${u} (skriv hela talet utan mellanslag)`, guided: [
-        G(`Prefixet ${s} betyder 10${sup(e)}. Hur många ${u} är 1 ${s}${u}? (Skriv hela talet.)`, 10 ** e, `10${sup(e)} är en etta med ${e} nollor.`), G(`${n} · ${10 ** e} = ?`, t.answer, `Lägg ${e} nollor efter ${n}.`)] };
+    const PN = { k: 'kilo', M: 'mega', G: 'giga', T: 'tera', m: 'milli', 'µ': 'mikro', n: 'nano' }, UN = { m: 'meter', g: 'gram', W: 'watt', s: 'sekunder' };
+    const grp = v => String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    if ((x = t.text.match(/^(\d+) (\S)(\S) = □ \S/))) { // stort prefix → grundenhet
+      const n = +x[1], s = x[2], u = x[3], e = Math.round(Math.log10(t.answer / n)), pn = PN[s], un = UN[u];
+      return { ...t, text: `${n} ${s}${u} = ? ${u}. (${s}${u} läses ${pn}${un}. Svara med hur många ${un} det är, som ett helt tal – mellanslag går bra.)`,
+        html: `<div class="eqline">${n} ${s}${u} = <span class="qm">?</span> ${u}</div><div class="small">${s}${u} läses <strong>${pn}${un}</strong> (${pn} = 10<sup>${e}</sup>). Hur många <strong>${un}</strong> är ${n} ${s}${u}? Skriv det som ett helt tal (mellanslag går bra).</div>`,
+        guided: [
+          G(`${s}${u} läses ${pn}${un}: prefixet <strong>${pn}</strong> (${s}) och enheten <strong>${un}</strong> (${u}). ${pn[0].toUpperCase() + pn.slice(1)} betyder 10${sup(e)}, alltså en etta följd av ${e} nollor. Hur många ${un} är <strong>1</strong> ${s}${u}? (Skriv som ett helt tal.)`, 10 ** e, [`${e} nollor efter ettan.`, `Dela nollorna i grupper om tre så att du inte tappar räkningen: ${grp(10 ** e)}.`]),
+          G(`Då är ${n} ${s}${u} = ${n} · ${grp(10 ** e)} ${u}. Hur många ${un} är det? (Skriv som ett helt tal.)`, t.answer, `Skriv ${n} och sedan ${e} nollor efter.`)] };
     }
-    if ((x = t.text.match(/^(\d+) (\S) = □ (\S)(\S)$/))) {
-      const n = +x[1], s = x[3], u = x[4], k = Math.round(t.answer / n);
-      return { ...t, text: `${n} ${u} = ? ${s}${u} (skriv hela talet)`, guided: [
-        G(`${s} är en liten del (en av ${k}). Hur många ${s}${u} går det på 1 ${u}?`, k, `Milli: tusen på en enhet, mikro: en miljon, osv.`), G(`${n} · ${k} = ?`, t.answer, `Lägg nollor efter ${n}.`)] };
+    if ((x = t.text.match(/^(\d+) (\S) = □ (\S)(\S)$/))) { // grundenhet → litet prefix
+      const n = +x[1], s = x[3], u = x[4], k = Math.round(t.answer / n), pn = PN[s], un = UN[u];
+      return { ...t, text: `${n} ${u} = ? ${s}${u}. (${s}${u} läses ${pn}${un}. Hur många ${pn}${un} är ${n} ${un}? Svara med ett helt tal.)`,
+        html: `<div class="eqline">${n} ${u} = <span class="qm">?</span> ${s}${u}</div><div class="small">${s}${u} läses <strong>${pn}${un}</strong> – en liten del av en ${un.replace(/er$/, '')}. Hur många ${pn}${un} är ${n} ${un}? Skriv som ett helt tal.</div>`,
+        guided: [
+          G(`${pn[0].toUpperCase() + pn.slice(1)}${un} är en liten del av 1 ${u}: det går ${grp(k)} ${s}${u} på 1 ${u}. Hur många ${s}${u} är <strong>1</strong> ${u}? (Skriv som ett helt tal.)`, k, `Milli: tusen på en enhet, mikro: en miljon, nano: en miljard.`),
+          G(`Då är ${n} ${u} = ${n} · ${grp(k)} ${s}${u}. Hur många ${s}${u} är det?`, t.answer, `Skriv ${n} och sedan lika många nollor som i ${grp(k)}.`)] };
     }
   });
 

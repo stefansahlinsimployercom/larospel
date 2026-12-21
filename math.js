@@ -645,7 +645,7 @@ function playGeo(track, node, onBack, task) {
   note('Börja med att välja rätt formel – dra den till rutan eller klicka på den.');
 }
 
-const parseNum = v => { v = String(v).trim().replace('−', '-').replace(',', '.'); return /^-?\d+(\.\d+)?$/.test(v) ? parseFloat(v) : null; };
+const parseNum = v => { v = String(v).trim().replace(/[\s\u00a0\u202f]+(?=\d{3}(\D|$))/g, '').replace('−', '-').replace(',', '.'); return /^-?\d+(\.\d+)?$/.test(v) ? parseFloat(v) : null; };
 
 // ---------- Ordproblem: text → x → ekvation → lösning → svar ----------
 // Ekvationsformer som man fyller med tal från texten (__ = ruta).
