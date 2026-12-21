@@ -422,7 +422,7 @@ function playGuided(track, node, onBack, task) {
     <p>${esc(node.desc)} Lös det i små steg – ett delsvar i taget.</p>${useHtml(node)}${prereqHtml(track, node)}
     <div class="bar"><span class="stat small" id="streak">${streakHtml(node)}</span></div>
     <div id="nextbar">${nextHtml(track, node)}</div>
-    <div class="eqwork"><div class="eqrow current">${task.text}</div></div>
+    <div class="eqwork"><div class="eqrow current">${boxHtml(task.text) || task.text}</div></div>
     <div id="gsteps"></div>
     <div class="tools"><button class="btn secondary" id="ghint">💡 Ledtråd</button> <button class="btn secondary" id="gshow">Visa lösning</button></div>
     <div id="stuckbox"></div><div id="msg"></div>`;
@@ -645,6 +645,13 @@ function playGeo(track, node, onBack, task) {
   note('Börja med att välja rätt formel – dra den till rutan eller klicka på den.');
 }
 
+// Uppgifter med "□" visas som en markerad ruta (?) med en tydlig fråga under – i stället för "□ = ?".
+function boxHtml(text) {
+  const t = String(text);
+  if (!t.includes('□')) return null;
+  const main = t.replace(/\.?\s*□ = \?\s*$/, '').replace(/□/g, '\u0001');
+  return `<div class="eqline">${esc(main).replace(/\u0001/g, '<span class="qm">?</span>')}</div><div class="small">Skriv det tal som ska stå i rutan, där frågetecknet är.</div>`;
+}
 const parseNum = v => { v = String(v).trim().replace(/[\s\u00a0\u202f]+(?=\d{3}(\D|$))/g, '').replace('−', '-').replace(',', '.'); return /^-?\d+(\.\d+)?$/.test(v) ? parseFloat(v) : null; };
 
 // ---------- Ordproblem: text → x → ekvation → lösning → svar ----------
@@ -887,6 +894,7 @@ function playQuick(track, node, onBack) {
     const p = app.querySelector('#problem');
     if (task.geo) p.innerHTML = `<div class="fig small">${figSvg(task.geo.fig)}</div><div class="geo-q">${esc(task.geo.question)}</div>`;
     else if (task.html) p.innerHTML = task.html;
+    else if (boxHtml(task.text)) p.innerHTML = boxHtml(task.text);
     else p.textContent = qText(task);
     app.querySelector('#prefix').textContent = task.eq ? 'x =' : task.geo ? task.geo.ansLabel + ' =' : '=';
     input.value = '';

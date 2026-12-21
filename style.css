@@ -1373,3 +1373,5 @@ body.kronhover { cursor: pointer; }
 .eqline { font-size: 2rem; } .eqline sup { font-size: 1.3rem; }
 .qm { color: #c0392b; font-weight: 700; border: 2px dashed #c0392b; border-radius: 6px; padding: 0 6px; }
 .quick .problem .small, .problem .small { display: block; margin-top: 8px; font-family: system-ui, sans-serif; font-size: 1.05rem; color: #444; }
+.eqrow .eqline { font-size: 1.6rem; }
+.eqrow .small { display: block; margin-top: 6px; font-family: system-ui, sans-serif; font-size: .95rem; font-weight: 400; color: #444; }
