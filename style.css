@@ -1018,6 +1018,8 @@ body.isloading, body.isloading * { cursor: progress !important; }
 .mpchip.done { background: #e3f6e8; border-color: #9fd8ad; }
 .mpchip.here { background: #fff4d6; border-color: #f2c94c; font-weight: 700; }
 .mpchip.locked { opacity: .55; }
+button.mpchip { font-family: inherit; color: inherit; cursor: pointer; } button.mpchip:disabled { cursor: default; }
+button.mpchip:not(:disabled):hover { background: #eef4fc; }
 .mparrow { color: #99a; font-size: 12px; }
 .card.node.locked { opacity: .7; cursor: help; }
 .lockinfo { margin: 8px 0 12px; padding: 10px 14px; border-radius: 12px; background: #fff8e6; border: 1px solid #f0dca6; }

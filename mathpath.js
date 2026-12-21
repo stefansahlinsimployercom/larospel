@@ -3,7 +3,7 @@
 // (2) Låsta steg i trädet går att klicka på: en ruta förklarar exakt vad som krävs och leder till steget du ska börja med.
 // Laddas efter math.js. Använder allNodes, mathState, isUnlocked, nodeName, MATH_GOAL, mathRecord, esc, app.
 (() => {
-  let cur = null;   // { track, node } för sidan som visas
+  let cur = null;   // { track, node, back } för sidan som visas
 
   // Alla ej klara förkrav, djupast först (det man ska börja med står först)
   function missing(track, node, seen = new Set()) {
@@ -23,7 +23,7 @@
       const st = mathState(n.id), here = n === node, open = isUnlocked(n);
       const icon = n.soon ? '⏳' : st.done ? '✅' : here ? `🔥 ${Math.min(st.streak, MATH_GOAL)}/${MATH_GOAL}` : open ? '▶' : '🔒';
       const why = n.soon ? 'Kommer snart' : !open ? 'Kräver: ' + n.req.filter(r => !mathState(r).done).map(r => nodeName(track, r)).join(', ') : st.done ? 'Klart' : here ? 'Du är här' : 'Öppet – nästa att ta';
-      return `<span class="mpchip ${st.done ? 'done' : ''} ${here ? 'here' : ''} ${!open || n.soon ? 'locked' : ''}" title="${esc(why)}">${icon} ${esc(n.name)}</span>`;
+      return `<button type="button" class="mpchip ${st.done ? 'done' : ''} ${here ? 'here' : ''} ${!open || n.soon ? 'locked' : ''}" data-id="${esc(n.id)}" ${here ? 'disabled' : ''} title="${esc(why)}">${icon} ${esc(n.name)}</button>`;
     }).join('<span class="mparrow">→</span>');
     const done = br.nodes.filter(n => mathState(n.id).done).length;
     return `<div class="mathpath"><div class="small"><strong>Din väg i ${br.icon} ${esc(br.name)}:</strong> ${done} av ${br.nodes.length} steg klara · ${MATH_GOAL} rätt i rad klarar ett steg</div><div class="mpchips">${chips}</div></div>`;
@@ -35,15 +35,27 @@
   }
   ['playSteps', 'playQuick', 'playStory'].forEach(name => {
     const orig = window[name]; if (typeof orig !== 'function') return;
-    window[name] = function (track, node) {
+    window[name] = function (track, node, onBack) {
       const r = orig.apply(this, arguments);
       if (track && node && track.branches) {
-        cur = { track, node };
+        cur = { track, node, back: onBack };
         const h = app.querySelector('h2');
         if (h && !app.querySelector('.mathpath')) h.insertAdjacentHTML('afterend', pathHtml(track, node));
       }
       return r;
     };
+  });
+  // Stegen i "Din väg" går att klicka på: öppna steget och få en tillbaka-knapp hit. Låsta steg visar vad som krävs.
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.mpchip[data-id]'); if (!b || !cur) return;
+    const target = allNodes(cur.track).find(n => n.id === b.dataset.id); if (!target || target === cur.node) return;
+    if (target.soon || !isUnlocked(target)) {
+      const need = missing(cur.track, target);
+      showInfo(target.soon ? target.name : target.name + ' är låst', target.soon ? '<p>Det här steget är inte byggt än – det kommer senare.</p>'
+        : `<p>Klara de här stegen i ordning (klart = ${MATH_GOAL} rätt i rad):</p><ol>${need.map(n => `<li>${isUnlocked(n) ? '▶' : '🔒'} ${esc(n.name)}</li>`).join('')}</ol><p class="small">Kan du redan det? Gör 🧭 inplaceringstestet i trädet för att hoppa över steg.</p>`);
+      return;
+    }
+    openNode(cur.track, target, cur.node, cur.back || (() => showMathTree(cur.track)));
   });
   const rec = window.mathRecord;
   if (typeof rec === 'function') window.mathRecord = function () { const r = rec.apply(this, arguments); try { refresh(); } catch {} return r; };
