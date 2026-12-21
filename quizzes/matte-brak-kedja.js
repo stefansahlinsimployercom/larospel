@@ -1,0 +1,85 @@
+// Aritmetik, tre nya steg efter "Bråk delat med bråk": kedja av bråk, division av bråk i flera steg och enheter i flera steg.
+// Alla uppgifter har delfrågor (steg-för-steg-läget). Texterna är skrivna från minnet och inte källkontrollerade.
+(() => {
+  const m = (window.TRACKS || []).find(t => t.id === 'matte'); if (!m) return;
+  const br = m.branches.find(b => b.id === 'aritmetik'); if (!br) return;
+  const r = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = r(0, i); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a || 1; };
+  const G = (q, answer, h) => ({ q, answer, h });
+  const fm = x => String(Math.round(x * 1000) / 1000).replace('.', ',');
+  const reduce = (num, den, p) => { const g = gcd(num, den); return G(`Nu står det ${num}/${den}. Förkorta genom att dela täljare och nämnare med samma tal. ${g === 1 ? 'Det går inte att förkorta mer, så täljaren är kvar' : `Båda går att dela med ${g}`}. Vilken täljare får du? (Nämnaren blir ${den / g}.)`, p, g === 1 ? `Täljaren är ${num}.` : `${num} ÷ ${g}.`); };
+  const ask = (txt, p, q) => (q === 1 ? `${txt} = ?` : `${txt} = □/${q} (förkortat). □ = ?`);
+
+  const nodes = [
+    {
+      id: 'ar-kedja', name: 'Kedja av bråk (flera bråk gånger varandra)', req: ['ar-brak2'],
+      desc: 'Flera bråk gånger varandra: skriv allt som ett enda bråk – och ta bort det som står både uppe och nere innan du räknar. 2/3 · 3/4 · 4/5: 3:an och 4:an tar ut varandra, kvar blir 2/5.',
+      use: { idea: 'Det som står både i en täljare och i en nämnare kan strykas – det är samma sak som att dela med sig självt (= 1). Du behöver aldrig räkna ut det.', gives: 'Du slipper stora mellanled och kan ofta se svaret direkt. Samma teknik används för sannolikheter i flera led, för kombinatorik och när man räknar om enheter.', when: 'Du har tre eller fler bråk (eller faktorer) i en multiplikation. Leta först efter tal som finns både uppe och nere.' },
+      gen: () => {
+        if (Math.random() < 0.6) {
+          const k = r(3, 4), x = []; for (let i = 0; i <= k; i++) x.push(r(2, 9));
+          for (let i = 1; i < k; i++) while (x[i] === x[i - 1] || x[i] === x[i + 1] && i + 1 <= k) x[i] = r(2, 9);
+          const fr = shuf(Array.from({ length: k }, (_, i) => [x[i], x[i + 1]])), [p, q] = [x[0] / gcd(x[0], x[k]), x[k] / gcd(x[0], x[k])];
+          const shared = x.slice(1, k), txt = fr.map(([a, b]) => `${a}/${b}`).join(' · ');
+          return { text: ask(txt, p, q), answer: p, guided: [
+            G(`Leta efter tal som står både <strong>uppe</strong> i ett bråk och <strong>nere</strong> i ett annat: de tar ut varandra. Det finns ${k - 1} sådana tal i ${txt}. Vilket är det <em>största</em> av dem?`, Math.max(...shared), [`Kolla varje nämnare: finns samma tal som täljare i något annat bråk?`, `De talen är ${shared.join(', ')}.`]),
+            G(`När alla sådana tal är borttagna står det bara ${x[0]} kvar uppe och ${x[k]} kvar nere: ${x[0]}/${x[k]}. Vad blir <strong>täljaren</strong> när du förkortar det så långt det går?`, p, [`Dela ${x[0]} och ${x[k]} med deras största gemensamma tal.`, x[0] === p ? `Det går inte att förkorta, så täljaren är ${x[0]}.` : `Båda går att dela med ${gcd(x[0], x[k])}.`])] };
+        }
+        const k = 3, a = [], b = []; for (let i = 0; i < k; i++) { a.push(r(1, 6)); b.push(r(a[i] + 1, 9)); }
+        const num = a.reduce((s, v) => s * v, 1), den = b.reduce((s, v) => s * v, 1), g = gcd(num, den), p = num / g, q = den / g;
+        const txt = a.map((v, i) => `${v}/${b[i]}`).join(' · ');
+        return { text: ask(txt, p, q), answer: p, guided: [G(`Multiplicera alla täljare: ${a.join(' · ')} = ?`, num, `Ta två åt gången.`), G(`Multiplicera alla nämnare: ${b.join(' · ')} = ?`, den, `Ta två åt gången.`), reduce(num, den, p)] };
+      },
+    },
+    {
+      id: 'ar-brakdiv', name: 'Division av bråk i flera steg', req: ['ar-brak3', 'ar-kedja'],
+      desc: 'Flera divisioner efter varandra: varje "÷ bråk" blir "· det omvända bråket". 1/2 ÷ 3/4 ÷ 5/6 = 1/2 · 4/3 · 6/5 = 24/30 = 4/5. Dela alltid från vänster.',
+      use: { idea: 'Att dela med ett bråk är samma sak som att multiplicera med det omvända bråket. Med flera divisioner byter du alla på en gång och får en kedja av bråk.', gives: 'Du kan räkna om i flera led – till exempel "hur många portioner får jag om jag delar en kaka i bitar och sedan delar bitarna igen" – och förenkla uttryck med bråk inuti bråk.', when: 'Det står två eller fler "÷" i rad (eller ett bråk delat med ett bråk delat med ett bråk). Byt först varje ÷ mot · med omvänt bråk, ta sedan bort lika tal uppe och nere.' },
+      gen: () => {
+        if (Math.random() < 0.65) {
+          const a = r(1, 5), b = r(a + 1, 9), c = r(1, 5), d = r(c + 1, 9), e = r(1, 5), f = r(e + 1, 9);
+          const num = a * d * f, den = b * c * e, g = gcd(num, den), p = num / g, q = den / g, txt = `${a}/${b} ÷ ${c}/${d} ÷ ${e}/${f}`;
+          return { text: ask(txt, p, q), answer: p, guided: [
+            G(`Byt varje ÷ mot · med det omvända bråket (vänd på bråket). ${txt} = ${a}/${b} · ${d}/${c} · ${f}/${e}. Multiplicera alla täljare: ${a} · ${d} · ${f} = ?`, num, `Täljarna nu: ${a}, ${d} och ${f}.`),
+            G(`Multiplicera alla nämnare: ${b} · ${c} · ${e} = ?`, den, `Nämnarna nu: ${b}, ${c} och ${e}.`), reduce(num, den, p)] };
+        }
+        const v = r(1, 4), b = r(2, 5), a = r(2, 5), c = r(2, 4), t = v * b, n = v * c * a;
+        return { text: `${n} ÷ ${a}/${b} ÷ ${c} = ?`, answer: t, guided: [
+          G(`Dela från vänster. Först ${n} ÷ ${a}/${b} = ${n} · ${b}/${a}. Räkna ${n} · ${b} ÷ ${a} = ?`, n * b / a, [`Dela ${n} med ${a} först: ${n / a}.`, `Sedan gånger ${b}.`]),
+          G(`Nu delar vi det med ${c}: ${n * b / a} ÷ ${c} = ?`, t, `Hur många gånger går ${c} i ${n * b / a}?`)] };
+      },
+    },
+    {
+      id: 'ar-enhet', name: 'Enheter i flera steg', req: ['ar-kedja'],
+      desc: 'Omvandla med en kedja av omvandlingsfaktorer: 90 km/h · (1000 m / 1 km) · (1 h / 3600 s) = 25 m/s. Enheterna tar ut varandra precis som talen i en bråkkedja – och det som blir kvar är svaret.',
+      use: { idea: 'En omvandlingsfaktor är lika med 1 (1000 m / 1 km är samma längd uppe och nere). Att multiplicera med 1 ändrar inte värdet – bara enheten.', gives: 'Du kan byta enhet i vilket antal steg som helst utan att gissa: km/h till m/s, liter per minut till kubikmeter per timme, effekt och elkostnad, recept i andra mått.', when: 'Du ska byta enhet och det går inte i ett steg. Skriv upp kedjan och se till att det som du vill bli av med står nere i nästa faktor.' },
+      gen: () => {
+        const T = [
+          () => { const v = pick([18, 36, 54, 72, 90, 108, 126, 144]); return { text: `${v} km/h = □ m/s`, start: v, from: 'km/h', steps: [{ fq: '1000 m / 1 km', mul: 1000, div: 1, lbl: 'm/h' }, { fq: '1 h / 3600 s', mul: 1, div: 3600, lbl: 'm/s' }] }; },
+          () => { const v = pick([5, 10, 15, 20, 25, 30]); return { text: `${v} m/s = □ km/h`, start: v, from: 'm/s', steps: [{ fq: '3600 s / 1 h', mul: 3600, div: 1, lbl: 'm/h' }, { fq: '1 km / 1000 m', mul: 1, div: 1000, lbl: 'km/h' }] }; },
+          () => { const v = r(2, 6); return { text: `${v} timmar = □ sekunder`, start: v, from: 'timmar', steps: [{ fq: '60 min / 1 h', mul: 60, div: 1, lbl: 'minuter' }, { fq: '60 s / 1 min', mul: 60, div: 1, lbl: 'sekunder' }] }; },
+          () => { const v = r(2, 5); return { text: `${v} dygn = □ minuter`, start: v, from: 'dygn', steps: [{ fq: '24 h / 1 dygn', mul: 24, div: 1, lbl: 'timmar' }, { fq: '60 min / 1 h', mul: 60, div: 1, lbl: 'minuter' }] }; },
+          () => { const v = pick([50, 100, 150, 200, 250]); return { text: `${v} liter/min = □ m³/h`, start: v, from: 'liter/min', steps: [{ fq: '60 min / 1 h', mul: 60, div: 1, lbl: 'liter/h' }, { fq: '1 m³ / 1000 liter', mul: 1, div: 1000, lbl: 'm³/h' }] }; },
+          () => { const v = r(2, 13); return { text: `${v} g/cm³ = □ kg/m³`, start: v, from: 'g/cm³', steps: [{ fq: '1 000 000 cm³ / 1 m³', mul: 1000000, div: 1, lbl: 'g/m³' }, { fq: '1 kg / 1000 g', mul: 1, div: 1000, lbl: 'kg/m³' }] }; },
+          () => { const w = pick([500, 1000, 2000, 4000]), h = pick([5, 10]), p = pick([1, 2]); return { text: `En värmare på ${w} W är på ${h} timmar. Elen kostar ${p} kr per kWh. Vad kostar det i kronor? (□ kr)`, start: w, from: 'W', steps: [{ fq: '1 kW / 1000 W', mul: 1, div: 1000, lbl: 'kW' }, { fq: `${h} h`, mul: h, div: 1, lbl: 'kWh', note: `Effekten (kW) gånger tiden (${h} h) ger energin i kWh.` }, { fq: `${p} kr / 1 kWh`, mul: p, div: 1, lbl: 'kr' }] }; },
+        ];
+        const t = pick(T)(); let cur = t.start, prev = t.from; const guided = [];
+        t.steps.forEach((s, i) => {
+          const before = cur; cur = cur * s.mul / s.div;
+          guided.push(G(`${i === 0 ? 'Skriv om med omvandlingsfaktorer. En faktor som <strong>1000 m / 1 km</strong> är lika med 1, så den ändrar inte värdet – bara enheten. Välj en faktor där enheten du vill bli av med står <strong>nere</strong>, så tar den ut sig. ' : ''}${fm(before)} ${prev} · (${s.fq}) = ? ${s.lbl}`, Math.round(cur * 1e6) / 1e6, [s.note || `Enheten som står nere i faktorn är den du vill bli av med.`, `${fm(before)} ${s.mul !== 1 ? '· ' + s.mul : ''} ${s.div !== 1 ? '÷ ' + s.div : ''}`.trim()]));
+          prev = s.lbl;
+        });
+        return { text: t.text, answer: Math.round(cur * 1e6) / 1e6, guided };
+      },
+    },
+  ];
+  const at = br.nodes.findIndex(n => n.id === 'ar-brak3') + 1;
+  br.nodes.splice(at > 0 ? at : br.nodes.length, 0, ...nodes);
+  Object.assign(window.MATH_NEEDS ||= {}, {
+    'ar-kedja': [{ id: 'ar-brak2', why: 'att multiplicera bråk' }],
+    'ar-brakdiv': [{ id: 'ar-brak3', why: 'att dela med ett bråk' }, { id: 'ar-kedja', why: 'att stryka lika tal uppe och nere' }],
+    'ar-enhet': [{ id: 'ar-kedja', why: 'att stryka lika enheter och tal uppe och nere' }, { id: 'ar-div', why: 'att dela' }],
+  });
+})();

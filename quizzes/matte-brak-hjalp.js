@@ -6,7 +6,7 @@
   const G = (q, answer, h) => ({ q, answer, h });
   const gcd = (a, b) => b ? gcd(b, a % b) : Math.abs(a);
   const wrap = (id, fn) => { const n = node(id); if (!n) return; const g = n.gen; n.gen = () => { const t = g(); return t.guided ? t : (fn(t) || t); }; };
-  const reduceSteps = (num, den, p) => { const g = gcd(num, den); return G(`Nu står det ${num}/${den}. Förkorta: dela täljare och nämnare med samma tal tills det inte går mer. Här går båda att dela med ${g}. Vilken täljare får du då? (Nämnaren blir ${den / g}.)`, p, g === 1 ? 'Det går inte att förkorta mer – täljaren är den du har.' : `${num} ÷ ${g}.`); };
+  const reduceSteps = (num, den, p) => { const g = gcd(num, den); return G(`Nu står det ${num}/${den}. ${g === 1 ? 'Det går inte att förkorta mer, eftersom inget tal går jämnt upp i både täljaren och nämnaren. Vilken är täljaren? (Nämnaren är ' + den + '.)' : 'Förkorta: dela täljare och nämnare med samma tal tills det inte går mer. Här går båda att dela med ' + g + '. Vilken täljare får du då? (Nämnaren blir ' + den / g + '.)'}`, p, g === 1 ? 'Det går inte att förkorta mer – täljaren är den du har.' : `${num} ÷ ${g}.`); };
   const fracMul = (a, b, c, d, t) => [G(`Multiplicera täljarna (talen överst): ${a} · ${c} = ?`, a * c, `Täljare gånger täljare.`), G(`Multiplicera nämnarna (talen under): ${b} · ${d} = ?`, b * d, `Nämnare gånger nämnare.`), reduceSteps(a * c, b * d, t.answer)];
 
   wrap('ar-brak2', t => {
