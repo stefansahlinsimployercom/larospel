@@ -292,7 +292,15 @@ function prereqHtml(track, node) {
   const ps = prereqsOf(track, node); if (!ps.length) return '';
   return `<p class="prereq">🧱 <strong>Bygger på:</strong> ${ps.map(p => `<button class="chip prebtn" data-pre="${p.node.id}">${mathState(p.node.id).done ? '✅ ' : ''}${esc(p.node.name)}</button> <span class="small">${esc(p.why)}</span>`).join(' · ')}</p>`;
 }
+// Byta läge direkt på uppgiftssidan (läget väljs annars bara i trädet)
+function modeSwitchHtml(track, node, cur) {
+  if (!nodeHasSteps(node)) return '';
+  return cur === 'snabb'
+    ? '<p class="modeswitch">🧩 <button class="btn secondary" data-sw="steg">Byt till Steg för steg</button> <span class="small">– lugnare, utan tidspress och med delfrågor och ledtrådar</span></p>'
+    : '<p class="modeswitch">⚡ <button class="btn secondary" data-sw="snabb">Byt till Snabbräkning</button> <span class="small">– så många du hinner på 60 sekunder</span></p>';
+}
 function wirePrereq(root, track, node, onBack) {
+  root.querySelectorAll('[data-sw]').forEach(b => b.onclick = () => { Store.setSetting(track.id + '-mode', b.dataset.sw); (b.dataset.sw === 'snabb' ? playQuick : playSteps)(track, node, onBack); });
   root.querySelectorAll('.prebtn').forEach(b => b.onclick = () => openNode(track, allNodes(track).find(n => n.id === b.dataset.pre), node, onBack));
 }
 // Visas när man kört fast (flera fel på raken). Föreslår att repetera förkunskaperna – men tvingar ingenting.
@@ -324,7 +332,7 @@ function playSteps(track, node, onBack) {
   app.innerHTML = `
     <button class="back">← Trädet</button>
     <h2>${esc(node.name)}</h2>
-    <p>${esc(node.desc)} Dra ett kort till ekvationen (eller klicka på det). Målet är <strong>x = …</strong></p>${useHtml(node)}${prereqHtml(track, node)}
+    <p>${esc(node.desc)} Dra ett kort till ekvationen (eller klicka på det). Målet är <strong>x = …</strong></p>${useHtml(node)}${prereqHtml(track, node)}${modeSwitchHtml(track, node, 'steg')}
     <div class="bar"><span class="stat small" id="streak">${streakHtml(node)}</span></div>
     <div id="nextbar">${nextHtml(track, node)}</div>
     <div class="eqwork" id="work"></div>
@@ -419,7 +427,7 @@ function playGuided(track, node, onBack, task) {
   app.innerHTML = `
     <button class="back">← Trädet</button>
     <h2>${esc(node.name)}</h2>
-    <p>${esc(node.desc)} Lös det i små steg – ett delsvar i taget.</p>${useHtml(node)}${prereqHtml(track, node)}
+    <p>${esc(node.desc)} Lös det i små steg – ett delsvar i taget.</p>${useHtml(node)}${prereqHtml(track, node)}${modeSwitchHtml(track, node, 'steg')}
     <div class="bar"><span class="stat small" id="streak">${streakHtml(node)}</span></div>
     <div id="nextbar">${nextHtml(track, node)}</div>
     <div class="eqwork"><div class="eqrow current">${boxHtml(task.text) || task.text}</div></div>
@@ -872,7 +880,7 @@ function playQuick(track, node, onBack) {
   app.innerHTML = `
     <button class="back">← Trädet</button>
     <h2>⚡ ${esc(node.name)}</h2>
-    <p>${esc(node.desc)} ${INF ? 'Ingen tidsgräns – öva i din takt och tryck Avsluta när du vill.' : `Så många du hinner på ${TIME} sekunder.`} Rätt svar godkänns direkt, Enter hoppar över (räknas som fel).</p>${useHtml(node)}${prereqHtml(track, node)}
+    <p>${esc(node.desc)} ${INF ? 'Ingen tidsgräns – öva i din takt och tryck Avsluta när du vill.' : `Så många du hinner på ${TIME} sekunder.`} Rätt svar godkänns direkt, Enter hoppar över (räknas som fel).</p>${useHtml(node)}${prereqHtml(track, node)}${modeSwitchHtml(track, node, 'snabb')}
     <div class="bar">
       <span class="stat" id="score">0 rätt</span>
       <span class="stat" id="clock">${INF ? '♾️ 0:00' : fmt(TIME)}</span>
