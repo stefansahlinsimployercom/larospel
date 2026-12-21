@@ -1,2 +1,2 @@
 // Version som visas diskret längst ner på sidan. Höjs för hand (n = antal commits + 1) före varje commit.
-window.LAROSPEL_VERSION = { n: 230, at: '2026-12-21 15:00' };
+window.LAROSPEL_VERSION = { n: 231, at: '2026-12-21 16:10' };
