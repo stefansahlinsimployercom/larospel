@@ -41,8 +41,8 @@
       if ((x = t.text.match(/^Efter en (prishöjning|rabatt) på (\d+) % kostar varan (\d+) kr/))) {
         const up = x[1] === 'prishöjning', p = +x[2], nw = +x[3], f = (100 + (up ? p : -p)) / 100;
         return { ...t, sol: `${up ? 'Höjning' : 'Rabatt'} på ${p} % betyder att priset är ${pr(f)} gånger det gamla. Gamla priset = ${nw} ÷ ${pr(f)} = ${t.answer} kr.`, guided: [
-          G(`${up ? 'Höjning med' : 'Rabatt på'} ${p} %: nya priset är ${100 + (up ? p : -p)} % av det gamla (100 % ${up ? '+' : '−'} ${p} %). Skriv det som en faktor i decimalform (till exempel 130 % = 1,3). Faktorn är?`, f, [`${100 + (up ? p : -p)} % = ${100 + (up ? p : -p)} / 100.`, `Flytta decimaltecknet två steg åt vänster.`]),
-          G(`Nytt pris = gammalt pris · ${pr(f)}. Vi vill ha det gamla priset, alltså dividerar vi det nya med faktorn: ${nw} ÷ ${pr(f)} = ?`, t.answer, [`Fråga dig: vilket tal gånger ${pr(f)} blir ${nw}?`, `Kontrollera: ${t.answer} · ${pr(f)} = ${nw}.`])] };
+          G(`Börja med ett lätt tänkt exempel: säg att det gamla priset är <strong>100 kr</strong>. Efter ${up ? 'höjning' : 'rabatt'} på ${p} % kostar varan då ${100 + (up ? p : -p)} kr. ${100 + (up ? p : -p)} kr är hur många <strong>gånger</strong> 100 kr? (Svara med decimaltal. Exempel: 130 kr är 1,3 gånger 100 kr.)`, f, [`${100 + (up ? p : -p)} ÷ 100.`, `Det är samma sak för alla priser: ${up ? 'höjningen' : 'rabatten'} på ${p} % gör att priset blir ${pr(f)} gånger så stort.`]),
+          G(`Det betyder: nya priset (${nw} kr) = gamla priset · ${pr(f)}. För att få fram det gamla priset gör vi tvärtom och delar: ${nw} ÷ ${pr(f)} = ?`, t.answer, [`Fråga dig: vilket tal gånger ${pr(f)} blir ${nw}?`, `Kontrollera: ${t.answer} · ${pr(f)} = ${nw}.`])] };
       }
       if ((x = t.text.match(/^Priset (steg|sjönk) från (\d+) kr till (\d+) kr/))) {
         const o = +x[2], nw = +x[3], d = Math.abs(nw - o);
