@@ -1375,3 +1375,4 @@ body.kronhover { cursor: pointer; }
 .quick .problem .small, .problem .small { display: block; margin-top: 8px; font-family: system-ui, sans-serif; font-size: 1.05rem; color: #444; }
 .eqrow .eqline { font-size: 1.6rem; }
 .eqrow .small { display: block; margin-top: 6px; font-family: system-ui, sans-serif; font-size: .95rem; font-weight: 400; color: #444; }
+.log .sol { color: #444; font-family: system-ui, sans-serif; font-size: .95rem; }

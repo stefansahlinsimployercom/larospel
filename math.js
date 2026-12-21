@@ -904,7 +904,7 @@ function playQuick(track, node, onBack) {
     const r = mathRecord(node.id, ok ? 'ok' : 'fail');
     justDone ||= r.justDone;
     badRun = ok ? 0 : badRun + 1; if (badRun >= 3) showStuck(app.querySelector('#stuckbox'), track, node, onBack);
-    log.unshift(`<span class="${ok ? 'ok' : 'bad'}">${ok ? '✓' : '✗'} ${esc(qText(task))} → ${task.eq ? 'x = ' : ''}${task.tol ? '≈ ' + fmtNum(Math.round(task.answer * 100) / 100) : fmtNum(task.answer)}</span>`);
+    log.unshift(`<span class="${ok ? 'ok' : 'bad'}">${ok ? '✓' : '✗'} ${esc(qText(task))} → ${ok ? '' : 'rätt svar: '}${task.eq ? 'x = ' : ''}${task.tol ? '≈ ' + fmtNum(Math.round(task.answer * 100) / 100) : fmtNum(task.answer)}${!ok && task.sol ? `<br><span class="sol">💡 ${esc(task.sol)}</span>` : ''}</span>`);
     app.querySelector('#log').innerHTML = log.slice(0, 12).join('');
     app.querySelector('#score').textContent = `${right} rätt`;
     app.querySelector('#streak').innerHTML = streakHtml(node);
