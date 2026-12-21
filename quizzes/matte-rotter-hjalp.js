@@ -49,9 +49,10 @@
   wrap('rx-rationalisera', t => {
     const x = t.text.match(/^(\d+)\/√(\d+) = a√\d+\. a = \?/); if (!x) return;
     const N = +x[1], k = +x[2], a = t.answer;
-    return { ...t, text: `${N}/√${k} = ? · √${k}. Vilket tal ska stå före √${k}?`, html: ask(t, `<div class="eqline">${N} / √${k} = <span class="qm">?</span> · √${k}</div>`, `Vilket tal ska stå framför √${k}?`), guided: [
-      G(`Vi vill bli av med roten i nämnaren genom att förlänga (gånga uppe och nere) med √${k}. Då blir nämnaren √${k} · √${k} = ?`, k, `Roten ur ett tal gånger sig själv blir talet.`),
-      G(`Nu står det ${N}√${k} / ${k}. Dela ${N} med ${k}: ${N} ÷ ${k} = ?`, a, `${a} · ${k} = ${N}.`)] };
+    const q = `Skriv om ${N}/√${k} så att det inte står någon rot under bråkstrecket. Svaret blir ett tal gånger √${k}. Vilket tal?`;
+    return { ...t, text: q, html: `<div class="eqline">${N} / √${k} = <span class="qm">?</span> · √${k}</div><div class="small">Vi ska skriva samma tal på ett annat sätt, så att roten hamnar uppe i stället för nere. Vilket tal ska stå framför √${k}?</div>`, guided: [
+      G(`<strong>Målet:</strong> få bort roten under bråkstrecket. <strong>Knepet:</strong> multiplicera uppe och nere med samma tal – värdet ändras inte (som 3/3 = 1). Vi multiplicerar med √${k}: uppe blir det ${N} · √${k} = ${N}√${k}. Nere blir det √${k} · √${k}. Vad är √${k} · √${k}?`, k, [`Roten ur ett tal gånger sig själv blir talet: √4 · √4 = 2 · 2 = 4.`, `Så √${k} · √${k} = ${k}.`]),
+      G(`Nu står det ${N}√${k} / ${k}, och roten finns bara uppe. Förenkla genom att dela ${N} med ${k}: ${N} ÷ ${k} = ? (Då blir det <em>det talet</em> · √${k}.)`, a, `${a} · ${k} = ${N}.`)] };
   });
 
   wrap('rx-tvapot', t => {
