@@ -49,23 +49,25 @@
     if (b2 !== -b1) { const L = Math.abs(b1) * Math.abs(b2) / gcd(b1, b2); m1 = L / Math.abs(b1); m2 = (L / Math.abs(b2)) * (Math.sign(b1) === Math.sign(b2) ? -1 : 1); }
     const A = a1 * m1 + a2 * m2, C = c1 * m1 + c2 * m2, mult = m1 !== 1 || m2 !== 1;
     const n1 = eqn([a1 * m1, b1 * m1], c1 * m1), n2 = eqn([a2 * m2, b2 * m2], c2 * m2);
-    const state = [];
-    const guided = [
-      mult
-        ? G(`<strong>Mål:</strong> få y att försvinna. Multiplicera ekvation 1 med ${N(m1)} och ekvation 2 med ${N(m2)}:<div class="eqwrap"><div class="eqsys"><div>${n1}</div><div>${n2}</div></div></div>y-termerna (${N(b1 * m1)}y och ${N(b2 * m2)}y) är nu motsatta. Addera ekvationerna: x-termerna ger ${N(a1 * m1)} + ${P(a2 * m2)} = ?`, A, [`Addera talen framför x: ${N(a1 * m1)} och ${N(a2 * m2)}.`, `y försvinner eftersom ${N(b1 * m1)} + ${P(b2 * m2)} = 0.`])
-        : G(`<strong>Mål:</strong> få y att försvinna. y-termerna (${N(b1)}y och ${N(b2)}y) är redan motsatta – addera ekvationerna rakt av. x-termerna: ${N(a1)} + ${P(a2)} = ?`, A, [`Addera talen framför x: ${N(a1)} och ${N(a2)}.`, `y försvinner eftersom ${N(b1)} + ${P(b2)} = 0.`]),
-      G(`Addera högerleden också: ${N(c1 * m1)} + ${P(c2 * m2)} = ?`, C, `Lägg ihop de två talen efter likhetstecknet.`),
-      G(`Nu har vi ${N(A)}x = ${N(C)}. Dela med ${N(A)}: x = ?`, x, `${N(C)} ÷ ${P(A)}.`),
-    ];
-    if (askY) {
-      const t = c1 - a1 * x;
-      const ax1 = a1 * x, rest1 = `${N(ax1)} ${b1 < 0 ? '−' : '+'} ${Math.abs(b1) === 1 ? '' : Math.abs(b1)}y = ${N(c1)}`;
-      guided.push(G(`Nu vet vi x = ${N(x)}. Sätt in det i ekvation 1 (${e1}) – skriv ${N(x)} i stället för x. Först x-termen: ${N(a1)}·${P(x)} = ?`, ax1, `${N(a1)} gånger ${N(x)}. (Minus gånger minus blir plus.)`));
-      guided.push(G(`Då står det ${rest1}. Flytta över ${N(ax1)} till högersidan (dra bort det från båda sidor): ${N(b1)}y = ${N(c1)} − (${N(ax1)}) = ?`, t, `${N(c1)} minus ${P(ax1)}.`));
-      state.length = 0; state.push(`${e1}<br>${e2}`, mult ? `${n1}<br>${n2}` : `${e1}<br>${e2}`, `${N(A)}x = ${N(C)}`, `x = ${N(x)}<br>${e1}`, rest1, `${N(b1)}y = ${N(t)}`);
-      guided.push(G(`${N(b1)}y = ${N(t)}. Dela med ${N(b1)}: y = ?`, y, `${N(t)} ÷ ${P(b1)}.`));
+    const sys = `${e1}<br>${e2}`, both = `${n1}<br>${n2}`;
+    const guided = [], state = [];
+    const add = (q, a, h, st) => { guided.push(G(q, a, h)); state.push(st); };
+    if (mult) {
+      const L = Math.abs(b1 * m1);
+      add(`<strong>Mål:</strong> få y att försvinna. Det går om y-termerna blir <em>motsatta tal</em> (till exempel 4y och −4y), för då blir de 0 när man adderar. Nu är y-termerna ${N(b1)}y och ${N(b2)}y. Först ekvation 1: vad ska den multipliceras med för att y-termen ska få beloppet ${L}? (${N(b1)} · ? = ±${L})`, m1, [`Hur många gånger går ${Math.abs(b1)} i ${L}?`, `Svara med ett positivt tal.`], sys);
+      add(`Nu ekvation 2 (y-termen ${N(b2)}y). Den ska bli <em>motsatt</em> mot ${N(b1 * m1)}y, alltså ${N(-b1 * m1)}y. Vad ska ekvation 2 multipliceras med? (${N(b2)} · ? = ${N(-b1 * m1)})`, m2, [`${N(-b1 * m1)} ÷ ${P(b2)}.`, `Blir y-termerna lika tecken måste du multiplicera med ett negativt tal.`], sys);
+      add(`Efter multiplikationen:<div class="eqwrap"><div class="eqsys"><div>${n1}</div><div>${n2}</div></div></div>y-termerna (${N(b1 * m1)}y och ${N(b2 * m2)}y) är nu motsatta. Addera ekvationerna rad för rad – vi tar x först: ${N(a1 * m1)} + ${P(a2 * m2)} = ?`, A, [`Addera talen framför x: ${N(a1 * m1)} och ${N(a2 * m2)}.`, `y försvinner eftersom ${N(b1 * m1)} + ${P(b2 * m2)} = 0.`], both);
+    } else {
+      add(`<strong>Mål:</strong> få y att försvinna. y-termerna (${N(b1)}y och ${N(b2)}y) är redan motsatta tal, så de blir 0 när vi adderar. Addera ekvationerna rad för rad – vi tar x först: ${N(a1)} + ${P(a2)} = ?`, A, [`Addera talen framför x: ${N(a1)} och ${N(a2)}.`, `y försvinner eftersom ${N(b1)} + ${P(b2)} = 0.`], sys);
     }
-    if (!state.length) state.push(`${e1}<br>${e2}`, mult ? `${n1}<br>${n2}` : `${e1}<br>${e2}`, `${N(A)}x = ${N(C)}`, `x = ${N(x)}`);
+    add(`Addera högerleden också: ${N(c1 * m1)} + ${P(c2 * m2)} = ?`, C, `Lägg ihop de två talen efter likhetstecknet.`, `${N(A)}x = ?`);
+    add(`Nu har vi ${N(A)}x = ${N(C)}. Dela med ${N(A)}: x = ?`, x, `${N(C)} ÷ ${P(A)}.`, `${N(A)}x = ${N(C)}`);
+    if (askY) {
+      const t = c1 - a1 * x, ax1 = a1 * x, rest1 = `${N(ax1)} ${b1 < 0 ? '−' : '+'} ${Math.abs(b1) === 1 ? '' : Math.abs(b1)}y = ${N(c1)}`;
+      add(`Nu vet vi x = ${N(x)}. Sätt in det i ekvation 1 (${e1}) – skriv ${N(x)} i stället för x. Först x-termen: ${N(a1)}·${P(x)} = ?`, ax1, `${N(a1)} gånger ${N(x)}. (Minus gånger minus blir plus.)`, `x = ${N(x)}<br>${e1}`);
+      add(`Då står det ${rest1}. Flytta över ${N(ax1)} till högersidan (dra bort det från båda sidor): ${N(b1)}y = ${N(c1)} − (${N(ax1)}) = ?`, t, `${N(c1)} minus ${P(ax1)}.`, rest1);
+      add(`${N(b1)}y = ${N(t)}. Dela med ${N(b1)}: y = ?`, y, `${N(t)} ÷ ${P(b1)}.`, `${N(b1)}y = ${N(t)}`);
+    }
     return {
       state, text: `${e1} och ${e2}. ${askY ? 'y' : 'x'} = ?`, html: sysH([e1, e2]) + `<div>${askY ? 'y' : 'x'} = ?</div>`, answer: askY ? y : x,
       sol: `${mult ? `Multiplicera (ekv 1 · ${N(m1)}, ekv 2 · ${N(m2)}) så att y-termerna blir motsatta och addera: ` : 'Addera ekvationerna så att y försvinner: '}${N(A)}x = ${N(C)}, så x = ${N(x)}${askY ? `. Sätt in i ekvation 1: y = ${N(y)}.` : '.'}`,
