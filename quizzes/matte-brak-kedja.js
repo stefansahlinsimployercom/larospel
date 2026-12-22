@@ -19,13 +19,15 @@
       use: { idea: 'Det som står både i en täljare och i en nämnare kan strykas – det är samma sak som att dela med sig självt (= 1). Du behöver aldrig räkna ut det.', gives: 'Du slipper stora mellanled och kan ofta se svaret direkt. Samma teknik används för sannolikheter i flera led, för kombinatorik och när man räknar om enheter.', when: 'Du har tre eller fler bråk (eller faktorer) i en multiplikation. Leta först efter tal som finns både uppe och nere.' },
       gen: () => {
         if (Math.random() < 0.6) {
-          const k = r(3, 4), x = []; for (let i = 0; i <= k; i++) x.push(r(2, 9));
-          for (let i = 1; i < k; i++) while (x[i] === x[i - 1] || x[i] === x[i + 1] && i + 1 <= k) x[i] = r(2, 9);
+          const k = r(3, 4); let x;
+          do { x = []; for (let i = 0; i <= k; i++) x.push(r(2, 9)); } while (new Set(x).size !== x.length);   // alla tal olika
           const fr = shuf(Array.from({ length: k }, (_, i) => [x[i], x[i + 1]])), [p, q] = [x[0] / gcd(x[0], x[k]), x[k] / gcd(x[0], x[k])];
-          const shared = x.slice(1, k), txt = fr.map(([a, b]) => `${a}/${b}`).join(' · ');
-          return { text: ask(txt, p, q), answer: p, guided: [
-            G(`Leta efter tal som står både <strong>uppe</strong> i ett bråk och <strong>nere</strong> i ett annat: de tar ut varandra. Det finns ${k - 1} sådana tal i ${txt}. Vilket är det <em>största</em> av dem?`, Math.max(...shared), [`Kolla varje nämnare: finns samma tal som täljare i något annat bråk?`, `De talen är ${shared.join(', ')}.`]),
-            G(`När alla sådana tal är borttagna står det bara ${x[0]} kvar uppe och ${x[k]} kvar nere: ${x[0]}/${x[k]}. Vad blir <strong>täljaren</strong> när du förkortar det så långt det går?`, p, [`Dela ${x[0]} och ${x[k]} med deras största gemensamma tal.`, x[0] === p ? `Det går inte att förkorta, så täljaren är ${x[0]}.` : `Båda går att dela med ${gcd(x[0], x[k])}.`])] };
+          const shared = x.slice(1, k), txt = fr.map(([a, b]) => `${a}/${b}`).join(' · '), sorted = shared.slice().sort((a, b) => a - b);
+          const show = done => fr.map(([a, b]) => `${done.includes(a) ? `<s>${a}</s>` : a}/${done.includes(b) ? `<s>${b}</s>` : b}`).join(' · ');   // överstrukna tal = redan borttagna
+          const state = []; for (let i = 0; i <= sorted.length; i++) state.push(show(sorted.slice(0, i)));
+          const guided = sorted.map((v, j) => G(`${j === 0 ? 'Leta efter tal som står både <strong>uppe</strong> i ett bråk och <strong>nere</strong> i ett annat – de tar ut varandra och kan strykas. ' : 'Fortsätt: '}Vilket är det <em>minsta</em> tal som står både uppe och nere och som inte är överstruket än?`, v, [`Kolla varje nämnare: finns samma tal som täljare i något annat bråk?`, `Tal som står både uppe och nere nu: ${sorted.slice(j).join(', ')}.`]));
+          guided.push(G(`Nu är allt överstruket som går. Kvar står ${x[0]} uppe och ${x[k]} nere: ${x[0]}/${x[k]}. Vad blir <strong>täljaren</strong> när du förkortar det så långt det går?`, p, [`Dela ${x[0]} och ${x[k]} med deras största gemensamma tal.`, x[0] === p ? `Det går inte att förkorta, så täljaren är ${x[0]}.` : `Båda går att dela med ${gcd(x[0], x[k])}.`]));
+          return { text: ask(txt, p, q), answer: p, state, sol: `Stryk ${sorted.join(', ')} (de står både uppe och nere). Kvar blir ${x[0]}/${x[k]}${x[0] === p ? '' : ' = ' + p + '/' + q}.`, guided };
         }
         const k = 3, a = [], b = []; for (let i = 0; i < k; i++) { a.push(r(1, 6)); b.push(r(a[i] + 1, 9)); }
         const num = a.reduce((s, v) => s * v, 1), den = b.reduce((s, v) => s * v, 1), g = gcd(num, den), p = num / g, q = den / g;
@@ -41,7 +43,7 @@
         if (Math.random() < 0.65) {
           const a = r(1, 5), b = r(a + 1, 9), c = r(1, 5), d = r(c + 1, 9), e = r(1, 5), f = r(e + 1, 9);
           const num = a * d * f, den = b * c * e, g = gcd(num, den), p = num / g, q = den / g, txt = `${a}/${b} ÷ ${c}/${d} ÷ ${e}/${f}`;
-          return { text: ask(txt, p, q), answer: p, guided: [
+          return { text: ask(txt, p, q), answer: p, state: [txt, `${a}/${b} · ${d}/${c} · ${f}/${e}`], guided: [
             G(`Byt varje ÷ mot · med det omvända bråket (vänd på bråket). ${txt} = ${a}/${b} · ${d}/${c} · ${f}/${e}. Multiplicera alla täljare: ${a} · ${d} · ${f} = ?`, num, `Täljarna nu: ${a}, ${d} och ${f}.`),
             G(`Multiplicera alla nämnare: ${b} · ${c} · ${e} = ?`, den, `Nämnarna nu: ${b}, ${c} och ${e}.`), reduce(num, den, p)] };
         }

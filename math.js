@@ -443,7 +443,7 @@ function playGuided(track, node, onBack, task) {
   function render() {
     const i = done.length;
     // Variabelruta: okända variabler visas som ?, kända med sitt värde (task.vars = [{n, v, at}], at = antal klara delsteg som krävs)
-    if (task.vars) app.querySelector('#gvars').innerHTML = `<div class="vars"><span class="small">Variabler i det här steget:</span> ${task.vars.map(x => i >= x.at || finished ? `<span class="var known">${esc(x.n)} = <strong>${num(x.v)}</strong></span>` : `<span class="var">${esc(x.n)} = <strong>?</strong></span>`).join(' ')}</div>`;
+    if (task.vars || task.state) app.querySelector('#gvars').innerHTML = (task.state ? `<div class="vars state"><span class="small">Så här ser uppgiften ut just nu:</span><div class="eqline">${task.state[Math.min(i, task.state.length - 1)]}</div></div>` : '') + (task.vars ? `<div class="vars"><span class="small">Variabler i det här steget:</span> ${task.vars.map(x => i >= x.at || finished ? `<span class="var known">${esc(x.n)} = <strong>${num(x.v)}</strong></span>` : `<span class="var">${esc(x.n)} = <strong>?</strong></span>`).join(' ')}</div>` : '');
     box.innerHTML = S.map((s, k) => k < i ? `<div class="gstep ok">✅ ${s.q} <strong>= ${num(s.answer)}</strong></div>`
       : k === i && !finished ? `<div class="gstep cur"><div>${s.q}</div><input id="ginp" class="mathin" inputmode="decimal" autocomplete="off" placeholder="svar"> <button class="btn" id="gok">OK</button> <span class="small" id="gnote"></span></div>`
       : `<div class="gstep todo">⬜ Steg ${k + 1}</div>`).join('');
