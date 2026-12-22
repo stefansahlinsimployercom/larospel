@@ -433,7 +433,7 @@ function playGuided(track, node, onBack, task) {
     <div class="bar"><span class="stat small" id="streak">${streakHtml(node)}</span></div>
     <div id="nextbar">${nextHtml(track, node)}</div>
     <div class="eqwork"><div class="eqrow current">${boxHtml(task.text) || task.text}</div></div>
-    <div id="gsteps"></div>
+    <div id="gvars"></div><div id="gsteps"></div>
     <div class="tools"><button class="btn secondary" id="ghint">💡 Ledtråd</button> <button class="btn secondary" id="gshow">Visa lösning</button></div>
     <div id="stuckbox"></div><div id="msg"></div>`;
   app.querySelector('.back').onclick = onBack; if (onBack.label) app.querySelector('.back').textContent = onBack.label;
@@ -442,6 +442,8 @@ function playGuided(track, node, onBack, task) {
   const box = app.querySelector('#gsteps'), msg = app.querySelector('#msg');
   function render() {
     const i = done.length;
+    // Variabelruta: okända variabler visas som ?, kända med sitt värde (task.vars = [{n, v, at}], at = antal klara delsteg som krävs)
+    if (task.vars) app.querySelector('#gvars').innerHTML = `<div class="vars"><span class="small">Variabler i det här steget:</span> ${task.vars.map(x => i >= x.at || finished ? `<span class="var known">${esc(x.n)} = <strong>${num(x.v)}</strong></span>` : `<span class="var">${esc(x.n)} = <strong>?</strong></span>`).join(' ')}</div>`;
     box.innerHTML = S.map((s, k) => k < i ? `<div class="gstep ok">✅ ${s.q} <strong>= ${num(s.answer)}</strong></div>`
       : k === i && !finished ? `<div class="gstep cur"><div>${s.q}</div><input id="ginp" class="mathin" inputmode="decimal" autocomplete="off" placeholder="svar"> <button class="btn" id="gok">OK</button> <span class="small" id="gnote"></span></div>`
       : `<div class="gstep todo">⬜ Steg ${k + 1}</div>`).join('');

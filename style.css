@@ -1380,3 +1380,6 @@ body.kronhover { cursor: pointer; }
 .log .sol { color: #444; font-family: system-ui, sans-serif; font-size: .95rem; }
 .modeswitch { margin: 6px 0 10px; }
 .stuck summary { cursor: pointer; }
+.vars { margin: 10px 0 4px; padding: 8px 12px; border-radius: 10px; background: #eef4fc; border: 1px solid #cfdcf0; }
+.vars .var { display: inline-block; margin: 2px 8px 2px 0; padding: 2px 10px; border-radius: 999px; background: #fff; border: 1px dashed #99a; font-family: monospace; }
+.vars .var.known { border: 1px solid #5a9a6a; background: #eafaf0; }
