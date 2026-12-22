@@ -65,21 +65,27 @@
       use: { idea: 'En omvandlingsfaktor är lika med 1 (1000 m / 1 km är samma längd uppe och nere). Att multiplicera med 1 ändrar inte värdet – bara enheten.', gives: 'Du kan byta enhet i vilket antal steg som helst utan att gissa: km/h till m/s, liter per minut till kubikmeter per timme, effekt och elkostnad, recept i andra mått.', when: 'Du ska byta enhet och det går inte i ett steg. Skriv upp kedjan och se till att det som du vill bli av med står nere i nästa faktor.' },
       gen: () => {
         const T = [
-          () => { const v = pick([18, 36, 54, 72, 90, 108, 126, 144]); return { text: `${v} km/h = □ m/s`, start: v, from: 'km/h', steps: [{ fq: '1000 m / 1 km', mul: 1000, div: 1, lbl: 'm/h' }, { fq: '1 h / 3600 s', mul: 1, div: 3600, lbl: 'm/s' }] }; },
-          () => { const v = pick([5, 10, 15, 20, 25, 30]); return { text: `${v} m/s = □ km/h`, start: v, from: 'm/s', steps: [{ fq: '3600 s / 1 h', mul: 3600, div: 1, lbl: 'm/h' }, { fq: '1 km / 1000 m', mul: 1, div: 1000, lbl: 'km/h' }] }; },
-          () => { const v = r(2, 6); return { text: `${v} timmar = □ sekunder`, start: v, from: 'timmar', steps: [{ fq: '60 min / 1 h', mul: 60, div: 1, lbl: 'minuter' }, { fq: '60 s / 1 min', mul: 60, div: 1, lbl: 'sekunder' }] }; },
-          () => { const v = r(2, 5); return { text: `${v} dygn = □ minuter`, start: v, from: 'dygn', steps: [{ fq: '24 h / 1 dygn', mul: 24, div: 1, lbl: 'timmar' }, { fq: '60 min / 1 h', mul: 60, div: 1, lbl: 'minuter' }] }; },
-          () => { const v = pick([50, 100, 150, 200, 250]); return { text: `${v} liter/min = □ m³/h`, start: v, from: 'liter/min', steps: [{ fq: '60 min / 1 h', mul: 60, div: 1, lbl: 'liter/h' }, { fq: '1 m³ / 1000 liter', mul: 1, div: 1000, lbl: 'm³/h' }] }; },
-          () => { const v = r(2, 13); return { text: `${v} g/cm³ = □ kg/m³`, start: v, from: 'g/cm³', steps: [{ fq: '1 000 000 cm³ / 1 m³', mul: 1000000, div: 1, lbl: 'g/m³' }, { fq: '1 kg / 1000 g', mul: 1, div: 1000, lbl: 'kg/m³' }] }; },
-          () => { const w = pick([500, 1000, 2000, 4000]), h = pick([5, 10]), p = pick([1, 2]); return { text: `En värmare på ${w} W är på ${h} timmar. Elen kostar ${p} kr per kWh. Vad kostar det i kronor? (□ kr)`, start: w, from: 'W', steps: [{ fq: '1 kW / 1000 W', mul: 1, div: 1000, lbl: 'kW' }, { fq: `${h} h`, mul: h, div: 1, lbl: 'kWh', note: `Effekten (kW) gånger tiden (${h} h) ger energin i kWh.` }, { fq: `${p} kr / 1 kWh`, mul: p, div: 1, lbl: 'kr' }] }; },
+          () => { const v = pick([18, 36, 54, 72, 90, 108, 126, 144]); return { text: `${v} km/h = □ m/s`, start: v, from: 'km/h', steps: [{ x: 'km', fq: '1000 m / 1 km', mul: 1000, div: 1, lbl: 'm/h' }, { x: 'h', fq: '1 h / 3600 s', mul: 1, div: 3600, lbl: 'm/s' }] }; },
+          () => { const v = pick([5, 10, 15, 20, 25, 30]); return { text: `${v} m/s = □ km/h`, start: v, from: 'm/s', steps: [{ x: 's', fq: '3600 s / 1 h', mul: 3600, div: 1, lbl: 'm/h' }, { x: 'm', fq: '1 km / 1000 m', mul: 1, div: 1000, lbl: 'km/h' }] }; },
+          () => { const v = r(2, 6); return { text: `${v} timmar = □ sekunder`, start: v, from: 'timmar', steps: [{ x: 'h', fq: '60 min / 1 h', mul: 60, div: 1, lbl: 'minuter' }, { x: 'min', fq: '60 s / 1 min', mul: 60, div: 1, lbl: 'sekunder' }] }; },
+          () => { const v = r(2, 5); return { text: `${v} dygn = □ minuter`, start: v, from: 'dygn', steps: [{ x: 'dygn', fq: '24 h / 1 dygn', mul: 24, div: 1, lbl: 'timmar' }, { x: 'h', fq: '60 min / 1 h', mul: 60, div: 1, lbl: 'minuter' }] }; },
+          () => { const v = pick([50, 100, 150, 200, 250]); return { text: `${v} liter/min = □ m³/h`, start: v, from: 'liter/min', steps: [{ x: 'min', fq: '60 min / 1 h', mul: 60, div: 1, lbl: 'liter/h' }, { x: 'liter', fq: '1 m³ / 1000 liter', mul: 1, div: 1000, lbl: 'm³/h' }] }; },
+          () => { const v = r(2, 13); return { text: `${v} g/cm³ = □ kg/m³`, start: v, from: 'g/cm³', steps: [{ x: 'cm³', fq: '1 000 000 cm³ / 1 m³', mul: 1000000, div: 1, lbl: 'g/m³' }, { x: 'g', fq: '1 kg / 1000 g', mul: 1, div: 1000, lbl: 'kg/m³' }] }; },
+          () => { const w = pick([500, 1000, 2000, 4000]), h = pick([5, 10]), p = pick([1, 2]); return { text: `En värmare på ${w} W är på ${h} timmar. Elen kostar ${p} kr per kWh. Vad kostar det i kronor? (□ kr)`, start: w, from: 'W', steps: [{ x: 'W', fq: '1 kW / 1000 W', mul: 1, div: 1000, lbl: 'kW' }, { x: '', fq: `${h} h`, mul: h, div: 1, lbl: 'kWh', note: `Effekten (kW) gånger tiden (${h} h) ger energin i kWh.` }, { x: 'kWh', fq: `${p} kr / 1 kWh`, mul: p, div: 1, lbl: 'kr' }] }; },
         ];
-        const t = pick(T)(); let cur = t.start, prev = t.from; const guided = [];
+        const t = pick(T)(); let cur = t.start, prev = t.from; const guided = [], vals = [];
+        let c2 = t.start; t.steps.forEach(s => { c2 = c2 * s.mul / s.div; vals.push(Math.round(c2 * 1e6) / 1e6); });
+        const rows = i => `<div class="chain"><div>Start: <strong>${fm(t.start)} ${t.from}</strong></div>${t.steps.map((s, k) => `<div class="${k > i ? 'dim' : ''}">· (${s.fq}) → <strong>${k < i ? fm(vals[k]) + ' ' + s.lbl : '?'}</strong></div>`).join('')}</div>`;
+        const state = [];
         t.steps.forEach((s, i) => {
           const before = cur; cur = cur * s.mul / s.div;
-          guided.push(G(`${i === 0 ? 'Skriv om med omvandlingsfaktorer. En faktor som <strong>1000 m / 1 km</strong> är lika med 1, så den ändrar inte värdet – bara enheten. Välj en faktor där enheten du vill bli av med står <strong>nere</strong>, så tar den ut sig. ' : ''}${fm(before)} ${prev} · (${s.fq}) = ? ${s.lbl}`, Math.round(cur * 1e6) / 1e6, [s.note || `Enheten som står nere i faktorn är den du vill bli av med.`, `${fm(before)} ${s.mul !== 1 ? '· ' + s.mul : ''} ${s.div !== 1 ? '÷ ' + s.div : ''}`.trim()]));
-          prev = s.lbl;
+          const intro = i === 0 ? `<span class="small">Vi byter enhet i ${t.steps.length} steg. Varje faktor är lika med 1 (täljare och nämnare är samma sak), så den ändrar bara enheten, inte värdet.</span><br>` : '';
+          const why = s.x ? `<strong>${s.x}</strong> står både i talet och i faktorn (uppe och nere), så ${s.x} tar ut ${s.x}.` : (s.note || '');
+          guided.push(G(`${intro}<strong>Steg ${i + 1} av ${t.steps.length}:</strong> ${fm(before)} ${prev} · (${s.fq}). ${why}<br><strong>Hur många ${s.lbl}? ${fm(before)}${s.mul !== 1 ? ' · ' + s.mul : ''}${s.div !== 1 ? ' ÷ ' + s.div : ''} = ?</strong>`, Math.round(cur * 1e6) / 1e6, [s.note || `Enheten som står nere i faktorn är den du vill bli av med.`, `${fm(before)} ${s.mul !== 1 ? '· ' + s.mul : ''} ${s.div !== 1 ? '÷ ' + s.div : ''}`.trim()]));
+          state.push(rows(i)); prev = s.lbl;
         });
-        return { text: t.text, answer: Math.round(cur * 1e6) / 1e6, guided };
+        const vars = t.steps.map((s, k) => ({ n: s.lbl, v: vals[k], at: k + 1 }));
+        return { text: t.text, answer: Math.round(cur * 1e6) / 1e6, state, vars, sol: `${fm(t.start)} ${t.from} → ${t.steps.map((s, k) => `${fm(vals[k])} ${s.lbl}`).join(' → ')}.`, guided };
       },
     },
   ];

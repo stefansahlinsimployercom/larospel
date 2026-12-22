@@ -1391,3 +1391,4 @@ body.kronhover { cursor: pointer; }
 .eqwrap { text-align: center; margin: 6px 0; }
 .vars.state { background: #fff7e6; border-color: #f0d9a8; } .vars.state .eqline { font-size: 1.15rem; margin-top: 4px; }
 .lvl { color: #b36b00; font-weight: 600; }
+.chain { font-size: 1rem; line-height: 1.7; } .chain .dim { opacity: .5; }
