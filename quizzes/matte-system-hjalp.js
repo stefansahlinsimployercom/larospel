@@ -65,4 +65,54 @@
       guided,
     };
   };
+
+  // ---------------------------------------------------------------- Tre ekvationer, tre okända
+  // Gausselimination i små steg: 1) ta bort x ur ekvation 2 och 3, 2) ta bort z ur de två nya, 3) sätt tillbaka.
+  const s3 = node('al-sys3');
+  if (s3) s3.gen = () => {
+    let A, b, s, E2, E3, m1, m2;
+    for (let tries = 0; tries < 500; tries++) {
+      A = [[1, r(-3, 3), r(-3, 3)], [r(-2, 2), r(-3, 3), r(-3, 3)], [r(-2, 2), r(-3, 3), r(-3, 3)]];
+      if (A.some(row => row.every(v => !v))) continue;
+      s = [r(-4, 4), r(-4, 4), r(-4, 4)]; b = A.map(row => row.reduce((t, a, k) => t + a * s[k], 0));
+      const el = i => { const mm = A[i][0]; return [A[i][1] - mm * A[0][1], A[i][2] - mm * A[0][2], b[i] - mm * b[0]]; };
+      E2 = el(1); E3 = el(2);
+      if (!E2[0] || !E3[0] || !E2[1] || !E3[1]) continue;                  // y- och z-koefficienterna ska finnas
+      if (E2[0] * E3[1] - E2[1] * E3[0] === 0) continue;                   // 2×2-systemet ska gå att lösa
+      if (A[1][0] === 0 && A[2][0] === 0) continue;                        // minst en eliminering att göra
+      break;
+    }
+    const rows = A.map((row, i) => eqn(row, b[i], ['x', 'y', 'z'])), k = r(0, 2), v = 'xyz'[k];
+    const guided = [], pair = (n, e) => `${lhs([e[0], e[1]], ['y', 'z'])} = ${N(e[2])}`;
+    let first = true;
+    [1, 2].forEach(i => {
+      const mm = A[i][0], E = i === 1 ? E2 : E3, nm = i + 1;
+      if (mm === 0) return;   // ingen x i den här ekvationen – inget att ta bort
+      const head = first ? `<strong>Mål:</strong> få ett system med bara y och z. Börja med att ta bort x ur ekvation 2 och 3 med hjälp av ekvation 1 (där x har koefficienten 1). ` : '';
+      first = false;
+      guided.push(G(`${head}Ekvation ${nm}: dra bort ${N(mm)} · ekvation 1, då försvinner x (${N(A[i][0])} − ${P(mm)}·1 = 0).<br><strong>Vad blir y-termens tal? ${N(A[i][1])} − ${P(mm)}·${P(A[0][1])} = ?</strong>`, E[0], `Räkna ${P(mm)}·${P(A[0][1])} = ${mm * A[0][1]} och dra bort det från ${N(A[i][1])}.`));
+      guided.push(G(`Samma sak för z-termen i ekvation ${nm}: ${N(A[i][2])} − ${P(mm)}·${P(A[0][2])} = ?`, E[1], `Räkna ${P(mm)}·${P(A[0][2])} = ${mm * A[0][2]} och dra bort det från ${N(A[i][2])}.`));
+      guided.push(G(`Och högerledet: ${N(b[i])} − ${P(mm)}·${P(b[0])} = ?`, E[2], `Räkna ${P(mm)}·${P(b[0])} = ${mm * b[0]} och dra bort det från ${N(b[i])}.`));
+    });
+    const e2s = pair(2, E2), e3s = pair(3, E3);
+    const L = Math.abs(E2[1]) * Math.abs(E3[1]) / gcd(E2[1], E3[1]);
+    m1 = E2[1] === -E3[1] ? 1 : L / Math.abs(E2[1]);
+    m2 = E2[1] === -E3[1] ? 1 : (L / Math.abs(E3[1])) * (Math.sign(E2[1]) === Math.sign(E3[1]) ? -1 : 1);
+    const mult = m1 !== 1 || m2 !== 1, nA = E2[0] * m1 + E3[0] * m2, nC = E2[2] * m1 + E3[2] * m2;
+    const n1 = `${lhs([E2[0] * m1, E2[1] * m1], ['y', 'z'])} = ${N(E2[2] * m1)}`, n2 = `${lhs([E3[0] * m2, E3[1] * m2], ['y', 'z'])} = ${N(E3[2] * m2)}`;
+    guided.push(G(`Nu har vi två ekvationer med bara y och z:<div class="eqwrap"><div class="eqsys"><div>${e2s}</div><div>${e3s}</div></div></div>${mult ? `<strong>Mål:</strong> få z att försvinna. Multiplicera första ekvationen med ${N(m1)} och den andra med ${N(m2)}:<div class="eqwrap"><div class="eqsys"><div>${n1}</div><div>${n2}</div></div></div>z-termerna är nu motsatta. Addera: y-termerna ger ${N(E2[0] * m1)} + ${P(E3[0] * m2)} = ?` : `<strong>Mål:</strong> få z att försvinna. z-termerna är redan motsatta – addera ekvationerna. y-termerna: ${N(E2[0])} + ${P(E3[0])} = ?`}`, nA, `Addera talen framför y. z försvinner.`));
+    guided.push(G(`Addera högerleden också: ${N(E2[2] * m1)} + ${P(E3[2] * m2)} = ?`, nC, 'Lägg ihop de två talen efter likhetstecknet.'));
+    guided.push(G(`${N(nA)}y = ${N(nC)}. Dela med ${N(nA)}: y = ?`, s[1], `${N(nC)} ÷ ${P(nA)}.`));
+    if (k !== 1) {
+      const t = E2[2] - E2[0] * s[1];
+      guided.push(G(`Sätt in y = ${N(s[1])} i ${e2s}. Flytta över y-termen: ${N(E2[1])}z = ${N(E2[2])} − (${N(E2[0] * s[1])}) = ?`, t, `${N(E2[0])}·${P(s[1])} = ${E2[0] * s[1]}. Dra bort det från ${N(E2[2])}.`));
+      guided.push(G(`${N(E2[1])}z = ${N(t)}. Dela med ${N(E2[1])}: z = ?`, s[2], `${N(t)} ÷ ${P(E2[1])}.`));
+      if (k === 0) guided.push(G(`Sätt in y = ${N(s[1])} och z = ${N(s[2])} i ekvation 1 (${rows[0]}): x = ${N(b[0])} − (${N(A[0][1])}·${P(s[1])}) − (${N(A[0][2])}·${P(s[2])}) = ?`, s[0], `Räkna ${N(A[0][1])}·${P(s[1])} = ${A[0][1] * s[1]} och ${N(A[0][2])}·${P(s[2])} = ${A[0][2] * s[2]}, och dra bort dem från ${N(b[0])}.`));
+    }
+    return {
+      text: `${rows.join(', ')}. ${v} = ?`, html: sysH(rows) + `<div>${v} = ?</div>`, answer: s[k],
+      sol: `Ta bort x ur ekvation 2 och 3 med ekvation 1: ${e2s} och ${e3s}. Addera (efter ev. multiplikation) så att z försvinner: ${N(nA)}y = ${N(nC)}, så y = ${N(s[1])}. ${k !== 1 ? `Sätt tillbaka: z = ${N(s[2])}${k === 0 ? `, x = ${N(s[0])}` : ''}.` : ''}`,
+      guided,
+    };
+  };
 })();

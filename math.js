@@ -435,9 +435,9 @@ function playGuided(track, node, onBack, task) {
     <div class="eqwork"><div class="eqrow current">${boxHtml(task.text) || task.text}</div></div>
     <div id="gvars"></div><div id="gsteps"></div>
     <div class="tools"><button class="btn secondary" id="ghint">💡 Ledtråd</button> <button class="btn secondary" id="gshow">Visa lösning</button></div>
-    <div id="stuckbox"></div><div id="msg"></div>`;
+    <div id="stuckbox"></div><div id="msg"></div><div class="qspace"></div>`;
   app.querySelector('.back').onclick = onBack; if (onBack.label) app.querySelector('.back').textContent = onBack.label;
-  wirePrereq(app, track, node, onBack); let stepTries = 0, hintLvl = 0;
+  wirePrereq(app, track, node, onBack); let firstRender = true; let stepTries = 0, hintLvl = 0;
   wireNext(app.querySelector('#nextbar'), track, onBack);
   const box = app.querySelector('#gsteps'), msg = app.querySelector('#msg');
   function render() {
@@ -448,7 +448,12 @@ function playGuided(track, node, onBack, task) {
       : k === i && !finished ? `<div class="gstep cur"><div>${s.q}</div><input id="ginp" class="mathin" inputmode="decimal" autocomplete="off" placeholder="svar"> <button class="btn" id="gok">OK</button> <span class="small" id="gnote"></span></div>`
       : `<div class="gstep todo">⬜ Steg ${k + 1}</div>`).join('');
     const inp = box.querySelector('#ginp');
-    if (inp) { inp.focus(); inp.onkeydown = e => { if (e.key === 'Enter') check(); }; box.querySelector('#gok').onclick = check; }
+    if (inp) {
+      inp.focus({ preventScroll: true }); inp.onkeydown = e => { if (e.key === 'Enter') check(); }; box.querySelector('#gok').onclick = check;
+      // från andra steget: håll svarsrutan mot mitten av skärmen (det finns extra utrymme under sidan att scrolla på)
+      if (!firstRender) box.querySelector('.gstep.cur').scrollIntoView({ block: 'center' });
+      firstRender = false;
+    }
   }
   function check() {
     const inp = box.querySelector('#ginp'), v = parse(inp.value), s = S[done.length];
