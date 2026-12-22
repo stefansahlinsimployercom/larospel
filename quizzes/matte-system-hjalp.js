@@ -49,6 +49,7 @@
     if (b2 !== -b1) { const L = Math.abs(b1) * Math.abs(b2) / gcd(b1, b2); m1 = L / Math.abs(b1); m2 = (L / Math.abs(b2)) * (Math.sign(b1) === Math.sign(b2) ? -1 : 1); }
     const A = a1 * m1 + a2 * m2, C = c1 * m1 + c2 * m2, mult = m1 !== 1 || m2 !== 1;
     const n1 = eqn([a1 * m1, b1 * m1], c1 * m1), n2 = eqn([a2 * m2, b2 * m2], c2 * m2);
+    const state = [];
     const guided = [
       mult
         ? G(`<strong>Mål:</strong> få y att försvinna. Multiplicera ekvation 1 med ${N(m1)} och ekvation 2 med ${N(m2)}:<div class="eqwrap"><div class="eqsys"><div>${n1}</div><div>${n2}</div></div></div>y-termerna (${N(b1 * m1)}y och ${N(b2 * m2)}y) är nu motsatta. Addera ekvationerna: x-termerna ger ${N(a1 * m1)} + ${P(a2 * m2)} = ?`, A, [`Addera talen framför x: ${N(a1 * m1)} och ${N(a2 * m2)}.`, `y försvinner eftersom ${N(b1 * m1)} + ${P(b2 * m2)} = 0.`])
@@ -58,10 +59,13 @@
     ];
     if (askY) {
       const t = c1 - a1 * x;
-      guided.push(G(`Sätt in x = ${N(x)} i ekvation 1: ${e1}. Flytta över x-termen: ${N(b1)}y = ${N(c1)} − (${N(a1 * x)}) = ?`, t, `${N(a1)}·${P(x)} = ${a1 * x}. Dra bort det från ${N(c1)}.`));
+      const ax1 = a1 * x, rest1 = `${N(ax1)} ${b1 < 0 ? '−' : '+'} ${Math.abs(b1) === 1 ? '' : Math.abs(b1)}y = ${N(c1)}`;
+      guided.push(G(`Nu vet vi x = ${N(x)}. Sätt in det i ekvation 1 (${e1}) – skriv ${N(x)} i stället för x. Först x-termen: ${N(a1)}·${P(x)} = ?`, ax1, `${N(a1)} gånger ${N(x)}. (Minus gånger minus blir plus.)`));
+      guided.push(G(`Då står det ${rest1}. Flytta över ${N(ax1)} till högersidan (dra bort det från båda sidor): ${N(b1)}y = ${N(c1)} − (${N(ax1)}) = ?`, t, `${N(c1)} minus ${P(ax1)}.`));
+      state.length = 0; state.push(`${e1}<br>${e2}`, mult ? `${n1}<br>${n2}` : `${e1}<br>${e2}`, `${N(A)}x = ${N(C)}`, `x = ${N(x)}<br>${e1}`, rest1, `${N(b1)}y = ${N(t)}`);
       guided.push(G(`${N(b1)}y = ${N(t)}. Dela med ${N(b1)}: y = ?`, y, `${N(t)} ÷ ${P(b1)}.`));
     }
-    const state = [`${e1}<br>${e2}`, mult ? `${n1}<br>${n2}` : `${e1}<br>${e2}`, `${N(A)}x = ${N(C)}`, `x = ${N(x)}`, `x = ${N(x)}, y = ${N(y)}`];
+    if (!state.length) state.push(`${e1}<br>${e2}`, mult ? `${n1}<br>${n2}` : `${e1}<br>${e2}`, `${N(A)}x = ${N(C)}`, `x = ${N(x)}`);
     return {
       state, text: `${e1} och ${e2}. ${askY ? 'y' : 'x'} = ?`, html: sysH([e1, e2]) + `<div>${askY ? 'y' : 'x'} = ?</div>`, answer: askY ? y : x,
       sol: `${mult ? `Multiplicera (ekv 1 · ${N(m1)}, ekv 2 · ${N(m2)}) så att y-termerna blir motsatta och addera: ` : 'Addera ekvationerna så att y försvinner: '}${N(A)}x = ${N(C)}, så x = ${N(x)}${askY ? `. Sätt in i ekvation 1: y = ${N(y)}.` : '.'}`,
