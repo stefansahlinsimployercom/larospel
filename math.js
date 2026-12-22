@@ -436,7 +436,7 @@ function playGuided(track, node, onBack, task) {
     <p>${esc(node.desc)} Lös det i små steg – ett delsvar i taget.</p>${useHtml(node)}${prereqHtml(track, node)}${modeSwitchHtml(track, node, 'steg')}
     <div class="bar"><span class="stat small" id="streak">${streakHtml(node)}</span></div>
     <div id="nextbar">${nextHtml(track, node)}</div>
-    <div class="eqwork"><div class="eqrow current">${boxHtml(task.text) || task.text}</div></div>
+    <div class="eqwork"><div class="eqrow current">${task.ghtml || boxHtml(task.text) || task.text}</div></div>
     <div id="gvars"></div><div id="gsteps"></div>
     <div class="tools"><button class="btn secondary" id="ghint">💡 Ledtråd</button> <button class="btn secondary" id="gshow">Visa lösning</button></div>
     <div id="stuckbox"></div><div id="msg"></div><div class="qspace"></div>`;
