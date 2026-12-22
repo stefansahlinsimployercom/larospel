@@ -50,10 +50,13 @@
             G(`Nu står det ${s2}. Alla ÷ är borta, så det är bara gånger kvar. Täljarna är talen som står <strong>ovanför</strong> strecken: ${a}, ${d} och ${f}. Multiplicera alla täljare: ${a} · ${d} · ${f} = ?`, num, `Täljarna nu: ${a}, ${d} och ${f}.`),
             G(`Multiplicera alla nämnare (talen under strecken: ${b}, ${c} och ${e}): ${b} · ${c} · ${e} = ?`, den, `Nämnarna nu: ${b}, ${c} och ${e}.`), reduce(num, den, p)] };
         }
-        const v = r(1, 4), b = r(2, 5), a = r(2, 5), c = r(2, 4), t = v * b, n = v * c * a;
-        return { text: `${n} ÷ ${a}/${b} ÷ ${c} = ?`, answer: t, guided: [
-          G(`Dela från vänster. Först ${n} ÷ ${a}/${b} = ${n} · ${b}/${a}. Räkna ${n} · ${b} ÷ ${a} = ?`, n * b / a, [`Dela ${n} med ${a} först: ${n / a}.`, `Sedan gånger ${b}.`]),
-          G(`Nu delar vi det med ${c}: ${n * b / a} ÷ ${c} = ?`, t, `Hur många gånger går ${c} i ${n * b / a}?`)] };
+        let a = r(2, 5), b = r(2, 5); while (a === b) b = r(2, 5);   // aldrig 5/5
+        const v = r(1, 4), c = r(2, 4), t = v * b, n = v * c * a;
+        const txt = `${n} ÷ ${a}/${b} ÷ ${c}`, m1 = n * b, m2 = m1 / a;
+        return { text: `${txt} = ?`, answer: t, state: [txt, `${n} · ${b}/${a} ÷ ${c}`, `${m1}/${a} ÷ ${c}`, `${m2} ÷ ${c}`], sol: `Dela från vänster: ${n} ÷ ${a}/${b} = ${n} · ${b}/${a} = ${m1}/${a} = ${m2}. Sedan ${m2} ÷ ${c} = ${t}.`, guided: [
+          G(`<strong>Dela från vänster, ett ÷ i taget.</strong> Först ${n} ÷ ${a}/${b}. Att dela med ett bråk är att gångra med det omvända bråket: ${a}/${b} blir ${b}/${a}, så ${n} ÷ ${a}/${b} = ${n} · ${b}/${a}. Räkna först täljaren: ${n} · ${b} = ?`, m1, `${n} gånger ${b}.`),
+          G(`Nu står det ${m1}/${a}. Det betyder ${m1} delat med ${a}: ${m1} ÷ ${a} = ?`, m2, `Hur många gånger går ${a} i ${m1}?`),
+          G(`Nu är första ÷ klart och det står ${m2} ÷ ${c}. Det är ett vanligt delat med ett heltal: ${m2} ÷ ${c} = ?`, t, `Hur många gånger går ${c} i ${m2}?`)] };
       },
     },
     {
