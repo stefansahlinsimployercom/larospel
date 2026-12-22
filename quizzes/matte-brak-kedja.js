@@ -75,16 +75,27 @@
         ];
         const t = pick(T)(); let cur = t.start, prev = t.from; const guided = [], vals = [];
         let c2 = t.start; t.steps.forEach(s => { c2 = c2 * s.mul / s.div; vals.push(Math.round(c2 * 1e6) / 1e6); });
-        const rows = i => `<div class="chain"><div>Start: <strong>${fm(t.start)} ${t.from}</strong></div>${t.steps.map((s, k) => `<div class="${k > i ? 'dim' : ''}">· (${s.fq}) → <strong>${k < i ? fm(vals[k]) + ' ' + s.lbl : '?'}</strong></div>`).join('')}</div>`;
-        const state = [];
+        const rows = (i, curTxt) => `<div class="chain"><div>Start: <strong>${fm(t.start)} ${t.from}</strong></div>${t.steps.map((s, k) => `<div class="${k > i ? 'dim' : ''}">· (${s.fq}) → <strong>${k < i ? fm(vals[k]) + ' ' + s.lbl : k === i && curTxt ? curTxt : '?'}</strong></div>`).join('')}</div>`;
+        const state = [], vars = [], tz = n => { let z = 0; while (n && n % 10 === 0) { n /= 10; z++; } return z; };
         t.steps.forEach((s, i) => {
           const before = cur; cur = cur * s.mul / s.div;
           const intro = i === 0 ? `<span class="small">Vi byter enhet i ${t.steps.length} steg. Varje faktor är lika med 1 (täljare och nämnare är samma sak), så den ändrar bara enheten, inte värdet.</span><br>` : '';
           const why = s.x ? `<strong>${s.x}</strong> står både i talet och i faktorn (uppe och nere), så ${s.x} tar ut ${s.x}.` : (s.note || '');
-          guided.push(G(`${intro}<strong>Steg ${i + 1} av ${t.steps.length}:</strong> ${fm(before)} ${prev} · (${s.fq}). ${why}<br><strong>Hur många ${s.lbl}? ${fm(before)}${s.mul !== 1 ? ' · ' + s.mul : ''}${s.div !== 1 ? ' ÷ ' + s.div : ''} = ?</strong>`, Math.round(cur * 1e6) / 1e6, [s.note || `Enheten som står nere i faktorn är den du vill bli av med.`, `${fm(before)} ${s.mul !== 1 ? '· ' + s.mul : ''} ${s.div !== 1 ? '÷ ' + s.div : ''}`.trim()]));
-          state.push(rows(i)); prev = s.lbl;
+          const ans = Math.round(cur * 1e6) / 1e6, z = Math.min(tz(before), tz(s.div));
+          const hd = `${intro}<strong>Steg ${i + 1} av ${t.steps.length}:</strong> ${fm(before)} ${prev} · (${s.fq}). ${why}<br>`;
+          if (s.mul === 1 && s.div >= 100 && z >= 1 && s.div / 10 ** z > 1 && before / 10 ** z >= 1) {
+            const u = before / 10 ** z, d = s.div / 10 ** z;
+            guided.push(G(`${hd}Att dela ${fm(before)} med ${fm(s.div)} blir enklare om vi stryker lika många nollor uppe och nere: ${fm(before)} / ${fm(s.div)} = ?/${d}. <strong>Stryk ${z} ${z === 1 ? 'nolla' : 'nollor'} i båda. Vilket tal står då uppe?</strong>`, u, [`${fm(before)} utan ${z} ${z === 1 ? 'nolla' : 'nollor'} i slutet.`, `${fm(s.div)} blir ${d} på samma sätt.`]));
+            state.push(rows(i)); vars.push(null);
+            guided.push(G(`Nu står det ${u} / ${d}. <strong>Hur många ${s.lbl}? ${u} ÷ ${d} = ?</strong>`, ans, `Hur många gånger går ${d} i ${u}?`));
+            state.push(rows(i, `${fm(before)}/${fm(s.div)} = ${u}/${d} = ?`));
+          } else {
+            guided.push(G(`${hd}<strong>Hur många ${s.lbl}? ${fm(before)}${s.mul !== 1 ? ' · ' + s.mul : ''}${s.div !== 1 ? ' ÷ ' + s.div : ''} = ?</strong>`, ans, [s.note || `Enheten som står nere i faktorn är den du vill bli av med.`, `${fm(before)} ${s.mul !== 1 ? '· ' + s.mul : ''} ${s.div !== 1 ? '÷ ' + s.div : ''}`.trim()]));
+            state.push(rows(i));
+          }
+          vars.push({ n: s.lbl, v: ans, at: guided.length }); prev = s.lbl;
         });
-        const vars = t.steps.map((s, k) => ({ n: s.lbl, v: vals[k], at: k + 1 }));
+        for (let k = vars.length - 1; k >= 0; k--) if (!vars[k]) vars.splice(k, 1);
         return { text: t.text, answer: Math.round(cur * 1e6) / 1e6, state, vars, sol: `${fm(t.start)} ${t.from} → ${t.steps.map((s, k) => `${fm(vals[k])} ${s.lbl}`).join(' → ')}.`, guided };
       },
     },
