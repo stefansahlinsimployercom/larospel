@@ -265,11 +265,15 @@ function showMathTree(track) {
 
 // "När är det här användbart?" – node.use = { gives: vad regeln tillför, when: när man använder den }
 const useHtml = node => node.use ? `<details class="howcalc" open><summary>💡 Varför och när använder man det här?</summary>${node.use.idea ? `<p><strong>Tänk så här:</strong> ${esc(node.use.idea)}</p>` : ''}<p><strong>Vad det ger dig:</strong> ${esc(node.use.gives)}</p><p><strong>Använd det när:</strong> ${esc(node.use.when)}</p>${node.use.story ? `<details class="story"><summary>📖 ${esc(node.use.story.title)}</summary>${node.use.story.paras.map(p => `<p>${esc(p)}</p>`).join('')}</details>` : ''}</details>` : '';
+// Svårighetsnivå (1–3) för nästa uppgift: stiger med antal rätt i rad. Steg utan genLevel har en enda nivå.
+function levelFor(node) { const st = mathState(node.id); return st.done ? 1 + Math.floor(Math.random() * 3) : st.streak >= MATH_GOAL - 1 ? 3 : st.streak >= 2 ? 2 : 1; }
+function genTask(node) { return node.genLevel ? node.genLevel(levelFor(node)) : node.gen(); }
+function levelHtml(node) { if (!node.genLevel || mathState(node.id).done) return ''; const l = levelFor(node); return ` <span class="lvl" title="Uppgifterna blir svårare ju fler du klarar i rad">· Nivå ${l} av 3</span>`; }
 function streakHtml(node, key = node.id) {
   const st = mathState(key);
   if (st.done) return `✅ ${key.endsWith(':ord') ? 'Ordproblemen klara' : 'Steget klart'} · 🔥 ${st.streak} i rad`;
   const dots = Array.from({ length: MATH_GOAL }, (_, i) => `<span class="dot ${i < st.streak ? 'on' : ''}"></span>`).join('');
-  return `${dots} <span>${st.streak}/${MATH_GOAL} i rad för att klara steget</span>`;
+  return `${dots} <span>${st.streak}/${MATH_GOAL} i rad för att klara steget</span>${levelHtml(node)}`;
 }
 
 // ---------- Förkunskaper och "Fastnat?"-hjälp ----------
@@ -319,7 +323,7 @@ function showStuck(host, track, node, onBack, compact) {
 // ---------- Steg för steg ----------
 function playSteps(track, node, onBack) {
   stopTimer();
-  const task = node.gen();
+  const task = genTask(node);
   if (task.guided) return playGuided(track, node, onBack, task);
   if (task.geo) return playGeo(track, node, onBack, task);
   if (task.phys) return playPhys(track, node, onBack, task);
@@ -912,7 +916,7 @@ function playQuick(track, node, onBack) {
   app.querySelector('#calmchk').onchange = e => { Store.setSetting('infinite', e.target.checked); if (window.paintSpeed) window.paintSpeed(); playQuick(track, node, onBack); };
 
   function newTask() {
-    task = node.gen();
+    task = genTask(node);
     const p = app.querySelector('#problem');
     if (task.geo) p.innerHTML = `<div class="fig small">${figSvg(task.geo.fig)}</div><div class="geo-q">${esc(task.geo.question)}</div>`;
     else if (task.html) p.innerHTML = task.html;
