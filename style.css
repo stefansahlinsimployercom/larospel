@@ -1383,3 +1383,5 @@ body.kronhover { cursor: pointer; }
 .vars { margin: 10px 0 4px; padding: 8px 12px; border-radius: 10px; background: #eef4fc; border: 1px solid #cfdcf0; }
 .vars .var { display: inline-block; margin: 2px 8px 2px 0; padding: 2px 10px; border-radius: 999px; background: #fff; border: 1px dashed #99a; font-family: monospace; }
 .vars .var.known { border: 1px solid #5a9a6a; background: #eafaf0; }
+.qspace { height: 45vh; }
+.solbox { margin-top: 10px; padding-top: 8px; border-top: 1px dashed #bbb; text-align: left; }

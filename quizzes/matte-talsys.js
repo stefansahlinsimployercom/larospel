@@ -8,14 +8,14 @@
   const SUBS = { 2: '₂', 16: '₁₆' };
   const HEX = '0123456789ABCDEF';
   const LET = 'A = 10, B = 11, C = 12, D = 13, E = 14, F = 15';
-  const note = b => `<div class="small">Det lilla talet ${SUBS[b]} efter talet säger vilket talsystem det är skrivet i (${b === 2 ? 'binärt: bara siffrorna 0 och 1' : 'hexadecimalt: 16 olika siffror'}). Det ska inte räknas med – det är bara en etikett.</div>`;
+  const note = b => `<div class="small">Det lilla talet ${SUBS[b]} efter talet säger vilket talsystem det är skrivet i (${b === 2 ? 'binärt: bara siffrorna 0 och 1' : 'hexadecimalt: 16 olika siffror'}). Det ska inte räknas med – det är bara en etikett.</div>${b === 2 ? '<div class="small"><strong>Läs binära tal från höger:</strong> siffran längst till höger är värd 1, nästa åt vänster 2, sedan 4, 8, 16 …</div>' : ''}`;
   const table = bin => {
     const n = bin.length, cell = 'style="padding:2px 10px;border:1px solid #ccd;text-align:center"';
     const w = [...bin].map((_, i) => 2 ** (n - 1 - i));
     return `<table style="margin:6px auto;border-collapse:collapse;font-family:monospace"><tr><td ${cell}><small>värde</small></td>${w.map(x => `<td ${cell}>${x}</td>`).join('')}</tr><tr><td ${cell}><small>siffra</small></td>${[...bin].map(c => `<td ${cell}><strong>${c}</strong></td>`).join('')}</tr></table>`;
   };
 
-  node.desc = 'Vi räknar vanligtvis i tiotalssystemet: varje plats är värd 10 gånger så mycket som platsen till höger om (1, 10, 100 …). Det lilla talet efter ett tal – som i 1011₂ eller D3₁₆ – säger vilket talsystem talet är skrivet i; det räknas inte med i talet. ₂ betyder binärt: bara siffrorna 0 och 1, och platserna är värda 1, 2, 4, 8, 16 … (1011₂ = 8 + 2 + 1 = 11). ₁₆ betyder hexadecimalt: 16 olika siffror, och platserna är värda 1, 16, 256 … Eftersom vi bara har siffrorna 0–9 används bokstäver för resten: A = 10, B = 11, C = 12, D = 13, E = 14, F = 15. Så D3₁₆ = 13 · 16 + 3 = 211. Inget litet tal betyder vanliga tal (tiotalssystemet).';
+  node.desc = 'Vi räknar vanligtvis i tiotalssystemet: varje plats är värd 10 gånger så mycket som platsen till höger om (1, 10, 100 …). Det lilla talet efter ett tal – som i 1011₂ eller D3₁₆ – säger vilket talsystem talet är skrivet i; det räknas inte med i talet. ₂ betyder binärt: bara siffrorna 0 och 1, och platserna är värda 1, 2, 4, 8, 16 … (1011₂ = 8 + 2 + 1 = 11). Börja alltid från höger: siffran längst till höger är värd 1, nästa åt vänster 2, sedan 4, 8 … ₁₆ betyder hexadecimalt: 16 olika siffror, och platserna är värda 1, 16, 256 … Eftersom vi bara har siffrorna 0–9 används bokstäver för resten: A = 10, B = 11, C = 12, D = 13, E = 14, F = 15. Så D3₁₆ = 13 · 16 + 3 = 211. Inget litet tal betyder vanliga tal (tiotalssystemet).';
   node.use = {
     idea: 'Ett talsystem är bara en överenskommelse om vad varje plats är värd. I vårt vanliga system är platserna värda 1, 10, 100. I binärt är de värda 1, 2, 4, 8 – varje plats är dubbelt så mycket som den till höger. Hex är en kortare skrivning av binärt: en hex-siffra motsvarar exakt fyra binära siffror.',
     gives: 'Du förstår hur datorer lagrar tal, och kan läsa färgkoder som #FF8800, IP-adresser och minnesadresser.',

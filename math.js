@@ -880,6 +880,9 @@ function playQuick(track, node, onBack) {
   let timeLeft = TIME, right = 0, wrong = 0, task = null, justDone = false;
   const log = [];
   const qText = t => (t.eq ? eqStr({ L: side(t.eq.L), R: side(t.eq.R) }) : t.text);
+  // Hur man löser uppgiften: egen facit-rad (sol) eller delfrågornas steg
+  const plain = h => String(h).replace(/<br\s*\/?>/g, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  const solOf = t => t.sol || (t.guided ? t.guided.map((g, i) => `${i + 1}) ${plain(g.q)} → ${fmtNum(g.answer)}`).join('  ') : '');
 
   app.innerHTML = `
     <button class="back">← Trädet</button>
@@ -896,7 +899,7 @@ function playQuick(track, node, onBack) {
       <div class="problem" id="problem">Tryck Starta</div>
       <div class="answer"><span id="prefix"></span><input id="ans" autocomplete="off" disabled></div>
     </div>
-    <div class="log" id="log"></div>`;
+    <div class="log" id="log"></div><div class="qspace"></div>`;
   app.querySelector('.back').onclick = onBack; if (onBack.label) app.querySelector('.back').textContent = onBack.label;
   wirePrereq(app, track, node, onBack); let badRun = 0;
   const input = app.querySelector('#ans'), startBtn = app.querySelector('#start');
@@ -916,7 +919,7 @@ function playQuick(track, node, onBack) {
     const r = mathRecord(node.id, ok ? 'ok' : 'fail');
     justDone ||= r.justDone;
     badRun = ok ? 0 : badRun + 1; if (badRun >= 3) showStuck(app.querySelector('#stuckbox'), track, node, onBack);
-    log.unshift(`<span class="${ok ? 'ok' : 'bad'}">${ok ? '✓' : '✗'} ${esc(qText(task))} → ${ok ? '' : 'rätt svar: '}${task.eq ? 'x = ' : ''}${task.tol ? '≈ ' + fmtNum(Math.round(task.answer * 100) / 100) : fmtNum(task.answer)}${!ok && task.sol ? `<br><span class="sol">💡 ${esc(task.sol)}</span>` : ''}</span>`);
+    log.unshift(`<span class="${ok ? 'ok' : 'bad'}">${ok ? '✓' : '✗'} ${esc(qText(task))} → ${ok ? '' : 'rätt svar: '}${task.eq ? 'x = ' : ''}${task.tol ? '≈ ' + fmtNum(Math.round(task.answer * 100) / 100) : fmtNum(task.answer)}${!ok && solOf(task) ? `<br><span class="sol">💡 ${esc(solOf(task))}</span>` : ''}</span>`);
     app.querySelector('#log').innerHTML = log.slice(0, 12).join('');
     app.querySelector('#score').textContent = `${right} rätt`;
     app.querySelector('#streak').innerHTML = streakHtml(node);
@@ -932,7 +935,8 @@ function playQuick(track, node, onBack) {
   });
 
   function start() {
-    input.disabled = false; newTask(); input.focus();
+    input.disabled = false; newTask(); input.focus({ preventScroll: true });
+    app.querySelector('.quick').scrollIntoView({ block: 'center', behavior: 'smooth' });   // svarsrutan mer mot mitten av sidan
     startBtn.textContent = 'Avsluta';
     startBtn.className = 'btn secondary';
     startBtn.onclick = finish;
@@ -947,13 +951,14 @@ function playQuick(track, node, onBack) {
     stopTimer();
     input.disabled = true;
     app.querySelector('#problem').textContent = '⏱ Slut!';
+    const open = !!task;   // frågan du satt på när tiden tog slut
     const secs = TIME - timeLeft;
     Store.addAttempt({
       quiz: `${track.id}/${node.id}/snabb`, title: `⚡ ${node.name}`, at: new Date().toISOString(),
       score: right, total: right + wrong, secs, missed: [],
     });
     app.querySelector('#result').innerHTML = `<div class="result"><strong>${right} rätt</strong> och ${wrong} fel på ${fmt(secs)}.
-      ${justDone ? doneMsg(track, node) : ''}</div>${nextHtml(track, node)}`;
+      ${justDone ? doneMsg(track, node) : ''}${open ? `<div class="solbox"><strong>Frågan du satt på:</strong> ${esc(qText(task))}<br><strong>Rätt svar:</strong> ${task.eq ? 'x = ' : ''}${task.tol ? '≈ ' + fmtNum(Math.round(task.answer * 100) / 100) : fmtNum(task.answer)}${solOf(task) ? `<br><span class="sol">💡 ${esc(solOf(task))}</span>` : ''}</div>` : ''}</div>${nextHtml(track, node)}`;
     wireNext(app.querySelector('#result'), track, onBack);
     startBtn.textContent = 'Spela igen';
     startBtn.className = 'btn';
