@@ -888,6 +888,7 @@ function playQuick(track, node, onBack) {
     <button class="back">← Trädet</button>
     <h2>⚡ ${esc(node.name)}</h2>
     <p>${esc(node.desc)} ${INF ? 'Ingen tidsgräns – öva i din takt och tryck Avsluta när du vill.' : `Så många du hinner på ${TIME} sekunder.`} Rätt svar godkänns direkt, Enter hoppar över (räknas som fel).</p>${useHtml(node)}${prereqHtml(track, node)}${modeSwitchHtml(track, node, 'snabb')}
+    <label class="calm"><input type="checkbox" id="calmchk" ${INF ? 'checked' : ''}> ♾️ Ingen tidsgräns – öva i lugn och ro (klockan räknar uppåt)</label>
     <div class="bar">
       <span class="stat" id="score">0 rätt</span>
       <span class="stat" id="clock">${INF ? '♾️ 0:00' : fmt(TIME)}</span>
@@ -903,6 +904,7 @@ function playQuick(track, node, onBack) {
   app.querySelector('.back').onclick = onBack; if (onBack.label) app.querySelector('.back').textContent = onBack.label;
   wirePrereq(app, track, node, onBack); let badRun = 0;
   const input = app.querySelector('#ans'), startBtn = app.querySelector('#start');
+  app.querySelector('#calmchk').onchange = e => { Store.setSetting('infinite', e.target.checked); if (window.paintSpeed) window.paintSpeed(); playQuick(track, node, onBack); };
 
   function newTask() {
     task = node.gen();

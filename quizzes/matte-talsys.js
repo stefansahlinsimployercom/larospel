@@ -28,8 +28,8 @@
       const n = r(5, 63), bin = n.toString(2), len = bin.length;
       const parts = [...bin].map((c, i) => c === '1' ? 2 ** (len - 1 - i) : 0).filter(Boolean);
       return {
-        text: `${bin}${SUBS[2]} (binärt – det lilla ₂ är bara en etikett: talsystem med 2 siffror) = ? (i vanliga tal)`, answer: n,
-        html: `<div class="eqline">${bin}${SUBS[2]} = <span class="qm">?</span> <small>(i vanliga tal)</small></div>${note(2)}`,
+        text: `Skriv ${bin}${SUBS[2]} som ett vanligt tal (binärt: läs från höger, platsvärden 1, 2, 4, 8 …)`, answer: n,
+        html: `<div class="eqline">${bin}${SUBS[2]} = <span class="qm">?</span></div><div class="small"><strong>Uppgift:</strong> ${bin} är skrivet med bara ettor och nollor (binärt). Skriv det som ett vanligt tal.</div><div class="howto"><strong>Så gör du:</strong> Läs från <strong>höger</strong>. Platserna är värda 1, 2, 4, 8, 16, 32 … Addera värdena där det står en 1.<br><em>Exempel med ett annat tal:</em> 1011${SUBS[2]} → 8 + 2 + 1 = 11.</div><div class="small">Det lilla ₂ är bara en etikett som säger att talet är binärt.</div>`,
         sol: `Platsvärdena från höger är 1, 2, 4, 8, 16, 32. Etta på platserna ${parts.join(', ')}: ${parts.join(' + ')} = ${n}.`,
         guided: [
           G(`${bin}${SUBS[2]} har ${len} siffror. Platsvärdena från höger är 1, 2, 4, 8, 16, 32 (varje plats är dubbelt så mycket som den till höger). Vilket värde har siffran längst till vänster?`, 2 ** (len - 1), `Räkna från höger: 1, 2, 4, 8 … tills du har ${len} platser.`),
@@ -64,8 +64,8 @@
     guided.push(G(`Första siffran står på 16-platsen (varje plats är 16 gånger mer än den till höger). ${hiN} · 16 = ?`, hiN * 16, `${hiN} gånger 16.`));
     guided.push(G(`Andra siffran står på ettornas plats och är värd ${loN}. Lägg ihop: ${hiN * 16} + ${loN} = ?`, n, `Addera de två delarna.`));
     return {
-      text: `${hx}${SUBS[16]} (hexadecimalt – det lilla ₁₆ är bara en etikett: talsystem med 16 siffror, A–F = 10–15) = ? (i vanliga tal)`, answer: n,
-      html: `<div class="eqline">${hx}${SUBS[16]} = <span class="qm">?</span> <small>(i vanliga tal)</small></div>${note(16)}<div class="small">Bokstäverna är siffror: ${LET}.</div>`,
+      text: `Skriv ${hx}${SUBS[16]} som ett vanligt tal (hexadecimalt: A–F = 10–15, första siffran · 16 + andra siffran)`, answer: n,
+      html: `<div class="eqline">${hx}${SUBS[16]} = <span class="qm">?</span></div><div class="small"><strong>Uppgift:</strong> ${hx} är ett tal skrivet med 16 olika siffror (hexadecimalt). Skriv det som ett vanligt tal, så som vi normalt räknar (tiotalssystemet).</div><div class="howto"><strong>Så gör du (två siffror):</strong><br>1. Byt bokstäver mot tal: ${LET}.<br>2. Första siffran · 16 + andra siffran.<br><em>Exempel med ett annat tal:</em> 2F${SUBS[16]} → F = 15 → 2 · 16 + 15 = 47.</div><div class="small">Det lilla ₁₆ är bara en etikett som säger att talet är hexadecimalt – det räknas inte med.</div>`,
       sol: `${HEX[hiN]} = ${hiN} och ${HEX[loN]} = ${loN}. Första siffran står på 16-platsen: ${hiN} · 16 + ${loN} = ${hiN * 16} + ${loN} = ${n}.`,
       guided,
     };
