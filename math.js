@@ -304,12 +304,13 @@ function wirePrereq(root, track, node, onBack) {
   root.querySelectorAll('.prebtn').forEach(b => b.onclick = () => openNode(track, allNodes(track).find(n => n.id === b.dataset.pre), node, onBack));
 }
 // Visas när man kört fast (flera fel på raken). Föreslår att repetera förkunskaperna – men tvingar ingenting.
-function showStuck(host, track, node, onBack) {
+function showStuck(host, track, node, onBack, compact) {
   if (!host || host.dataset.stuck) return;
   const ps = prereqsOf(track, node); if (!ps.length) return;
   host.dataset.stuck = '1';
   const todo = ps.filter(p => !mathState(p.node.id).done), list = (todo.length ? todo : ps).slice(0, 2);
-  host.innerHTML = `<div class="stuck">🤔 <strong>Fastnat? Det är helt okej – det händer alla.</strong> Det här steget bygger på ${list.map(p => `<em>${esc(p.node.name)}</em> (${esc(p.why)})`).join(' och ')}. Om något av det känns osäkert är det bästa att repetera det först – då blir det här lättare.<br>
+  host.innerHTML = compact ? `<details class="stuck"><summary>🤔 <strong>Vill du repetera något först?</strong> (klicka för förslag)</summary>Det här steget bygger på ${list.map(p => `<em>${esc(p.node.name)}</em> (${esc(p.why)})`).join(' och ')}. Om något av det känns osäkert kan du repetera det först.<br>
+    ${list.map(p => `<button class="btn secondary prebtn" data-pre="${p.node.id}">Öva ${esc(p.node.name)} →</button>`).join(' ')}</details>` : `<div class="stuck">🤔 <strong>Fastnat? Det är helt okej – det händer alla.</strong> Det här steget bygger på ${list.map(p => `<em>${esc(p.node.name)}</em> (${esc(p.why)})`).join(' och ')}. Om något av det känns osäkert är det bästa att repetera det först – då blir det här lättare.<br>
     ${list.map(p => `<button class="btn secondary prebtn" data-pre="${p.node.id}">Öva ${esc(p.node.name)} →</button>`).join(' ')} <button class="btn secondary" data-stuck-close>Fortsätt här</button></div>`;
   wirePrereq(host, track, node, onBack);
   host.querySelector('[data-stuck-close]').onclick = () => { host.innerHTML = ''; };
@@ -406,11 +407,12 @@ function playSteps(track, node, onBack) {
     msg.innerHTML = `<p class="note">💡 Prova: <strong>${esc(opLong(op))}</strong></p>`;
   };
   app.querySelector('#show').onclick = () => {
-    helped = 'solution'; showStuck(app.querySelector('#stuckbox'), track, node, onBack);
+    helped = 'solution';
     let op;
     while ((op = nextOp(history[history.length - 1].eq))) history.push({ eq: applyOp(history[history.length - 1].eq, op), op });
     render();
     done();
+    const sh = document.createElement('div'); msg.appendChild(sh); showStuck(sh, track, node, onBack, true);
   };
 
   render();
@@ -456,7 +458,7 @@ function playGuided(track, node, onBack, task) {
     finished = true; render();
     const result = helped === 'solution' ? 'fail' : helped === 'hint' ? 'help' : 'ok';
     const { justDone } = mathRecord(node.id, result);
-    const head = result === 'ok' ? `✅ Rätt${tries ? ' (efter några försök)' : ''}! Svaret är <strong>${num(S[S.length - 1].answer)}</strong>.` : result === 'help' ? '✅ Löst med ledtråd – räknas inte till "i rad", men nollställer inte heller.' : 'Här är lösningen. Prova en ny uppgift av samma typ!';
+    const head = result === 'ok' ? `✅ Rätt${tries ? ' (efter några försök)' : ''}! Svaret är <strong>${num(S[S.length - 1].answer)}</strong>.` : result === 'help' ? '✅ Löst med ledtråd – räknas inte till "i rad", men nollställer inte heller.' : `Här är lösningen: svaret är <strong>${num(S[S.length - 1].answer)}</strong>. Stegen ovan visar hur man kommer dit.${task.sol ? `<div class="small">💡 ${esc(task.sol)}</div>` : ' '}Prova en ny uppgift av samma typ!`;
     const nh = nextHtml(track, node);
     app.querySelector('#nextbar').innerHTML = '';
     msg.innerHTML = `<div class="result">${head}${justDone ? doneMsg(track, node) : ''}<br><button class="btn ${nh ? 'secondary' : ''}" id="next">Nästa uppgift ↵</button></div>${nh}`;
@@ -466,7 +468,7 @@ function playGuided(track, node, onBack, task) {
     const next = app.querySelector('#next'); next.onclick = () => playSteps(track, node, onBack); (justDone && msg.querySelector('[data-go]') || next).focus();
   }
   app.querySelector('#ghint').onclick = () => { if (finished) return; helped ||= 'hint'; const h = S[done.length].h, t = Array.isArray(h) ? h[Math.min(hintLvl, h.length - 1)] : h; hintLvl++; msg.innerHTML = `<p class="note">💡 ${t || 'Dela upp det: gör en sak i taget.'}</p>`; };
-  app.querySelector('#gshow').onclick = () => { if (finished) return; helped = 'solution'; showStuck(app.querySelector('#stuckbox'), track, node, onBack); while (done.length < S.length) done.push(S[done.length]); finish(); };
+  app.querySelector('#gshow').onclick = () => { if (finished) return; helped = 'solution'; while (done.length < S.length) done.push(S[done.length]); finish(); const sh = document.createElement('div'); msg.appendChild(sh); showStuck(sh, track, node, onBack, true); };
   render();
 }
 
