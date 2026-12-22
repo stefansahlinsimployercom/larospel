@@ -264,7 +264,7 @@ function showMathTree(track) {
 }
 
 // "När är det här användbart?" – node.use = { gives: vad regeln tillför, when: när man använder den }
-const useHtml = node => node.use ? `<details class="howcalc" open><summary>💡 Varför och när använder man det här?</summary>${node.use.idea ? `<p><strong>Tänk så här:</strong> ${esc(node.use.idea)}</p>` : ''}<p><strong>Vad det ger dig:</strong> ${esc(node.use.gives)}</p><p><strong>Använd det när:</strong> ${esc(node.use.when)}</p></details>` : '';
+const useHtml = node => node.use ? `<details class="howcalc" open><summary>💡 Varför och när använder man det här?</summary>${node.use.idea ? `<p><strong>Tänk så här:</strong> ${esc(node.use.idea)}</p>` : ''}<p><strong>Vad det ger dig:</strong> ${esc(node.use.gives)}</p><p><strong>Använd det när:</strong> ${esc(node.use.when)}</p>${node.use.story ? `<details class="story"><summary>📖 ${esc(node.use.story.title)}</summary>${node.use.story.paras.map(p => `<p>${esc(p)}</p>`).join('')}</details>` : ''}</details>` : '';
 function streakHtml(node, key = node.id) {
   const st = mathState(key);
   if (st.done) return `✅ ${key.endsWith(':ord') ? 'Ordproblemen klara' : 'Steget klart'} · 🔥 ${st.streak} i rad`;

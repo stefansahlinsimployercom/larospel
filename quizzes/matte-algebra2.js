@@ -96,7 +96,13 @@
     },
     {
       id: 'al12', name: 'Tredjegradsekvationer', req: ['al11', 'ar-pot'],
-      use: { idea: 'Du söker de x där kurvan y = (uttrycket) skär x-axeln, alltså där y = 0. De x-värdena kallas nollställen. Exempel: x³ − 49x = 0 har lösningarna −7, 0 och 7, och det är där grafen korsar x-axeln. Det är inte kurvans toppar och dalar – dem hittar du med derivata (se Analys: Största och minsta). "Den största lösningen" är den korsning som ligger längst åt höger.', gives: 'Samma idé som för andragrad: gör ekvationen enklare. Tredjeroten ger lösningen när x³ står ensamt, och genom att bryta ut x eller använda nollprodukt får du en ekvation av lägre grad. Dyker upp vid volymer (kuber och lådor) och i fysikformler.', when: 'x³ står ensamt (ta tredjeroten), det saknas en konstantterm (bryt ut x) eller uttrycket redan är en produkt av faktorer (nollproduktmetoden).' },
+      use: { idea: 'Du söker de x där kurvan y = (uttrycket) skär x-axeln, alltså där y = 0. De x-värdena kallas nollställen. Exempel: x³ − 49x = 0 har lösningarna −7, 0 och 7, och det är där grafen korsar x-axeln. Det är inte kurvans toppar och dalar – dem hittar du med derivata (se Analys: Största och minsta). "Den största lösningen" är den korsning som ligger längst åt höger.', gives: 'Samma idé som för andragrad: gör ekvationen enklare. Tredjeroten ger lösningen när x³ står ensamt, och genom att bryta ut x eller använda nollprodukt får du en ekvation av lägre grad. Dyker upp vid volymer (kuber och lådor) och i fysikformler.', when: 'x³ står ensamt (ta tredjeroten), det saknas en konstantterm (bryt ut x) eller uttrycket redan är en produkt av faktorer (nollproduktmetoden).',
+        story: { title: 'Ett exempel med lösning: lådan som försvinner', paras: [
+          'En snickare bygger en låda. Höjden är x cm, bredden x − 7 cm och längden x + 7 cm. Volymen är då x · (x − 7) · (x + 7) = x³ − 49x kubikcentimeter.',
+          'Frågan: för vilken höjd x är volymen 0? Det är ekvationen x³ − 49x = 0, precis som i uppgifterna här.',
+          'Lösning: bryt ut x så får du x(x² − 49) = 0. Nollproduktmetoden ger x = 0 eller x² = 49, alltså x = 7 eller x = −7. Tre lösningar: −7, 0 och 7.',
+          'Vilken passar? En höjd kan inte vara negativ eller noll, så −7 och 0 faller bort. Kvar är x = 7: då är bredden x − 7 = 0, så lådan har ingen bredd och volymen är 0. Svaret säger alltså: lådan finns bara om höjden är större än 7 cm, och 7 cm är gränsen där den slutar finnas.',
+          'Poängen: ekvationen svarar på frågan "vilket x ger det här resultatet?", och sammanhanget väljer vilken av lösningarna som är meningsfull.'] } },
       desc: 'x³ = 27 ger x = 3 (tredjeroten – bara en reell lösning). Saknas konstantterm: bryt ut x och lös andragradsekvationen som blir kvar. En faktor (x − a) betyder lösningen x = a.',
       gen: () => {
         const k = r(0, 3);
