@@ -24,13 +24,14 @@
     const e1 = `y = ${rhs1}`, R = x + c * y, e2 = eqn([1, c], R), askY = Math.random() < 0.5;
     const coef = 1 + c * a, ck = c * k, rest = R - ck;
     const guided = [
-      G(`<span class="small"><strong>Idé:</strong> ekvation 1 har y ensamt, så vi byter ut y i ekvation 2 mot ${rhs1}. Då finns bara x kvar.</span><div class="eqwrap"><div class="eqline">x ${c < 0 ? '−' : '+'} ${Math.abs(c)}·(${rhs1}) = ${N(R)}</div></div><strong>Multiplicera in ${N(c)} i parentesen. Hur många x har du då tillsammans, alltså 1 + ${P(c)}·${P(a)} = ?</strong>`, coef, [`x-termerna: 1x + ${P(c)}·${P(a)}x.`, `Räkna först ${P(c)} · ${P(a)} = ${c * a}, och lägg sedan till 1.`]),
+      G(`<span class="small"><strong>Idé:</strong> ekvation 1 har y ensamt, så vi byter ut y i ekvation 2 mot ${rhs1}. Då finns bara x kvar.</span><div class="eqwrap"><div class="eqline">x ${c < 0 ? '−' : '+'} ${Math.abs(c)}·(${rhs1}) = ${N(R)}</div></div><strong>Multiplicera in ${N(c)} i parentesen, först på x-termen: ${P(c)} · ${P(a)} = ?</strong>`, c * a, [`${N(c)} gånger ${N(a)}. (Minus gånger minus blir plus.)`]),
+      G(`Nu har vi x-termerna 1x och ${N(c * a)}x. Hur många x är det tillsammans, alltså 1 + ${P(c * a)} = ?`, coef, `Lägg ihop antalet x.`),
       G(`Parentesen gav också en konstant: ${P(c)} · ${P(k)} = ?`, ck, `Multiplicera ${N(c)} med ${N(k)}. (Minus gånger minus blir plus.)`),
       G(`Nu har vi: ${N(coef)}x ${ck < 0 ? '−' : '+'} ${Math.abs(ck)} = ${N(R)}. Flytta över konstanten: ${N(coef)}x = ${N(R)} − (${N(ck)}) = ?`, rest, `Dra bort ${N(ck)} från båda sidor.`),
       G(`${N(coef)}x = ${N(rest)}. Dela med ${N(coef)}: x = ?`, x, `${N(rest)} ÷ ${P(coef)}.`),
     ];
     if (askY) guided.push(G(`Nu vet vi x = ${N(x)}. Sätt in det i ekvation 1 (där y står ensamt): y = ${N(a)}·${P(x)}${k ? ` ${k < 0 ? '−' : '+'} ${Math.abs(k)}` : ''} = ?`, y, `Räkna ${N(a)}·${P(x)} = ${a * x} först${k ? `, ${k < 0 ? 'dra bort' : 'lägg sedan till'} ${Math.abs(k)}` : ''}.`));
-    const state = [`${e1}<br>${e2}`, `${N(coef)}x + ${P(c)}·${P(k)} = ${N(R)}`, `${N(coef)}x ${ck < 0 ? '−' : '+'} ${Math.abs(ck)} = ${N(R)}`, `${N(coef)}x = ${N(rest)}`, `x = ${N(x)}`, `x = ${N(x)}, y = ${N(y)}`];
+    const state = [`${e1}<br>${e2}`, `x ${c * a < 0 ? '−' : '+'} ${Math.abs(c * a)}x + ${P(c)}·${P(k)} = ${N(R)}`, `${N(coef)}x + ${P(c)}·${P(k)} = ${N(R)}`, `${N(coef)}x ${ck < 0 ? '−' : '+'} ${Math.abs(ck)} = ${N(R)}`, `${N(coef)}x = ${N(rest)}`, `x = ${N(x)}`];
     return {
       state, text: `${e1} och ${e2}. ${askY ? 'y' : 'x'} = ?`, html: sysH([e1, e2]) + `<div>${askY ? 'y' : 'x'} = ?</div>`, answer: askY ? y : x,
       sol: `Byt ut y i ekvation 2: ${coef}x ${ck < 0 ? '−' : '+'} ${Math.abs(ck)} = ${N(R)}, så ${N(coef)}x = ${N(rest)} och x = ${N(x)}${askY ? `. Sätt in i ekvation 1: y = ${N(y)}.` : '.'}`,
