@@ -38,14 +38,17 @@
     {
       id: 'ar-brakdiv', name: 'Division av bråk i flera steg', req: ['ar-brak3', 'ar-kedja'],
       desc: 'Flera divisioner efter varandra: varje "÷ bråk" blir "· det omvända bråket". 1/2 ÷ 3/4 ÷ 5/6 = 1/2 · 4/3 · 6/5 = 24/30 = 4/5. Dela alltid från vänster.',
-      use: { idea: 'Att dela med ett bråk är samma sak som att multiplicera med det omvända bråket. Med flera divisioner byter du alla på en gång och får en kedja av bråk.', gives: 'Du kan räkna om i flera led – till exempel "hur många portioner får jag om jag delar en kaka i bitar och sedan delar bitarna igen" – och förenkla uttryck med bråk inuti bråk.', when: 'Det står två eller fler "÷" i rad (eller ett bråk delat med ett bråk delat med ett bråk). Byt först varje ÷ mot · med omvänt bråk, ta sedan bort lika tal uppe och nere.' },
+      use: { idea: 'Att dela med ett bråk är samma sak som att multiplicera med det omvända bråket (täljare och nämnare byter plats). Det gäller varje bråk som står efter ett ÷-tecken. Det första bråket vänds aldrig, eftersom det inte delas med något. När alla ÷ är bytta mot · blir det en vanlig kedja av bråk.', gives: 'Du kan räkna om i flera led – till exempel "hur många portioner får jag om jag delar en kaka i bitar och sedan delar bitarna igen" – och förenkla uttryck med bråk inuti bråk.', when: 'Det står två eller fler "÷" i rad (eller ett bråk delat med ett bråk delat med ett bråk). Byt först varje ÷ mot · med omvänt bråk, ta sedan bort lika tal uppe och nere.' },
       gen: () => {
         if (Math.random() < 0.65) {
           const a = r(1, 5), b = r(a + 1, 9), c = r(1, 5), d = r(c + 1, 9), e = r(1, 5), f = r(e + 1, 9);
           const num = a * d * f, den = b * c * e, g = gcd(num, den), p = num / g, q = den / g, txt = `${a}/${b} ÷ ${c}/${d} ÷ ${e}/${f}`;
-          return { text: ask(txt, p, q), answer: p, state: [txt, `${a}/${b} · ${d}/${c} · ${f}/${e}`], guided: [
-            G(`Byt varje ÷ mot · med det omvända bråket (vänd på bråket). ${txt} = ${a}/${b} · ${d}/${c} · ${f}/${e}. Multiplicera alla täljare: ${a} · ${d} · ${f} = ?`, num, `Täljarna nu: ${a}, ${d} och ${f}.`),
-            G(`Multiplicera alla nämnare: ${b} · ${c} · ${e} = ?`, den, `Nämnarna nu: ${b}, ${c} och ${e}.`), reduce(num, den, p)] };
+          const s1 = `${a}/${b} · ${d}/${c} ÷ ${e}/${f}`, s2 = `${a}/${b} · ${d}/${c} · ${f}/${e}`;
+          return { text: ask(txt, p, q), answer: p, state: [txt, s1, s2, s2, s2], sol: `${txt} = ${s2} = ${num}/${den}${g === 1 ? '' : ' = ' + p + '/' + q}.`, guided: [
+            G(`<strong>Regel:</strong> att dela med ett bråk är samma sak som att gångra med bråket <em>vänt upp och ner</em> (omvänt bråk). Det gäller bråken som står <strong>efter ett ÷</strong>. Det första bråket (${a}/${b}) står inte efter något ÷, så det <strong>vänds aldrig</strong>.<br>Vi börjar med ${c}/${d}, som står efter första ÷. Vänd det: ${c}/${d} blir ?/${c}. Vilket tal står då i täljaren?`, d, [`Täljaren och nämnaren byter plats: ${c}/${d} blir ${d}/${c}.`, `Det som stod nere (${d}) hamnar uppe.`]),
+            G(`Nu bråket efter andra ÷: ${e}/${f}. Vänd det på samma sätt. Vilket tal står då i täljaren?`, f, `${e}/${f} blir ${f}/${e}: det som stod nere (${f}) hamnar uppe.`),
+            G(`Nu står det ${s2}. Alla ÷ är borta, så det är bara gånger kvar. Täljarna är talen som står <strong>ovanför</strong> strecken: ${a}, ${d} och ${f}. Multiplicera alla täljare: ${a} · ${d} · ${f} = ?`, num, `Täljarna nu: ${a}, ${d} och ${f}.`),
+            G(`Multiplicera alla nämnare (talen under strecken: ${b}, ${c} och ${e}): ${b} · ${c} · ${e} = ?`, den, `Nämnarna nu: ${b}, ${c} och ${e}.`), reduce(num, den, p)] };
         }
         const v = r(1, 4), b = r(2, 5), a = r(2, 5), c = r(2, 4), t = v * b, n = v * c * a;
         return { text: `${n} ÷ ${a}/${b} ÷ ${c} = ?`, answer: t, guided: [
