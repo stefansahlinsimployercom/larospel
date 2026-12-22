@@ -33,7 +33,7 @@
     if (askY) guided.push(G(`Nu vet vi x = ${N(x)}. Sätt in det i ekvation 1 (där y står ensamt): y = ${N(a)}·${P(x)}${k ? ` ${k < 0 ? '−' : '+'} ${Math.abs(k)}` : ''} = ?`, y, `Räkna ${N(a)}·${P(x)} = ${a * x} först${k ? `, ${k < 0 ? 'dra bort' : 'lägg sedan till'} ${Math.abs(k)}` : ''}.`));
     const state = [`${e1}<br>${e2}`, `x ${c * a < 0 ? '−' : '+'} ${Math.abs(c * a)}x + ${P(c)}·${P(k)} = ${N(R)}`, `${N(coef)}x + ${P(c)}·${P(k)} = ${N(R)}`, `${N(coef)}x ${ck < 0 ? '−' : '+'} ${Math.abs(ck)} = ${N(R)}`, `${N(coef)}x = ${N(rest)}`, `x = ${N(x)}`];
     return {
-      state, text: `${e1} och ${e2}. ${askY ? 'y' : 'x'} = ?`, html: sysH([e1, e2]) + `<div>${askY ? 'y' : 'x'} = ?</div>`, answer: askY ? y : x,
+      state, vars: [{ n: 'x', v: x, at: 5 }].concat(askY ? [{ n: 'y', v: y, at: guided.length }] : []), text: `${e1} och ${e2}. ${askY ? 'y' : 'x'} = ?`, html: sysH([e1, e2]) + `<div>${askY ? 'y' : 'x'} = ?</div>`, answer: askY ? y : x,
       sol: `Byt ut y i ekvation 2: ${coef}x ${ck < 0 ? '−' : '+'} ${Math.abs(ck)} = ${N(R)}, så ${N(coef)}x = ${N(rest)} och x = ${N(x)}${askY ? `. Sätt in i ekvation 1: y = ${N(y)}.` : '.'}`,
       guided,
     };
@@ -62,6 +62,7 @@
     }
     add(`Addera högerleden också: ${N(c1 * m1)} + ${P(c2 * m2)} = ?`, C, `Lägg ihop de två talen efter likhetstecknet.`, `${N(A)}x = ?`);
     add(`Nu har vi ${N(A)}x = ${N(C)}. Dela med ${N(A)}: x = ?`, x, `${N(C)} ÷ ${P(A)}.`, `${N(A)}x = ${N(C)}`);
+    const xAt = guided.length;
     if (askY) {
       const t = c1 - a1 * x, ax1 = a1 * x, rest1 = `${N(ax1)} ${b1 < 0 ? '−' : '+'} ${Math.abs(b1) === 1 ? '' : Math.abs(b1)}y = ${N(c1)}`;
       add(`Nu vet vi x = ${N(x)}. Sätt in det i ekvation 1 (${e1}) – skriv ${N(x)} i stället för x. Först x-termen: ${N(a1)}·${P(x)} = ?`, ax1, `${N(a1)} gånger ${N(x)}. (Minus gånger minus blir plus.)`, `x = ${N(x)}<br>${e1}`);
@@ -69,7 +70,7 @@
       add(`${N(b1)}y = ${N(t)}. Dela med ${N(b1)}: y = ?`, y, `${N(t)} ÷ ${P(b1)}.`, `${N(b1)}y = ${N(t)}`);
     }
     return {
-      state, text: `${e1} och ${e2}. ${askY ? 'y' : 'x'} = ?`, html: sysH([e1, e2]) + `<div>${askY ? 'y' : 'x'} = ?</div>`, answer: askY ? y : x,
+      state, vars: [{ n: 'x', v: x, at: xAt }].concat(askY ? [{ n: 'y', v: y, at: guided.length }] : []), text: `${e1} och ${e2}. ${askY ? 'y' : 'x'} = ?`, html: sysH([e1, e2]) + `<div>${askY ? 'y' : 'x'} = ?</div>`, answer: askY ? y : x,
       sol: `${mult ? `Multiplicera (ekv 1 · ${N(m1)}, ekv 2 · ${N(m2)}) så att y-termerna blir motsatta och addera: ` : 'Addera ekvationerna så att y försvinner: '}${N(A)}x = ${N(C)}, så x = ${N(x)}${askY ? `. Sätt in i ekvation 1: y = ${N(y)}.` : '.'}`,
       guided,
     };
@@ -112,14 +113,17 @@
     guided.push(G(`Nu har vi två ekvationer med bara y och z:<div class="eqwrap"><div class="eqsys"><div>${e2s}</div><div>${e3s}</div></div></div>${mult ? `<strong>Mål:</strong> få z att försvinna. Multiplicera första ekvationen med ${N(m1)} och den andra med ${N(m2)}:<div class="eqwrap"><div class="eqsys"><div>${n1}</div><div>${n2}</div></div></div>z-termerna är nu motsatta. Addera: y-termerna ger ${N(E2[0] * m1)} + ${P(E3[0] * m2)} = ?` : `<strong>Mål:</strong> få z att försvinna. z-termerna är redan motsatta – addera ekvationerna. y-termerna: ${N(E2[0])} + ${P(E3[0])} = ?`}`, nA, `Addera talen framför y. z försvinner.`));
     guided.push(G(`Addera högerleden också: ${N(E2[2] * m1)} + ${P(E3[2] * m2)} = ?`, nC, 'Lägg ihop de två talen efter likhetstecknet.'));
     guided.push(G(`${N(nA)}y = ${N(nC)}. Dela med ${N(nA)}: y = ?`, s[1], `${N(nC)} ÷ ${P(nA)}.`));
+    const vars = [{ n: 'y', v: s[1], at: guided.length }];
     if (k !== 1) {
       const t = E2[2] - E2[0] * s[1];
       guided.push(G(`Sätt in y = ${N(s[1])} i ${e2s}. Flytta över y-termen: ${N(E2[1])}z = ${N(E2[2])} − (${N(E2[0] * s[1])}) = ?`, t, `${N(E2[0])}·${P(s[1])} = ${E2[0] * s[1]}. Dra bort det från ${N(E2[2])}.`));
       guided.push(G(`${N(E2[1])}z = ${N(t)}. Dela med ${N(E2[1])}: z = ?`, s[2], `${N(t)} ÷ ${P(E2[1])}.`));
+      vars.push({ n: 'z', v: s[2], at: guided.length });
       if (k === 0) guided.push(G(`Sätt in y = ${N(s[1])} och z = ${N(s[2])} i ekvation 1 (${rows[0]}): x = ${N(b[0])} − (${N(A[0][1])}·${P(s[1])}) − (${N(A[0][2])}·${P(s[2])}) = ?`, s[0], `Räkna ${N(A[0][1])}·${P(s[1])} = ${A[0][1] * s[1]} och ${N(A[0][2])}·${P(s[2])} = ${A[0][2] * s[2]}, och dra bort dem från ${N(b[0])}.`));
     }
+    if (k === 0) vars.unshift({ n: 'x', v: s[0], at: guided.length });
     return {
-      text: `${rows.join(', ')}. ${v} = ?`, html: sysH(rows) + `<div>${v} = ?</div>`, answer: s[k],
+      vars, text: `${rows.join(', ')}. ${v} = ?`, html: sysH(rows) + `<div>${v} = ?</div>`, answer: s[k],
       sol: `Ta bort x ur ekvation 2 och 3 med ekvation 1: ${e2s} och ${e3s}. Addera (efter ev. multiplikation) så att z försvinner: ${N(nA)}y = ${N(nC)}, så y = ${N(s[1])}. ${k !== 1 ? `Sätt tillbaka: z = ${N(s[2])}${k === 0 ? `, x = ${N(s[0])}` : ''}.` : ''}`,
       guided,
     };
